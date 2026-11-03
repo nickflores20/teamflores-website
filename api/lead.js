@@ -7,6 +7,13 @@
 //   FUB_SYSTEM_KEY   optional. X-System-Key header, if FUB issued one.
 //   FUB_SOURCE       optional. Lead source label (default "Website - Nick Flores Sr.").
 //   ALLOWED_ORIGIN   optional. If set, requests with a different Origin are rejected.
+//   RESEND_API_KEY   optional but recommended. Sends the two emails below through Resend (https://resend.com).
+//   LEAD_NOTIFY_TO   where each new lead is emailed (Nick's inbox). Comma-separate for more than one.
+//   LEAD_EMAIL_FROM  verified sender, e.g. "Nick Flores Sr. <leads@yourdomain.com>".
+//   LEAD_REPLY_TO    optional reply-to for the confirmation email (defaults to LEAD_NOTIFY_TO).
+//   Each lead is (1) sent to Follow Up Boss and (2) emailed to LEAD_NOTIFY_TO, then (3) the lead gets a
+//   confirmation email. The request succeeds if at least one of (1) or (2) was delivered. If neither
+//   is configured the endpoint returns 503, so leads are never silently dropped.
 //   DEMO_MODE        set to "1" for demos: input is still validated (SSN-like text is still
 //                    rejected) but nothing is sent to Follow Up Boss and success is returned.
 //                    Without DEMO_MODE and without FUB_API_KEY the endpoint returns 503, so
@@ -16,6 +23,45 @@ const GOALS = ['Buy a home', 'Refinance my home', 'Buy an investment property', 
 const SSN_LIKE = /\b\d{3}[- ]?\d{2}[- ]?\d{4}\b/;
 const SENSITIVE_WORDS = /\b(ssn|social security|card number|routing number|account number)\b/i;
 const FUB_URL = 'https://api.followupboss.com/v1/events';
+const RESEND_URL = 'https://api.resend.com/emails';
+
+const esc = (t) => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+
+async function sendMail({ from, to, subject, text, html, replyTo }) {
+  const r = await fetch(RESEND_URL, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${process.env.RESEND_API_KEY}` },
+    body: JSON.stringify({
+      from, to: Array.isArray(to) ? to : [to], subject, text, html,
+      ...(replyTo ? { reply_to: replyTo } : {}),
+    }),
+  });
+  if (!r.ok) throw new Error(`Resend responded ${r.status}`);
+}
+
+// Confirmation copy needs compliance review (see COMPLIANCE-REVIEW.md).
+function confirmationEmail(firstName) {
+  const text = [
+    `Hi ${firstName},`,
+    '',
+    'Thanks for reaching out. Nick Flores Sr., Division Director at SunnyHill Financial (NMLS #422150), received your message and will follow up.',
+    '',
+    'This message is not a loan application and is not a commitment to lend. Please do not reply with your Social Security number, bank account numbers, or other sensitive details.',
+    '',
+    'Questions? Call 702-497-6370.',
+    '',
+    'Nick Flores Sr., Division Director, NMLS #422150',
+    'SunnyHill Financial, NMLS #1708856',
+    'Equal Housing Opportunity',
+  ].join('\n');
+  const html = `<div style="font-family:Arial,sans-serif;font-size:16px;line-height:1.6;color:#17110E">` +
+    `<p>Hi ${esc(firstName)},</p>` +
+    `<p>Thanks for reaching out. Nick Flores Sr., Division Director at SunnyHill Financial (NMLS #422150), received your message and will follow up.</p>` +
+    `<p>This message is not a loan application and is not a commitment to lend. Please do not reply with your Social Security number, bank account numbers, or other sensitive details.</p>` +
+    `<p>Questions? Call <a href="tel:+17024976370">702-497-6370</a>.</p>` +
+    `<p style="font-size:14px;color:#5E534B">Nick Flores Sr., Division Director, NMLS #422150<br>SunnyHill Financial, NMLS #1708856<br>Equal Housing Opportunity</p></div>`;
+  return { text, html };
+}
 
 // Best-effort per-instance rate limit (serverless instances are not shared).
 const hits = new Map();
@@ -105,8 +151,9 @@ export default async function handler(req, res) {
   if (process.env.DEMO_MODE === '1') return send(res, 200, { ok: true, demo: true });
 
   const apiKey = process.env.FUB_API_KEY;
-  if (!apiKey) {
-    console.error('lead: FUB_API_KEY is not set');
+  const mailReady = Boolean(process.env.RESEND_API_KEY && process.env.LEAD_NOTIFY_TO && process.env.LEAD_EMAIL_FROM);
+  if (!apiKey && !mailReady) {
+    console.error('lead: neither Follow Up Boss nor email is configured');
     return send(res, 503, { error: 'Lead capture is not configured yet.' });
   }
 
@@ -121,45 +168,77 @@ export default async function handler(req, res) {
     `Submitted from: ${clean(input.page, 80) || 'unknown'}`,
   ].filter(Boolean).join('\n');
 
-  const payload = {
-    source,
-    system: process.env.FUB_SYSTEM || 'SunnyHill-NV-Website',
-    type: 'Registration',
-    message,
-    pageUrl: clean(input.pageUrl, 300),
-    person: {
-      firstName,
-      lastName: rest.join(' ') || undefined,
-      emails: [{ value: value.email }],
-      phones: [{ value: value.phone }],
-      tags: ['Website Lead', value.goal],
-    },
-    campaign: {
-      source: clean(utm.utm_source, 100) || undefined,
-      medium: clean(utm.utm_medium, 100) || undefined,
-      campaign: clean(utm.utm_campaign, 100) || undefined,
-      term: clean(utm.utm_term, 100) || undefined,
-      content: clean(utm.utm_content, 100) || undefined,
-    },
-  };
-
-  const headers = {
-    'Content-Type': 'application/json',
-    Authorization: `Basic ${Buffer.from(`${apiKey}:`).toString('base64')}`,
-    'X-System': payload.system,
-  };
-  if (process.env.FUB_SYSTEM_KEY) headers['X-System-Key'] = process.env.FUB_SYSTEM_KEY;
-
-  try {
+  const sendToFub = async () => {
+    const payload = {
+      source,
+      system: process.env.FUB_SYSTEM || 'SunnyHill-NV-Website',
+      type: 'Registration',
+      message,
+      pageUrl: clean(input.pageUrl, 300),
+      person: {
+        firstName,
+        lastName: rest.join(' ') || undefined,
+        emails: [{ value: value.email }],
+        phones: [{ value: value.phone }],
+        tags: ['Website Lead', value.goal],
+      },
+      campaign: {
+        source: clean(utm.utm_source, 100) || undefined,
+        medium: clean(utm.utm_medium, 100) || undefined,
+        campaign: clean(utm.utm_campaign, 100) || undefined,
+        term: clean(utm.utm_term, 100) || undefined,
+        content: clean(utm.utm_content, 100) || undefined,
+      },
+    };
+    const headers = {
+      'Content-Type': 'application/json',
+      Authorization: `Basic ${Buffer.from(`${apiKey}:`).toString('base64')}`,
+      'X-System': payload.system,
+    };
+    if (process.env.FUB_SYSTEM_KEY) headers['X-System-Key'] = process.env.FUB_SYSTEM_KEY;
     const r = await fetch(FUB_URL, { method: 'POST', headers, body: JSON.stringify(payload) });
-    if (!r.ok) {
-      // Log status only. Never log the payload (personal data) or the key.
-      console.error(`lead: Follow Up Boss responded ${r.status}`);
-      return send(res, 502, { error: 'We could not send your message right now.' });
-    }
-    return send(res, 200, { ok: true });
-  } catch {
-    console.error('lead: request to Follow Up Boss failed');
+    if (!r.ok) throw new Error(`Follow Up Boss responded ${r.status}`);
+  };
+
+  const notifyNick = async () => {
+    const to = process.env.LEAD_NOTIFY_TO.split(',').map((x) => x.trim()).filter(Boolean);
+    await sendMail({
+      from: process.env.LEAD_EMAIL_FROM,
+      to,
+      replyTo: value.email,
+      subject: `New website lead: ${value.name} (${value.goal})`,
+      text: [`Name: ${value.name}`, `Phone: ${value.phone}`, `Email: ${value.email}`, message].join('\n'),
+    });
+  };
+
+  // Never log the lead itself or any key. Log which channel failed.
+  const [fub, notify] = await Promise.allSettled([
+    apiKey ? sendToFub() : Promise.reject(new Error('skipped')),
+    mailReady ? notifyNick() : Promise.reject(new Error('skipped')),
+  ]);
+  if (apiKey && fub.status === 'rejected') console.error(`lead: ${fub.reason.message}`);
+  if (mailReady && notify.status === 'rejected') console.error(`lead: notification email failed (${notify.reason.message})`);
+
+  if (fub.status !== 'fulfilled' && notify.status !== 'fulfilled') {
     return send(res, 502, { error: 'We could not send your message right now.' });
   }
+
+  // Confirmation to the lead: best effort, never blocks success.
+  if (mailReady) {
+    try {
+      const c = confirmationEmail(firstName);
+      await sendMail({
+        from: process.env.LEAD_EMAIL_FROM,
+        to: value.email,
+        replyTo: process.env.LEAD_REPLY_TO || process.env.LEAD_NOTIFY_TO.split(',')[0].trim(),
+        subject: 'We received your message',
+        text: c.text,
+        html: c.html,
+      });
+    } catch (e) {
+      console.error(`lead: confirmation email failed (${e.message})`);
+    }
+  }
+
+  return send(res, 200, { ok: true });
 }
