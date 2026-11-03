@@ -254,7 +254,7 @@ export function TalkBand() {
             <a href={OFFICER.phoneHref} className="link-inline font-bold" style={{ color: '#E6CF9D' }}>{OFFICER.phoneDisplay}</a>.
           </p>
         </div>
-        <a href={ctaUrl('getPreApproved', 'talk-band')} target="_blank" rel="noopener noreferrer" className="btn btn-gold self-start md:self-auto">
+        <a href={ctaUrl('getPreApproved', 'talk-band')} rel="noopener" className="btn btn-gold self-start md:self-auto">
           Get Pre-Approved
         </a>
       </Container>

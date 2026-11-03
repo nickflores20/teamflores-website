@@ -73,9 +73,7 @@ export default function Navbar() {
         <div className="flex items-center gap-2">
           <a href={OFFICER.phoneHref} className="hidden xl:inline-flex nav-link">{OFFICER.phoneDisplay}</a>
           <a
-            href={ctaUrl('getPreApproved', 'nav')}
-            target="_blank"
-            rel="noopener noreferrer"
+            href={ctaUrl('getPreApproved', 'nav')} rel="noopener"
             className="btn btn-gold hidden lg:inline-flex"
           >
             Get Pre-Approved
@@ -112,7 +110,7 @@ export default function Navbar() {
             <Link to="/contact" onClick={close} className="nav-link">Contact</Link>
             <a href={OFFICER.phoneHref} className="nav-link">Call {OFFICER.phoneDisplay}</a>
           </div>
-          <a href={ctaUrl('getPreApproved', 'nav-mobile')} target="_blank" rel="noopener noreferrer" className="btn btn-gold w-full mt-4">
+          <a href={ctaUrl('getPreApproved', 'nav-mobile')} rel="noopener" className="btn btn-gold w-full mt-4">
             Get Pre-Approved
           </a>
         </div>

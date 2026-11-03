@@ -13,7 +13,7 @@ export default function MobileBar() {
       }}
     >
       <a href={OFFICER.phoneHref} className="btn btn-ghost" aria-label={`Call ${OFFICER.phoneDisplay}`}>Call</a>
-      <a href={ctaUrl('getPreApproved', 'mobile-bar')} target="_blank" rel="noopener noreferrer" className="btn btn-gold">
+      <a href={ctaUrl('getPreApproved', 'mobile-bar')} rel="noopener" className="btn btn-gold">
         Get Pre-Approved
       </a>
     </div>

@@ -49,12 +49,11 @@ export const PLACEHOLDER_SITE_URL = 'https://PLACEHOLDER-DOMAIN.example';
 export const SITE_URL = (env.VITE_SITE_URL || PLACEHOLDER_SITE_URL).replace(/\/$/, '');
 
 // ── Third-party links (placeholders, [[VERIFY]]) ────────────────────────────
-// Sonar URLs are unknown. Override with env vars at build time.
 export const SONAR_URLS = {
-  // null = not provided yet. Buttons then go to the internal /link-coming-soon page.
-  checkPricing: env.VITE_SONAR_CHECK_PRICING_URL || null, // [[VERIFY]]
-  startApplication: env.VITE_SONAR_START_APPLICATION_URL || null, // [[VERIFY]]
-  getPreApproved: env.VITE_SONAR_PRE_APPROVAL_URL || null, // [[VERIFY]]
+  // Defaults are SunnyHill's real tools (FACTS.md). Env vars override them.
+  checkPricing: env.VITE_SONAR_CHECK_PRICING_URL || 'https://sunnyhillfinancial.pos.yoursonar.com/rates?originator=nick%40sunnyhillfinancial.com',
+  startApplication: env.VITE_SONAR_START_APPLICATION_URL || 'https://sunnyhillfinancial.secure-clix.com/',
+  getPreApproved: env.VITE_SONAR_PRE_APPROVAL_URL || 'https://sunnyhillfinancial.secure-clix.com/',
 };
 
 // Scheduling and review links are hidden until confirmed (see isVerified()).

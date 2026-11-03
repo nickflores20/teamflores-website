@@ -13,7 +13,7 @@ export default function CtaButtons({ page = 'home', dark = true, className = '' 
   return (
     <div className={`flex flex-wrap items-center gap-x-6 gap-y-2 ${className}`}>
       {items.map(({ key, cls }) => (
-        <a key={key} href={ctaUrl(key, page)} target="_blank" rel="noopener noreferrer" className={cls}>
+        <a key={key} href={ctaUrl(key, page)} rel="noopener" className={cls}>
           {CTAS[key].label}
         </a>
       ))}
