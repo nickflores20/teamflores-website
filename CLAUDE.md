@@ -52,3 +52,31 @@
 - Do not stop after one screenshot pass
 - Do not use `transition-all`
 - Do not use default Tailwind blue/indigo as primary color
+
+
+## Design System (Warm Noir)
+Status: PREVIEW ONLY at `/preview-noir` and `/preview-noir/fha-loans` (noindex, not in sitemap). The live pages still use the navy/gold system above until Nick Sr. approves the preview. After approval, this block replaces the Brand Assets colors and font pairing rules above. All FACTS.md and compliance rules still apply.
+
+**Tone:** trustworthy, local, personal. A neighbor who is also a mortgage expert. Calm, plain words, no pressure, no rate talk.
+
+**Fonts:** Instrument Serif (400, one italic word per headline) for headings. Instrument Sans (400, 500) for body. Never Inter, Roboto, Arial, or system fonts as the design font.
+
+**Palette (CSS variables):** espresso `#17110E` (dark base), bone `#F1EADF` (light base and text on dark), clay `#E2663A` (the one accent: primary buttons and logo sun), peach `#F0B48A` (small details and the italic word on dark), deep clay `#A8421C` (clay text on bone), muted `#5E534B` (body on bone), lines `#CDBFA6` and `#DDD2C0`. One accent per screen. No purple gradients.
+
+**Type scale:** H1 `clamp(52px, 7vw, 92px)` line-height 1.0. H2 `clamp(36px, 4.5vw, 56px)` line-height 1.1. Body 18px desktop and 17px mobile, line-height 1.65. Eyebrows 12px uppercase, letter-spacing 0.14em. Nothing under 12px, small text 14px.
+
+**Spacing:** 8px scale. Max width 1280px. Side padding 80px desktop, 40px tablet, 20px mobile. About 140px between sections on desktop, 72px on mobile.
+
+**Components:**
+- Buttons are square (2px radius). One primary per screen: clay fill, espresso text, 56px tall. Secondary is a text link with a 1px underline. Header button is a 1px bone outline, 44px tall.
+- Content uses hairline rows and columns, not identical white cards. No drop shadows on every box.
+- Hero: full-bleed photo with warm grade, left-to-right dark overlay, slow camera move, light layers (windows, fire pit, pool, skyline), "Pause motion" button.
+- Trust bar under the hero: individual NMLS, company NMLS, Equal Housing Opportunity, Zillow reviews link (no numbers, no review text).
+- Pending items use the small dashed "Pending confirmation" tag, never loud boxes.
+- Mobile: sticky bottom bar with Call and Get Pre-Approved, full-screen menu sheet, tap targets 44px or more.
+
+**Motion:** fade-up once (600ms), color changes 200ms, row arrows slide 6px. Only animate transform and opacity. Respect `prefers-reduced-motion`. No parallax, counters, carousels, pop-ups, or chat bubbles.
+
+**Page rules:** one H1, H2s are borrower questions, the first sentence under each H2 answers it in visible text (no accordions), one clear CTA plus the form, internal links between loan pages, calculator, blog, and pre-approval.
+
+**Copy rules:** no rate numbers, "lowest rates", "best deal", "guaranteed", "approved in minutes", star ratings, review counts, awards, or volume stats. No testimonials unless approved. No em dashes.
