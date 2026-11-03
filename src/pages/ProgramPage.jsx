@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
-import { getProgram, PROGRAMS } from '../content/programs';
-import { CITIES } from '../content/cities';
+import { getProgram, PROGRAMS, isPublishedProgram } from '../content/programs';
+import { PUBLISHED_CITIES as CITIES } from '../content/cities';
 import {
   Hero, Section, FaqList, GuidelinesCard, RelatedLinks, LeadBand,
 } from '../components/Section';
@@ -11,7 +11,7 @@ export default function ProgramPage({ slug }) {
   if (!p) return <NotFound />;
   const related = p.related
     .map((s) => PROGRAMS.find((x) => x.slug === s))
-    .filter(Boolean)
+    .filter((x) => x && isPublishedProgram(x))
     .map((x) => ({ to: `/loan-programs/${x.slug}`, label: x.name, note: x.description.split('.')[0] + '.' }));
 
   return (

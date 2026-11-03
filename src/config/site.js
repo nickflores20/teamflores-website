@@ -36,8 +36,10 @@ export const UNVERIFIED = {
   legacyAddress: '[[VERIFY: 871 Coronado Center Drive appeared on the old site]]',
 };
 
-// Licensed states: one source of truth. Flip the flag after SunnyHill confirms.
-export const LICENSED_STATES = ['NV', 'AZ', 'CA', 'FL', 'TX', 'WA', 'OR'];
+// Licensed states: one source of truth. FACTS.md rule: name a state only after it is confirmed on
+// NMLS Consumer Access for NMLS 422150. Until then: NV, FL, CA, TX only.
+// AZ, OR, TN, UT, VA, WA are NOT confirmed and must stay off the site.
+export const LICENSED_STATES = ['NV', 'FL', 'CA', 'TX'];
 export const LICENSED_STATES_VERIFIED = false;
 
 export const isVerified = (value) => !String(value || '').includes('[[VERIFY');
@@ -74,8 +76,6 @@ export const CTAS = {
 export const SERVICE_CITIES = [
   { name: 'Las Vegas', slug: 'las-vegas', county: 'Clark County' },
   { name: 'Henderson', slug: 'henderson', county: 'Clark County' },
-  { name: 'Reno', slug: 'reno', county: 'Washoe County' },
-  { name: 'Sparks', slug: 'sparks', county: 'Washoe County' },
 ];
 
 export const FOOTER_DISCLOSURE = 'Not a commitment to lend. Subject to underwriting approval.';

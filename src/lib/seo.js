@@ -28,7 +28,7 @@ export function buildSchema(route) {
         url: `${SITE_URL}/`,
         telephone: OFFICER.phoneE164,
         description:
-          'Mortgage loan officer services for home buyers and homeowners in Las Vegas, Henderson, Reno, and Sparks, Nevada.',
+          'Mortgage loan officer services for home buyers and homeowners in Las Vegas and Henderson, Nevada.',
         areaServed: areaServed(),
         employee: { '@id': personId },
       },

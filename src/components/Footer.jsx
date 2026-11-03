@@ -3,8 +3,8 @@ import {
   OFFICER, COMPANY, LICENSED_STATES, LICENSED_STATES_VERIFIED,
   FOOTER_DISCLOSURE, EHO_STATEMENT,
 } from '../config/site';
-import { PROGRAMS } from '../content/programs';
-import { CITIES } from '../content/cities';
+import { PUBLISHED_PROGRAMS } from '../content/programs';
+import { PUBLISHED_CITIES } from '../content/cities';
 import Verify from './Verify';
 
 const EqualHousingIcon = () => (
@@ -35,7 +35,7 @@ export default function Footer() {
           <nav aria-label="Loan programs">
             <p className="text-[14px] uppercase tracking-[0.1em] mb-3" style={heading}>Loan Programs</p>
             <ul className="space-y-0">
-              {PROGRAMS.map((p) => (
+              {PUBLISHED_PROGRAMS.map((p) => (
                 <li key={p.slug}><Link className="foot-link" to={`/loan-programs/${p.slug}`}>{p.name}</Link></li>
               ))}
             </ul>
@@ -44,7 +44,7 @@ export default function Footer() {
           <nav aria-label="Nevada locations">
             <p className="text-[14px] uppercase tracking-[0.1em] mb-3" style={heading}>Nevada Locations</p>
             <ul className="space-y-0">
-              {CITIES.map((c) => (
+              {PUBLISHED_CITIES.map((c) => (
                 <li key={c.slug}><Link className="foot-link" to={`/nevada/${c.slug}`}>{c.name}, NV</Link></li>
               ))}
             </ul>
@@ -66,6 +66,11 @@ export default function Footer() {
             Licensed in: {LICENSED_STATES.join(', ')}
             {!LICENSED_STATES_VERIFIED && <> <Verify>confirm licensed states with SunnyHill Financial</Verify></>}
           </p>
+          {LICENSED_STATES.includes('TX') && (
+            <p className="text-sm" style={{ color: '#F0E6D2' }}>
+              <Verify>Texas complaint notice (7 TAC 80.200(b)): paste the approved text from sunnyhillfinancial.com, compliance to confirm</Verify>
+            </p>
+          )}
           <p className="text-sm font-bold" style={{ color: '#C6A76F' }}>
             <EqualHousingIcon />
             {EHO_STATEMENT}

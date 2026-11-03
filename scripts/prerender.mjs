@@ -51,7 +51,7 @@ if (problems.length) {
 
 // sitemap.xml (generated for every build; robots.txt only advertises it once indexing is on)
 const lastmod = new Date().toISOString().slice(0, 10);
-const urls = ROUTES.map((r) => `  <url><loc>${SITE_URL}${r.path}</loc><lastmod>${lastmod}</lastmod></url>`).join('\n');
+const urls = ROUTES.filter((r) => !r.noindexAlways).map((r) => `  <url><loc>${SITE_URL}${r.path}</loc><lastmod>${lastmod}</lastmod></url>`).join('\n');
 write(path.join(dist, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`);
 
 write(

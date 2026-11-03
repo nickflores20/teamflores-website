@@ -25,7 +25,7 @@ export const PROGRAMS = [
         heading: 'What to think about before you apply',
         body: [
           'VA loans can be used for a home purchase or a refinance. Ask how the VA funding fee, if one applies to you, would affect your costs, and whether any exemption could apply.',
-          'The property generally has to meet VA property requirements and be intended as your primary residence. Your loan officer can explain how that affects the homes you are considering in Las Vegas, Henderson, Reno, or Sparks.',
+          'The property generally has to meet VA property requirements and be intended as your primary residence. Your loan officer can explain how that affects the homes you are considering in Las Vegas or Henderson.',
         ],
       },
       {
@@ -52,7 +52,7 @@ export const PROGRAMS = [
       },
       {
         q: 'Can I use a VA loan for an investment property?',
-        a: 'VA loans are generally intended for a primary residence. If you are buying an investment property, see our DSCR and investor loan page.',
+        a: 'VA loans are generally intended for a primary residence. If you are buying an investment property, talk with your loan officer about which options may apply.',
       },
     ],
     related: ['fha-loans', 'conventional-loans', 'refinance'],
@@ -90,7 +90,7 @@ export const PROGRAMS = [
       },
     ],
     guidelines: [
-      'Current FHA loan limits for Clark County and Washoe County',
+      'Current FHA loan limits for Clark County',
       'Minimum down payment and credit score guidelines',
       'Mortgage insurance premium amounts and duration',
       'Debt-to-income guidelines used by SunnyHill Financial for FHA loans',
@@ -142,7 +142,7 @@ export const PROGRAMS = [
       },
     ],
     guidelines: [
-      'Current conforming loan limits for Clark County and Washoe County',
+      'Current conforming loan limits for Clark County',
       'Minimum down payment and credit score guidelines',
       'Private mortgage insurance requirements',
       'Debt-to-income and reserve guidelines used by SunnyHill Financial',
@@ -169,10 +169,10 @@ export const PROGRAMS = [
     short: 'Jumbo',
     title: 'Jumbo Home Loans in Nevada',
     description:
-      'Learn when a jumbo mortgage may apply for higher-priced Nevada homes in Las Vegas, Henderson, Reno, and Sparks. Talk with Nick Flores Sr. at SunnyHill Financial.',
+      'Learn when a jumbo mortgage may apply for higher-priced Nevada homes in Las Vegas and Henderson. Talk with Nick Flores Sr. at SunnyHill Financial.',
     h1: 'Jumbo Mortgages for Higher-Priced Nevada Homes',
     lead:
-      'A jumbo loan is a mortgage for an amount above the conforming loan limit. Buyers in areas like Henderson, Summerlin, and parts of the Reno area may run into this threshold on higher-priced homes.',
+      'A jumbo loan is a mortgage for an amount above the conforming loan limit. Buyers in areas like Henderson and Summerlin may run into this threshold on higher-priced homes.',
     sections: [
       {
         heading: 'How jumbo loans differ',
@@ -189,7 +189,7 @@ export const PROGRAMS = [
       },
     ],
     guidelines: [
-      'The current conforming loan limit for Clark County and Washoe County',
+      'The current conforming loan limit for Clark County',
       'Maximum loan amounts available through SunnyHill Financial',
       'Down payment, credit score, and reserve guidelines',
       'Eligible property types and occupancy',
@@ -208,10 +208,11 @@ export const PROGRAMS = [
         a: 'Some investors allow it. Availability depends on the property and the guidelines in effect.',
       },
     ],
-    related: ['conventional-loans', 'non-qm-loans', 'refinance'],
+    related: ['conventional-loans', 'fha-loans', 'refinance'],
   },
   {
     slug: 'non-qm-loans',
+    published: false, // draft: noindex until SunnyHill confirms it offers this (FACTS.md)
     name: 'Non-QM Loans',
     short: 'Non-QM',
     title: 'Non-QM Home Loans in Nevada',
@@ -224,7 +225,7 @@ export const PROGRAMS = [
       {
         heading: 'Who looks at non-QM',
         body: [
-          'Las Vegas and Reno have many business owners, entrepreneurs, and workers in industries with variable or tip-based income. If your tax returns do not tell the full story of your income, non-QM programs may let a lender review your finances in a different way, such as through bank statements.',
+          'Las Vegas has many business owners, entrepreneurs, and workers in industries with variable or tip-based income. If your tax returns do not tell the full story of your income, non-QM programs may let a lender review your finances in a different way, such as through bank statements.',
         ],
       },
       {
@@ -259,6 +260,7 @@ export const PROGRAMS = [
   },
   {
     slug: 'dscr-investor-loans',
+    published: false, // draft: noindex until SunnyHill confirms it offers this (FACTS.md)
     name: 'DSCR and Investor Loans',
     short: 'DSCR / Investor',
     title: 'DSCR and Investor Loans in Nevada',
@@ -357,7 +359,7 @@ export const PROGRAMS = [
     short: 'First-Time Buyer',
     title: 'First-Time Home Buyer Loans in Nevada',
     description:
-      'A step-by-step look at the home buying process for first-time buyers in Las Vegas, Henderson, Reno, and Sparks. Talk with Nick Flores Sr. at SunnyHill Financial.',
+      'A step-by-step look at the home buying process for first-time buyers in Las Vegas and Henderson. Talk with Nick Flores Sr. at SunnyHill Financial.',
     h1: 'First-Time Home Buyer Guidance in Nevada',
     lead:
       'Buying your first home involves a lot of unfamiliar steps. Starting a conversation with a loan officer early helps you understand your options, build a realistic budget, and avoid surprises later.',
@@ -405,5 +407,8 @@ export const PROGRAMS = [
     related: ['fha-loans', 'conventional-loans', 'va-loans'],
   },
 ];
+
+export const isPublishedProgram = (p) => p.published !== false;
+export const PUBLISHED_PROGRAMS = PROGRAMS.filter(isPublishedProgram);
 
 export const getProgram = (slug) => PROGRAMS.find((p) => p.slug === slug);

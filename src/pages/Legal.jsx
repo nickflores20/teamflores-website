@@ -60,6 +60,10 @@ export default function Legal() {
             </a>.
           </p>
 
+          {LICENSED_STATES.includes('TX') && (
+            <p><Verify>Texas complaint notice (7 TAC 80.200(b)): paste the approved text from sunnyhillfinancial.com, compliance to confirm</Verify></p>
+          )}
+
           <H>Loan disclosures</H>
           <p className="font-bold">{FOOTER_DISCLOSURE}</p>
           <p>

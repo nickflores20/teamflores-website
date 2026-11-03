@@ -1,8 +1,8 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { OFFICER, BRAND_NAME } from '../config/site';
-import { PROGRAMS } from '../content/programs';
-import { CITIES } from '../content/cities';
+import { PUBLISHED_PROGRAMS } from '../content/programs';
+import { PUBLISHED_CITIES } from '../content/cities';
 import { ctaUrl } from '../lib/cta';
 
 function Dropdown({ label, items }) {
@@ -36,8 +36,8 @@ function Dropdown({ label, items }) {
 
 export default function Navbar() {
   const [open, setOpen] = useState(false);
-  const programs = PROGRAMS.map((p) => ({ to: `/loan-programs/${p.slug}`, label: p.name }));
-  const cities = CITIES.map((c) => ({ to: `/nevada/${c.slug}`, label: `${c.name}, NV` }));
+  const programs = PUBLISHED_PROGRAMS.map((p) => ({ to: `/loan-programs/${p.slug}`, label: p.name }));
+  const cities = PUBLISHED_CITIES.map((c) => ({ to: `/nevada/${c.slug}`, label: `${c.name}, NV` }));
   const close = () => setOpen(false);
 
   return (

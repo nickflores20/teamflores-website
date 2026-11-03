@@ -9,7 +9,7 @@ export const CITIES = [
     county: 'Clark County',
     title: 'Las Vegas Mortgage Loan Officer',
     description:
-      'Home loans in Las Vegas, NV with Nick Flores Sr. at SunnyHill Financial. Explore VA, FHA, conventional, jumbo, non-QM, DSCR, and refinance options.',
+      'Home loans in Las Vegas, NV with Nick Flores Sr. at SunnyHill Financial. Explore FHA, VA, conventional, jumbo, and refinance options.',
     h1: 'Las Vegas Mortgage Loan Officer',
     lead:
       'Whether you are buying in Summerlin, refinancing in the southwest valley, or looking at a condo near the Strip, Nick Flores Sr. can walk you through home loan options for Las Vegas.',
@@ -24,7 +24,7 @@ export const CITIES = [
       {
         heading: 'Programs that come up often in Las Vegas',
         body: [
-          'Nellis Air Force Base and the large veteran community make VA loans a frequent topic. Las Vegas also has many self-employed borrowers and workers whose income varies, who sometimes ask about non-QM options. Investors may look at DSCR loans for rentals, and they should check local and HOA rental rules first.',
+          'Nellis Air Force Base and the large veteran community make VA loans a frequent topic. Las Vegas also has many self-employed borrowers and workers whose income varies, so it helps to talk about income documentation early. Anyone who plans to rent a home out should check local and HOA rental rules first.',
         ],
       },
       {
@@ -54,7 +54,7 @@ export const CITIES = [
         a: 'Please reach out and ask about the specific area. Nick serves the Las Vegas valley.',
       },
     ],
-    nearby: ['henderson', 'reno', 'sparks'],
+    nearby: ['henderson'],
   },
   {
     slug: 'henderson',
@@ -107,10 +107,11 @@ export const CITIES = [
         a: 'Some homes are above the conforming limit and some are not. It depends on the price and the loan amount.',
       },
     ],
-    nearby: ['las-vegas', 'reno', 'sparks'],
+    nearby: ['las-vegas'],
   },
   {
     slug: 'reno',
+    published: false, // draft: noindex, not linked (FACTS.md: office is in Henderson)
     name: 'Reno',
     county: 'Washoe County',
     title: 'Reno, NV Mortgage Loan Officer',
@@ -164,6 +165,7 @@ export const CITIES = [
   },
   {
     slug: 'sparks',
+    published: false, // draft: noindex, not linked
     name: 'Sparks',
     county: 'Washoe County',
     title: 'Sparks, NV Mortgage Loan Officer',
@@ -216,5 +218,8 @@ export const CITIES = [
     nearby: ['reno', 'las-vegas', 'henderson'],
   },
 ];
+
+export const isPublishedCity = (c) => c.published !== false;
+export const PUBLISHED_CITIES = CITIES.filter(isPublishedCity);
 
 export const getCity = (slug) => CITIES.find((c) => c.slug === slug);

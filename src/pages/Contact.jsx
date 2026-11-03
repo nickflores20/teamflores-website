@@ -50,7 +50,7 @@ export default function Contact() {
 
       <Section tone="white">
         <p>
-          Serving Las Vegas, Henderson, Reno, and Sparks, Nevada. This website does not list a branch address.
+          Serving Las Vegas and Henderson, Nevada. This website does not list a branch address.
         </p>
       </Section>
     </>

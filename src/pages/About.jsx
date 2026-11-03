@@ -9,7 +9,7 @@ export default function About() {
       <Hero
         eyebrow="About"
         h1="About Nick Flores Sr."
-        lead={`${OFFICER.title} at ${COMPANY.name}, serving home buyers and homeowners in Las Vegas, Henderson, Reno, and Sparks, Nevada.`}
+        lead={`${OFFICER.title} at ${COMPANY.name}, serving home buyers and homeowners in Las Vegas and Henderson, Nevada.`}
         page="about"
       />
 

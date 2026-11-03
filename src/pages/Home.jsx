@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom';
 import { OFFICER, COMPANY } from '../config/site';
-import { PROGRAMS } from '../content/programs';
-import { CITIES } from '../content/cities';
+import { PUBLISHED_PROGRAMS } from '../content/programs';
+import { PUBLISHED_CITIES } from '../content/cities';
 import { Hero, Section, LeadBand, ShieldIcon, TrustStrip, ProgramCard } from '../components/Section';
 
 const STEPS = [
@@ -15,7 +15,7 @@ export default function Home() {
   return (
     <>
       <Hero
-        eyebrow="Las Vegas · Henderson · Reno · Sparks"
+        eyebrow="Las Vegas · Henderson"
         h1="Nevada Mortgage Loan Officer"
         lead={`${OFFICER.name}, ${OFFICER.title} at ${COMPANY.name}, helps home buyers and homeowners across Nevada understand their loan options and take the next step with confidence.`}
         page="home"
@@ -35,7 +35,7 @@ export default function Home() {
           Every borrower is different. Start with the program that sounds closest to your situation, or talk with Nick and compare.
         </p>
         <ul className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-          {PROGRAMS.map((p) => (
+          {PUBLISHED_PROGRAMS.map((p) => (
             <li key={p.slug}>
               <ProgramCard slug={p.slug} name={p.name} note={`${p.lead.split('. ')[0]}.`} />
             </li>
@@ -49,7 +49,7 @@ export default function Home() {
           Local neighborhoods, property types, and loan considerations differ from city to city.
         </p>
         <ul className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-          {CITIES.map((c) => (
+          {PUBLISHED_CITIES.map((c) => (
             <li key={c.slug}>
               <Link to={`/nevada/${c.slug}`} className="card-link card h-full">
                 <span className="font-garamond text-[1.5rem] block" style={{ color: '#1A3E61' }}>{c.name}, NV</span>
@@ -91,7 +91,7 @@ export default function Home() {
             <h2 style={{ color: '#1A3E61' }}>Meet Nick Flores Sr.</h2>
             <p className="mt-4">
               {OFFICER.name} is a {OFFICER.title} at {COMPANY.name} (NMLS #{OFFICER.nmls}). He works with home buyers,
-              homeowners, and investors in Las Vegas, Henderson, Reno, and Sparks.
+              homeowners in Las Vegas and Henderson.
             </p>
             <p className="mt-3">
               Call directly at <a className="link-inline link-inline-dark font-bold" href={OFFICER.phoneHref}>{OFFICER.phoneDisplay}</a>.

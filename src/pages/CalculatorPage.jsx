@@ -2,7 +2,7 @@ import { lazy, Suspense, useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Hero, Container } from '../components/Section';
 import CtaButtons from '../components/CtaButtons';
-import { PROGRAMS } from '../content/programs';
+import { PUBLISHED_PROGRAMS } from '../content/programs';
 
 const MortgageCalculator = lazy(() => import('../components/MortgageCalculator'));
 
@@ -38,10 +38,10 @@ export default function CalculatorPage() {
           <CtaButtons page="calculator" className="mt-6" />
           <p className="mt-8 text-base" style={{ color: '#E3EAF2' }}>
             Learn about:{' '}
-            {PROGRAMS.map((p, i) => (
+            {PUBLISHED_PROGRAMS.map((p, i) => (
               <span key={p.slug}>
                 <Link to={`/loan-programs/${p.slug}`} className="link-inline">{p.name}</Link>
-                {i < PROGRAMS.length - 1 ? ' · ' : ''}
+                {i < PUBLISHED_PROGRAMS.length - 1 ? ' · ' : ''}
               </span>
             ))}
           </p>

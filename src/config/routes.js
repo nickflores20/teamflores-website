@@ -1,6 +1,6 @@
 import { BRAND_NAME } from './site';
-import { PROGRAMS } from '../content/programs';
-import { CITIES } from '../content/cities';
+import { PROGRAMS, isPublishedProgram } from '../content/programs';
+import { CITIES, isPublishedCity } from '../content/cities';
 
 // Route table: single source for the router, prerender, sitemap and SEO tags.
 const withBrand = (t) => `${t} | ${BRAND_NAME}`;
@@ -11,12 +11,13 @@ export const ROUTES = [
     kind: 'home',
     title: `Nevada Mortgage Loan Officer | ${BRAND_NAME}`,
     description:
-      'Nick Flores Sr. of SunnyHill Financial helps buyers and homeowners in Las Vegas, Henderson, Reno, and Sparks, Nevada explore VA, FHA, conventional, jumbo, non-QM, DSCR, and refinance loans.',
+      'Nick Flores Sr. of SunnyHill Financial helps buyers and homeowners in Las Vegas and Henderson, Nevada explore FHA, VA, conventional, jumbo, and refinance loans.',
   },
   ...CITIES.map((c) => ({
     path: `/nevada/${c.slug}`,
     kind: 'city',
     slug: c.slug,
+    noindexAlways: !isPublishedCity(c),
     title: withBrand(c.title),
     description: c.description,
   })),
@@ -24,6 +25,7 @@ export const ROUTES = [
     path: `/loan-programs/${p.slug}`,
     kind: 'program',
     slug: p.slug,
+    noindexAlways: !isPublishedProgram(p),
     title: withBrand(p.title),
     description: p.description,
   })),
@@ -39,7 +41,7 @@ export const ROUTES = [
     kind: 'about',
     title: withBrand('About Nick Flores Sr.'),
     description:
-      'Meet Nick Flores Sr., Division Director at SunnyHill Financial (NMLS #422150), serving home buyers and homeowners in Las Vegas, Henderson, Reno, and Sparks.',
+      'Meet Nick Flores Sr., Division Director at SunnyHill Financial (NMLS #422150), serving home buyers and homeowners in Las Vegas and Henderson.',
   },
   {
     path: '/contact',
