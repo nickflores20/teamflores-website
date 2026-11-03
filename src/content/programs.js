@@ -7,29 +7,28 @@ export const PROGRAMS = [
     slug: 'va-loans',
     name: 'VA Loans',
     short: 'VA',
-    title: 'VA Home Loans in Nevada',
-    description:
-      'Learn how VA home loans work for eligible service members and veterans in Nevada, and talk with Nick Flores Sr. at SunnyHill Financial about your options.',
+    title: 'VA Loans in Nevada',
+    description: 'How do VA loans work in Nevada? Learn who may qualify, what to ask, and what Nellis AFB families should know. Talk with Nick Flores Sr.',
     h1: 'VA Home Loans for Nevada Veterans and Service Members',
     lead:
       'VA loans are a home financing benefit for eligible veterans, active-duty service members, and certain surviving spouses. They are backed by the U.S. Department of Veterans Affairs and offered through approved lenders.',
     sections: [
       {
-        heading: 'Who may be eligible',
+        heading: 'Who is eligible for a VA loan?',
         body: [
           'Eligibility is based on your service history and is confirmed through VA documentation, commonly a Certificate of Eligibility. Your loan officer can help you figure out what you need to request.',
           'Having service history does not by itself mean a loan will be approved. Income, credit, assets, and the property all still go through underwriting.',
         ],
       },
       {
-        heading: 'What to think about before you apply',
+        heading: 'What should I know before I apply for a VA loan?',
         body: [
           'VA loans can be used for a home purchase or a refinance. Ask how the VA funding fee, if one applies to you, would affect your costs, and whether any exemption could apply.',
           'The property generally has to meet VA property requirements and be intended as your primary residence. Your loan officer can explain how that affects the homes you are considering in Las Vegas or Henderson.',
         ],
       },
       {
-        heading: 'Nevada considerations',
+        heading: 'What should Nevada veterans keep in mind?',
         body: [
           'Nevada has a significant military and veteran community, including around Nellis Air Force Base near Las Vegas. Many master-planned neighborhoods have HOAs, so factor HOA dues into your monthly budget when you compare homes.',
         ],
@@ -61,29 +60,28 @@ export const PROGRAMS = [
     slug: 'fha-loans',
     name: 'FHA Loans',
     short: 'FHA',
-    title: 'FHA Home Loans in Nevada',
-    description:
-      'Understand how FHA loans work for Nevada home buyers and where they may fit. Talk with Nick Flores Sr. at SunnyHill Financial about your options.',
+    title: 'FHA Loans in Nevada',
+    description: 'Thinking about an FHA loan in Nevada? See who they fit, how mortgage insurance works, and what to gather. Talk with Nick Flores Sr.',
     h1: 'FHA Home Loans for Nevada Buyers',
     lead:
       'FHA loans are insured by the Federal Housing Administration. Buyers often look at them when they want to explore financing with a smaller down payment or a credit history that is still being rebuilt.',
     sections: [
       {
-        heading: 'How FHA loans work',
+        heading: 'How does an FHA loan work?',
         body: [
           'The government insurance backs the lender, which is why guidelines can be more flexible than some other programs. In exchange, FHA loans carry mortgage insurance costs that become part of your monthly payment and upfront costs.',
           'FHA loans can be used to buy a primary residence and, in some cases, for certain refinance transactions.',
         ],
       },
       {
-        heading: 'Questions worth asking',
+        heading: 'What should I ask before choosing an FHA loan?',
         body: [
           'How would mortgage insurance change my monthly payment compared with a conventional loan? How long would the insurance last? Would I be better served by another program once my down payment or credit improves?',
           'Your loan officer can walk through a side-by-side comparison using your actual numbers, so you are comparing real estimates and not generalities.',
         ],
       },
       {
-        heading: 'Property condition matters',
+        heading: 'Does the home have to meet FHA standards?',
         body: [
           'FHA appraisals include property condition standards. A home that needs significant repairs may need the work completed, or a different financing plan. Ask about this early when you tour homes.',
         ],
@@ -115,27 +113,26 @@ export const PROGRAMS = [
     slug: 'conventional-loans',
     name: 'Conventional Loans',
     short: 'Conventional',
-    title: 'Conventional Home Loans in Nevada',
-    description:
-      'A plain-English look at conventional mortgages for Nevada buyers and homeowners. Talk with Nick Flores Sr. at SunnyHill Financial about fixed and adjustable options.',
+    title: 'Conventional Loans in Nevada',
+    description: 'Compare fixed and adjustable conventional loans in Nevada, plus when mortgage insurance applies. Plain answers from Nick Flores Sr.',
     h1: 'Conventional Mortgages in Nevada',
     lead:
       'Conventional loans are not insured or guaranteed by a government agency. Many follow guidelines set by Fannie Mae and Freddie Mac and are a common choice for buyers and homeowners with stable income and established credit.',
     sections: [
       {
-        heading: 'Fixed and adjustable options',
+        heading: 'Should I choose a fixed or adjustable conventional loan?',
         body: [
           'A fixed-rate loan keeps the same interest rate for the life of the loan. An adjustable-rate mortgage starts with a fixed period and can change afterward based on its terms. An adjustable loan can cost more or less over time, so ask for a clear explanation of how adjustments, caps, and your plans for the home fit together.',
         ],
       },
       {
-        heading: 'Mortgage insurance and down payment',
+        heading: 'Do conventional loans require mortgage insurance?',
         body: [
           'With a smaller down payment, conventional loans typically involve private mortgage insurance. With a larger down payment, that cost may not apply. Your loan officer can show how different down payment amounts change your estimated monthly payment.',
         ],
       },
       {
-        heading: 'When conventional may fit',
+        heading: 'When does a conventional loan make sense?',
         body: [
           'Buyers purchasing primary homes, second homes, or investment properties may all look at conventional financing, subject to program rules. If the loan amount is above the conforming loan limit, a jumbo loan may be the next step to explore.',
         ],
@@ -167,21 +164,20 @@ export const PROGRAMS = [
     slug: 'jumbo-loans',
     name: 'Jumbo Loans',
     short: 'Jumbo',
-    title: 'Jumbo Home Loans in Nevada',
-    description:
-      'Learn when a jumbo mortgage may apply for higher-priced Nevada homes in Las Vegas and Henderson. Talk with Nick Flores Sr. at SunnyHill Financial.',
+    title: 'Jumbo Loans in Nevada',
+    description: 'Do you need a jumbo loan for a Henderson or Las Vegas home? Learn how jumbo loans differ and how to prepare. Talk with Nick Flores Sr.',
     h1: 'Jumbo Mortgages for Higher-Priced Nevada Homes',
     lead:
       'A jumbo loan is a mortgage for an amount above the conforming loan limit. Buyers in areas like Henderson and Summerlin may run into this threshold on higher-priced homes.',
     sections: [
       {
-        heading: 'How jumbo loans differ',
+        heading: 'How is a jumbo loan different?',
         body: [
           'Because they are not eligible for purchase by Fannie Mae or Freddie Mac, jumbo loans follow investor-specific guidelines. These can involve more documentation, larger reserves, and a more detailed review of assets and income.',
         ],
       },
       {
-        heading: 'Plan ahead',
+        heading: 'How should I prepare for a jumbo loan?',
         body: [
           'Start the conversation before you shop. Knowing how much documentation to gather, and how a larger down payment or a different structure could change your options, helps you move quickly when you find a home.',
           'Some buyers use jumbo financing for primary homes, second homes, or luxury and golf-community properties. Eligibility for each property type depends on the investor guidelines.',
@@ -215,21 +211,20 @@ export const PROGRAMS = [
     published: false, // draft: noindex until SunnyHill confirms it offers this (FACTS.md)
     name: 'Non-QM Loans',
     short: 'Non-QM',
-    title: 'Non-QM Home Loans in Nevada',
-    description:
-      'Explore non-QM loan options for Nevada borrowers with self-employed or non-traditional income. Talk with Nick Flores Sr. at SunnyHill Financial to see what may fit.',
+    title: 'Non-QM Loans in Nevada',
+    description: 'Draft page: non-QM loan options for self-employed and non-traditional income borrowers. Pending SunnyHill confirmation. Not published.',
     h1: 'Non-QM Loans for Nevada Borrowers with Non-Traditional Income',
     lead:
       'Non-QM, or non-qualified mortgage, loans are designed for borrowers who may not fit standard agency documentation. They can be a fit for some self-employed borrowers, business owners, and people with income that varies.',
     sections: [
       {
-        heading: 'Who looks at non-QM',
+        heading: 'Who looks at non-QM loans?',
         body: [
           'Las Vegas has many business owners, entrepreneurs, and workers in industries with variable or tip-based income. If your tax returns do not tell the full story of your income, non-QM programs may let a lender review your finances in a different way, such as through bank statements.',
         ],
       },
       {
-        heading: 'What to keep in mind',
+        heading: 'What should I know about non-QM loans?',
         body: [
           'Non-QM loans are not available for every situation. Pricing, down payment requirements, and documentation depend on the investor. They may cost more than standard loans. Ask for a clear comparison and consider whether a standard option could work first.',
           'Programs, terms, and availability can change. Your loan officer can tell you what is currently offered.',
@@ -263,21 +258,20 @@ export const PROGRAMS = [
     published: false, // draft: noindex until SunnyHill confirms it offers this (FACTS.md)
     name: 'DSCR and Investor Loans',
     short: 'DSCR / Investor',
-    title: 'DSCR and Investor Loans in Nevada',
-    description:
-      'Learn how DSCR loans evaluate a rental property by its income instead of your personal income. Nevada real estate investors can talk with Nick Flores Sr. at SunnyHill Financial.',
+    title: 'DSCR Loans in Nevada',
+    description: 'Draft page: DSCR loans for Nevada rental properties. Pending SunnyHill confirmation. Not published.',
     h1: 'DSCR and Investor Loans for Nevada Rental Properties',
     lead:
       'A DSCR, or debt service coverage ratio, loan looks at whether a rental property can support its own payment. Real estate investors sometimes use them when personal income is hard to document or when they are growing a portfolio.',
     sections: [
       {
-        heading: 'How DSCR is evaluated',
+        heading: 'How is a DSCR loan evaluated?',
         body: [
           'In simple terms, the lender compares the property’s expected rental income with the monthly costs of owning it, including the loan payment, taxes, insurance, and any HOA dues. The ratio helps determine whether the property is a fit.',
         ],
       },
       {
-        heading: 'Before you buy a rental in Nevada',
+        heading: 'What should I check before buying a rental in Nevada?',
         body: [
           'Short-term rental rules vary by city and by HOA. Before you buy a property that you plan to rent, confirm what the local jurisdiction and the HOA allow, since that affects the income you can reasonably expect.',
           'DSCR and investor loans can be used to purchase or refinance. Documentation, down payment, and reserves vary by program.',
@@ -311,20 +305,19 @@ export const PROGRAMS = [
     name: 'Refinance',
     short: 'Refinance',
     title: 'Mortgage Refinance in Nevada',
-    description:
-      'Understand rate-and-term and cash-out refinancing for Nevada homeowners, including costs and break-even. Talk with Nick Flores Sr. at SunnyHill Financial.',
+    description: 'Should you refinance in Nevada? Learn about rate-and-term and cash-out options, closing costs and break-even. Talk with Nick Flores Sr.',
     h1: 'Mortgage Refinancing for Nevada Homeowners',
     lead:
       'Refinancing replaces your current mortgage with a new one. People refinance for different reasons, such as changing the loan term, changing the type of loan, or using home equity. Whether it makes sense depends on your numbers and goals.',
     sections: [
       {
-        heading: 'Common reasons to refinance',
+        heading: 'Why do people refinance?',
         body: [
           'A rate-and-term refinance changes the interest rate, the term, or both. A cash-out refinance borrows against your equity. Some homeowners also refinance to move from an adjustable loan to a fixed one, or to remove a borrower from the loan.',
         ],
       },
       {
-        heading: 'Weigh the costs',
+        heading: 'What does it cost to refinance?',
         body: [
           'Refinancing has closing costs, and a lower payment is not guaranteed. Extending the term could reduce your monthly payment but increase the total interest you pay over time. A useful exercise is a break-even estimate: how long it would take for any monthly savings to cover your costs, and whether you expect to stay in the home that long.',
           'Our educational mortgage calculator can help you explore scenarios, though it is an estimate only.',
@@ -357,27 +350,26 @@ export const PROGRAMS = [
     slug: 'first-time-buyer',
     name: 'First-Time Buyer',
     short: 'First-Time Buyer',
-    title: 'First-Time Home Buyer Loans in Nevada',
-    description:
-      'A step-by-step look at the home buying process for first-time buyers in Las Vegas and Henderson. Talk with Nick Flores Sr. at SunnyHill Financial.',
+    title: 'First-Time Home Buyer in Nevada',
+    description: 'Buying your first home in Henderson or Las Vegas? See the steps, the paperwork and the down payment help to ask about. Talk with Nick Flores Sr.',
     h1: 'First-Time Home Buyer Guidance in Nevada',
     lead:
       'Buying your first home involves a lot of unfamiliar steps. Starting a conversation with a loan officer early helps you understand your options, build a realistic budget, and avoid surprises later.',
     sections: [
       {
-        heading: 'A simple roadmap',
+        heading: 'What are the steps to buying my first home?',
         body: [
           'Talk with a loan officer, gather your documents, get pre-approved, shop for a home with a real estate agent, make an offer, and complete underwriting and closing. A pre-approval is a lender review of your information. It is not a commitment to lend, and your final approval depends on the property and on underwriting.',
         ],
       },
       {
-        heading: 'Get organized early',
+        heading: 'What should I get ready before I apply?',
         body: [
           'Your loan officer will tell you exactly what is needed. In general, expect to provide identification, income documentation, and statements for your accounts. Avoid large unexplained deposits and new debt while you are in the process, and ask before making big financial changes.',
         ],
       },
       {
-        heading: 'Down payment help',
+        heading: 'Is down payment help available in Nevada?',
         body: [
           'State and local down payment assistance programs may exist for eligible buyers in Nevada. Availability, eligibility, and terms vary and change, so ask about what is currently available.',
           'Compare loan types for your situation. First-time buyers often look at FHA and conventional options, and VA loans if they are eligible.',

@@ -36,8 +36,8 @@ function Dropdown({ label, items }) {
 
 export default function Navbar() {
   const [open, setOpen] = useState(false);
-  const programs = PUBLISHED_PROGRAMS.map((p) => ({ to: `/loan-programs/${p.slug}`, label: p.name }));
-  const cities = PUBLISHED_CITIES.map((c) => ({ to: `/nevada/${c.slug}`, label: `${c.name}, NV` }));
+  const programs = PUBLISHED_PROGRAMS.map((p) => ({ to: `/${p.slug}`, label: p.name }));
+  const cities = PUBLISHED_CITIES.map((c) => ({ to: `/${c.slug}-mortgage-loan-officer`, label: `${c.name}, NV` }));
   const close = () => setOpen(false);
 
   return (

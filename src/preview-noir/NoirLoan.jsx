@@ -76,9 +76,9 @@ export default function NoirLoan() {
               <div className="n-box">
                 <h3>Related</h3>
                 <ul>
-                  <li><Link className="n-link" to="/loan-programs/va-loans">VA loans</Link></li>
-                  <li><Link className="n-link" to="/loan-programs/first-time-buyer">First-time buyers</Link></li>
-                  <li><Link className="n-link" to="/loan-programs/conventional-loans">Conventional loans</Link></li>
+                  <li><Link className="n-link" to="/va-loans">VA loans</Link></li>
+                  <li><Link className="n-link" to="/first-time-buyer">First-time buyers</Link></li>
+                  <li><Link className="n-link" to="/conventional-loans">Conventional loans</Link></li>
                   <li><Link className="n-link" to="/mortgage-calculator">Mortgage calculator</Link></li>
                 </ul>
               </div>
@@ -91,9 +91,9 @@ export default function NoirLoan() {
             <p className="n-eyebrow">Keep reading</p>
             <h2 id="n-more-h">Compare your options.</h2>
             <ul className="n-rows n-rows--2">
-              <Row to="/loan-programs/va-loans" title="VA loans" text="For eligible veterans, service members, and certain surviving spouses." />
-              <Row to="/loan-programs/conventional-loans" title="Conventional loans" text="Fixed and adjustable options for buyers with established credit." />
-              <Row to="/loan-programs/first-time-buyer" title="First-time buyers" text="The steps, the paperwork, and the questions worth asking early." />
+              <Row to="/va-loans" title="VA loans" text="For eligible veterans, service members, and certain surviving spouses." />
+              <Row to="/conventional-loans" title="Conventional loans" text="Fixed and adjustable options for buyers with established credit." />
+              <Row to="/first-time-buyer" title="First-time buyers" text="The steps, the paperwork, and the questions worth asking early." />
             </ul>
           </div>
         </section>

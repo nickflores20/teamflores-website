@@ -12,7 +12,7 @@ export default function ProgramPage({ slug }) {
   const related = p.related
     .map((s) => PROGRAMS.find((x) => x.slug === s))
     .filter((x) => x && isPublishedProgram(x))
-    .map((x) => ({ to: `/loan-programs/${x.slug}`, label: x.name, note: x.description.split('.')[0] + '.' }));
+    .map((x) => ({ to: `/${x.slug}`, label: x.name, note: x.description.split('.')[0] + '.' }));
 
   return (
     <>
@@ -39,7 +39,7 @@ export default function ProgramPage({ slug }) {
               Serving buyers and homeowners in{' '}
               {CITIES.map((c, i) => (
                 <span key={c.slug}>
-                  <Link to={`/nevada/${c.slug}`} className="link-inline link-inline-dark font-bold">{c.name}</Link>
+                  <Link to={`/${c.slug}-mortgage-loan-officer`} className="link-inline link-inline-dark font-bold">{c.name}</Link>
                   {i < CITIES.length - 2 ? ', ' : i === CITIES.length - 2 ? ', and ' : '.'}
                 </span>
               ))}
@@ -50,7 +50,7 @@ export default function ProgramPage({ slug }) {
       </Section>
 
       <Section tone="sand">
-        <h2 className="mb-6" style={{ color: '#1A3E61' }}>Common questions about {p.name}</h2>
+        <h2 className="mb-6" style={{ color: '#1A3E61' }}>What do buyers ask about {p.name}?</h2>
         <FaqList items={p.faq} />
       </Section>
 

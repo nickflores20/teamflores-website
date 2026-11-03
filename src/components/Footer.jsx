@@ -36,7 +36,7 @@ export default function Footer() {
             <p className="text-[14px] uppercase tracking-[0.1em] mb-3" style={heading}>Loan Programs</p>
             <ul className="space-y-0">
               {PUBLISHED_PROGRAMS.map((p) => (
-                <li key={p.slug}><Link className="foot-link" to={`/loan-programs/${p.slug}`}>{p.name}</Link></li>
+                <li key={p.slug}><Link className="foot-link" to={`/${p.slug}`}>{p.name}</Link></li>
               ))}
             </ul>
           </nav>
@@ -45,7 +45,7 @@ export default function Footer() {
             <p className="text-[14px] uppercase tracking-[0.1em] mb-3" style={heading}>Nevada Locations</p>
             <ul className="space-y-0">
               {PUBLISHED_CITIES.map((c) => (
-                <li key={c.slug}><Link className="foot-link" to={`/nevada/${c.slug}`}>{c.name}, NV</Link></li>
+                <li key={c.slug}><Link className="foot-link" to={`/${c.slug}-mortgage-loan-officer`}>{c.name}, NV</Link></li>
               ))}
             </ul>
           </nav>

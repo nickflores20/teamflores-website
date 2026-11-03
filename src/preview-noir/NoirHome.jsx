@@ -54,9 +54,9 @@ export default function NoirHome() {
             <h2 id="n-how-h">Ways I can guide <em>you</em>.</h2>
             <ul className="n-rows">
               <Row to="/preview-noir/fha-loans" num="01" title="FHA loans" text="A common option for buyers who want to explore a smaller down payment or a credit history that is still being rebuilt." />
-              <Row to="/loan-programs/va-loans" num="02" title="VA loans" text="A home financing benefit for eligible veterans, service members, and certain surviving spouses." />
-              <Row to="/loan-programs/first-time-buyer" num="03" title="First-time buyers" text="A simple roadmap from the first call to closing, with the questions worth asking early." />
-              <Row to="/loan-programs/refinance" num="04" title="Refinancing" text="We look at your goals and your current loan, then talk through whether a change makes sense." />
+              <Row to="/va-loans" num="02" title="VA loans" text="A home financing benefit for eligible veterans, service members, and certain surviving spouses." />
+              <Row to="/first-time-buyer" num="03" title="First-time buyers" text="A simple roadmap from the first call to closing, with the questions worth asking early." />
+              <Row to="/refinance" num="04" title="Refinancing" text="We look at your goals and your current loan, then talk through whether a change makes sense." />
             </ul>
           </div>
         </section>
@@ -108,8 +108,8 @@ export default function NoirHome() {
             <h2 id="n-learn-h">Plain answers to common questions.</h2>
             <ul className="n-rows n-rows--2">
               <Row to="/mortgage-calculator" title="How might my payment look?" text="An educational estimate you can run yourself. Not a rate quote." />
-              <Row to="/loan-programs/first-time-buyer" title="Buying your first home?" text="The steps, the paperwork, and the questions worth asking early." />
-              <Row to="/loan-programs/refinance" title="Thinking about a refinance?" text="What to consider before you make the call." />
+              <Row to="/first-time-buyer" title="Buying your first home?" text="The steps, the paperwork, and the questions worth asking early." />
+              <Row to="/refinance" title="Thinking about a refinance?" text="What to consider before you make the call." />
             </ul>
           </div>
         </section>

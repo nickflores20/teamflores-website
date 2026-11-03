@@ -203,8 +203,8 @@ export function NoirFooter() {
             <h3 className="n-eyebrow">Pages</h3>
             <ul>
               <li><Link to="/preview-noir/fha-loans">FHA loans</Link></li>
-              <li><Link to="/loan-programs/va-loans">VA loans</Link></li>
-              <li><Link to="/loan-programs/first-time-buyer">First-time buyers</Link></li>
+              <li><Link to="/va-loans">VA loans</Link></li>
+              <li><Link to="/first-time-buyer">First-time buyers</Link></li>
               <li><Link to="/mortgage-calculator">Calculator</Link></li>
             </ul>
           </div>

@@ -43,7 +43,7 @@ const PROGRAM_ICONS = {
 export function ProgramCard({ slug, name, note }) {
   const d = PROGRAM_ICONS[slug] || PROGRAM_ICONS['fha-loans'];
   return (
-    <Link to={`/loan-programs/${slug}`} className="card-link card h-full">
+    <Link to={`/${slug}`} className="card-link card h-full">
       <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#C6A76F" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
         <path d={d} />
       </svg>
@@ -175,23 +175,21 @@ export function Section({ tone = 'white', children, className = '' }) {
 }
 export const SandSection = ({ children }) => <Section tone="sand">{children}</Section>;
 
+// Answers are plain visible text, not hidden in accordions.
 export function FaqList({ items }) {
   return (
-    <div className="grid gap-3 max-w-[720px]">
+    <div className="grid gap-8 max-w-[720px]">
       {items.map((f) => (
-        <details key={f.q} className="faq">
-          <summary>
-            <span>{f.q}</span>
-            <Chevron />
-          </summary>
-          <div className="faq-body"><p>{f.a}</p></div>
-        </details>
+        <div key={f.q}>
+          <h3 className="text-[1.35rem]" style={{ color: '#1A3E61' }}>{f.q}</h3>
+          <p className="mt-2">{f.a}</p>
+        </div>
       ))}
     </div>
   );
 }
 
-export function GuidelinesCard({ items, heading = 'Current program guidelines' }) {
+export function GuidelinesCard({ items, heading = 'What are the current limits and requirements?' }) {
   return (
     <aside className="card" aria-label={heading}>
       <h2 className="font-garamond text-[1.6rem]" style={{ color: '#1A3E61' }}>{heading}</h2>

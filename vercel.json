@@ -2,10 +2,90 @@
   "cleanUrls": true,
   "trailingSlash": false,
   "redirects": [
-    { "source": "/states", "destination": "/nevada/las-vegas", "permanent": true },
-    { "source": "/learning-center", "destination": "/loan-programs/first-time-buyer", "permanent": true },
-    { "source": "/loan-types", "destination": "/", "permanent": true },
-    { "source": "/price-your-loan", "destination": "/mortgage-calculator", "permanent": true },
-    { "source": "/apply", "destination": "/contact", "permanent": true }
+    {
+      "source": "/states",
+      "destination": "/las-vegas-mortgage-loan-officer",
+      "permanent": true
+    },
+    {
+      "source": "/learning-center",
+      "destination": "/first-time-buyer",
+      "permanent": true
+    },
+    {
+      "source": "/loan-types",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/price-your-loan",
+      "destination": "/mortgage-calculator",
+      "permanent": true
+    },
+    {
+      "source": "/apply",
+      "destination": "/contact",
+      "permanent": true
+    },
+    {
+      "source": "/loan-programs/va-loans",
+      "destination": "/va-loans",
+      "permanent": true
+    },
+    {
+      "source": "/loan-programs/fha-loans",
+      "destination": "/fha-loans",
+      "permanent": true
+    },
+    {
+      "source": "/loan-programs/conventional-loans",
+      "destination": "/conventional-loans",
+      "permanent": true
+    },
+    {
+      "source": "/loan-programs/jumbo-loans",
+      "destination": "/jumbo-loans",
+      "permanent": true
+    },
+    {
+      "source": "/loan-programs/non-qm-loans",
+      "destination": "/non-qm-loans",
+      "permanent": true
+    },
+    {
+      "source": "/loan-programs/dscr-investor-loans",
+      "destination": "/dscr-investor-loans",
+      "permanent": true
+    },
+    {
+      "source": "/loan-programs/refinance",
+      "destination": "/refinance",
+      "permanent": true
+    },
+    {
+      "source": "/loan-programs/first-time-buyer",
+      "destination": "/first-time-buyer",
+      "permanent": true
+    },
+    {
+      "source": "/nevada/las-vegas",
+      "destination": "/las-vegas-mortgage-loan-officer",
+      "permanent": true
+    },
+    {
+      "source": "/nevada/henderson",
+      "destination": "/henderson-mortgage-loan-officer",
+      "permanent": true
+    },
+    {
+      "source": "/nevada/reno",
+      "destination": "/reno-mortgage-loan-officer",
+      "permanent": true
+    },
+    {
+      "source": "/nevada/sparks",
+      "destination": "/sparks-mortgage-loan-officer",
+      "permanent": true
+    }
   ]
 }

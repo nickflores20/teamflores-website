@@ -12,7 +12,7 @@ export default function CityPage({ slug }) {
   const programs = c.featuredPrograms
     .map((f) => ({ f, p: getProgram(f.slug) }))
     .filter((x) => x.p && isPublishedProgram(x.p))
-    .map(({ f, p }) => ({ to: `/loan-programs/${p.slug}`, label: p.name, note: f.note }));
+    .map(({ f, p }) => ({ to: `/${p.slug}`, label: p.name, note: f.note }));
   const nearby = c.nearby.map((s) => CITIES.find((x) => x.slug === s)).filter(Boolean);
 
   return (
@@ -38,7 +38,7 @@ export default function CityPage({ slug }) {
             ))}
           </div>
           <aside className="card" aria-label={`${c.name} areas`}>
-            <h2 className="font-garamond text-[1.6rem]" style={{ color: '#1A3E61' }}>Areas we often hear about</h2>
+            <h2 className="font-garamond text-[1.6rem]" style={{ color: '#1A3E61' }}>Which areas do buyers ask about?</h2>
             <p className="text-[15px] mt-2 mb-4" style={{ color: '#355577' }}>
               These are general area names, not a complete list or an endorsement of any neighborhood.
             </p>
@@ -64,7 +64,7 @@ export default function CityPage({ slug }) {
             Also serving{' '}
             {nearby.map((n, i) => (
               <span key={n.slug}>
-                <Link to={`/nevada/${n.slug}`} className="link-inline link-inline-dark font-bold">{n.name}, NV</Link>
+                <Link to={`/${n.slug}-mortgage-loan-officer`} className="link-inline link-inline-dark font-bold">{n.name}, NV</Link>
                 {i < nearby.length - 2 ? ', ' : i === nearby.length - 2 ? ', and ' : '.'}
               </span>
             ))}

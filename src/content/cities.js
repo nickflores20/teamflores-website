@@ -8,27 +8,26 @@ export const CITIES = [
     name: 'Las Vegas',
     county: 'Clark County',
     title: 'Las Vegas Mortgage Loan Officer',
-    description:
-      'Home loans in Las Vegas, NV with Nick Flores Sr. at SunnyHill Financial. Explore FHA, VA, conventional, jumbo, and refinance options.',
+    description: 'Looking for a mortgage loan officer in Las Vegas? Nick Flores Sr. explains FHA, VA, conventional and jumbo options across the valley.',
     h1: 'Las Vegas Mortgage Loan Officer',
     lead:
       'Whether you are buying in Summerlin, refinancing in the southwest valley, or looking at a condo near the Strip, Nick Flores Sr. can walk you through home loan options for Las Vegas.',
     neighborhoods: ['Summerlin', 'Southwest Las Vegas', 'Centennial Hills', 'Downtown and the Arts District', 'Spring Valley'],
     sections: [
       {
-        heading: 'A market with many property types',
+        heading: 'What property types can I buy in Las Vegas?',
         body: [
           'Las Vegas offers single-family homes, townhomes, condos, and high-rise units. Different property types can come with different loan considerations. Condos and many planned communities have HOAs, and the HOA’s financials and rules can affect financing. Ask early if the property you are considering is a condo.',
         ],
       },
       {
-        heading: 'Programs that come up often in Las Vegas',
+        heading: 'Which loan programs come up most in Las Vegas?',
         body: [
           'Nellis Air Force Base and the large veteran community make VA loans a frequent topic. Las Vegas also has many self-employed borrowers and workers whose income varies, so it helps to talk about income documentation early. Anyone who plans to rent a home out should check local and HOA rental rules first.',
         ],
       },
       {
-        heading: 'Start with a conversation',
+        heading: 'How do I get started?',
         body: [
           'Talking through your goals first makes it easier to see which program deserves a closer look. Use the form below, call Nick directly, or start with the pricing and application links.',
         ],
@@ -60,28 +59,27 @@ export const CITIES = [
     slug: 'henderson',
     name: 'Henderson',
     county: 'Clark County',
-    title: 'Henderson, NV Mortgage Loan Officer',
-    description:
-      'Home loans in Henderson, NV with Nick Flores Sr. at SunnyHill Financial. Explore jumbo, conventional, VA, FHA, and refinance options for Henderson homes.',
+    title: 'Henderson Mortgage Loan Officer',
+    description: 'Looking for a mortgage loan officer in Henderson, NV? Nick Flores Sr. explains FHA, VA, conventional and jumbo options for Henderson homes.',
     h1: 'Henderson, NV Mortgage Loan Officer',
     lead:
       'From Green Valley to Anthem and Inspirada, Henderson has a mix of established and newer master-planned communities. Nick Flores Sr. can help you compare loan options for a Henderson home.',
     neighborhoods: ['Green Valley', 'Anthem', 'Inspirada', 'Lake Las Vegas', 'Seven Hills'],
     sections: [
       {
-        heading: 'Master-planned living and HOAs',
+        heading: 'How do HOAs affect a Henderson home loan?',
         body: [
           'Many Henderson neighborhoods are master-planned communities with HOAs, and some include age-restricted communities. HOA dues and rules affect your monthly budget and sometimes your financing. Include them when you compare homes.',
         ],
       },
       {
-        heading: 'New construction',
+        heading: 'Can I finance new construction in Henderson?',
         body: [
           'Henderson has had significant new-home construction. If you are considering a builder, ask about timelines, rate-lock options, and whether the builder offers incentives tied to a preferred lender. Compare any incentive with your overall costs, and ask for the details in writing.',
         ],
       },
       {
-        heading: 'Higher price points',
+        heading: 'Do I need a jumbo loan in Henderson?',
         body: [
           'Some Henderson homes, especially in golf and lakefront communities, may exceed the conforming loan limit and call for a jumbo loan. If that sounds like your situation, start early so you know what documentation to prepare.',
         ],
@@ -114,28 +112,27 @@ export const CITIES = [
     published: false, // draft: noindex, not linked (FACTS.md: office is in Henderson)
     name: 'Reno',
     county: 'Washoe County',
-    title: 'Reno, NV Mortgage Loan Officer',
-    description:
-      'Home loans in Reno, NV with Nick Flores Sr. at SunnyHill Financial. Explore first-time buyer, conventional, VA, FHA, jumbo, and refinance options in Northern Nevada.',
+    title: 'Reno Mortgage Loan Officer',
+    description: 'Draft page: mortgage options for Reno, NV buyers. Not published.',
     h1: 'Reno, NV Mortgage Loan Officer',
     lead:
       'Northern Nevada has its own rhythm: mountains, winters, and a mix of neighborhoods from Midtown to South Reno. Nick Flores Sr. can help you compare mortgage options for a Reno home.',
     neighborhoods: ['Midtown', 'South Reno and Damonte Ranch', 'Somersett', 'Caughlin Ranch', 'Old Southwest'],
     sections: [
       {
-        heading: 'Relocating to Northern Nevada',
+        heading: 'Can I get a loan before I sell my home elsewhere?',
         body: [
           'Many buyers in the Reno area are relocating from other states. If you are moving, ask how timing works when you are selling a home elsewhere and buying here, and whether you can start a loan before you have sold.',
         ],
       },
       {
-        heading: 'Homes with their own considerations',
+        heading: 'What should Reno buyers know about older homes?',
         body: [
           'Reno includes older homes in established neighborhoods and newer homes in communities like Somersett and Damonte Ranch. Older homes may involve more appraisal and inspection questions, and homes near wooded or hilly areas may involve additional insurance considerations. Get quotes for homeowners insurance early so your budget is accurate.',
         ],
       },
       {
-        heading: 'Second homes and Tahoe access',
+        heading: 'Can I finance a second home near Lake Tahoe?',
         body: [
           'Reno’s proximity to Lake Tahoe and the Sierra means some buyers look at second homes or vacation properties. Financing a second home can follow different guidelines than a primary residence. Ask about down payment and occupancy rules.',
         ],
@@ -168,28 +165,27 @@ export const CITIES = [
     published: false, // draft: noindex, not linked
     name: 'Sparks',
     county: 'Washoe County',
-    title: 'Sparks, NV Mortgage Loan Officer',
-    description:
-      'Home loans in Sparks, NV with Nick Flores Sr. at SunnyHill Financial. Explore FHA, VA, conventional, and refinance options for Sparks and Spanish Springs homes.',
+    title: 'Sparks Mortgage Loan Officer',
+    description: 'Draft page: mortgage options for Sparks, NV buyers. Not published.',
     h1: 'Sparks, NV Mortgage Loan Officer',
     lead:
       'Sparks sits right next to Reno and includes newer subdivisions and larger-lot properties. Nick Flores Sr. can help you compare loan options for a Sparks home.',
     neighborhoods: ['Spanish Springs', 'Wingfield Springs', 'Sparks Marina', 'Victorian Square'],
     sections: [
       {
-        heading: 'Close to Reno, with its own character',
+        heading: 'How is Sparks different from Reno?',
         body: [
           'Many buyers look at Sparks and Reno together. Loan options are mostly the same across both cities, though each home can bring its own considerations. If you are comparing both, you can use our Reno page too.',
         ],
       },
       {
-        heading: 'Larger lots and rural-style properties',
+        heading: 'Can I finance a home with acreage in Sparks?',
         body: [
           'Parts of Spanish Springs and the surrounding area have larger lots. Properties with more acreage, a well, or a septic system can come with extra requirements, and some loan programs have limits on acreage or property use. Ask about this before you fall in love with a home.',
         ],
       },
       {
-        heading: 'Newer subdivisions',
+        heading: 'What should I know about new homes in Sparks?',
         body: [
           'Sparks has newer communities, including areas like Wingfield Springs. For new construction, ask about builder timelines and how the loan fits into the build schedule.',
         ],

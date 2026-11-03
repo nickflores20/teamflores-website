@@ -50,7 +50,7 @@ export default function About() {
               Licensed states: {LICENSED_STATES.join(', ')}.
               {!LICENSED_STATES_VERIFIED && <> <Verify>confirm licensed states with SunnyHill Financial</Verify></>}
               {' '}Nevada loan programs are available as described on each{' '}
-              <Link to="/loan-programs/first-time-buyer" className="link-inline link-inline-dark font-bold">loan program page</Link>.
+              <Link to="/first-time-buyer" className="link-inline link-inline-dark font-bold">loan program page</Link>.
             </p>
             <p>
               <Link to="/contact" className="btn btn-gold">Contact Nick</Link>

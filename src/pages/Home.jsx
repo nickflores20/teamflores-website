@@ -51,7 +51,7 @@ export default function Home() {
         <ul className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {PUBLISHED_CITIES.map((c) => (
             <li key={c.slug}>
-              <Link to={`/nevada/${c.slug}`} className="card-link card h-full">
+              <Link to={`/${c.slug}-mortgage-loan-officer`} className="card-link card h-full">
                 <span className="font-garamond text-[1.5rem] block" style={{ color: '#1A3E61' }}>{c.name}, NV</span>
                 <span className="text-[15px] block mt-1">{c.county}</span>
                 <span className="text-[15px] block mt-2">{c.neighborhoods.slice(0, 3).join(', ')}</span>

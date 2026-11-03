@@ -1,20 +1,20 @@
-import { BRAND_NAME } from './site';
 import { PROGRAMS, isPublishedProgram } from '../content/programs';
 import { CITIES, isPublishedCity } from '../content/cities';
 
 // Route table: single source for the router, prerender, sitemap and SEO tags.
-const withBrand = (t) => `${t} | ${BRAND_NAME}`;
+// Titles stay under 60 characters. The full SunnyHill name lives in schema and social tags.
+const withBrand = (t) => `${t} | Nick Flores Sr.`;
 
 export const ROUTES = [
   {
     path: '/',
     kind: 'home',
-    title: `Nevada Mortgage Loan Officer | ${BRAND_NAME}`,
+    title: withBrand('Nevada Mortgage Loan Officer'),
     description:
-      'Nick Flores Sr. of SunnyHill Financial helps buyers and homeowners in Las Vegas and Henderson, Nevada explore FHA, VA, conventional, jumbo, and refinance loans.',
+      'Nick Flores Sr. helps Henderson and Las Vegas buyers compare FHA, VA, conventional and jumbo loans in plain words. Start your pre-approval today.',
   },
   ...CITIES.map((c) => ({
-    path: `/nevada/${c.slug}`,
+    path: `/${c.slug}-mortgage-loan-officer`,
     kind: 'city',
     slug: c.slug,
     noindexAlways: !isPublishedCity(c),
@@ -22,7 +22,7 @@ export const ROUTES = [
     description: c.description,
   })),
   ...PROGRAMS.map((p) => ({
-    path: `/loan-programs/${p.slug}`,
+    path: `/${p.slug}`,
     kind: 'program',
     slug: p.slug,
     noindexAlways: !isPublishedProgram(p),
@@ -32,23 +32,23 @@ export const ROUTES = [
   {
     path: '/mortgage-calculator',
     kind: 'calculator',
-    title: withBrand('Mortgage Payment Calculator (Educational Estimate)'),
+    title: withBrand('Mortgage Payment Calculator'),
     description:
-      'An educational mortgage payment estimator for Nevada buyers and homeowners. Estimates only, not a rate quote or commitment to lend.',
+      'Estimate a monthly mortgage payment with this educational calculator. Not a rate quote or commitment to lend. From Nick Flores Sr.',
   },
   {
     path: '/about',
     kind: 'about',
-    title: withBrand('About Nick Flores Sr.'),
+    title: 'About Nick Flores Sr. | SunnyHill Financial',
     description:
-      'Meet Nick Flores Sr., Division Director at SunnyHill Financial (NMLS #422150), serving home buyers and homeowners in Las Vegas and Henderson.',
+      'Meet Nick Flores Sr., Division Director at SunnyHill Financial, NMLS #422150, serving home buyers in Henderson and Las Vegas, Nevada.',
   },
   {
     path: '/contact',
     kind: 'contact',
-    title: withBrand('Contact Nick Flores Sr.'),
+    title: 'Contact Nick Flores Sr. | SunnyHill Financial',
     description:
-      'Contact Nick Flores Sr. at SunnyHill Financial by phone at 702-497-6370 or send a short message to talk about your Nevada home loan goals.',
+      'Call Nick Flores Sr. at 702-497-6370 or send a short message to talk about your Henderson or Las Vegas home loan goals.',
   },
   // Warm Noir design preview. Not linked, noindex, not in the sitemap, until the design is approved.
   {
@@ -70,7 +70,7 @@ export const ROUTES = [
     kind: 'legal',
     title: withBrand('Privacy and Disclosures'),
     description:
-      'Privacy practices and important disclosures for the SunnyHill Financial - Nick Flores Sr. website, including licensing and equal housing information.',
+      'Privacy practices and important disclosures for the website of Nick Flores Sr., SunnyHill Financial, NMLS #422150.',
   },
 ];
 
@@ -82,13 +82,17 @@ export const NOT_FOUND_ROUTE = {
   noindexAlways: true,
 };
 
-// Old routes from the previous site. Redirected (301 on Vercel, <Navigate> in the SPA).
+// Every old URL, 301 on Vercel (vercel.json) and <Navigate> in the SPA. Kept in sync by scripts/prerender.mjs.
 export const REDIRECTS = [
-  { from: '/states', to: '/nevada/las-vegas' },
-  { from: '/learning-center', to: '/loan-programs/first-time-buyer' },
+  // previous site
+  { from: '/states', to: '/las-vegas-mortgage-loan-officer' },
+  { from: '/learning-center', to: '/first-time-buyer' },
   { from: '/loan-types', to: '/' },
   { from: '/price-your-loan', to: '/mortgage-calculator' },
   { from: '/apply', to: '/contact' },
+  // first restructure URLs
+  ...PROGRAMS.map((p) => ({ from: `/loan-programs/${p.slug}`, to: `/${p.slug}` })),
+  ...CITIES.map((c) => ({ from: `/nevada/${c.slug}`, to: `/${c.slug}-mortgage-loan-officer` })),
 ];
 
 export const findRoute = (pathname) => {
