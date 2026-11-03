@@ -3,7 +3,7 @@ import { OFFICER } from '../config/site';
 import { ctaUrl } from '../lib/cta';
 import LeadForm from '../components/LeadForm';
 import {
-  NoirRoot, NoirHeader, PauseButton, HeroPhoto, TrustBar, Row, NoirFooter, NoirBar, Pending,
+  NoirRoot, NoirHeader, PauseButton, HeroPhoto, TrustBar, Row, NoirFooter, NoirBar, Pending, PREVIEW_LINKS,
 } from './Noir';
 
 export default function NoirHome() {
@@ -11,7 +11,7 @@ export default function NoirHome() {
     <NoirRoot>
       <header className="n-hero n-dark" id="top">
         <HeroPhoto />
-        <NoirHeader />
+        <NoirHeader links={PREVIEW_LINKS} home="/preview-noir" />
         <div className="n-hero__content">
           <div className="n-wrap">
             <p className="n-eyebrow n-eyebrow--dark">{OFFICER.title} · Henderson and Las Vegas</p>
@@ -40,7 +40,7 @@ export default function NoirHome() {
             <div className="n-about__text">
               <p className="n-eyebrow">About</p>
               <h2 id="n-about-h">A calm, clear path to your <em>next home</em>.</h2>
-              <p>I work with home buyers and homeowners across the Las Vegas valley. <Pending>[ONE SHORT LINE ABOUT YOUR BACKGROUND OR WHY YOU DO THIS WORK]</Pending></p>
+              <p>I work with home buyers and homeowners across the Las Vegas valley. <Pending>one short line about Nick's background, from Nick</Pending></p>
               <p>You get one person, from the first call to closing.<span className="n-desk"> I explain each step and answer your questions.</span></p>
               <p>No pressure. No jargon. Just a plan you understand.</p>
               <p><Link className="n-link" to="/about">Read my story</Link></p>
@@ -53,7 +53,7 @@ export default function NoirHome() {
             <p className="n-eyebrow">How I help</p>
             <h2 id="n-how-h">Ways I can guide <em>you</em>.</h2>
             <ul className="n-rows">
-              <Row to="/preview-noir/fha-loans" num="01" title="FHA loans" text="A common option for buyers who want to explore a smaller down payment or a credit history that is still being rebuilt." />
+              <Row to="/fha-loans" num="01" title="FHA loans" text="A common option for buyers who want to explore a smaller down payment or a credit history that is still being rebuilt." />
               <Row to="/va-loans" num="02" title="VA loans" text="A home financing benefit for eligible veterans, service members, and certain surviving spouses." />
               <Row to="/first-time-buyer" num="03" title="First-time buyers" text="A simple roadmap from the first call to closing, with the questions worth asking early." />
               <Row to="/refinance" num="04" title="Refinancing" text="We look at your goals and your current loan, then talk through whether a change makes sense." />
@@ -87,7 +87,7 @@ export default function NoirHome() {
             <div className="n-areas__intro">
               <p className="n-eyebrow">Areas</p>
               <h2 id="n-areas-h">Local to Henderson and <em>Las Vegas</em>.</h2>
-              <p>I work with neighbors across the valley. <Pending>[CONFIRM THE AREAS YOU LEND IN]</Pending></p>
+              <p>I work with neighbors across the valley. <Pending>confirm the areas Nick lends in</Pending></p>
             </div>
             <div className="n-areas__lists">
               <div>

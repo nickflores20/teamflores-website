@@ -15,9 +15,23 @@ export const NMLS_COMPANY_URL = 'https://www.nmlsconsumeraccess.org';
 export const COMPANY_NMLS = '1708856';
 export const ZILLOW_URL = 'https://www.zillow.com/lender-profile/floresnick/';
 
+// Small dashed note for anything not yet confirmed. Renders [[VERIFY: ...]] so the launch guard can find it.
 export function Pending({ children }) {
-  return <span className="n-pending">{children}</span>;
+  return <span className="n-pending">[[VERIFY: {children}]]</span>;
 }
+
+export const PREVIEW_LINKS = [
+  ['/preview-noir#how', 'How I help'],
+  ['/preview-noir#process', 'Process'],
+  ['/preview-noir#areas', 'Areas'],
+  ['/preview-noir#learn', 'Learn'],
+];
+export const SITE_LINKS = [
+  ['/fha-loans', 'FHA loans'],
+  ['/va-loans', 'VA loans'],
+  ['/first-time-buyer', 'First-time buyers'],
+  ['/henderson-mortgage-loan-officer', 'Henderson'],
+];
 
 export function NoirRoot({ children }) {
   const [off, setOff] = useState(false);
@@ -64,19 +78,13 @@ const Mark = () => (
 );
 
 // Header sits on top of the hero photo.
-export function NoirHeader() {
+export function NoirHeader({ links = SITE_LINKS, home = '/' }) {
   const [open, setOpen] = useState(false);
-  const links = [
-    ['/preview-noir#how', 'How I help'],
-    ['/preview-noir#process', 'Process'],
-    ['/preview-noir#areas', 'Areas'],
-    ['/preview-noir#learn', 'Learn'],
-  ];
   return (
     <>
       <div className="n-header n-dark">
         <div className="n-wrap n-header__in">
-          <Link className="n-brand" to="/preview-noir">
+          <Link className="n-brand" to={home}>
             <Mark />
             <span>
               <span className="n-brand__name">Nick Flores Sr.</span>
@@ -152,7 +160,7 @@ export function TrustBar() {
         <span className="n-eho"><EhoMark /> {EHO_STATEMENT}</span>
         <span>
           <a href={ZILLOW_URL} target="_blank" rel="noopener noreferrer">Reviews on Zillow</a>{' '}
-          <Pending>[REVIEW COUNT]</Pending>
+          <Pending>review count, link only, no rating text</Pending>
         </span>
       </div>
     </div>
@@ -187,7 +195,7 @@ export function NoirFooter() {
             </p>
             <p style={{ marginTop: 12, fontSize: 14 }}>
               Licensed states: {LICENSED_STATES.join(', ')}. Nevada license #23814. Florida #LO58864. California DBO #422150.{' '}
-              <Pending>[confirm on NMLS Consumer Access]</Pending>
+              <Pending>confirm on NMLS Consumer Access</Pending>
             </p>
             <img className="n-footer__logo" src="/brand_assets/sunnyhill-logo.webp" alt="SunnyHill Financial" width="160" height="60" loading="lazy" />
           </div>
@@ -196,13 +204,13 @@ export function NoirFooter() {
             <ul>
               <li><a href={OFFICER.phoneHref}>{OFFICER.phoneDisplay}</a></li>
               <li><a href="mailto:Nick@SunnyhillFinancial.com">Nick@SunnyhillFinancial.com</a></li>
-              <li><Pending>Henderson office address</Pending></li>
+              <li><Pending>Henderson office address, held until confirmed</Pending></li>
             </ul>
           </div>
           <div>
             <h3 className="n-eyebrow">Pages</h3>
             <ul>
-              <li><Link to="/preview-noir/fha-loans">FHA loans</Link></li>
+              <li><Link to="/fha-loans">FHA loans</Link></li>
               <li><Link to="/va-loans">VA loans</Link></li>
               <li><Link to="/first-time-buyer">First-time buyers</Link></li>
               <li><Link to="/mortgage-calculator">Calculator</Link></li>
@@ -224,7 +232,7 @@ export function NoirFooter() {
           <div>
             <p>{OFFICER.name}, {OFFICER.title}, NMLS #{OFFICER.nmls}. {COMPANY.name}, Inc., NMLS #{COMPANY_NMLS}. {EHO_STATEMENT}. <strong>{FOOTER_DISCLOSURE}</strong></p>
             <p><Pending>Texas complaint notice (7 TAC 80.200(b)): paste approved text, compliance to confirm</Pending></p>
-            <p><Pending>Rate and APR disclaimer area: compliance to fill</Pending></p>
+            <p><Pending>rate and APR disclaimer area, compliance to fill</Pending></p>
           </div>
         </div>
       </div>

@@ -13,8 +13,10 @@ import CityPage from './pages/CityPage';
 import ProgramPage from './pages/ProgramPage';
 import CalculatorPage from './pages/CalculatorPage';
 import NotFound from './pages/NotFound';
-import NoirHome from './preview-noir/NoirHome';
-import NoirLoan from './preview-noir/NoirLoan';
+import NoirHome from './noir/NoirHome';
+import FhaPage from './noir/FhaPage';
+import VaPage from './noir/VaPage';
+import HendersonPage from './noir/HendersonPage';
 import { ROUTES, REDIRECTS, findRoute } from './config/routes';
 import { buildSchema, canonicalFor, robotsContent } from './lib/seo';
 
@@ -50,20 +52,22 @@ const elementFor = (r) => {
     case 'contact': return <Contact />;
     case 'legal': return <Legal />;
     case 'noir-home': return <NoirHome />;
-    case 'noir-loan': return <NoirLoan />;
+    case 'noir-fha': return <FhaPage />;
+    case 'noir-va': return <VaPage />;
+    case 'noir-henderson': return <HendersonPage />;
     default: return <NotFound />;
   }
 };
 
 export default function App() {
   const { pathname } = useLocation();
-  // The Warm Noir preview brings its own header, footer and banner; the live chrome stays out of it.
-  if (pathname.startsWith('/preview-noir')) {
+  // Warm Noir pages bring their own header, footer and banner; the old chrome stays out of them.
+  if (findRoute(pathname).noir) {
     return (
       <>
         <RouteMeta />
         <Routes>
-          {ROUTES.filter((r) => r.path.startsWith('/preview-noir')).map((r) => <Route key={r.path} path={r.path} element={elementFor(r)} />)}
+          {ROUTES.filter((r) => r.noir).map((r) => <Route key={r.path} path={r.path} element={elementFor(r)} />)}
           <Route path="*" element={<NotFound />} />
         </Routes>
       </>
@@ -77,7 +81,7 @@ export default function App() {
       <Navbar />
       <main id="main">
         <Routes>
-          {ROUTES.filter((r) => !r.path.startsWith('/preview-noir')).map((r) => <Route key={r.path} path={r.path} element={elementFor(r)} />)}
+          {ROUTES.filter((r) => !r.noir).map((r) => <Route key={r.path} path={r.path} element={elementFor(r)} />)}
           {REDIRECTS.map((r) => <Route key={r.from} path={r.from} element={<Navigate to={r.to} replace />} />)}
           <Route path="*" element={<NotFound />} />
         </Routes>

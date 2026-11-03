@@ -5,6 +5,9 @@ import { CITIES, isPublishedCity } from '../content/cities';
 // Titles stay under 60 characters. The full SunnyHill name lives in schema and social tags.
 const withBrand = (t) => `${t} | Nick Flores Sr.`;
 
+// Pages already rebuilt in the Warm Noir design (own header, footer, banner). Others still use the live shell.
+const NOIR_KINDS = { 'fha-loans': 'noir-fha', 'va-loans': 'noir-va', henderson: 'noir-henderson' };
+
 export const ROUTES = [
   {
     path: '/',
@@ -15,7 +18,8 @@ export const ROUTES = [
   },
   ...CITIES.map((c) => ({
     path: `/${c.slug}-mortgage-loan-officer`,
-    kind: 'city',
+    kind: NOIR_KINDS[c.slug] || 'city',
+    noir: Boolean(NOIR_KINDS[c.slug]),
     slug: c.slug,
     noindexAlways: !isPublishedCity(c),
     title: withBrand(c.title),
@@ -23,7 +27,8 @@ export const ROUTES = [
   })),
   ...PROGRAMS.map((p) => ({
     path: `/${p.slug}`,
-    kind: 'program',
+    kind: NOIR_KINDS[p.slug] || 'program',
+    noir: Boolean(NOIR_KINDS[p.slug]),
     slug: p.slug,
     noindexAlways: !isPublishedProgram(p),
     title: withBrand(p.title),
@@ -54,16 +59,10 @@ export const ROUTES = [
   {
     path: '/preview-noir',
     kind: 'noir-home',
+    noir: true,
     noindexAlways: true,
     title: 'Design Preview: Home | Nick Flores Sr.',
     description: 'Design preview of the Warm Noir direction. Draft, not for indexing.',
-  },
-  {
-    path: '/preview-noir/fha-loans',
-    kind: 'noir-loan',
-    noindexAlways: true,
-    title: 'Design Preview: FHA Loans | Nick Flores Sr.',
-    description: 'Design preview of the loan page template. Draft, not for indexing.',
   },
   {
     path: '/privacy-disclosures',
