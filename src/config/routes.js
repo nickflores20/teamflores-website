@@ -50,6 +50,21 @@ export const ROUTES = [
     description:
       'Contact Nick Flores Sr. at SunnyHill Financial by phone at 702-497-6370 or send a short message to talk about your Nevada home loan goals.',
   },
+  // Warm Noir design preview. Not linked, noindex, not in the sitemap, until the design is approved.
+  {
+    path: '/preview-noir',
+    kind: 'noir-home',
+    noindexAlways: true,
+    title: 'Design Preview: Home | Nick Flores Sr.',
+    description: 'Design preview of the Warm Noir direction. Draft, not for indexing.',
+  },
+  {
+    path: '/preview-noir/fha-loans',
+    kind: 'noir-loan',
+    noindexAlways: true,
+    title: 'Design Preview: FHA Loans | Nick Flores Sr.',
+    description: 'Design preview of the loan page template. Draft, not for indexing.',
+  },
   {
     path: '/privacy-disclosures',
     kind: 'legal',
