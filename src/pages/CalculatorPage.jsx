@@ -1,7 +1,6 @@
 import { lazy, Suspense, useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Hero, Container, Section } from '../components/Section';
-import Verify from '../components/Verify';
 import CtaButtons from '../components/CtaButtons';
 import { PUBLISHED_PROGRAMS } from '../content/programs';
 
@@ -33,9 +32,14 @@ export default function CalculatorPage() {
             <p className="mt-3">The calculator below uses the numbers you enter. It is an educational estimate only, not a rate quote, an offer, or a commitment to lend.</p>
           </div>
           <div>
-            <h2 style={{ color: '#1A3E61' }}>What does an example payment look like?</h2>
-            <p className="mt-3">Example only: a $450,000 home with $90,000 down is a $360,000 loan. With a 30-year term and an example interest rate of 6% (an assumption, not an available rate), principal and interest come to about $2,158 per month. Adding $400 per month for property tax and $100 for homeowners insurance gives about $2,658 per month. Your own numbers will differ.</p>
-            <p className="mt-3"><Verify>WITH COMPLIANCE: example figures and disclaimer wording</Verify></p>
+            <h2 style={{ color: '#1A3E61' }}>What do I enter in the calculator?</h2>
+            <p className="mt-3">You enter a home price, a down payment, and a loan term. You also enter an interest rate of your own choosing, plus your estimates for property tax, homeowners insurance, and mortgage insurance.</p>
+            <p className="mt-3">Nothing is filled in for you as a real rate. Whatever you type is an assumption you are testing.</p>
+          </div>
+          <div>
+            <h2 style={{ color: '#1A3E61' }}>What does the result mean?</h2>
+            <p className="mt-3">The result is an estimate of a monthly payment and of how a loan balance changes over time, based only on the numbers you entered. It is an educational estimate, not a quote.</p>
+            <p className="mt-3">Real payments depend on the loan program, your finances, the property, and underwriting approval. Talk with a loan officer before you rely on any estimate.</p>
           </div>
           <div>
             <h2 style={{ color: '#1A3E61' }}>What does the calculator leave out?</h2>
