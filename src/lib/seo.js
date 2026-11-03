@@ -2,6 +2,8 @@ import {
   ALLOW_INDEXING, SITE_URL, BRAND_NAME, OFFICER, COMPANY, SERVICE_CITIES,
 } from '../config/site';
 
+const OG_IMAGE = `${SITE_URL}/assets/og-image.jpg`;
+
 export const canonicalFor = (path) => `${SITE_URL}${path === '/' ? '/' : path}`;
 
 export const robotsContent = (route) =>
@@ -87,10 +89,20 @@ export function buildHeadTags(route) {
     `<meta name="description" content="${esc(route.description)}" />`,
     `<meta name="robots" content="${robotsContent(route)}" />`,
     `<link rel="canonical" href="${esc(canonical)}" />`,
+    `<meta property="og:site_name" content="${esc(BRAND_NAME)}" />`,
+    `<meta property="og:locale" content="en_US" />`,
     `<meta property="og:title" content="${esc(route.title)}" />`,
     `<meta property="og:description" content="${esc(route.description)}" />`,
     `<meta property="og:type" content="website" />`,
     `<meta property="og:url" content="${esc(canonical)}" />`,
+    `<meta property="og:image" content="${esc(OG_IMAGE)}" />`,
+    `<meta property="og:image:width" content="1200" />`,
+    `<meta property="og:image:height" content="630" />`,
+    `<meta property="og:image:alt" content="Nick Flores Sr., Division Director at SunnyHill Financial: your home loan, explained clearly" />`,
+    `<meta name="twitter:card" content="summary_large_image" />`,
+    `<meta name="twitter:title" content="${esc(route.title)}" />`,
+    `<meta name="twitter:description" content="${esc(route.description)}" />`,
+    `<meta name="twitter:image" content="${esc(OG_IMAGE)}" />`,
     `<meta name="author" content="${esc(OFFICER.name)}" />`,
     `<script type="application/ld+json" id="ld-json">${ld}</script>`,
   ].join('\n    ');

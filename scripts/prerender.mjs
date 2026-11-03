@@ -1,5 +1,8 @@
 // Build-time prerender. Runs after `vite build` (client) and `vite build --ssr`.
-// Writes dist/<route>/index.html for every route, plus 404.html, sitemap.xml and robots.txt.
+// Writes dist/<route>/index.html for every route, plus 404.html, sitemap.xml, robots.txt and robots.launch.txt.
+// Also fails the build on: not exactly one H1, title over 60 or description over 155 characters on
+// indexable pages, duplicate titles or descriptions, broken or redirected internal links, and
+// vercel.json redirects that are out of sync with src/config/routes.js (run `SYNC_VERCEL=1 npm run build` to rewrite).
 import fs from 'node:fs';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
@@ -9,7 +12,7 @@ const dist = path.join(root, 'dist');
 const serverEntry = path.join(root, 'dist-server', 'entry-server.js');
 
 const {
-  render, ROUTES, NOT_FOUND_ROUTE, buildHeadTags, ALLOW_INDEXING, SITE_URL, PLACEHOLDER_SITE_URL,
+  render, ROUTES, NOT_FOUND_ROUTE, REDIRECTS, buildHeadTags, ALLOW_INDEXING, SITE_URL, PLACEHOLDER_SITE_URL,
 } = await import(pathToFileURL(serverEntry).href);
 
 const template = fs.readFileSync(path.join(dist, 'index.html'), 'utf8');
@@ -23,16 +26,18 @@ const write = (file, contents) => {
 };
 
 const problems = [];
+const warnings = [];
+const pages = [];
 
 function build(route, renderUrl, outFile) {
   const html = template
     .replace('<!--head-tags-->', buildHeadTags(route))
     .replace('<!--app-html-->', render(renderUrl));
-  // Guard: every page needs exactly one H1.
   const h1s = (html.match(/<h1[\s>]/g) || []).length;
   if (h1s !== 1) problems.push(`${route.path}: expected 1 <h1>, found ${h1s}`);
   if (ALLOW_INDEXING && html.includes('[[VERIFY')) problems.push(`${route.path}: unresolved [[VERIFY]] placeholders`);
   write(outFile, html);
+  pages.push({ route, html });
 }
 
 for (const route of ROUTES) {
@@ -41,23 +46,84 @@ for (const route of ROUTES) {
 }
 build(NOT_FOUND_ROUTE, '/__not-found__', path.join(dist, '404.html'));
 
-// Launch guard: never go indexable with placeholder domain or unresolved placeholders.
+// ---- SEO length and uniqueness checks (indexable pages fail the build, drafts only warn)
+const seenTitles = new Map();
+const seenDescs = new Map();
+for (const { route } of pages) {
+  const list = route.noindexAlways ? warnings : problems;
+  if (route.title.length > 60) list.push(`${route.path}: title is ${route.title.length} characters (max 60)`);
+  if (route.description.length > 155) list.push(`${route.path}: description is ${route.description.length} characters (max 155)`);
+  if (!route.noindexAlways) {
+    if (seenTitles.has(route.title)) problems.push(`${route.path}: duplicate title (also ${seenTitles.get(route.title)})`);
+    if (seenDescs.has(route.description)) problems.push(`${route.path}: duplicate description (also ${seenDescs.get(route.description)})`);
+    seenTitles.set(route.title, route.path);
+    seenDescs.set(route.description, route.path);
+  }
+}
+
+// ---- internal link check: every href must be a real route or an existing file, never a redirect source
+const routePaths = new Set(ROUTES.map((r) => r.path));
+const redirectSources = new Set(REDIRECTS.map((r) => r.from));
+for (const { route, html } of pages) {
+  const body = html.slice(html.indexOf('<div id="root">'));
+  for (const m of body.matchAll(/href="(\/[^"#?]*)/g)) {
+    const raw = m[1];
+    if (raw.startsWith('/api/')) continue;
+    const p = raw.length > 1 ? raw.replace(/\/$/, '') : raw;
+    if (/\.\w+$/.test(p)) {
+      if (!fs.existsSync(path.join(dist, p))) problems.push(`${route.path}: missing file ${p}`);
+    } else if (redirectSources.has(p)) {
+      problems.push(`${route.path}: links to redirected URL ${p}, link to the final URL instead`);
+    } else if (!routePaths.has(p)) {
+      problems.push(`${route.path}: broken internal link ${p}`);
+    }
+  }
+}
+
+// ---- vercel.json redirects must match src/config/routes.js
+const wanted = REDIRECTS.map((r) => ({ source: r.from, destination: r.to, permanent: true }));
+const vercelPath = path.join(root, 'vercel.json');
+const vercel = JSON.parse(fs.readFileSync(vercelPath, 'utf8'));
+const key = (r) => `${r.source}>${r.destination}>${r.permanent}`;
+const have = new Set((vercel.redirects || []).map(key));
+const same = wanted.length === have.size && wanted.every((r) => have.has(key(r)));
+if (!same) {
+  if (process.env.SYNC_VERCEL === '1') {
+    write(vercelPath, JSON.stringify({ cleanUrls: true, trailingSlash: false, redirects: wanted }, null, 2) + '\n');
+    console.log(`vercel.json rewritten with ${wanted.length} redirects.`);
+  } else {
+    problems.push('vercel.json redirects are out of sync with src/config/routes.js. Run: SYNC_VERCEL=1 npm run build');
+  }
+}
+for (const r of REDIRECTS) {
+  if (!routePaths.has(r.to) && r.to !== '/') problems.push(`redirect ${r.from} points to missing page ${r.to}`);
+}
+
+// ---- launch guard
 if (ALLOW_INDEXING && SITE_URL === PLACEHOLDER_SITE_URL) problems.push('VITE_ALLOW_INDEXING=true but VITE_SITE_URL is still the placeholder.');
+warnings.forEach((w) => console.warn('warning (draft page): ' + w));
 if (problems.length) {
   console.error('\nPrerender failed:\n - ' + problems.join('\n - '));
   process.exit(1);
 }
 
-// sitemap.xml (generated for every build; robots.txt only advertises it once indexing is on)
+// ---- sitemap.xml: indexable pages only
 const lastmod = new Date().toISOString().slice(0, 10);
 const urls = ROUTES.filter((r) => !r.noindexAlways).map((r) => `  <url><loc>${SITE_URL}${r.path}</loc><lastmod>${lastmod}</lastmod></url>`).join('\n');
 write(path.join(dist, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`);
 
+// ---- robots: draft blocks everything; the launch version allows search and AI crawlers
+const BOTS = ['Googlebot', 'Bingbot', 'OAI-SearchBot', 'GPTBot', 'ClaudeBot', 'PerplexityBot', 'Google-Extended'];
+const launchRobots = [
+  '# Launch version. Swap in as robots.txt (or build with VITE_ALLOW_INDEXING=true).',
+  ...BOTS.map((b) => `User-agent: ${b}\nAllow: /\nDisallow: /api/\nDisallow: /preview-noir/\n`),
+  'User-agent: *\nAllow: /\nDisallow: /api/\nDisallow: /preview-noir/\n',
+  `Sitemap: ${SITE_URL}/sitemap.xml\n`,
+].join('\n');
+write(path.join(dist, 'robots.launch.txt'), launchRobots);
 write(
   path.join(dist, 'robots.txt'),
-  ALLOW_INDEXING
-    ? `User-agent: *\nAllow: /\nDisallow: /api/\n\nSitemap: ${SITE_URL}/sitemap.xml\n`
-    : '# DRAFT: site is not approved for indexing.\nUser-agent: *\nDisallow: /\n'
+  ALLOW_INDEXING ? launchRobots : '# DRAFT: site is not approved for indexing. Launch version: robots.launch.txt\nUser-agent: *\nDisallow: /\n'
 );
 
 fs.rmSync(path.join(root, 'dist-server'), { recursive: true, force: true });
