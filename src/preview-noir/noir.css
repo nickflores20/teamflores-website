@@ -52,24 +52,32 @@
 /* hero */
 .n-hero { --hero-h: min(820px, max(100svh, 640px)); --fx: 44%; position: relative; height: var(--hero-h); overflow: hidden; background: var(--espresso); color: var(--bone); }
 .n-hero--short { --hero-h: min(560px, max(70svh, 520px)); }
-.n-camera { position: absolute; left: 50%; top: 50%; width: max(100%, calc(var(--hero-h) * 1.7917)); aspect-ratio: 2752 / 1536; transform: translate(calc(var(--fx) * -1), -50%) scale(1.1); animation: n-camera 48s ease-in-out infinite alternate; will-change: transform; }
-.n-hero__photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: sepia(.28) saturate(1.05) contrast(1.05); }
+.n-camera { position: absolute; left: 50%; top: 50%; width: max(100%, calc(var(--hero-h) * 1.7917)); aspect-ratio: 2752 / 1536; transform: translate(calc(var(--fx) * -1), -50%) scale(1.1); }
+.n-anim .n-camera { animation: n-camera 48s ease-in-out infinite alternate; will-change: transform; }
+.n-hero__photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 @keyframes n-camera { from { transform: translate(calc(var(--fx) * -1), -50%) scale(1.1); } to { transform: translate(calc(var(--fx) * -1 - 2%), -51%) scale(1.22); } }
 .n-glow, .n-pool, .n-city { position: absolute; pointer-events: none; mix-blend-mode: screen; }
 .n-glow { border-radius: 50%; background: radial-gradient(closest-side, rgba(255,176,84,.55), rgba(255,140,50,.18) 55%, transparent 100%); }
-.n-glow--1 { left: 29.5%; top: 43.5%; width: 13.5%; height: 19%; animation: n-pulse 8s ease-in-out infinite; }
-.n-glow--2 { left: 44.2%; top: 43.5%; width: 14.8%; height: 19%; animation: n-pulse 9s ease-in-out -3s infinite; }
-.n-glow--3 { left: 60.2%; top: 49%; width: 6.5%; height: 11%; animation: n-pulse 7s ease-in-out -5s infinite; }
+.n-glow--1 { left: 29.5%; top: 43.5%; width: 13.5%; height: 19%; }
+.n-anim .n-glow--1 { animation: n-pulse 8s ease-in-out infinite; }
+.n-glow--2 { left: 44.2%; top: 43.5%; width: 14.8%; height: 19%; }
+.n-anim .n-glow--2 { animation: n-pulse 9s ease-in-out -3s infinite; }
+.n-glow--3 { left: 60.2%; top: 49%; width: 6.5%; height: 11%; }
+.n-anim .n-glow--3 { animation: n-pulse 7s ease-in-out -5s infinite; }
 @keyframes n-pulse { 0%, 100% { opacity: .35; } 50% { opacity: .95; } }
-.n-glow--fire { left: 69.2%; top: 56.3%; width: 5.4%; height: 8%; background: radial-gradient(closest-side, rgba(255,190,90,.9), rgba(255,110,30,.35) 50%, transparent 100%); animation: n-flicker 3.1s steps(1, end) infinite; }
+.n-glow--fire { left: 69.2%; top: 56.3%; width: 5.4%; height: 8%; background: radial-gradient(closest-side, rgba(255,190,90,.9), rgba(255,110,30,.35) 50%, transparent 100%); }
+.n-anim .n-glow--fire { animation: n-flicker 3.1s steps(1, end) infinite; }
 @keyframes n-flicker { 0% { opacity: .55; } 12% { opacity: .9; } 24% { opacity: .5; } 33% { opacity: 1; } 47% { opacity: .62; } 58% { opacity: .85; } 71% { opacity: .45; } 83% { opacity: .95; } 100% { opacity: .55; } }
 .n-pool { left: 46.2%; top: 61.6%; width: 47.5%; height: 14%; overflow: hidden; clip-path: polygon(1% 52%, 72% 0, 100% 12%, 96% 62%, 6% 100%); }
-.n-pool span { position: absolute; top: 0; bottom: 0; left: -40%; width: 40%; background: linear-gradient(100deg, transparent 0%, rgba(255,214,150,.38) 50%, transparent 100%); animation: n-sweep 16s ease-in-out infinite; }
+.n-pool span { position: absolute; top: 0; bottom: 0; left: -40%; width: 40%; background: linear-gradient(100deg, transparent 0%, rgba(255,214,150,.38) 50%, transparent 100%); }
+.n-anim .n-pool span { animation: n-sweep 16s ease-in-out infinite; }
 @keyframes n-sweep { 0% { transform: translateX(0); } 100% { transform: translateX(350%); } }
 .n-city { left: 64.5%; top: 53.4%; width: 29.5%; height: 3.4%; -webkit-mask-image: linear-gradient(90deg, transparent, #000 15%, #000 85%, transparent); mask-image: linear-gradient(90deg, transparent, #000 15%, #000 85%, transparent); }
 .n-city i { position: absolute; inset: 0; background-image: radial-gradient(circle, rgba(255,226,170,.9) 0 1px, transparent 1.7px); }
-.n-city i:first-child { background-size: 29px 13px; background-position: 4px 3px; animation: n-twinkle 5s ease-in-out infinite; }
-.n-city i:last-child { background-size: 19px 17px; background-position: 11px 8px; animation: n-twinkle 7s ease-in-out -2.5s infinite; }
+.n-city i:first-child { background-size: 29px 13px; background-position: 4px 3px; }
+.n-anim .n-city i:first-child { animation: n-twinkle 5s ease-in-out infinite; }
+.n-city i:last-child { background-size: 19px 17px; background-position: 11px 8px; }
+.n-anim .n-city i:last-child { animation: n-twinkle 7s ease-in-out -2.5s infinite; }
 @keyframes n-twinkle { 0%, 100% { opacity: 0; } 50% { opacity: .5; } }
 .n-shade { position: absolute; inset: 0; pointer-events: none; background: linear-gradient(90deg, rgba(23,17,14,.82) 0%, rgba(23,17,14,.12) 72%, rgba(23,17,14,0) 100%), linear-gradient(0deg, rgba(23,17,14,.78) 0%, rgba(23,17,14,0) 52%), linear-gradient(180deg, rgba(23,17,14,.6) 0%, rgba(23,17,14,0) 22%); }
 .noir.n-off .n-camera, .noir.n-off .n-glow, .noir.n-off .n-pool span, .noir.n-off .n-city i { animation: none !important; }
@@ -125,7 +133,7 @@
 .n-steps p { margin-top: 10px; font-size: 16px; line-height: 1.55; }
 
 .n-break { position: relative; height: 480px; overflow: hidden; background: var(--espresso); margin-block: 70px; }
-.n-break img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 70% 70%; filter: sepia(.28) saturate(1.05) contrast(1.05); }
+.n-break img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 70% 70%; }
 .n-break__shade { position: absolute; inset: 0; background: linear-gradient(0deg, rgba(23,17,14,.82) 0%, rgba(23,17,14,.3) 45%, rgba(23,17,14,.05) 75%); }
 .n-break__in { position: absolute; left: 0; right: 0; bottom: 0; padding-bottom: 48px; }
 .n-break__line { font-family: var(--serif); font-size: clamp(30px, 3.4vw, 48px); line-height: 1.1; color: var(--bone); max-width: 14em; text-wrap: balance; }
@@ -227,7 +235,7 @@
   .n-desk { display: none; }
   .n-hero { --hero-h: min(760px, max(100svh, 620px)); --fx: 45%; }
   .n-hero--short { --hero-h: min(640px, max(80svh, 560px)); }
-  .n-camera { animation: n-camera-sm 64s ease-in-out infinite alternate; }
+  .n-anim .n-camera { animation: n-camera-sm 64s ease-in-out infinite alternate; }
   @keyframes n-camera-sm { from { transform: translate(calc(var(--fx) * -1), -50%) scale(1.1); } to { transform: translate(calc(var(--fx) * -1 - 1%), -50%) scale(1.17); } }
   .n-glow, .n-pool, .n-city { display: none; }
   .n-shade { background: linear-gradient(0deg, rgba(23,17,14,.96) 0%, rgba(23,17,14,.78) 38%, rgba(23,17,14,0) 72%), linear-gradient(180deg, rgba(23,17,14,.65) 0%, rgba(23,17,14,0) 24%); }

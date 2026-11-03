@@ -9,11 +9,11 @@ import DraftBanner from '../components/DraftBanner';
 
 const NoirCtx = createContext({ off: false, setOff: () => {} });
 
-export const NMLS_PERSON_URL = 'https://www.nmlsconsumeraccess.org/EntityDetails.aspx/INDIVIDUAL/422150';
-export const NMLS_COMPANY_URL = 'https://www.nmlsconsumeraccess.org/EntityDetails.aspx/COMPANY/1708856';
+// NMLS IDs are shown as text and link to the Consumer Access home page only (profile URLs are unverified).
+export const NMLS_PERSON_URL = 'https://www.nmlsconsumeraccess.org';
+export const NMLS_COMPANY_URL = 'https://www.nmlsconsumeraccess.org';
 export const COMPANY_NMLS = '1708856';
 export const ZILLOW_URL = 'https://www.zillow.com/lender-profile/floresnick/';
-const FONTS = 'https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap';
 
 export function Pending({ children }) {
   return <span className="n-pending">{children}</span>;
@@ -22,28 +22,32 @@ export function Pending({ children }) {
 export function NoirRoot({ children }) {
   const [off, setOff] = useState(false);
   const [js, setJs] = useState(false);
+  const [anim, setAnim] = useState(false);
   const ref = useRef(null);
 
   useEffect(() => {
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
     if (reduce.matches) setOff(true);
     setJs(true);
+    // Start the hero motion only after the page has loaded and painted, so it never delays LCP.
+    let timer;
+    const start = () => { timer = setTimeout(() => setAnim(true), 600); };
+    if (document.readyState === 'complete') start(); else window.addEventListener('load', start, { once: true });
     const els = ref.current ? ref.current.querySelectorAll('[data-reveal]') : [];
     if (reduce.matches || !('IntersectionObserver' in window)) {
       els.forEach((el) => el.classList.add('n-in'));
-      return undefined;
+      return () => clearTimeout(timer);
     }
     const io = new IntersectionObserver((entries) => {
       entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('n-in'); io.unobserve(e.target); } });
     }, { threshold: 0, rootMargin: '0px 0px -8% 0px' });
     els.forEach((el) => io.observe(el));
-    return () => io.disconnect();
+    return () => { io.disconnect(); clearTimeout(timer); };
   }, []);
 
   return (
     <NoirCtx.Provider value={{ off, setOff }}>
-      <link rel="stylesheet" href={FONTS} />
-      <div ref={ref} className={`noir${off ? ' n-off' : ''}${js ? ' n-js' : ''}`}>
+      <div ref={ref} className={`noir${off ? ' n-off' : ''}${js ? ' n-js' : ''}${anim ? ' n-anim' : ''}`}>
         <DraftBanner />
         {children}
       </div>
@@ -72,7 +76,7 @@ export function NoirHeader() {
     <>
       <div className="n-header n-dark">
         <div className="n-wrap n-header__in">
-          <Link className="n-brand" to="/preview-noir" aria-label="Nick Flores Sr., SunnyHill Financial, home">
+          <Link className="n-brand" to="/preview-noir">
             <Mark />
             <span>
               <span className="n-brand__name">Nick Flores Sr.</span>
@@ -116,7 +120,10 @@ export function HeroPhoto({ alt = '' }) {
   return (
     <>
       <div className="n-camera" aria-hidden="true">
-        <img className="n-hero__photo" src="/assets/noir/hero-dusk-home.webp" alt={alt} width="2000" height="1116" fetchpriority="high" />
+        <picture>
+          <source media="(max-width: 767px)" srcSet="/assets/noir/hero-dusk-home-m.webp" type="image/webp" />
+          <img className="n-hero__photo" src="/assets/noir/hero-dusk-home.webp" alt={alt} width="2000" height="1116" fetchpriority="high" decoding="async" />
+        </picture>
         <span className="n-glow n-glow--1" /><span className="n-glow n-glow--2" /><span className="n-glow n-glow--3" />
         <span className="n-glow n-glow--fire" />
         <span className="n-pool"><span /></span>
@@ -182,7 +189,7 @@ export function NoirFooter() {
               Licensed states: {LICENSED_STATES.join(', ')}. Nevada license #23814. Florida #LO58864. California DBO #422150.{' '}
               <Pending>[confirm on NMLS Consumer Access]</Pending>
             </p>
-            <img className="n-footer__logo" src="/brand_assets/sunny_jan_com_logo%20(1).png" alt="SunnyHill Financial" width="160" height="60" loading="lazy" />
+            <img className="n-footer__logo" src="/brand_assets/sunnyhill-logo.webp" alt="SunnyHill Financial" width="160" height="60" loading="lazy" />
           </div>
           <div>
             <h3 className="n-eyebrow">Contact</h3>

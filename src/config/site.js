@@ -18,7 +18,7 @@ export const OFFICER = {
   phoneDisplay: '702-497-6370',
   phoneHref: 'tel:+17024976370',
   phoneE164: '+17024976370',
-  photo: '/brand_assets/nick.jpg',
+  photo: '/brand_assets/nick.webp',
 };
 
 export const COMPANY = { name: 'SunnyHill Financial' };

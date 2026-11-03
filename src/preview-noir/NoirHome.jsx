@@ -35,7 +35,7 @@ export default function NoirHome() {
         <section className="n-section n-section--first" aria-labelledby="n-about-h">
           <div className="n-wrap n-about" data-reveal>
             <figure className="n-about__photo" style={{ margin: 0 }}>
-              <img src="/brand_assets/nick.jpg" alt="Portrait of Nick Flores Sr., Division Director at SunnyHill Financial" width="480" height="600" />
+              <img src="/brand_assets/nick.webp" alt="Portrait of Nick Flores Sr., Division Director at SunnyHill Financial" width="480" height="600" loading="lazy" />
             </figure>
             <div className="n-about__text">
               <p className="n-eyebrow">About</p>

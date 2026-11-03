@@ -50,8 +50,8 @@ export default function Navbar() {
       }}
     >
       <nav className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between h-16 lg:h-20" aria-label="Main">
-        <Link to="/" className="flex items-center gap-3 flex-shrink-0 min-h-[48px]" aria-label={`${BRAND_NAME} home`} onClick={close}>
-          <img src="/brand_assets/logo-icon-transparent.png" alt="" width="52" height="42" style={{ height: 42, width: 'auto' }} />
+        <Link to="/" className="flex items-center gap-3 flex-shrink-0 min-h-[48px]" onClick={close}>
+          <img src="/brand_assets/logo-icon-transparent.webp" alt="" width="52" height="42" style={{ height: 42, width: 'auto' }} />
           <span className="leading-tight">
             <span className="block font-garamond text-white text-[1.15rem] sm:text-[1.3rem]" style={{ fontWeight: 600 }}>
               SunnyHill Financial
