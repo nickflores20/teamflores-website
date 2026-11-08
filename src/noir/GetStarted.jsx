@@ -5,14 +5,15 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import Page, { Pending } from './Noir';
+import { Icon } from './icons';
 import { OFFICER, COMPANY } from '../config/site';
 import { nickStateCodes, companyOnlyStateCodes } from '../content/states';
 import { US_STATES as MAP_STATES } from '../content/us-state-names.generated';
 
 const GOALS = [
-  { v: 'Buy a home', label: 'Buying a home', text: 'You want to buy, or you are looking.' },
-  { v: 'Refinance my home', label: 'Refinancing', text: 'You own a home and want a new loan to replace your current one.' },
-  { v: 'Access my equity', label: 'Access my equity', text: 'You own a home and want to look at borrowing against it.' },
+  { v: 'Buy a home', icon: 'house', label: 'Buying a home', text: 'You want to buy, or you are looking.' },
+  { v: 'Refinance my home', icon: 'refresh', label: 'Refinancing', text: 'You own a home and want a new loan to replace your current one.' },
+  { v: 'Access my equity', icon: 'wallet', label: 'Access my equity', text: 'You own a home and want to look at borrowing against it.' },
 ];
 const TIMING = ['As soon as possible', 'In the next few months', 'In six months or more', 'I am just researching'];
 const BEST = ['Morning', 'Afternoon', 'Evening', 'Any time'];
@@ -107,7 +108,7 @@ export default function GetStarted() {
               <div className="n-choices">
                 {GOALS.map((g) => (
                   <button key={g.v} type="button" className="n-choice" onClick={() => choose('goal', g.v)}>
-                    <span className="t">{g.label}</span><span className="d">{g.text}</span>
+                    <span className="t"><Icon name={g.icon} size="md" className="n-i--accent" />{g.label}</span><span className="d">{g.text}</span>
                   </button>
                 ))}
               </div>
@@ -117,7 +118,7 @@ export default function GetStarted() {
           {step === 2 && (
             <form onSubmit={(e) => { e.preventDefault(); if (a.state) setStep(3); }}>
               {q(<>Which state is the home in?</>)}
-              <label className="n-label" htmlFor="gs-state">State</label>
+              <label className="n-label" htmlFor="gs-state"><Icon name="pin" size="sm" /> State</label>
               <select id="gs-state" className="n-field n-field--big" value={a.state} onChange={(e) => set('state', e.target.value)} required>
                 <option value="">Choose a state</option>
                 {nick.length > 0 && (
@@ -150,7 +151,7 @@ export default function GetStarted() {
             <div>
               {q(<>When do you want to move forward?</>)}
               <div className="n-choices">
-                {TIMING.map((t) => <button key={t} type="button" className="n-choice" onClick={() => choose('timing', t)}><span className="t">{t}</span></button>)}
+                {TIMING.map((t) => <button key={t} type="button" className="n-choice" onClick={() => choose('timing', t)}><span className="t"><Icon name="calendar" size="md" className="n-i--accent" />{t}</span></button>)}
               </div>
               <div className="n-flow__nav"><button type="button" className="n-btn n-btn--outline" onClick={() => setStep(2)}>Back</button></div>
             </div>
@@ -166,22 +167,22 @@ export default function GetStarted() {
               )}
               <div className="n-form__grid">
                 <div>
-                  <label className="n-label" htmlFor="gs-name">Full name</label>
+                  <label className="n-label" htmlFor="gs-name"><Icon name="user" size="sm" /> Full name</label>
                   <input id="gs-name" className="n-field n-field--big" autoComplete="name" value={a.name} onChange={(e) => set('name', e.target.value)} {...inv('name')} />
                   {err('name')}
                 </div>
                 <div>
-                  <label className="n-label" htmlFor="gs-phone">Phone</label>
+                  <label className="n-label" htmlFor="gs-phone"><Icon name="phone" size="sm" /> Phone</label>
                   <input id="gs-phone" type="tel" inputMode="tel" className="n-field n-field--big" autoComplete="tel" value={a.phone} onChange={(e) => set('phone', e.target.value)} {...inv('phone')} />
                   {err('phone')}
                 </div>
                 <div>
-                  <label className="n-label" htmlFor="gs-email">Email</label>
+                  <label className="n-label" htmlFor="gs-email"><Icon name="mail" size="sm" /> Email</label>
                   <input id="gs-email" type="email" className="n-field n-field--big" autoComplete="email" value={a.email} onChange={(e) => set('email', e.target.value)} {...inv('email')} />
                   {err('email')}
                 </div>
                 <div>
-                  <label className="n-label" htmlFor="gs-best">Best time to call</label>
+                  <label className="n-label" htmlFor="gs-best"><Icon name="clock" size="sm" /> Best time to call</label>
                   <select id="gs-best" className="n-field n-field--big" value={a.best} onChange={(e) => set('best', e.target.value)}>
                     {BEST.map((b) => <option key={b}>{b}</option>)}
                   </select>

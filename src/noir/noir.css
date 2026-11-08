@@ -471,3 +471,24 @@ a.n-usmap__s { cursor: pointer; }
 .n-quote .n-selected { margin-top: 14px; }
 .n-hero .n-voice { margin-top: 40px; }
 .n-hero .n-quote blockquote { font-size: clamp(1.0625rem, 1.6vw, 1.25rem); font-weight: 400; font-family: var(--sans); line-height: 1.55; }
+
+/* icons: Lucide, one stroke width, three sizes. Decorative, in the text color or green. */
+.n-i { display: inline-block; flex: none; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; vertical-align: -0.22em; }
+.n-i--sm { width: 16px; height: 16px; }
+.n-i--md { width: 20px; height: 20px; }
+.n-i--lg { width: 24px; height: 24px; }
+.n-i--accent { color: var(--green); }
+.n-dark .n-i--accent, .n-footer .n-i--accent { color: var(--green-bright); }
+.n-topbar__phone, .n-tabs__tab { display: inline-flex; align-items: center; gap: 8px; }
+.n-nav .n-drop li a, .n-acc__panel a { display: flex; align-items: center; gap: 10px; }
+.n-goals h3 { display: flex; align-items: center; gap: 10px; }
+.n-table tbody th { white-space: nowrap; }
+.n-table tbody th .n-i { margin-right: 8px; }
+.n-links2 .t .n-i { margin-right: 8px; vertical-align: -0.2em; }
+.n-choice .t { display: flex; align-items: center; gap: 10px; }
+.n-contact { display: grid; gap: 6px; }
+.n-contact__row { display: flex; gap: 10px; align-items: flex-start; }
+.n-contact__row .n-i { margin-top: 0.28em; }
+.n-src { display: inline-flex; align-items: center; gap: 5px; }
+.n-label .n-i { margin-right: 2px; }
+h2 > .n-i--lg { margin-right: 10px; vertical-align: -0.1em; }

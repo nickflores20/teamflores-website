@@ -12,6 +12,7 @@ import { OFFICER, COMPANY, NMLS_CONSUMER_ACCESS, ZILLOW_PROFILE, FOOTER_DISCLOSU
 import { StepList } from './visuals';
 import UsMap from './UsMap';
 import Tabs from './Tabs';
+import { Icon, PAGE_ICON } from './icons';
 import { ctaUrl } from '../lib/cta';
 import { ARTICLES, DRAFT_PAGES } from '../content/articles';
 import { BANKRATE_PAGE, BANKRATE } from '../content/reviews';
@@ -24,7 +25,7 @@ const Links = ({ items }) => (
     {items.map((r) => (
       <li key={r.to}>
         <Link to={r.to}>
-          <span className="t">{r.title}</span>
+          <span className="t"><Icon name={PAGE_ICON[r.to] || 'file'} size="md" className="n-i--accent" />{r.title}</span>
           <span className="d">{r.text}</span>
         </Link>
       </li>
@@ -54,14 +55,14 @@ const Photo = ({ lazy: isLazy }) => (
 // ───────────────────────── Home ─────────────────────────
 // Order: hero, path chooser, "which loan fits" tables, calculators, reviews, meet Nick. Then the footer (in <Page>).
 const QUICK = [
-  { id: 'buying', label: 'Buying', line1: 'The steps in order, and the questions worth asking early.', line2: 'You work with your real estate agent. I stay in touch with both of you.', to: '/first-time-buyer', cta: 'Buying a home' },
-  { id: 'refinancing', label: 'Refinancing', line1: 'A new loan to replace your current one. When it makes sense and when it does not.', line2: 'A refinance does not always lower your payment. I will not promise that it will.', to: '/refinance', cta: 'Refinancing' },
-  { id: 'equity', label: 'Access my equity', line1: 'Borrowing against your home. The risks come first.', line2: 'Your home secures the loan, so the reason you borrow matters.', to: '/cash-out-refinance', cta: 'Cash-out refinance' },
+  { id: 'buying', icon: 'house', label: 'Buying', line1: 'The steps in order, and the questions worth asking early.', line2: 'You work with your real estate agent. I stay in touch with both of you.', to: '/first-time-buyer', cta: 'Buying a home' },
+  { id: 'refinancing', icon: 'refresh', label: 'Refinancing', line1: 'A new loan to replace your current one. When it makes sense and when it does not.', line2: 'A refinance does not always lower your payment. I will not promise that it will.', to: '/refinance', cta: 'Refinancing' },
+  { id: 'equity', icon: 'wallet', label: 'Access my equity', line1: 'Borrowing against your home. The risks come first.', line2: 'Your home secures the loan, so the reason you borrow matters.', to: '/cash-out-refinance', cta: 'Cash-out refinance' },
 ];
 const GOAL_LINKS = [
-  { to: '/va-loans', title: 'Veterans and active duty', text: 'For eligible veterans, service members, and certain surviving spouses.', cta: 'VA loans' },
-  { to: '/first-time-buyer', title: 'First-time buyers', text: 'The steps, the paperwork, and the questions worth asking early.', cta: 'First-time buyers' },
-  { to: '/cash-out-refinance', title: 'Equity in your home', text: 'What a cash-out refinance is and what to weigh before you borrow against your home.', cta: 'Cash-out refinance' },
+  { to: '/va-loans', icon: 'shield', title: 'Veterans and active duty', text: 'For eligible veterans, service members, and certain surviving spouses.', cta: 'VA loans' },
+  { to: '/first-time-buyer', icon: 'key', title: 'First-time buyers', text: 'The steps, the paperwork, and the questions worth asking early.', cta: 'First-time buyers' },
+  { to: '/cash-out-refinance', icon: 'wallet', title: 'Equity in your home', text: 'What a cash-out refinance is and what to weigh before you borrow against your home.', cta: 'Cash-out refinance' },
 ];
 
 // A simple calculator drawn in code. The screen and keys are blank on purpose: no numbers.
@@ -123,6 +124,8 @@ const FIT_CASH = {
   ],
 };
 
+const ROW_ICON = { 'Best for': 'target', 'How it works': 'gear', 'How you pay': 'receipt' };
+
 function FitTable({ data }) {
   return (
     <div className="n-tablewrap">
@@ -137,12 +140,12 @@ function FitTable({ data }) {
         <tbody>
           {data.rows.map(([label, cells]) => (
             <tr key={label}>
-              <th scope="row">{label}</th>
+              <th scope="row"><Icon name={ROW_ICON[label]} size="sm" />{label}</th>
               {cells.map((t, i) => <td key={i} data-label={data.cols[i].name}>{rich(t)}</td>)}
             </tr>
           ))}
           <tr>
-            <th scope="row">Read more</th>
+            <th scope="row"><Icon name="book" size="sm" />Read more</th>
             {data.cols.map((c) => (
               <td key={c.name} data-label={c.name}>
                 {c.read.map(([to, l], i) => <Fragment key={to}>{i > 0 && ', '}{to.startsWith('/') ? <Link className="n-link" to={to}>{l}</Link> : <Ext href={to}>{l}</Ext>}</Fragment>)}
@@ -183,7 +186,7 @@ export function Home() {
         <div className="n-wrap">
           <Tabs id="quick" label="Where do you want to start?" tabs={QUICK.map((q) => ({
             id: q.id,
-            label: q.label,
+            label: <><Icon name={q.icon} size="md" />{q.label}</>,
             content: (
               <>
                 <p className="n-quick__l1">{q.line1}</p>
@@ -212,7 +215,7 @@ export function Home() {
           <ul className="n-goals">
             {GOAL_LINKS.map((g) => (
               <li key={g.to}>
-                <h3>{g.title}</h3>
+                <h3><Icon name={g.icon} size="lg" className="n-i--accent" />{g.title}</h3>
                 <p>{g.text}</p>
                 <p><Link className="n-link" to={g.to}>{g.cta}</Link></p>
               </li>
@@ -224,7 +227,7 @@ export function Home() {
       <section className="n-section n-section--rule" aria-labelledby="h-calc">
         <div className="n-wrap n-calcblock">
           <div>
-            <h2 id="h-calc">Calculators</h2>
+            <h2 id="h-calc"><Icon name="calculator" size="lg" className="n-i--accent" />Calculators</h2>
             <p style={{ marginTop: 16 }}>An educational estimate you run with your own numbers. It is not a rate quote, an offer, or a commitment to lend.</p>
             <p style={{ marginTop: 20 }}><Link className="n-btn n-btn--outline" to="/mortgage-calculator">Open the mortgage calculator</Link></p>
           </div>

@@ -9,6 +9,7 @@ import {
 } from '../config/site';
 import { ctaUrl } from '../lib/cta';
 import LeadForm from '../components/LeadForm';
+import { Icon, IconSprite, PAGE_ICON } from './icons';
 import { ZILLOW, READ_ON, formatDate, heroReview, reviewsFor, visibleReviews } from '../content/reviews';
 
 // Official sources used in copy. Pages write [HUD](hudFha) and the key is looked up here.
@@ -161,7 +162,7 @@ function DesktopNav() {
             <div className="n-drop n-drop--mega" id={`menu-${m.key}`} hidden={open !== m.key}>
               <div>
                 <p className="n-drop__h">Popular</p>
-                <ul>{m.popular.map(([to, label]) => <li key={to + label}><Link to={to} aria-current={pathname === to ? 'page' : undefined}>{label}</Link></li>)}</ul>
+                <ul>{m.popular.map(([to, label]) => <li key={to + label}><Link to={to} aria-current={pathname === to ? 'page' : undefined}><Icon name={PAGE_ICON[to] || 'file'} size="sm" />{label}</Link></li>)}</ul>
               </div>
               <div className="n-drop__side">
                 <p>Answer a few questions and Nick will call you.</p>
@@ -178,9 +179,9 @@ function DesktopNav() {
           <div className="n-drop n-drop--talk" id="menu-talk" hidden={open !== 'talk'}>
             <p className="n-drop__h">{OFFICER.contactName}, NMLS #{OFFICER.nmls}</p>
             <ul>
-              <li><a href={OFFICER.phoneHref}>{OFFICER.phoneDisplay}</a></li>
-              <li><a href={`mailto:${OFFICER.email}`}>{OFFICER.email}</a></li>
-              <li><Link to="/contact">Send a message</Link></li>
+              <li><a href={OFFICER.phoneHref}><Icon name="phone" size="sm" />{OFFICER.phoneDisplay}</a></li>
+              <li><a href={`mailto:${OFFICER.email}`}><Icon name="mail" size="sm" />{OFFICER.email}</a></li>
+              <li><Link to="/contact"><Icon name="quote" size="sm" />Send a message</Link></li>
             </ul>
           </div>
         </li>
@@ -212,7 +213,7 @@ function MobileMenu({ onClose }) {
               {m.label}<span className="n-caret" aria-hidden="true" />
             </button>
             <div id={`m-${m.key}`} className="n-acc__panel" hidden={sec !== m.key}>
-              {m.popular.map(([to, label]) => <Link key={to + label} to={to} onClick={onClose}>{label}</Link>)}
+              {m.popular.map(([to, label]) => <Link key={to + label} to={to} onClick={onClose}><Icon name={PAGE_ICON[to] || 'file'} size="sm" />{label}</Link>)}
               <Link to="/get-started" onClick={onClose}>Get started</Link>
             </div>
           </div>
@@ -223,9 +224,9 @@ function MobileMenu({ onClose }) {
             Talk to Nick<span className="n-caret" aria-hidden="true" />
           </button>
           <div id="m-talk" className="n-acc__panel" hidden={sec !== 'talk'}>
-            <a href={OFFICER.phoneHref}>{OFFICER.phoneDisplay}</a>
-            <a href={`mailto:${OFFICER.email}`}>{OFFICER.email}</a>
-            <Link to="/contact" onClick={onClose}>Send a message</Link>
+            <a href={OFFICER.phoneHref}><Icon name="phone" size="sm" />{OFFICER.phoneDisplay}</a>
+            <a href={`mailto:${OFFICER.email}`}><Icon name="mail" size="sm" />{OFFICER.email}</a>
+            <Link to="/contact" onClick={onClose}><Icon name="quote" size="sm" />Send a message</Link>
           </div>
         </div>
       </nav>
@@ -249,7 +250,7 @@ export function Header() {
         <div className="n-topbar">
           <div className="n-wrap n-topbar__in">
             <p className="n-topbar__id">{OFFICER.contactName}, {OFFICER.title}, NMLS #{OFFICER.nmls}</p>
-            <a className="n-topbar__phone" href={OFFICER.phoneHref}>{OFFICER.phoneDisplay}</a>
+            <a className="n-topbar__phone" href={OFFICER.phoneHref}><Icon name="phone" size="sm" />{OFFICER.phoneDisplay}</a>
             <a className="n-btn n-btn--primary n-btn--sm" href={ctaUrl('startApplication', 'header')} rel="noopener">Apply now</a>
           </div>
         </div>
@@ -300,12 +301,10 @@ export function PageHero({ crumbs, h1, lead, slug, startTo }) {
 export function ContactBlock() {
   return (
     <address className="n-contact">
-      <strong>{OFFICER.contactName}</strong>, NMLS {OFFICER.nmls}<br />
-      <a className="n-link" href={OFFICER.phoneHref}>{OFFICER.phoneDisplay}</a>,{' '}
-      <a className="n-link" href={`mailto:${OFFICER.email}`}>{OFFICER.email}</a><br />
-      {OFFICE.line1}<br />
-      {OFFICE.city}<br />
-      <Pending>{OFFICE.verify}</Pending>
+      <span className="n-contact__row"><Icon name="user" size="sm" /><span><strong>{OFFICER.contactName}</strong>, NMLS {OFFICER.nmls}</span></span>
+      <span className="n-contact__row"><Icon name="phone" size="sm" /><a className="n-link" href={OFFICER.phoneHref}>{OFFICER.phoneDisplay}</a></span>
+      <span className="n-contact__row"><Icon name="mail" size="sm" /><a className="n-link" href={`mailto:${OFFICER.email}`}>{OFFICER.email}</a></span>
+      <span className="n-contact__row"><Icon name="pin" size="sm" /><span>{OFFICE.line1}, {OFFICE.city}<br /><Pending>{OFFICE.verify}</Pending></span></span>
     </address>
   );
 }
@@ -351,7 +350,7 @@ export function ReviewQuote({ review }) {
     <figure className="n-quote">
       <blockquote>{review.text}</blockquote>
       <figcaption>
-        {byline(review)}, {formatDate(review.date)}. {review.source}.{' '}
+        {byline(review)}, {formatDate(review.date)}. <span className="n-src"><Icon name="quote" size="sm" />{review.source}</span>.{' '}
         <a className="n-link" href={review.link} target="_blank" rel="noopener noreferrer">Read on {review.source}</a>
       </figcaption>
       <SelectedLabel />
@@ -369,7 +368,7 @@ export function ReviewList({ reviews }) {
           <article className="n-review" key={r.id}>
             <p>{r.text}</p>
             <p className="n-review__by">
-              {byline(r)}, {formatDate(r.date)}. {r.source}{r.loanType ? `, ${r.loanType.toLowerCase()}` : ''}.{' '}
+              {byline(r)}, {formatDate(r.date)}. <span className="n-src"><Icon name="quote" size="sm" />{r.source}</span>{r.loanType ? `, ${r.loanType.toLowerCase()}` : ''}.{' '}
               <a href={r.link} target="_blank" rel="noopener noreferrer">Read on {r.source}</a>
             </p>
           </article>
@@ -442,7 +441,7 @@ export function Footer() {
               <a className="n-link" href={NMLS_CONSUMER_ACCESS} target="_blank" rel="noopener noreferrer">NMLS #{OFFICER.nmls}</a>
             </p>
             <div style={{ marginTop: 16 }}><ContactBlock /></div>
-            <p className="n-hours" style={{ marginTop: 10 }}>Hours: <Pending>NICK: office hours</Pending></p>
+            <p className="n-hours" style={{ marginTop: 10 }}><Icon name="clock" size="sm" /> Hours: <Pending>NICK: office hours</Pending></p>
           </div>
           {FOOT.map(([h, items]) => (
             <nav key={h} aria-label={h}>
@@ -514,6 +513,7 @@ export default function Page({ children }) {
   }, []);
   return (
     <div ref={ref} className={`${js ? 'n-js' : ''}${fade ? ' n-nav-fade' : ''}`.trim()}>
+      <IconSprite />
       <a className="n-skip" href="#main">Skip to content</a>
       {DRAFT_BANNER && <aside className="n-banner" aria-label="Draft notice">{DRAFT_BANNER_TEXT}</aside>}
       <Header />
