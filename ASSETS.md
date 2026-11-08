@@ -13,3 +13,13 @@
 ## AI generated
 
 None yet. When files arrive in `assets/ai-inbox/`, each is listed here with its prompt number from IMAGE-PROMPTS.md, the date, and where it is used.
+
+<!-- stock:start -->
+## Stock images
+
+Free-license photos, color-graded together (one light grade, no retouching) by `scripts/make-stock.mjs`. None shows a recognizable face.
+
+| File | What it shows | Source URL | Photographer | License | Date |
+| --- | --- | --- | --- | --- | --- |
+| none yet: see STOCK-IMAGES.md | | | | | |
+<!-- stock:end -->

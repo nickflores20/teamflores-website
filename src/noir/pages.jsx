@@ -12,6 +12,7 @@ import { OFFICER, COMPANY, NMLS_CONSUMER_ACCESS, ZILLOW_PROFILE, FOOTER_DISCLOSU
 import { StepList } from './visuals';
 import UsMap from './UsMap';
 import Tabs from './Tabs';
+import { Stock, PAGE_STOCK } from './stock';
 import { Icon, PAGE_ICON } from './icons';
 import { ctaUrl } from '../lib/cta';
 import { ARTICLES, DRAFT_PAGES } from '../content/articles';
@@ -55,9 +56,9 @@ const Photo = ({ lazy: isLazy }) => (
 // ───────────────────────── Home ─────────────────────────
 // Order: hero, path chooser, "which loan fits" tables, calculators, reviews, meet Nick. Then the footer (in <Page>).
 const QUICK = [
-  { id: 'buying', icon: 'house', label: 'Buying', line1: 'The steps in order, and the questions worth asking early.', line2: 'You work with your real estate agent. I stay in touch with both of you.', to: '/first-time-buyer', cta: 'Buying a home' },
-  { id: 'refinancing', icon: 'refresh', label: 'Refinancing', line1: 'A new loan to replace your current one. When it makes sense and when it does not.', line2: 'A refinance does not always lower your payment. I will not promise that it will.', to: '/refinance', cta: 'Refinancing' },
-  { id: 'equity', icon: 'wallet', label: 'Access my equity', line1: 'Borrowing against your home. The risks come first.', line2: 'Your home secures the loan, so the reason you borrow matters.', to: '/cash-out-refinance', cta: 'Cash-out refinance' },
+  { id: 'buying', slot: 'front-door', icon: 'house', label: 'Buying', line1: 'The steps in order, and the questions worth asking early.', line2: 'You work with your real estate agent. I stay in touch with both of you.', to: '/first-time-buyer', cta: 'Buying a home' },
+  { id: 'refinancing', slot: 'kitchen', icon: 'refresh', label: 'Refinancing', line1: 'A new loan to replace your current one. When it makes sense and when it does not.', line2: 'A refinance does not always lower your payment. I will not promise that it will.', to: '/refinance', cta: 'Refinancing' },
+  { id: 'equity', slot: 'suburban-house', icon: 'wallet', label: 'Access my equity', line1: 'Borrowing against your home. The risks come first.', line2: 'Your home secures the loan, so the reason you borrow matters.', to: '/cash-out-refinance', cta: 'Cash-out refinance' },
 ];
 const GOAL_LINKS = [
   { to: '/va-loans', icon: 'shield', title: 'Veterans and active duty', text: 'For eligible veterans, service members, and certain surviving spouses.', cta: 'VA loans' },
@@ -188,11 +189,14 @@ export function Home() {
             id: q.id,
             label: <><Icon name={q.icon} size="md" />{q.label}</>,
             content: (
-              <>
-                <p className="n-quick__l1">{q.line1}</p>
-                <p>{q.line2}</p>
-                <p><Link className="n-link" to={q.to}>{q.cta}</Link></p>
-              </>
+              <div className="n-quick__panel">
+                <div>
+                  <p className="n-quick__l1">{q.line1}</p>
+                  <p>{q.line2}</p>
+                  <p><Link className="n-link" to={q.to}>{q.cta}</Link></p>
+                </div>
+                <Stock slot={q.slot} kind="tile" />
+              </div>
             ),
           }))} />
         </div>
@@ -304,6 +308,7 @@ export function ArticlePage({ slug, draft = false }) {
   return (
     <Page>
       <PageHero crumbs={a.crumbs || [{ label: 'Home', to: '/' }, { label: 'Draft' }]} h1={a.h1} lead={a.lead} slug={slug} />
+      {PAGE_STOCK[slug] && <div className="n-wrap"><Stock slot={PAGE_STOCK[slug]} /></div>}
       <section className="n-section n-section--rule">
         <div className="n-wrap n-article">
           <article>
@@ -530,6 +535,7 @@ export function WhereWeLend() {
           </p>
           <UsMap />
           <h2>Where is Nick&apos;s office?</h2>
+          <Stock slot="hills" className="n-stock--inline" />
           <p>
             Nick&apos;s office is in Henderson, Nevada. See <Link className="n-link" to="/henderson-mortgage-loan-officer">Henderson</Link> and{' '}
             <Link className="n-link" to="/las-vegas-mortgage-loan-officer">Las Vegas</Link>.{' '}

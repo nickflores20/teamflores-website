@@ -6,6 +6,7 @@ import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import Page, { Pending } from './Noir';
 import { Icon } from './icons';
+import { Stock } from './stock';
 import { OFFICER, COMPANY, CONSENT_TEXT, CONSENT_VERSION, CALENDLY_URL } from '../config/site';
 import { nickStateCodes, companyOnlyStateCodes } from '../content/states';
 import { US_STATES as MAP_STATES } from '../content/us-state-names.generated';
@@ -214,6 +215,7 @@ export default function GetStarted() {
               {CALENDLY_URL ? <p><a className="n-link" href={CALENDLY_URL} target="_blank" rel="noopener noreferrer">Book a time to talk</a></p> : null}
               <p><Pending>NICK: Calendly link: set VITE_CALENDLY_URL to your real booking link and it shows here and on the contact page</Pending></p>
               {notLicensed && <p className="n-notice" role="status">Nick is not licensed in {stateName}. Call us and we will point you to the right person.</p>}
+              <Stock slot="suburban-house" kind="tile" className="n-stock--inline" />
               <h3 className="n-flow__h3">What happens next</h3>
               <ol className="n-steps">
                 <li><strong>A short call.</strong> You tell Nick what you want. He listens.</li>
