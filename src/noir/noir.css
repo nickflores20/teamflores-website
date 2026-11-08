@@ -302,9 +302,9 @@ html.anim [data-draw]:not(.n-drawn) .n-io-draw { stroke-dashoffset: 1; }
 .n-io-draw { transition: stroke-dashoffset 600ms var(--ease-out); }
 html.anim:not(.anim-io) [data-draw] .n-io-draw { animation: n-draw-in 600ms var(--ease-out) 2s forwards; }
 @keyframes n-draw-in { to { stroke-dashoffset: 0; } }
-/* the first view of the home page: text lines rise out of a mask, the rest fades in. If the script is late, a fallback shows everything. */
-html.anim [data-hero] h1, html.anim [data-hero-fade] { opacity: 0; }
-html.anim:not(.anim-gsap) [data-hero] h1, html.anim:not(.anim-gsap) [data-hero-fade] { animation: n-fade-in 1ms linear 1.4s forwards; }
+/* the first view of the home page: only the headline waits, its lines rise out of a mask. The rest is visible from the first paint (it is what the browser measures as loaded). If the script is late, a fallback shows the headline. */
+html.anim [data-hero] h1 { opacity: 0; }
+html.anim:not(.anim-gsap) [data-hero] h1 { animation: n-fade-in 1ms linear 1.2s forwards; }
 @keyframes n-fade-in { to { opacity: 1; } }
 .n-line-mask { padding-bottom: 0.14em; margin-bottom: -0.14em; }
 /* short fade between pages (client-side navigation only) */

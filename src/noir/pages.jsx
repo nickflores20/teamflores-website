@@ -68,11 +68,11 @@ export function Home() {
         <div className="n-wrap n-hero__grid">
           <div>
             <h1>Home loans in Henderson and Las Vegas.</h1>
-            <p className="n-hero__lead" data-hero-fade>
+            <p className="n-hero__lead">
               I help people buy a home or refinance one. I explain each step in plain words, from the first call to closing.
             </p>
-            <div data-hero-fade><CtaActions slug="home" pricing={false} /></div>
-            <div className="n-voice" data-hero-fade>
+            <CtaActions slug="home" pricing={false} />
+            <div className="n-voice">
               <ReviewQuote review={quote} note="One review from a client whose loan closed. Not every review is shown." />
             </div>
           </div>

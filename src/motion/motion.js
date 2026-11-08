@@ -1,35 +1,52 @@
 // Client-only motion, loaded as its own chunk after the page is already readable.
 // Budget (see DESIGN.md): hero line reveal then ridge draw (once, about 1.1s), house outline drawn by scroll, gentle Lenis scroll.
 // Everything here moves transform, opacity or a stroke offset. Nothing moves a rate, a payment or a number.
+// Only GSAP core is in this chunk. SplitText (home hero), ScrollTrigger (scroll-drawn house) and Lenis (mouse devices) load
+// on demand, so a page that does not use them does not pay for them.
 import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { SplitText } from 'gsap/SplitText';
-import Lenis from 'lenis';
-
-gsap.registerPlugin(ScrollTrigger, SplitText);
 
 const html = document.documentElement;
-let lenis;
+let lenisStarted = false;
+let ScrollTriggerRef = null;
 
-function startLenis() {
-  if (lenis || window.matchMedia('(pointer: coarse)').matches) return; // touch scrolling is already smooth
-  lenis = new Lenis({ lerp: 0.12, wheelMultiplier: 0.9, anchors: true });
+async function loadScrollTrigger() {
+  if (!ScrollTriggerRef) {
+    const m = await import('gsap/ScrollTrigger');
+    ScrollTriggerRef = m.ScrollTrigger;
+    gsap.registerPlugin(ScrollTriggerRef);
+  }
+  return ScrollTriggerRef;
+}
+
+async function startLenis() {
+  if (lenisStarted || window.matchMedia('(pointer: coarse)').matches) return; // touch scrolling is already smooth
+  lenisStarted = true;
+  const [{ default: Lenis }, ST] = await Promise.all([import('lenis'), loadScrollTrigger()]);
+  const lenis = new Lenis({ lerp: 0.12, wheelMultiplier: 0.9, anchors: true });
   html.classList.add('lenis');
   gsap.ticker.add((t) => lenis.raf(t * 1000));
   gsap.ticker.lagSmoothing(0);
-  lenis.on('scroll', ScrollTrigger.update);
+  lenis.on('scroll', ST.update);
 }
 
-function playHero(hero) {
+async function playHero(hero, alreadyShown) {
   const h1 = hero.querySelector('h1');
-  const fades = hero.querySelectorAll('[data-hero-fade]');
   const strokes = hero.querySelectorAll('.n-gsap-draw');
-  // If the text already showed (slow connection, the CSS fallback fired), leave the finished state alone.
-  if (!h1 || parseFloat(getComputedStyle(h1).opacity) > 0.99) {
-    gsap.set([h1, ...fades].filter(Boolean), { opacity: 1 });
+  // If the headline already showed (slow connection, the CSS fallback fired), leave the finished state alone.
+  if (!h1 || alreadyShown) {
+    if (h1) gsap.set(h1, { opacity: 1 });
     gsap.set(strokes, { strokeDashoffset: 0 });
     return;
   }
+  let SplitText;
+  try {
+    ({ SplitText } = await import('gsap/SplitText'));
+  } catch {
+    gsap.set(h1, { opacity: 1 });
+    gsap.set(strokes, { strokeDashoffset: 0 });
+    return;
+  }
+  gsap.registerPlugin(SplitText);
   SplitText.create(h1, {
     type: 'lines',
     mask: 'lines',
@@ -40,26 +57,43 @@ function playHero(hero) {
       return gsap.from(self.lines, { yPercent: 105, duration: 0.7, ease: 'power3.out', stagger: 0.12 });
     },
   });
-  gsap.to(fades, { opacity: 1, duration: 0.4, ease: 'power2.out', delay: 0.45, stagger: 0.05 });
   gsap.fromTo(strokes, { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 0.6, ease: 'power2.out', delay: 0.5, stagger: 0.2 });
 }
 
-function houseOnScroll(el) {
+async function houseOnScroll(el) {
   const strokes = el.querySelectorAll('.n-gsap-draw');
+  let ST;
+  try { ST = await loadScrollTrigger(); } catch { gsap.set(strokes, { strokeDashoffset: 0 }); return; }
   gsap.timeline({ scrollTrigger: { trigger: el.closest('section') || el, start: 'top 65%', end: 'bottom 70%', scrub: 0.6 } })
     .fromTo(strokes, { strokeDashoffset: 1 }, { strokeDashoffset: 0, ease: 'none', duration: 1, stagger: 0.18 });
+  ST.refresh();
 }
 
 // Called by <Page> after every route change. Returns a cleanup.
 export function run(root) {
-  startLenis();
+  let gone = false;
+  const observers = [];
   const mm = gsap.matchMedia();
-  mm.add('(prefers-reduced-motion: no-preference)', () => {
-    const hero = root.querySelector('[data-hero]');
-    if (hero) playHero(hero);
-    root.querySelectorAll('[data-house]').forEach(houseOnScroll);
-  });
+  const hero = root.querySelector('[data-hero]');
+  const houses = root.querySelectorAll('[data-house]');
+  // Read this before the fallback class goes away: has the fallback already shown the headline?
+  const heroH1 = hero && hero.querySelector('h1');
+  const alreadyShown = !!heroH1 && parseFloat(getComputedStyle(heroH1).opacity) > 0.99;
   html.classList.add('anim-gsap'); // the CSS fallback for the hidden start states is no longer needed
-  document.fonts.ready.then(() => ScrollTrigger.refresh());
-  return () => mm.revert();
+  mm.add('(prefers-reduced-motion: no-preference)', () => {
+    // Hero first, with nothing else in the way.
+    if (hero) playHero(hero, alreadyShown);
+    // Nothing below loads until it is needed: smooth scroll on the first wheel turn, the house when it is about to be seen.
+    window.addEventListener('wheel', startLenis, { once: true, passive: true });
+    if ('IntersectionObserver' in window) {
+      houses.forEach((el) => {
+        const io = new IntersectionObserver((entries) => {
+          if (entries.some((e) => e.isIntersecting)) { io.disconnect(); if (!gone) houseOnScroll(el); }
+        }, { rootMargin: '800px 0px' });
+        io.observe(el);
+        observers.push(io);
+      });
+    } else houses.forEach(houseOnScroll);
+  });
+  return () => { gone = true; observers.forEach((o) => o.disconnect()); window.removeEventListener('wheel', startLenis); mm.revert(); if (ScrollTriggerRef) ScrollTriggerRef.getAll().forEach((t) => t.kill()); };
 }
