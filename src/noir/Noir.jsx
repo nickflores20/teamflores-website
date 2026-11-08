@@ -4,6 +4,7 @@
 import { useEffect, useRef, useState, useSyncExternalStore, Fragment } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import './noir.css';
+import './v6.css';
 import {
   OFFICER, COMPANY, OFFICE, DRAFT_BANNER, DRAFT_BANNER_TEXT, MOCK_APPROVED, PHOTO_SLOTS, FOOTER_DISCLOSURE, EHO_STATEMENT, NMLS_CONSUMER_ACCESS, ZILLOW_PROFILE,
 } from '../config/site';
@@ -259,9 +260,16 @@ export function Header() {
   const [ms, setMs] = useState({ path: pathname, open: false });
   const menu = ms.path === pathname && ms.open;
   const setMenu = (open) => setMs({ path: pathname, open });
+  const [scrolled, setScrolled] = useState(false);
+  useEffect(() => {
+    const on = () => setScrolled(window.scrollY > 8);
+    on();
+    window.addEventListener('scroll', on, { passive: true });
+    return () => window.removeEventListener('scroll', on);
+  }, []);
   return (
     <>
-      <header className="n-header">
+      <header className="n-header" data-scrolled={scrolled}>
         <div className="n-topbar">
           <div className="n-wrap n-topbar__in">
             <p className="n-topbar__id">{OFFICER.contactName}, {OFFICER.title}, NMLS #{OFFICER.nmls}</p>

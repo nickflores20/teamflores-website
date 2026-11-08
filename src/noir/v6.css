@@ -1,0 +1,113 @@
+/* Design reset v6 (DESIGN.md): premium lender feel. Big bold headlines, roomy bands, rounded photos and cards, pill buttons, one soft shadow on floating cards.
+   Loaded after noir.css, so it overrides the earlier flat rules. Motion rules are unchanged: ease-out, transform and opacity only, off under reduced motion. */
+:root {
+  --warm: #F1EFEB;
+  --green-deep: #0F3A14;
+  --line: #DAD7D0;
+  --r-card: 24px;
+  --r-img: 28px;
+  --r-field: 14px;
+  --r-pill: 999px;
+  --shadow-float: 0 1px 2px rgba(15, 40, 18, 0.06), 0 10px 28px rgba(15, 40, 18, 0.08), 0 28px 56px rgba(15, 40, 18, 0.07);
+  --sec: clamp(64px, 9vw, 128px);
+}
+
+/* ---- type ---- */
+body { font-size: 1.125rem; line-height: 1.65; }
+h1 { font-size: clamp(2.5rem, 6.2vw, 4.75rem); line-height: 1.02; letter-spacing: -0.035em; }
+h2 { font-size: clamp(2rem, 3.8vw, 3rem); line-height: 1.08; letter-spacing: -0.03em; }
+h3 { font-size: 1.5rem; line-height: 1.2; letter-spacing: -0.02em; }
+.n-pagehero h1 { font-size: clamp(2.25rem, 4.8vw, 3.75rem); max-width: 16em; }
+.n-pagehero__lead, .n-hero__lead { font-size: 1.25rem; line-height: 1.55; }
+.n-article h2 { font-size: clamp(1.75rem, 2.8vw, 2.25rem); }
+.n-article h3 { font-size: 1.375rem; }
+.n-note { font-size: 16px; }
+
+/* ---- sections: roomy, in alternating bands (no hairlines between them) ---- */
+.n-section { padding-block: var(--sec); }
+.n-section--rule { border-top: 0; }
+main > .n-section:nth-of-type(odd) { background: var(--white); }
+main > .n-section:nth-of-type(even) { background: var(--warm); }
+.n-pagehero { padding: clamp(40px, 6vw, 72px) 0 clamp(36px, 5vw, 64px); }
+
+/* ---- buttons: pills ---- */
+.n-btn { border-radius: var(--r-pill); min-height: 56px; padding: 0 32px; font-weight: 600; font-size: 17px; }
+.n-btn--sm { min-height: 36px; padding: 0 18px; font-size: 14px; }
+.n-btn--outline { min-height: 48px; padding: 0 24px; font-size: 16px; border-width: 1.5px; }
+.n-btn--call { min-height: 52px; }
+.n-menu-btn { border-radius: var(--r-pill); }
+@media (hover: hover) and (pointer: fine) {
+  .n-btn--primary:hover { background: var(--green-deep); color: #fff; }
+  .n-btn--outline:hover { background: var(--ink); color: #fff; }
+}
+
+/* ---- fields ---- */
+.n-field, select.n-field { border-radius: var(--r-field); border: 1px solid var(--line); background: var(--white); min-height: 56px; }
+.n-field:focus-visible { outline: 2px solid var(--green); outline-offset: 2px; border-color: var(--green); }
+textarea.n-field { min-height: 120px; }
+.n-consent input { border-radius: 6px; }
+
+/* ---- header: a white top bar, then a translucent main row that gains its blur and hairline once the page has scrolled ---- */
+.n-header { background: transparent; border-bottom: 0; }
+.n-topbar { background: var(--white); border-bottom: 1px solid var(--line); }
+.n-mainbar { background: rgba(250, 250, 250, 0.72); border-bottom: 1px solid transparent; transition: background-color 200ms var(--ease-out), border-color 200ms var(--ease-out); }
+.n-header[data-scrolled='true'] .n-mainbar { background: rgba(255, 255, 255, 0.8); border-bottom-color: rgba(0, 0, 0, 0.08); }
+@supports (backdrop-filter: blur(1px)) {
+  .n-header[data-scrolled='true'] .n-mainbar { backdrop-filter: saturate(180%) blur(16px); -webkit-backdrop-filter: saturate(180%) blur(16px); }
+}
+.n-nav a, .n-nav__btn { border-radius: var(--r-pill); }
+.n-nav__btn[aria-expanded='true'] { background: var(--white); box-shadow: inset 0 0 0 1px var(--line); }
+
+/* ---- floating surfaces: one soft layered shadow, large radius ---- */
+.n-drop { border-radius: var(--r-card); border: 1px solid rgba(0, 0, 0, 0.06); box-shadow: var(--shadow-float); padding: 24px 28px 26px; }
+.n-drop--mega { border-radius: var(--r-card); }
+.n-nav .n-drop__go, .n-nav .n-drop__side .n-drop__go { border-radius: var(--r-pill); min-height: 48px; }
+.n-sheet__close { border-radius: var(--r-pill); }
+.n-acc__btn, .n-acc__link { border-radius: 0; }
+
+/* ---- cards ---- */
+.n-aside, .n-fit, .n-notice, .n-selected, .n-choice, .n-quote, .n-tablewrap, .n-slot { border-radius: var(--r-card); }
+.n-aside { background: var(--white); border: 1px solid var(--line); padding: 28px; }
+.n-fit { border-radius: var(--r-card); padding: 32px; }
+.n-selected { border-radius: 18px; }
+.n-notice { border-radius: 18px; }
+.n-choice { border-radius: 20px; border: 1px solid var(--line); }
+.n-choice:hover { box-shadow: none; }
+.n-faq details { border-bottom: 1px solid var(--line); }
+.n-pending { border-radius: 10px; }
+.n-photo img { border-radius: var(--r-img); }
+.n-stock { border-radius: var(--r-img); }
+.n-usmap__map svg { border-radius: 0; }
+
+/* ---- the closing band on every inner page: brand green with a white form card ---- */
+.n-band { background: var(--green); color: #fff; padding-block: var(--sec); }
+.n-band h2, .n-band p, .n-band .n-contact, .n-band .n-contact strong { color: #fff; }
+.n-band .n-link { color: #fff; text-decoration-color: rgba(255, 255, 255, 0.7); }
+.n-band .n-pending { color: #fff; border-color: rgba(255, 255, 255, 0.7); }
+.n-band .n-pending::before { color: #fff; }
+.n-band .n-form { background: var(--white); color: var(--ink); border-radius: var(--r-card); padding: clamp(24px, 3vw, 40px); box-shadow: var(--shadow-float); }
+.n-band .n-form h2, .n-band .n-form p, .n-band .n-form .n-label, .n-band .n-form .n-consent { color: var(--ink); }
+.n-band .n-form .n-err { color: #B3261E; }
+.n-band .n-form .n-done { border-color: var(--green); color: var(--ink); }
+.n-band .n-form .n-done p { color: var(--ink); }
+.n-band .n-form .n-btn--primary { background: var(--green); color: #fff; }
+@media (hover: hover) and (pointer: fine) { .n-band .n-form .n-btn--primary:hover { background: var(--green-deep); color: #fff; } }
+.n-band .n-form .n-pending { color: var(--muted); border-color: var(--green); }
+.n-band .n-form .n-pending::before { color: var(--green); }
+.n-band .n-form a:focus-visible, .n-band .n-form input:focus-visible, .n-band .n-form select:focus-visible, .n-band .n-form textarea:focus-visible { outline-color: var(--green); }
+.n-band a:focus-visible { outline-color: #fff; }
+
+/* ---- footer ---- */
+.n-footer { padding: clamp(56px, 7vw, 96px) 0 48px; }
+.n-footer__logo { border-radius: 10px; }
+
+/* ---- Get started flow ---- */
+.n-flow { border-top: 0; background: var(--warm); }
+.n-progress__track, .n-progress__track span { border-radius: var(--r-pill); }
+
+/* ---- tabs: pills ---- */
+.n-tabs__list { gap: 8px; border-bottom: 0; }
+.n-tabs__tab { border-bottom: 0; margin: 0; padding: 0 20px; min-height: 48px; border-radius: var(--r-pill); background: transparent; border: 1px solid var(--line); }
+.n-tabs__tab[aria-selected='true'] { background: var(--ink); color: #fff; border-color: var(--ink); }
+@media (hover: hover) and (pointer: fine) { .n-tabs__tab:hover { color: var(--ink); background: var(--white); } .n-tabs__tab[aria-selected='true']:hover { color: #fff; background: var(--ink); } }
+.n-quick { background: transparent; padding: 0; border: 0; }

@@ -1,33 +1,35 @@
 ---
-name: Nick Flores Sr. mortgage site (SunnyHill Financial)
-description: A clean lender site: white page, bold sans headlines, SunnyHill green, one person on it.
+name: Nick Flores mortgage site (SunnyHill Financial)
+description: A premium lender site: big bold headlines, roomy sections in alternating bands, rounded photos and cards, one soft shadow, SunnyHill green.
 colors:
   ink: "#2E2E2E"
   muted: "#5F5F5F"
   paper: "#FAFAFA"
+  warm: "#F1EFEB"
   white: "#FFFFFF"
-  line: "#CCCCCC"
+  line: "#DAD7D0"
   green: "#1E771E"
+  green-deep: "#0F3A14"
   green-bright: "#73C13F"
   error: "#B3261E"
 typography:
   display:
     fontFamily: "Schibsted Grotesk, Public Sans, sans-serif"
-    fontSize: "4.25rem"
+    fontSize: "4.75rem"
     fontWeight: 700
-    lineHeight: 1.04
-    letterSpacing: "-0.03em"
+    lineHeight: 1.02
+    letterSpacing: "-0.035em"
   headline:
     fontFamily: "Schibsted Grotesk, Public Sans, sans-serif"
-    fontSize: "2.25rem"
+    fontSize: "3rem"
     fontWeight: 700
-    lineHeight: 1.15
-    letterSpacing: "-0.02em"
+    lineHeight: 1.08
+    letterSpacing: "-0.03em"
   title:
     fontFamily: "Schibsted Grotesk, Public Sans, sans-serif"
     fontSize: "1.5rem"
     fontWeight: 700
-    lineHeight: 1.25
+    lineHeight: 1.2
   body:
     fontFamily: "Public Sans, sans-serif"
     fontSize: "1.125rem"
@@ -39,85 +41,92 @@ typography:
     fontWeight: 500
     lineHeight: 1.5
 rounded:
-  md: "8px"
+  card: "24px"
+  image: "28px"
+  field: "14px"
+  pill: "999px"
 spacing:
   xs: "8px"
   sm: "16px"
   md: "24px"
   lg: "48px"
-  xl: "96px"
+  section: "128px"
 components:
   button-primary:
     backgroundColor: "{colors.green}"
     textColor: "{colors.white}"
-    rounded: "{rounded.md}"
-    height: "52px"
-    padding: "0 28px"
+    rounded: "{rounded.pill}"
+    height: "56px"
+    padding: "0 32px"
   button-primary-hover:
-    backgroundColor: "{colors.ink}"
+    backgroundColor: "{colors.green-deep}"
     textColor: "{colors.white}"
+  card-float:
+    backgroundColor: "{colors.white}"
+    rounded: "{rounded.card}"
   field:
     backgroundColor: "{colors.white}"
     textColor: "{colors.ink}"
-    rounded: "{rounded.md}"
-    height: "48px"
+    rounded: "{rounded.field}"
+    height: "56px"
 ---
 
 # Design System
 
 ## Overview
 
-A clean lender site with one person on it. White page, large bold headlines, generous space, flat surfaces, thin dividers,
-simple rounded buttons, almost no shadow. Colors and the logo come from sunnyhillfinancial.com: its green, its neutral greys, its
-logo file. Navigation and flow follow the standard pattern of a large lender: a two-part sticky header with mega menus, a hero
-with the loan officer's photo, tabbed comparisons, a guided Get started flow, a multi-column footer. See NAV-PLAN.md.
+A premium national-lender feel with one real person on it. Big, bold, tightly set headlines. Roomy sections that alternate between near-white, a warm light gray and
+one deep green band. Photos and cards with large rounded corners. One soft, layered shadow, used only on cards that float. Pill buttons. SunnyHill green is the brand color.
+The structure follows the standard pattern of a large lender: a translucent sticky header over a top bar, a full-width hero with a floating "Get started" card, photo tiles for the
+three paths, split sections, a sticky "how it works", a map band, reviews, a framed "Meet Nick", a closing call to action. See NAV-PLAN.md.
 
-Scene: someone on a phone in the evening, reading about a loan they do not fully understand yet. Light page, large type,
-calm contrast, one clear next step.
+It is state-first: Nick lends in many states, so the hero, the menus and the map lead with states, and the Nevada places live under the Nevada page.
+
+Scene: someone on a phone in the evening, comparing a few lenders. Light page, large type, calm contrast, one clear next step.
 
 ## Colors
 
-Taken from sunnyhillfinancial.com, then checked for contrast. No shade was adjusted: they pass as they are.
+Taken from sunnyhillfinancial.com and checked for contrast.
 
-- **Green** `#1E771E` (the site's button green): buttons, links, small marks. White on it is 5.66:1; on the page it is 5.33:1.
-- **Bright green** `#73C13F` (the site's light green): only on dark surfaces (the contact band, the footer, the menu sheet), where it passes. Never as text on a light surface (2.1:1).
-- **Ink** `#2E2E2E` and **muted** `#5F5F5F` (the site's text greys): text. 12.8:1 and 6.0:1 on the page.
-- **Paper** `#FAFAFA` page, **white** for fields and panels, **line** `#CCCCCC` for 1px dividers.
-- The logo's yellow sun appears only inside the logo file. It is not a UI color.
+- **Green** `#1E771E`: buttons, links, small marks. White on it is 5.66:1.
+- **Deep green** `#0F3A14`: the one dark section (the states map band) and its text. It is a darker shade of the same green, not a new hue. White on it is 12:1.
+- **Bright green** `#73C13F`: only on deep green and ink, never as text on light surfaces.
+- **Ink** `#2E2E2E`, **muted** `#5F5F5F`: text (12.8:1 and 6.0:1 on the page).
+- **Paper** `#FAFAFA` and **warm light gray** `#F1EFEB`: alternate section bands. **White**: cards, fields. **Line** `#DAD7D0`: hairlines and borders.
+- The logo's yellow sun appears only inside the logo file.
 
-Rules: one filled green button per area. No gradients, glows or glass. Error text on light surfaces is `#B3261E`.
+Rules: one filled green button per area. No gradient text, no glows, no gradients behind text. Photos are never tinted beyond the shared light grade.
 
 ## Typography
 
-- **Headings: Schibsted Grotesk**, 700, tight tracking (-0.02em to -0.03em), self-hosted, one weight (25 KB).
-- **Body: Public Sans**, 400 to 600, 18px on desktop and 17px on phones, line height 1.65, measure about 65 to 72 characters. Self-hosted.
-- No Inter, Roboto, Arial or system fonts. No serif, no italics for display.
+- **Headlines: Schibsted Grotesk Bold**, tracking -0.03em to -0.035em. Hero 64 to 80px on desktop. Section titles 40 to 48px. Card titles 24px.
+- **Body: Public Sans**, 18 to 20px, line height 1.65, measure about 65 to 72 characters. Both fonts self-hosted, with size-matched fallbacks so nothing reflows.
+- Nothing set smaller than 14px. No italics for display, no all-caps labels.
 
 ## Layout
 
-- Wrap 1200px, side padding 24px on phones and 48px on desktop. Reading column 40rem, with a narrow sidebar on loan pages.
-- 8px spacing scale. Sections are separated by space and one hairline.
-- Header: a white top bar (name and NMLS, phone, Apply now) and a main row (logo, tabs). Sticky. Under 768px the top bar goes and a sticky bottom bar (Call, Apply now) appears.
-- Patterns: hero with headshot at the right, tabs, tables, plain link lists, FAQ accordions, a "fit" block with a green rule, a dark contact band, a dark footer.
+- Wrap 1200px (the hero band runs full width). Side padding 24px on phones, 48px on desktop.
+- **96 to 140px** of vertical padding per section on desktop (`clamp(64px, 9vw, 128px)`), about 64px on phones.
+- Every home section has a different layout: a hero with a floating card, photo tiles, a split, a sticky how-it-works, a dark band, a reversed split, reviews, a framed profile, a closing band. No centered text column over a blank band.
+- **Header:** a white top bar (name and NMLS, phone, Apply now) over a translucent white main row with a blur and a hairline border once the page scrolls. Sticky.
 
 ## Elevation & Depth
 
-None. Surfaces are flat. Separation is space and 1px lines. The only dark surfaces are the contact band, the footer and the phone menu sheet. The mega menu is a white panel with a 1px border.
+One soft layered shadow (`--shadow-float`) on floating cards only: the hero card, the "Your loan officer" card, menus. Everything else is flat, separated by space, bands and 1px lines. No glows.
 
 ## Shapes
 
-Buttons, fields, tabs panels, notices and menus have an 8px radius. No pills, no circles, no heavy rounding.
+Cards 24px. Photos and image bands 28px (left corners only on the full-bleed hero photo). Fields 14px. Buttons, tabs and the segmented control are pills.
 
 ## Components
 
-- **Primary button:** green fill, white text, 8px radius, 52px tall. Hover turns it ink. Press scales to 0.97. On dark surfaces it is bright green with ink text.
-- **Mega menu:** a white panel under the tab: a "Popular" list on the left, a "Get started" box on the right. Opens on hover, click, touch or Enter and Space. Closes on Escape, outside click or leaving. Focus returns to the tab.
-- **Tabs:** underline tabs with arrow-key, Home and End support. Every panel is in the HTML.
-- **Comparison table:** plain, hairlines, stacks into labeled blocks on phones. Every cell is sourced or tagged.
-- **Get started flow:** one question per screen, a thin progress bar, a Back button, 72px choices.
-- **Map:** gray states, green only for verified ones, arrow keys move between states, a plain list below.
-- **Pending note:** a dashed 1px box with a small "Pending" word, for every `[[VERIFY]]` tag. It is visibly a draft on purpose.
-- **Photo slot:** a dashed box labeled PHOTO SLOT. Hidden unless `VITE_PHOTO_SLOTS=on`.
+- **Primary button:** a green pill, white text, 56px tall. Hover turns it deep green. Press scales to 0.97. On dark bands it is bright green with ink text.
+- **Floating Get started card:** white, 24px radius, soft shadow: a segmented control (Buying, Refinancing, Access equity), a state dropdown (Nick's states first, then other SunnyHill states, then all others), a pill button. The goal and state carry into /get-started.
+- **Mega menu:** a white 24px panel under the tab with a Popular list, a Licensed states column (Buy only) and a Get started box. Hover, click, touch and Enter or Space open it. Escape closes it.
+- **Tabs and segmented control:** pills. Arrow keys, Home and End work.
+- **Photo tiles:** large rounded photos with the title and one line on top of a plain dark panel at the bottom (no gradient), one link each.
+- **Map band:** deep green, the map with its fill animation, the legend and the plain list.
+- **Comparison table, FAQ, steps, review list, pending notes, the map:** as before (see the sections below).
 
 ## Motion
 
@@ -164,8 +173,8 @@ The headshot is the only person shown by face, at its native size (336 x 424) or
 
 ### Don't:
 - No rates, APRs, payments, loan limits, fee percentages, credit cutoffs or DTI numbers in text. No "approved" or "qualified" wording.
-- No gradient text, glows, glass cards, blurred blobs, parallax, floating shapes, particles or looping background motion.
+- No gradient text, glows, blurred blobs, parallax, floating decorative shapes, particles or looping background motion. (A translucent blurred header is allowed.)
 - No emoji, no icon-in-a-circle grids, no pill badges, no fake stats, no stock or AI photos, no drawn imitation of a logo.
-- No heavy rounding, no soft drop shadows.
+- No glows, no more than the one soft shadow, no gradient text.
 - Never write: seamless (outside copied reviews), unlock, elevate, journey, empower, tailored, streamline, "Welcome to", "look no further".
 - Never name or imitate another lender's brand, logo, colors, photos, wording or code.
