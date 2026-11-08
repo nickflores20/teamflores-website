@@ -95,7 +95,8 @@ export const MENUS = [
     key: 'refinance', label: 'Refinance',
     popular: [
       ['/refinance', 'Refinance'],
-      ['/va-loans', 'VA refinance'],
+      ['/rate-and-term-refinance', 'Rate-and-term refinance'],
+      ['/va-refinance', 'VA refinance'],
       ['/cash-out-refinance', 'Cash-out refinance'],
     ],
   },
@@ -266,17 +267,17 @@ export function Header() {
 }
 
 // One button, then the phone number.
-export function CtaActions({ slug, label = 'Get started' }) {
+export function CtaActions({ slug, label = 'Get started', startTo = '/get-started' }) {
   return (
     <p className="n-actions">
-      <Link className="n-btn n-btn--primary" to="/get-started" data-from={slug}>{label}</Link>
+      <Link className="n-btn n-btn--primary" to={startTo} data-from={slug}>{label}</Link>
       <a className="n-link" href={OFFICER.phoneHref}>{OFFICER.phoneDisplay}</a>
     </p>
   );
 }
 
 // Inner page hero: plain text on the page.
-export function PageHero({ crumbs, h1, lead, slug }) {
+export function PageHero({ crumbs, h1, lead, slug, startTo }) {
   return (
     <header className="n-pagehero">
       <div className="n-wrap">
@@ -289,7 +290,7 @@ export function PageHero({ crumbs, h1, lead, slug }) {
         )}
         <h1>{h1}</h1>
         {lead && <p className="n-pagehero__lead">{lead}</p>}
-        {slug && <CtaActions slug={slug} />}
+        {slug && <CtaActions slug={slug} startTo={startTo} />}
       </div>
     </header>
   );
@@ -400,7 +401,7 @@ export function Band({ slug, heading = 'Talk with Nick', text = 'Send a short me
 // ───────────────────────── Footer ─────────────────────────
 const FOOT = [
   ['Loan options', [['/fha-loans', 'FHA loans'], ['/va-loans', 'VA loans'], ['/conventional-loans', 'Conventional loans'], ['/jumbo-loans', 'Jumbo loans'], ['/cash-out-refinance', 'Cash-out refinance']]],
-  ['Buy and refinance', [['/first-time-buyer', 'First-time buyer'], ['/nevada-down-payment-assistance', 'Down payment help'], ['/refinance', 'Refinance'], ['/henderson-mortgage-loan-officer', 'Henderson'], ['/las-vegas-mortgage-loan-officer', 'Las Vegas'], ['/summerlin-mortgage-loan-officer', 'Summerlin'], ['/southern-highlands-mortgage-loan-officer', 'Southern Highlands']]],
+  ['Buy and refinance', [['/first-time-buyer', 'First-time buyer'], ['/nevada-down-payment-assistance', 'Down payment help'], ['/refinance', 'Refinance'], ['/rate-and-term-refinance', 'Rate-and-term refinance'], ['/va-refinance', 'VA refinance'], ['/henderson-mortgage-loan-officer', 'Henderson'], ['/las-vegas-mortgage-loan-officer', 'Las Vegas'], ['/summerlin-mortgage-loan-officer', 'Summerlin'], ['/southern-highlands-mortgage-loan-officer', 'Southern Highlands']]],
   ['SunnyHill and Nick', [['/about', 'About Nick'], ['/reviews', 'Reviews'], ['/mortgage-calculator', 'Calculators'], ['/where-we-lend', 'Where we lend']]],
   ['Legal and support', [['/disclosures-and-licenses', 'Disclosures and licenses'], ['/privacy-disclosures', 'Privacy policy'], ['/terms', 'Terms'], ['/accessibility', 'Accessibility'], ['/contact', 'Talk to us']]],
 ];

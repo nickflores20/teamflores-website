@@ -1,4 +1,5 @@
-import { verifiedStates, verifiedStateCodes } from '../content/states';
+import { STATE_ORDER, STATE_INFO } from '../content/state-info';
+import { stateName } from '../content/states';
 
 // Route table: single source for the router, prerender, sitemap and SEO tags.
 // Titles stay under 60 characters and descriptions under 155 (the build checks this).
@@ -14,6 +15,8 @@ export const ROUTES = [
   article('first-time-buyer', 'First-Time Home Buyer in Nevada', 'Buying your first home in Henderson or Las Vegas? See the steps, the paperwork and the down payment help to ask about. Talk with Nick Flores Sr.'),
   article('nevada-down-payment-assistance', 'Nevada Down Payment Assistance', 'How Nevada down payment help works in general, who to ask, and where to read the official rules. Plain answers from Nick Flores Sr.'),
   article('refinance', 'Mortgage Refinance in Nevada', 'Should you refinance in Nevada? Learn how to weigh the costs, the break-even point and the new term. Plain answers from Nick Flores Sr.'),
+  article('rate-and-term-refinance', 'Rate-and-Term Refinance', 'What a rate-and-term refinance is, how to tell if it pays off, and what it costs. Plain answers from Nick Flores of SunnyHill Financial.'),
+  article('va-refinance', 'VA Refinance', 'VA refinance options for eligible veterans, service members and surviving spouses: who they are for and what to ask. Talk with Nick Flores.'),
   article('cash-out-refinance', 'Cash-Out Refinance in Nevada', 'What a cash-out refinance is, the risks, and what to ask before you borrow against your home. Plain answers from Nick Flores Sr.'),
   article('conventional-loans', 'Conventional Loans in Nevada', 'Compare fixed and adjustable conventional loans in Nevada, plus when mortgage insurance applies. Plain answers from Nick Flores Sr.'),
   article('jumbo-loans', 'Jumbo Loans in Nevada', 'Do you need a jumbo loan for a Henderson or Las Vegas home? Learn how jumbo loans differ and how to prepare. Talk with Nick Flores Sr.'),
@@ -27,9 +30,10 @@ export const ROUTES = [
   { path: '/get-started', kind: 'getstarted', title: T('Get Started'), description: 'Answer a few questions and Nick Flores Sr. will call you. This is not an application and not a commitment to lend.', noindexAlways: true },
   { path: '/reviews', kind: 'reviews', title: T('Reviews of Nick Flores Sr.'), description: 'Read what clients say about Nick Flores Sr. on Zillow and Bankrate, with dates and a link to each source. Newest first.' },
   { path: '/where-we-lend', kind: 'where', title: T('Where We Lend'), description: 'Where Nick Flores Sr. helps with home loans. States are listed only after each one is checked on NMLS Consumer Access.' },
-  ...verifiedStateCodes().map((code) => {
-    const name = verifiedStates().find((s) => s.state === code).name.replace(/ \(.*\)/, '');
-    return { path: `/${name.toLowerCase().replace(/\s+/g, '-')}-mortgage-loan-officer`, kind: 'state', code, title: T(`${name} Mortgage Loan Officer`), description: `Licenses and disclosures for Nick Flores Sr. and SunnyHill Financial in ${name}, checked on NMLS Consumer Access.` };
+  // One page per state Nick is licensed in. Short on purpose: noindex until Nick adds local detail (about 300 honest words).
+  ...STATE_ORDER.map((code) => {
+    const name = stateName(code);
+    return { path: `/states/${STATE_INFO[code].slug}`, kind: 'state', code, title: T(`${name} Home Loans`), description: `Home loans in ${name} with Nick Flores of SunnyHill Financial: loan options, the state housing agency and regulator, and how to start.`, noindexAlways: true };
   }),
   { path: '/mortgage-calculator', kind: 'calculator', title: T('Mortgage Payment Calculator'), description: 'Estimate a monthly mortgage payment with this educational calculator. Not a rate quote or commitment to lend. From Nick Flores Sr.' },
   { path: '/about', kind: 'about', title: 'About Nick Flores Sr. | SunnyHill Financial', description: 'Meet Nick Flores Sr., Division Director at SunnyHill Financial, NMLS #422150, serving home buyers in Henderson and Las Vegas, Nevada.' },

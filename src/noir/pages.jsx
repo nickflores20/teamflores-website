@@ -15,7 +15,8 @@ import Tabs from './Tabs';
 import { ctaUrl } from '../lib/cta';
 import { ARTICLES, DRAFT_PAGES } from '../content/articles';
 import { BANKRATE_PAGE } from '../content/reviews';
-import { STATES } from '../content/states';
+import { stateName, nickStateCodes, companyOnlyStateCodes } from '../content/states';
+import { STATE_INFO } from '../content/state-info';
 
 // Two-column list of links: a title and one line each. No cards, no arrows.
 const Links = ({ items }) => (
@@ -483,31 +484,37 @@ export function Reviews() {
 
 // ───────────────────────── Where we lend ─────────────────────────
 export function WhereWeLend() {
+  const nick = nickStateCodes();
   return (
     <Page>
-      <PageHero crumbs={[{ label: 'Home', to: '/' }, { label: 'Where we lend' }]} h1="Where do you lend?" lead="Nick helps home buyers and homeowners in Henderson and Las Vegas, Nevada. Other states are listed only after they are checked." slug="where-we-lend" />
+      <PageHero crumbs={[{ label: 'Home', to: '/' }, { label: 'Where we lend' }]} h1="Where do you lend?" lead="A loan officer must be licensed in the state where the home is. Here is where Nick Flores and SunnyHill Financial are licensed." slug="where-we-lend" />
       <section className="n-section n-section--rule">
         <div className="n-wrap n-article" style={{ display: 'block' }}>
-          <h2>Which states is Nick licensed in?</h2>
+          <h2>Which states can Nick lend in?</h2>
+          {nick.length > 0 ? (
+            <p>
+              Nick lends in {nick.length === 1 ? 'one state' : `${nick.length} states`}, the dark ones on the map. {COMPANY.name} is licensed in more.
+              Pick your state on the map, or in the list under it.
+            </p>
+          ) : (
+            <p>
+              No state is listed yet. A state appears here only after its license has been checked on <Ext href={NMLS_CONSUMER_ACCESS}>NMLS Consumer Access</Ext>.
+            </p>
+          )}
           <p>
-            Licenses are listed by state, one state at a time, and only after each one is checked on{' '}
-            <Ext href={NMLS_CONSUMER_ACCESS}>NMLS Consumer Access</Ext> for NMLS ID {OFFICER.nmls}. That check is not finished, so this
-            page does not list any state yet.
-          </p>
-          <p>
-            You can look Nick up yourself. Search NMLS ID {OFFICER.nmls} on NMLS Consumer Access. You can look up {COMPANY.legalName}{' '}
+            You can look Nick up yourself. Search NMLS ID {OFFICER.nmls} on <Ext href={NMLS_CONSUMER_ACCESS}>NMLS Consumer Access</Ext>. You can look up {COMPANY.legalName}{' '}
             by NMLS ID {COMPANY.nmls} the same way.
           </p>
           <p>
-            <Pending>COMPLIANCE: read NMLS Consumer Access for NMLS 422150 by hand and set each state to verified in src/content/states.js. A page is built for each verified state.</Pending>
+            <Pending>COMPLIANCE: read NMLS Consumer Access for NMLS 422150 and 1708856 by hand and set each state to verified in src/content/states.js (VERIFY-STATES.md). Until then these states are owner-confirmed only</Pending>
           </p>
           <UsMap />
-          <h2>Where do you help today?</h2>
-          <ul className="n-list">
-            <li><Link className="n-link" to="/henderson-mortgage-loan-officer">Henderson, Nevada</Link></li>
-            <li><Link className="n-link" to="/las-vegas-mortgage-loan-officer">Las Vegas, Nevada</Link></li>
-          </ul>
-          <p style={{ marginTop: 16 }}><Pending>NICK: confirm these are the places he is licensed to help, and which other states to add</Pending></p>
+          <h2>Where is Nick&apos;s office?</h2>
+          <p>
+            Nick&apos;s office is in Henderson, Nevada. See <Link className="n-link" to="/henderson-mortgage-loan-officer">Henderson</Link> and{' '}
+            <Link className="n-link" to="/las-vegas-mortgage-loan-officer">Las Vegas</Link>.{' '}
+            <Pending>NICK: confirm the office and the areas he serves</Pending>
+          </p>
         </div>
       </section>
       <Band slug="where-we-lend" />
@@ -515,29 +522,64 @@ export function WhereWeLend() {
   );
 }
 
-// ───────────────────────── One page per verified state (none yet) ─────────────────────────
+// ───────────────────────── One page per state Nick is licensed in ─────────────────────────
+// Short on purpose (noindex until Nick adds local detail). No rates, payments or limits. Links to the state housing agency and regulator.
+const STATE_LOANS = [['/fha-loans', 'FHA loans'], ['/va-loans', 'VA loans'], ['/conventional-loans', 'Conventional loans'], ['/jumbo-loans', 'Jumbo loans'], ['/refinance', 'Refinance'], ['/cash-out-refinance', 'Cash-out refinance']];
+
 export function StatePage({ code }) {
-  const rows = STATES.filter((s) => s.state === code && s.verified);
-  const name = rows[0] ? rows[0].name.replace(/ \(.*\)/, '') : code;
+  const info = STATE_INFO[code];
+  const name = stateName(code);
+  const nickLit = nickStateCodes().includes(code);
+  const matching = visibleReviews().filter((r) => r.location && r.location.split(',').pop().trim() === code).slice(0, 3);
   return (
     <Page>
-      <PageHero crumbs={[{ label: 'Home', to: '/' }, { label: 'Where we lend', to: '/where-we-lend' }, { label: name }]} h1={`Home loans in ${name}`} lead={`Licenses for ${name}, checked on NMLS Consumer Access.`} slug={`state-${code.toLowerCase()}`} />
+      <PageHero
+        crumbs={[{ label: 'Home', to: '/' }, { label: 'Where we lend', to: '/where-we-lend' }, { label: name }]}
+        h1={`Home loans in ${name}`}
+        lead={nickLit ? `Nick Flores is licensed in ${name}. Here is what he offers and where to check.` : `Nick's license in ${name} is still being checked. Call to confirm.`}
+        slug={`state-${code.toLowerCase()}`}
+        startTo={`/get-started?state=${code}`}
+      />
       <section className="n-section n-section--rule">
         <div className="n-wrap n-article" style={{ display: 'block' }}>
-          <h2>What are the licenses for {name}?</h2>
+          <h2>Who can help me in {name}?</h2>
+          <p>
+            {OFFICER.name}, {OFFICER.title} at {COMPANY.name} (NMLS #{OFFICER.nmls}), {nickLit ? `is licensed in ${name}` : `may be able to help in ${name}`}.{' '}
+            {COMPANY.legalName} (NMLS #{COMPANY.nmls}) is licensed there too. {info.local && rich(info.local)}
+          </p>
+          {code === 'WA' && <p><Pending>NICK: WA: Washington was added by the owner for the mockup (VERIFY NICK WA). Confirm Nick holds a Washington license before launch</Pending></p>}
+          <p><Pending>NICK: add what you know about {name}, in your words, so this page can be indexed. It is short on purpose until then</Pending></p>
+
+          <h2>What loans does Nick offer?</h2>
           <ul className="n-list">
-            {rows.map((r) => (
-              <li key={r.scope + r.licenseNumber}>
-                {r.scope === 'individual' ? `${OFFICER.name}, NMLS #${OFFICER.nmls}` : `${COMPANY.legalName}, NMLS #${COMPANY.nmls}`}: {r.licenseType}, number {r.licenseNumber}, status {r.status}.{' '}
-                <Ext href={r.source}>NMLS Consumer Access</Ext>
-                {r.regulatorLink && <> and <Ext href={r.regulatorLink}>{r.regulator}</Ext></>}
-              </li>
-            ))}
+            {STATE_LOANS.map(([to, label]) => <li key={to}><Link className="n-link" to={to}>{label}</Link></li>)}
           </ul>
-          <h2>What disclosures does {name} require?</h2>
-          <p><Pending>COMPLIANCE: required {name} disclosures, copied from the regulator</Pending></p>
+          <p><Pending>SUNNYHILL: confirm which of these loan types are offered in {name}</Pending></p>
+
+          <h2>Where can I find help from {name}?</h2>
+          <p>
+            The state&apos;s housing finance agency is the <a className="n-link" href={info.agency.url} target="_blank" rel="noopener noreferrer">{info.agency.name}</a>.{' '}
+            {info.agency.programs && <>{info.agency.programs} <a className="n-link" href={info.agency.programsUrl} target="_blank" rel="noopener noreferrer">Read the programs</a>.</>}
+          </p>
+          <p>
+            Mortgage loan originators in {name} are licensed through the <a className="n-link" href={info.regulator.url} target="_blank" rel="noopener noreferrer">{info.regulator.name}</a>.
+            You can check a license there and on <Ext href={NMLS_CONSUMER_ACCESS}>NMLS Consumer Access</Ext>.
+          </p>
+          <p><Pending>COMPLIANCE: confirm the {name} agency and regulator links are the right offices</Pending></p>
+
+          <h2>What disclosures apply in {name}?</h2>
+          <p><Pending>COMPLIANCE: required {name} disclosures, copied from the regulator{code === 'TX' ? '. Texas needs the complaint notice (7 TAC 80.200(b))' : ''}</Pending></p>
+          <p>{FOOTER_DISCLOSURE} See also <Link className="n-link" to="/disclosures-and-licenses">disclosures and licenses</Link>.</p>
         </div>
       </section>
+      {matching.length > 0 && (
+        <section className="n-section n-section--rule" aria-labelledby="h-state-rev">
+          <div className="n-wrap">
+            <h2 id="h-state-rev">What do clients in {name} say?</h2>
+            <ReviewList reviews={matching} />
+          </div>
+        </section>
+      )}
       <Band slug={`state-${code.toLowerCase()}`} />
     </Page>
   );
@@ -577,11 +619,13 @@ export function Legal() {
 
 // ───────────────────────── Disclosures and licenses ─────────────────────────
 export function Disclosures() {
-  const verified = STATES.filter((s) => s.verified);
+  const nick = nickStateCodes();
+  const coOnly = companyOnlyStateCodes();
   return (
     <Page>
       <PageHero crumbs={[{ label: 'Home', to: '/' }, { label: 'Disclosures and licenses' }]} h1="Disclosures and licenses" lead="Who is licensed, where to check, and the notices that apply to loans on this site." />
       <section className="n-section n-section--rule">
+        {/* Draft pending compliance review. */}
         <div className="n-wrap n-article" style={{ display: 'block', maxWidth: 760 }}>
           <p><Pending>COMPLIANCE: this page is a draft and needs review by SunnyHill Financial compliance and legal before launch</Pending></p>
           <h2>Who is licensed, and where can I check?</h2>
@@ -589,16 +633,17 @@ export function Disclosures() {
             {OFFICER.name}, {OFFICER.title}, {COMPANY.name}, NMLS #{OFFICER.nmls}. {COMPANY.legalName}, NMLS #{COMPANY.nmls}. Check
             license information on <Ext href={NMLS_CONSUMER_ACCESS}>NMLS Consumer Access</Ext>.
           </p>
-          <h2>Which states are verified?</h2>
-          {verified.length ? (
-            <ul className="n-list">
-              {verified.map((r) => (
-                <li key={r.state + r.scope + r.licenseNumber}>
-                  {r.name}: {r.scope === 'individual' ? `${OFFICER.name}, NMLS #${OFFICER.nmls}` : `${COMPANY.legalName}, NMLS #${COMPANY.nmls}`}, {r.licenseType}, number {r.licenseNumber}, status {r.status}.{' '}
-                  <Ext href={r.source}>NMLS Consumer Access</Ext>
-                </li>
-              ))}
-            </ul>
+          <h2>Which states is Nick licensed in?</h2>
+          {nick.length ? (
+            <>
+              <p>A loan officer must be licensed in the state where the home is. Nick lends only in these states:</p>
+              <ul className="n-usmap__names n-list">
+                {nick.map((c) => <li key={c}>{stateName(c)}</li>)}
+              </ul>
+              <p>{COMPANY.name} is also licensed in: {coOnly.map(stateName).join(', ')}.</p>
+              <p><Pending>NICK: WA: Washington was added by the owner for the mockup (VERIFY NICK WA). Confirm Nick holds a Washington license before launch</Pending></p>
+              <p><Pending>COMPLIANCE: these states are owner-confirmed. Read NMLS Consumer Access for each one, add the license number and set it to verified in src/content/states.js</Pending></p>
+            </>
           ) : (
             <p>
               No state is listed yet. A state appears here only after its license has been checked on NMLS Consumer Access.
@@ -627,7 +672,7 @@ export function Disclosures() {
           <h2>Equal housing</h2>
           <p>
             {EHO_STATEMENT}.{' '}
-            <Pending>COMPLIANCE: LOGO: the Equal Housing Opportunity logo file is not in the repo, so the words are shown instead</Pending>
+            <Pending>COMPLIANCE: LOGO: confirm the size and placement of the HUD Equal Housing Opportunity logo (source in ASSETS.md)</Pending>
           </p>
         </div>
       </section>

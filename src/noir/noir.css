@@ -306,18 +306,34 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 .n-ridge__back { stroke: var(--line); stroke-width: 2; }
 .n-ridge__front { stroke: var(--ink); stroke-width: 1.5; }
 .n-ridge__sun { stroke: var(--green); stroke-width: 2; }
-/* U.S. license map: gray by default, green only for verified states */
+/* U.S. license map: gray base, a green layer that fills in (Nick's states one by one, then the company-only states) */
 .n-usmap { max-width: 980px; margin-top: 24px; }
+.n-usmap__rule { font-weight: 600; max-width: 40rem; }
+.n-usmap__legend { display: flex; gap: 28px; flex-wrap: wrap; margin: 14px 0 6px; }
+.n-usmap__key { display: flex; align-items: center; gap: 10px; font-size: 16px; }
+.n-usmap__key svg { flex: none; }
 .n-usmap__map { aspect-ratio: 975 / 610; }
-.n-usmap svg { display: block; width: 100%; height: auto; }
-.n-usmap path { fill: #E2E2E2; stroke: var(--paper); stroke-width: 1; cursor: default; transition: fill 150ms ease; outline: none; }
-.n-usmap path.is-on { fill: var(--green); }
-@media (hover: hover) and (pointer: fine) { .n-usmap path:hover { fill: #CFCFCF; } .n-usmap path.is-on:hover { fill: #165a16; } }
-.n-usmap path:focus-visible { stroke: var(--ink); stroke-width: 3; fill: #CFCFCF; }
-.n-usmap path.is-on:focus-visible { fill: #165a16; }
+.n-usmap__map svg { display: block; width: 100%; height: auto; }
+.n-usmap__key svg { display: block; width: 26px; height: 16px; }
+.n-usmap__base { fill: #E4E4E4; stroke: var(--paper); stroke-width: 1; }
+.n-usmap__over { stroke: var(--paper); stroke-width: 1; opacity: 0; transition: opacity 260ms var(--ease-out); pointer-events: none; }
+.n-usmap__over.is-nick { fill: var(--green); }
+.n-usmap__over.is-company { fill: url(#n-hatch); stroke: #fff; }
+.n-usmap__map svg.is-seen .n-usmap__over { opacity: 1; }
+.n-usmap__s { fill: rgba(255, 255, 255, 0); stroke: var(--paper); stroke-width: 1; outline: none; cursor: default; transition: fill 150ms ease; }
+a.n-usmap__s { cursor: pointer; }
+.n-usmap__s path { fill: inherit; stroke: inherit; stroke-width: inherit; }
+@media (hover: hover) and (pointer: fine) { .n-usmap__s:hover { fill: rgba(30, 30, 30, 0.14); } }
+.n-usmap__s:focus-visible { stroke: var(--ink); stroke-width: 3; fill: rgba(30, 30, 30, 0.14); }
 .n-usmap__info { min-height: 3.2em; margin-top: 12px; font-weight: 600; }
 .n-usmap__list { margin-top: 16px; border-top: 1px solid var(--line); padding-top: 20px; }
-.n-usmap__list h3 { font-size: 1.25rem; margin-bottom: 8px; }
+.n-usmap__list h3 { font-size: 1.125rem; margin: 18px 0 8px; }
+.n-usmap__list h3:first-child { margin-top: 0; }
+.n-usmap__names { columns: 3 160px; column-gap: 32px; }
+.n-usmap__names li { break-inside: avoid; padding: 2px 0; font-size: 16px; }
+.n-usmap__details summary { cursor: pointer; font-weight: 600; min-height: 44px; display: flex; align-items: center; }
+.n-usmap__details summary:focus-visible { outline: 2px solid var(--green); outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) { .n-usmap__over { opacity: 1; transition: none; } }
 .n-usmap.is-compact { max-width: 620px; margin-top: 8px; }
 .n-usmap.is-compact .n-usmap__list { margin-top: 8px; padding-top: 12px; }
 .n-usmap.is-compact .n-usmap__list h3 { font-size: 1rem; }

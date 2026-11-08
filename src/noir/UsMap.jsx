@@ -1,15 +1,32 @@
-// U.S. license map. A state is shaded ONLY when a row for it has verified: true in src/content/states.js. Every other state stays
-// neutral gray. Nothing here marks a state as licensed on its own. Turn a state on by following VERIFY-STATES.md.
-// The drawing (UsMapSvg) is a separate chunk that loads when the map is near the screen. The status line and the plain list
-// of licensed states are in the page itself.
+// U.S. license map. Dark = Nick Flores is licensed. Hatched = only SunnyHill Financial is licensed. Gray = neither.
+// Which states are lit comes only from src/content/states.js (owner-confirmed in mock mode, verified: true otherwise).
+// The drawing (UsMapSvg) is a separate chunk that loads when the map is near the screen. The sentence, the legend, the status line
+// and the plain lists are in the page itself, so nothing depends on the drawing.
 import { lazy, Suspense, useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { STATES } from '../content/states';
 import { US_STATES } from '../content/us-state-names.generated';
+import { nickStateCodes, companyOnlyStateCodes, stateName } from '../content/states';
+import { STATE_INFO, STATE_ORDER, stateLink } from '../content/state-info';
 import { NMLS_CONSUMER_ACCESS, OFFICER, COMPANY } from '../config/site';
 
 const UsMapSvg = lazy(() => import('./UsMapSvg'));
-const verifiedRows = () => STATES.filter((s) => s.verified);
+
+function Key({ kind, children }) {
+  return (
+    <li className="n-usmap__key">
+      <svg width="26" height="16" viewBox="0 0 26 16" aria-hidden="true" focusable="false">
+        <defs>
+          <pattern id="n-hatch-key" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+            <rect width="7" height="7" fill="#E3F1D9" />
+            <line x1="0" y1="0" x2="0" y2="7" stroke="#1E771E" strokeWidth="2.2" />
+          </pattern>
+        </defs>
+        <rect width="26" height="16" rx="3" fill={kind === 'nick' ? '#1E771E' : 'url(#n-hatch-key)'} stroke="#1E771E" strokeWidth="1" />
+      </svg>
+      <span>{children}</span>
+    </li>
+  );
+}
 
 export default function UsMap({ compact = false }) {
   const [active, setActive] = useState(null);
@@ -23,30 +40,62 @@ export default function UsMap({ compact = false }) {
     io.observe(el);
     return () => io.disconnect();
   }, []);
-  const lit = new Set(verifiedRows().map((r) => r.state));
-  const names = [...lit].map((c) => US_STATES.find((s) => s.code === c)).filter(Boolean);
-  const info = active ? (lit.has(active.code) ? `${active.name}: license verified on NMLS Consumer Access.` : `${active.name}: not verified as licensed. Call Nick to confirm.`) : null;
+
+  const nick = nickStateCodes();
+  const coOnly = companyOnlyStateCodes();
+  const groups = Object.fromEntries(US_STATES.map((s) => [s.code, nick.includes(s.code) ? 'nick' : coOnly.includes(s.code) ? 'company' : 'none']));
+  const links = Object.fromEntries(nick.map((c) => [c, stateLink(c)]).filter(([, l]) => l));
+  const ordered = [...STATE_ORDER.filter((c) => nick.includes(c)), ...nick.filter((c) => !STATE_ORDER.includes(c))];
+  const info = active
+    ? groups[active.code] === 'nick'
+      ? `${active.name}: Nick Flores is licensed here. ${COMPANY.name} is licensed here.`
+      : groups[active.code] === 'company'
+        ? `${active.name}: ${COMPANY.name} is licensed here. Nick Flores is not. Call us and we will point you to the right person.`
+        : `${active.name}: neither Nick Flores nor ${COMPANY.name} is shown as licensed here.`
+    : null;
+
+  const lists = (
+    <div className="n-usmap__list">
+      {nick.length > 0 ? (
+        <>
+          <h3>Nick Flores is licensed in</h3>
+          <ul className="n-usmap__names">
+            {ordered.map((c) => <li key={c}>{STATE_INFO[c] ? <Link className="n-link" to={stateLink(c)}>{stateName(c)}</Link> : stateName(c)}</li>)}
+          </ul>
+          <h3>{COMPANY.name} is also licensed in</h3>
+          <ul className="n-usmap__names">{coOnly.map((c) => <li key={c}>{stateName(c)}</li>)}</ul>
+        </>
+      ) : (
+        <>
+          <h3>Licensed states</h3>
+          <p>No state is listed yet. A state is shaded and listed here only after its license has been checked on NMLS Consumer Access.</p>
+        </>
+      )}
+      <p>
+        Check current licenses on <a className="n-link" href={NMLS_CONSUMER_ACCESS} target="_blank" rel="noopener noreferrer">NMLS Consumer Access</a>
+        {' '}(Nick: NMLS #{OFFICER.nmls}. {COMPANY.name}: NMLS #{COMPANY.nmls}).
+        {compact && <> <Link className="n-link" to="/where-we-lend">Where we lend</Link>.</>}
+      </p>
+    </div>
+  );
+
   return (
     <div className={`n-usmap${compact ? ' is-compact' : ''}`}>
+      <p className="n-usmap__rule">A loan officer must be licensed in the state where the home is. Nick lends only in the states marked dark.</p>
+      <ul className="n-usmap__legend" aria-label="Map legend">
+        <Key kind="nick">Nick Flores is licensed</Key>
+        <Key kind="company">{COMPANY.name} is licensed</Key>
+      </ul>
       <div className="n-usmap__map" ref={box}>
-        {near && <Suspense fallback={null}><UsMapSvg lit={lit} onInfo={setActive} /></Suspense>}
+        {near && <Suspense fallback={null}><UsMapSvg groups={groups} links={links} onInfo={setActive} /></Suspense>}
       </div>
       <p className="n-usmap__info" aria-live="polite">{info || 'Hover over or move to a state to see its status.'}</p>
-      <div className="n-usmap__list">
-        <h3>Licensed states</h3>
-        {names.length ? (
-          <ul className="n-list">
-            {names.map((s) => <li key={s.code}>{s.name}: license verified on NMLS Consumer Access.</li>)}
-          </ul>
-        ) : (
-          <p>No state is listed yet. A state is shaded and listed here only after its license has been checked on NMLS Consumer Access.</p>
-        )}
-        <p>
-          Check current licenses on <a className="n-link" href={NMLS_CONSUMER_ACCESS} target="_blank" rel="noopener noreferrer">NMLS Consumer Access</a>
-          {' '}(Nick: NMLS #{OFFICER.nmls}. {COMPANY.name}: NMLS #{COMPANY.nmls}).
-          {compact && <> <Link className="n-link" to="/where-we-lend">Where we lend</Link>.</>}
-        </p>
-      </div>
+      {compact ? (
+        <details className="n-usmap__details">
+          <summary>See the lists of states</summary>
+          {lists}
+        </details>
+      ) : lists}
     </div>
   );
 }

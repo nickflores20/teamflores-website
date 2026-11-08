@@ -1,57 +1,77 @@
-// Licensed states. Built only from NMLS Consumer Access for Nick Flores Sr., NMLS 422150.
+// Licensed states for Nick Flores (NMLS 422150) and SunnyHill Financial (NMLS 1708856).
 //
-// STATUS: NMLS Consumer Access could not be read automatically. It sits behind a CAPTCHA, and its terms forbid
-// copying its data with automated tools. So NOTHING here is verified. Every row is `verified: false`.
-// A person must look up NMLS 422150 on https://www.nmlsconsumeraccess.org and fill in each row by hand.
+// STATUS: "owner-confirmed". The owner supplied these lists for the mockup. NMLS Consumer Access has NOT been read for any of
+// them (it sits behind a CAPTCHA, and its terms forbid copying its data with automated tools), so no row is `verified`.
+//   - In MOCK mode (VITE_MOCK_APPROVED on, the default) an owner-confirmed row counts as licensed, so the map and lists are lit.
+//   - With mock mode off, only rows with `verified: true` count. Follow VERIFY-STATES.md to set that, one state at a time.
+// License numbers are not shown anywhere. Each is a [[VERIFY]] to fill in from the NMLS record, never from the notes below.
 //
-// A state page is built ONLY for a row with `verified: true`. Unverified states stay hidden and are listed in
-// COMPLIANCE-REVIEW.md. Do not invent license numbers. Do not turn `verified` on without reading the NMLS record.
-//
-// Fields: scope (individual = Nick, company = SunnyHill Financial NMLS 1708856), state (code), name, licenseType,
-// licenseNumber, status, source (official link), regulator, regulatorLink, verified, note.
-// Numbers below are copied from old notes and from sunnyhillfinancial.com. Treat all of them as unverified.
+// Nick (individual), 10 states: AZ, CA, FL, NV, OR, TN, TX, UT, VA, WA. Washington was added by the owner for the mockup.
+// SunnyHill (company), 26 jurisdictions: AL, AZ, CA, CO, DC, FL, GA, ID, IL, IN, IA, LA, MD, MI, MN, NV, NC, OH, OR, PA, TN, TX, UT,
+// VA, WA, WI. Never write a state count in copy: use the helpers below, which count from this data.
+
+import { MOCK_APPROVED } from '../config/site';
+import { US_STATES } from './us-state-names.generated';
 
 const NMLS = 'https://www.nmlsconsumeraccess.org';
-const row = (o) => ({ scope: 'company', licenseType: '[[VERIFY: license type]]', status: '[[VERIFY: status]]', source: NMLS, regulator: null, regulatorLink: null, verified: false, note: '', ...o });
+const nameOf = (code) => (US_STATES.find((s) => s.code === code) || { name: code }).name;
+
+const NICK = ['AZ', 'CA', 'FL', 'NV', 'OR', 'TN', 'TX', 'UT', 'VA', 'WA'];
+const COMPANY = ['AL', 'AZ', 'CA', 'CO', 'DC', 'FL', 'GA', 'ID', 'IL', 'IN', 'IA', 'LA', 'MD', 'MI', 'MN', 'NV', 'NC', 'OH', 'OR', 'PA', 'TN', 'TX', 'UT', 'VA', 'WA', 'WI'];
+
+// Old notes kept only to help a person find the right record. They are unverified and are never shown on the site.
+const LEGACY = {
+  'individual:NV': 'old email signature: 23814', 'individual:FL': 'old email signature: LO58864',
+  'company:AZ': 'old site footer: 0951179', 'company:CA': 'old site footer: DRE 02058287, DFPI 60DBO99712', 'company:DC': 'old site footer: MLB1708856 (contains the company NMLS ID)',
+  'company:FL': 'old site footer: MLD2608', 'company:GA': 'old site footer: 1708856 (equals the company NMLS ID)', 'company:ID': 'old site footer: MBL-2081708856 (contains the company NMLS ID)',
+  'company:IL': 'old site footer: MB.6850225', 'company:IA': 'old site footer: 2023-0138', 'company:MD': 'old site footer: 1708856 (equals the company NMLS ID)',
+  'company:MI': 'old site footer: FL0022770 / SR0024602', 'company:MN': 'old site footer: MN-MO-1708856 (contains the company NMLS ID)', 'company:NV': 'old site footer: 5570',
+  'company:NC': 'old site footer: B-190746', 'company:OH': 'old site footer: RM.804604.000', 'company:PA': 'old site footer: 76238', 'company:UT': 'old site footer: 10993905',
+  'company:VA': 'old site footer: MC-8002', 'company:WA': 'old site footer: CL-1708856 (contains the company NMLS ID)',
+};
+
+const row = (scope, state, extra = {}) => ({
+  scope, // 'individual' is Nick, 'company' is SunnyHill Financial
+  state,
+  name: nameOf(state),
+  status: 'owner-confirmed',
+  ownerConfirmed: true,
+  verified: false, // set true only after a person reads NMLS Consumer Access (VERIFY-STATES.md)
+  licenseType: '[[VERIFY: license type]]',
+  licenseNumber: `[[VERIFY: ${scope === 'individual' ? 'NICK' : 'SUNNYHILL'}: ${nameOf(state)} license number from the NMLS record]]`,
+  source: NMLS,
+  regulator: null,
+  regulatorLink: null,
+  legacyNote: LEGACY[`${scope}:${state}`] || '',
+  note: '',
+  ...extra,
+});
 
 export const STATES = [
-  // ── Nick, individual (NMLS 422150) ──
-  row({ scope: 'individual', state: 'NV', name: 'Nevada', licenseNumber: '23814', note: 'From Nick\'s old email signature. Unverified.' }),
-  row({ scope: 'individual', state: 'FL', name: 'Florida', licenseNumber: 'LO58864', note: 'From Nick\'s old email signature. Unverified.' }),
-  row({ scope: 'individual', state: 'AZ', name: 'Arizona', licenseNumber: null, note: 'Number unknown.' }),
-  row({ scope: 'individual', state: 'CA', name: 'California', licenseNumber: null, note: 'The old note "CA-DBO 422150" is only Nick\'s NMLS ID. It is NOT a California license number. Do not show it as one.' }),
-
-  // ── Company (SunnyHill Financial, NMLS 1708856), from the old site footer ──
-  row({ state: 'AZ', name: 'Arizona', licenseNumber: '0951179' }),
-  row({ state: 'CA', name: 'California (DRE)', licenseNumber: '02058287' }),
-  row({ state: 'CA', name: 'California (DFPI)', licenseNumber: '60DBO99712' }),
-  row({ state: 'DC', name: 'District of Columbia', licenseNumber: 'MLB1708856', note: 'Contains the company NMLS ID. May be real or a placeholder.' }),
-  row({ state: 'FL', name: 'Florida', licenseNumber: 'MLD2608' }),
-  row({ state: 'GA', name: 'Georgia', licenseNumber: '1708856', note: 'Equals the company NMLS ID. May be real or a placeholder. Old notes also say 71319.' }),
-  row({ state: 'ID', name: 'Idaho', licenseNumber: 'MBL-2081708856', note: 'Contains the company NMLS ID. May be real or a placeholder.' }),
-  row({ state: 'IL', name: 'Illinois', licenseNumber: 'MB.6850225' }),
-  row({ state: 'IA', name: 'Iowa', licenseNumber: '2023-0138' }),
-  row({ state: 'MD', name: 'Maryland', licenseNumber: '1708856', note: 'Equals the company NMLS ID. May be real or a placeholder.' }),
-  row({ state: 'MI', name: 'Michigan', licenseNumber: 'FL0022770 / SR0024602' }),
-  row({ state: 'MN', name: 'Minnesota', licenseNumber: 'MN-MO-1708856', note: 'Contains the company NMLS ID. May be real or a placeholder.' }),
-  row({ state: 'NV', name: 'Nevada', licenseNumber: '5570' }),
-  row({ state: 'NC', name: 'North Carolina', licenseNumber: 'B-190746' }),
-  row({ state: 'OH', name: 'Ohio', licenseNumber: 'RM.804604.000' }),
-  row({ state: 'PA', name: 'Pennsylvania', licenseNumber: '76238' }),
-  row({ state: 'UT', name: 'Utah', licenseNumber: '10993905' }),
-  row({ state: 'VA', name: 'Virginia', licenseNumber: 'MC-8002' }),
-  row({ state: 'WA', name: 'Washington', licenseNumber: 'CL-1708856', note: 'Contains the company NMLS ID. May be real or a placeholder.' }),
-  // Listed on SunnyHill's site as service areas with no license number on file:
-  row({ state: 'AL', name: 'Alabama', licenseNumber: null, note: 'No number on file.' }),
-  row({ state: 'CO', name: 'Colorado', licenseNumber: null, note: 'No number on file.' }),
-  row({ state: 'OR', name: 'Oregon', licenseNumber: null, note: 'No number on file.' }),
-  row({ state: 'TN', name: 'Tennessee', licenseNumber: null, note: 'No number on file.' }),
-  row({ state: 'TX', name: 'Texas', licenseNumber: null, note: 'No number on file. Texas needs the complaint notice (7 TAC 80.200(b)).' }),
-  row({ state: 'WI', name: 'Wisconsin', licenseNumber: null, note: 'No number on file.' }),
+  ...NICK.map((c) => row('individual', c, c === 'WA' ? { note: 'Added by the owner for the mockup. [[VERIFY NICK WA]]: confirm Nick holds a Washington license before launch.' } : {})),
+  ...COMPANY.map((c) => row('company', c)),
 ];
 
-// Only verified rows may appear on the site. Today this is empty.
-export const verifiedStates = () => STATES.filter((s) => s.verified);
-export const verifiedStateCodes = () => [...new Set(verifiedStates().map((s) => s.state))];
-// Rows whose number equals or contains the company NMLS ID (to flag in the review list).
-export const suspectRows = () => STATES.filter((s) => s.licenseNumber && String(s.licenseNumber).includes('1708856'));
+// A row counts as licensed when a person verified it, or (mock mode only) when the owner confirmed it.
+export const isLit = (r) => r.verified || (MOCK_APPROVED && r.ownerConfirmed);
+export const litRows = () => STATES.filter(isLit);
+export const verifiedStates = litRows; // older name, same meaning
+export const verifiedStateCodes = () => [...new Set(litRows().map((r) => r.state))];
+
+// Which group each state is in: 'nick' (Nick is licensed there), 'company' (SunnyHill only), or 'none'.
+export const groupOf = (code) => {
+  const rows = litRows().filter((r) => r.state === code);
+  if (rows.some((r) => r.scope === 'individual')) return 'nick';
+  if (rows.some((r) => r.scope === 'company')) return 'company';
+  return 'none';
+};
+const codes = (scope) => [...new Set(litRows().filter((r) => r.scope === scope).map((r) => r.state))];
+export const nickStateCodes = () => codes('individual');
+export const companyStateCodes = () => codes('company');
+export const companyOnlyStateCodes = () => companyStateCodes().filter((c) => !nickStateCodes().includes(c));
+export const stateName = nameOf;
+// Counts always come from the data. Never type a number into copy.
+export const counts = () => ({ nick: nickStateCodes().length, company: companyStateCodes().length });
+
+// Rows whose number equals or contains the company NMLS ID, to flag in a review.
+export const suspectRows = () => STATES.filter((s) => s.legacyNote && s.legacyNote.includes('1708856'));

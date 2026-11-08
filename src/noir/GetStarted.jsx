@@ -6,7 +6,7 @@ import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import Page, { Pending } from './Noir';
 import { OFFICER, COMPANY } from '../config/site';
-import { STATES } from '../content/states';
+import { nickStateCodes, companyOnlyStateCodes } from '../content/states';
 import { US_STATES as MAP_STATES } from '../content/us-state-names.generated';
 
 const GOALS = [
@@ -22,20 +22,26 @@ const CONSENT_TEXT =
   `I agree that ${OFFICER.name} of ${COMPANY.name} may contact me by phone, text, or email about my inquiry, ` +
   'including with automated technology. Consent is not a condition of any purchase or loan. Message and data rates may apply.';
 
-const verifiedCodes = () => new Set(STATES.filter((s) => s.verified).map((s) => s.state));
 const TOTAL = 4;
+// A state page sends people here with ?state=NV so the state is already chosen. They can still change it.
+const preState = () => {
+  if (typeof window === 'undefined') return '';
+  const q = (new URLSearchParams(window.location.search).get('state') || '').toUpperCase();
+  return MAP_STATES.some((s) => s.code === q) ? q : '';
+};
 
 export default function GetStarted() {
   const [step, setStep] = useState(1);
-  const [a, setA] = useState({ goal: '', state: '', timing: '', name: '', phone: '', email: '', best: 'Any time', consent: false });
+  const [a, setA] = useState(() => ({ goal: '', state: preState(), timing: '', name: '', phone: '', email: '', best: 'Any time', consent: false }));
   const [errors, setErrors] = useState({});
   const [status, setStatus] = useState('idle'); // idle | sending | done | error
   const [message, setMessage] = useState('');
   const head = useRef(null);
   const first = useRef(true);
-  const lit = verifiedCodes();
+  const nick = nickStateCodes();
+  const others = companyOnlyStateCodes();
   const stateName = (MAP_STATES.find((s) => s.code === a.state) || {}).name || '';
-  const notLicensed = a.state && !lit.has(a.state);
+  const notLicensed = a.state && !nick.includes(a.state);
 
   // Move focus to the new question when the screen changes, so keyboard and screen reader users land on it.
   useEffect(() => {
@@ -61,7 +67,7 @@ export default function GetStarted() {
     const params = new URLSearchParams(window.location.search);
     const utm = {};
     ['utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content'].forEach((k) => { if (params.get(k)) utm[k] = params.get(k); });
-    const note = `State: ${stateName}. Timing: ${a.timing}. Best time to call: ${a.best}.${notLicensed ? ' The state is not verified as licensed.' : ''}`;
+    const note = `State: ${stateName}. Timing: ${a.timing}. Best time to call: ${a.best}.${notLicensed ? ' Nick is not licensed in this state.' : ''}`;
     try {
       const res = await fetch('/api/lead', {
         method: 'POST',
@@ -114,18 +120,23 @@ export default function GetStarted() {
               <label className="n-label" htmlFor="gs-state">State</label>
               <select id="gs-state" className="n-field n-field--big" value={a.state} onChange={(e) => set('state', e.target.value)} required>
                 <option value="">Choose a state</option>
-                {lit.size > 0 && (
-                  <optgroup label="States where Nick is verified as licensed">
-                    {MAP_STATES.filter((s) => lit.has(s.code)).map((s) => <option key={`l-${s.code}`} value={s.code}>{s.name}</option>)}
+                {nick.length > 0 && (
+                  <optgroup label="Nick Flores is licensed in">
+                    {nick.map((c) => <option key={`n-${c}`} value={c}>{MAP_STATES.find((s) => s.code === c)?.name}</option>)}
                   </optgroup>
                 )}
-                <optgroup label={lit.size ? 'All other states' : 'All states'}>
-                  {MAP_STATES.filter((s) => !lit.has(s.code)).map((s) => <option key={s.code} value={s.code}>{s.name}</option>)}
+                {others.length > 0 && (
+                  <optgroup label={`${COMPANY.name} is also licensed in`}>
+                    {others.map((c) => <option key={`c-${c}`} value={c}>{MAP_STATES.find((s) => s.code === c)?.name}</option>)}
+                  </optgroup>
+                )}
+                <optgroup label={nick.length + others.length ? 'All other states' : 'All states'}>
+                  {MAP_STATES.filter((s) => !nick.includes(s.code) && !others.includes(s.code)).map((s) => <option key={s.code} value={s.code}>{s.name}</option>)}
                 </optgroup>
               </select>
               {notLicensed && (
                 <p className="n-notice" role="status">
-                  Nick may not be licensed in that state. <a className="n-link" href={OFFICER.phoneHref}>Call {OFFICER.phoneDisplay}</a> to confirm. You can still continue.
+                  Nick is not licensed in that state. <a className="n-link" href={OFFICER.phoneHref}>Call us</a> and we will point you to the right person. You can still continue.
                 </p>
               )}
               <div className="n-flow__nav">
@@ -150,7 +161,7 @@ export default function GetStarted() {
               {q(<>How can Nick reach you?</>)}
               {notLicensed && (
                 <p className="n-notice" role="status">
-                  Nick may not be licensed in {stateName}. <a className="n-link" href={OFFICER.phoneHref}>Call {OFFICER.phoneDisplay}</a> to confirm. You can still send this.
+                  Nick is not licensed in {stateName}. <a className="n-link" href={OFFICER.phoneHref}>Call us</a> and we will point you to the right person. You can still send this.
                 </p>
               )}
               <div className="n-form__grid">
@@ -196,7 +207,7 @@ export default function GetStarted() {
             <div>
               {q(<>Thanks{a.name ? `, ${a.name.trim().split(' ')[0]}` : ''}. Nick will be in touch.</>)}
               <p>He will call at your best time ({a.best.toLowerCase()}). If you would rather talk now, call <a className="n-link" href={OFFICER.phoneHref}>{OFFICER.phoneDisplay}</a>.</p>
-              {notLicensed && <p className="n-notice" role="status">Nick may not be licensed in {stateName}. Call to confirm.</p>}
+              {notLicensed && <p className="n-notice" role="status">Nick is not licensed in {stateName}. Call us and we will point you to the right person.</p>}
               <h3 className="n-flow__h3">What happens next</h3>
               <ol className="n-steps">
                 <li><strong>A short call.</strong> You tell Nick what you want. He listens.</li>

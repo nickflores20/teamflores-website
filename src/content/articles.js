@@ -17,6 +17,7 @@ export const ARTICLES = {
   // ───────────────────────────── LOAN PAGES ─────────────────────────────
   'fha-loans': {
     h1: 'FHA home loans in Nevada',
+    disclaimer: 'Not affiliated with HUD or the Federal Housing Administration.',
     lead: 'An FHA loan is a mortgage insured by the Federal Housing Administration. Here is how it works, what to ask, and what to gather before you apply.',
     crumbs: [{ label: 'Home', to: '/' }, { label: 'Loans' }, { label: 'FHA loans' }],
     reviews: { chip: 'FHA LOAN', name: 'FHA loans' },
@@ -80,6 +81,7 @@ export const ARTICLES = {
 
   'va-loans': {
     h1: 'VA home loans in Nevada',
+    disclaimer: 'Sunnyhill Financial is not endorsed or sponsored by the Department of Veterans Affairs or any government agency.',
     lead: 'A VA loan is a home loan backed by the U.S. Department of Veterans Affairs. Here is who it is for, what to ask, and how to get ready.',
     crumbs: [{ label: 'Home', to: '/' }, { label: 'Loans' }, { label: 'VA loans' }],
     reviews: { chip: 'VA LOAN', name: 'VA loans' },
@@ -533,6 +535,79 @@ export const ARTICLES = {
       ] },
       { h: 'How do I get started?', blocks: [
         'Call or send the form on this page. Tell me what you want. I listen first, then we look at your numbers together.',
+      ] },
+    ],
+  },
+  'rate-and-term-refinance': {
+    h1: 'Rate-and-term refinance',
+    lead: 'A rate-and-term refinance replaces your mortgage to change the interest rate, the length of the loan, or the type of loan, without taking cash out.',
+    crumbs: [{ label: 'Home', to: '/' }, { label: 'Refinance', to: '/refinance' }, { label: 'Rate-and-term refinance' }],
+    reviews: { loanType: 'Refinance', name: 'refinancing' },
+    related: [
+      { to: '/refinance', title: 'Refinance', text: 'How a refinance works in general.' },
+      { to: '/va-refinance', title: 'VA refinance', text: 'For eligible veterans, service members, and certain surviving spouses.' },
+      { to: '/cash-out-refinance', title: 'Cash-out refinance', text: 'Borrowing against your home, and the risks.' },
+    ],
+    sections: [
+      { h: 'What is a rate-and-term refinance?', blocks: [
+        'It is a new loan that pays off your current mortgage and nothing more. You change the interest rate, the term, or the loan type. You do not take cash out. HUD calls this a "no cash out" or "rate and term" refinance. [HUD describes the types of FHA refinance](hudFha).',
+        'SunnyHill Financial offers refinance loans. [[VERIFY: SUNNYHILL: confirm a rate-and-term refinance is offered and which loan types it covers]]',
+      ] },
+      { h: 'Is this right for you?', blocks: [
+        'It can fit a homeowner who wants a different loan structure, such as moving from an adjustable loan to a fixed one, or changing how long the loan lasts. It is not the right fit if you need cash. See [cash-out refinance](/cash-out-refinance) for that.',
+        'A rate-and-term refinance does not always lower your payment. I will not promise that it will.',
+      ] },
+      { h: 'How do I know if it pays off?', blocks: [
+        'Add up the closing costs. Work out how much you would save each month. Divide the costs by the monthly savings. That is how many months it takes to get your costs back. If you plan to sell or move before then, it may not pay off.',
+        'Also look at the term. A new, longer loan restarts the clock, and you can pay more interest over time even when the monthly payment drops. The [calculator](/mortgage-calculator) is an educational estimate you run with your own numbers.',
+      ] },
+      { h: 'What does it cost?', blocks: [
+        'A refinance has closing costs, like any mortgage. I am not listing amounts here. Your Loan Estimate shows each line, and the [CFPB explains how to read it](cfpbEstimate).',
+        'Ask what you would pay out of pocket, what could be rolled into the loan, and what that does to your balance.',
+      ] },
+      { h: 'Can I do this with an FHA or VA loan?', blocks: [
+        'FHA and VA each have refinance options for eligible borrowers. See [FHA loans](/fha-loans) and [VA refinance](/va-refinance).',
+      ] },
+      { h: 'What documents should I gather?', blocks: [
+        'I will give you the exact list. Most lenders ask for the same kinds of things:',
+        { list: ['A photo ID.', 'Proof of income, such as pay stubs, W-2s, or tax returns.', 'Bank and other account statements.', 'Your current mortgage statement.', 'Your homeowners insurance information.'] },
+        NO_SENSITIVE,
+      ] },
+      { h: 'What happens after I apply?', blocks: [
+        'The lender reviews your information and may order an appraisal. Underwriting reviews your file. Then you sign and close. For many refinances on the home you live in, the law gives you a short time after closing to cancel. The [CFPB explains the right to cancel](cfpbRescind).',
+      ] },
+    ],
+  },
+  'va-refinance': {
+    h1: 'VA refinance',
+    disclaimer: 'Sunnyhill Financial is not endorsed or sponsored by the Department of Veterans Affairs or any government agency.',
+    lead: 'If you have a VA-backed home loan or want one, VA has refinance options. Here is who they are for and what to ask first.',
+    crumbs: [{ label: 'Home', to: '/' }, { label: 'Refinance', to: '/refinance' }, { label: 'VA refinance' }],
+    reviews: { chip: 'VA LOAN', name: 'VA loans' },
+    related: [
+      { to: '/va-loans', title: 'VA loans', text: 'Who is eligible and how the benefit works.' },
+      { to: '/rate-and-term-refinance', title: 'Rate-and-term refinance', text: 'Changing the rate, the term, or the loan type.' },
+      { to: '/cash-out-refinance', title: 'Cash-out refinance', text: 'Borrowing against your home, and the risks.' },
+    ],
+    sections: [
+      { h: 'What is a VA refinance?', blocks: [
+        'VA lists two refinance loans: an interest rate reduction refinance loan and a cash-out refinance loan. A bank or mortgage company makes the loan, and VA backs it. [VA lists its refinance options](vaLoans).',
+        'SunnyHill Financial offers VA loans. [[VERIFY: SUNNYHILL: which VA refinance loans are offered today]]',
+      ] },
+      { h: 'Is this right for you?', blocks: [
+        'VA refinance options are for eligible veterans, active-duty service members, and certain surviving spouses. VA decides who qualifies, based on your service history. A Certificate of Eligibility shows a lender you qualify. [VA lists who is eligible](vaEligibility).',
+        'Eligibility alone does not mean approval. You still need to meet the lender\'s rules on income, credit, and the property.',
+      ] },
+      { h: 'What does it cost?', blocks: [
+        'There can be a one-time VA funding fee. Some borrowers do not pay it. There are also closing costs, like any home loan. I am not listing amounts. VA explains the fee on its [funding fee page](vaFee).',
+        'Your Loan Estimate shows the exact numbers for your loan. The [CFPB explains how to read it](cfpbEstimate).',
+      ] },
+      { h: 'Will it lower my payment?', blocks: [
+        'Not always, and I will not promise that it will. Add up the costs, work out the monthly savings, and see how many months it takes to get your costs back. If you plan to move before then, it may not pay off.',
+      ] },
+      { h: 'What documents should I gather?', blocks: [
+        { list: ['A photo ID.', 'Your Certificate of Eligibility, if you have it. I can help you request one.', 'Proof of income, such as pay stubs, W-2s, or tax returns.', 'Bank and other account statements.', 'Your current mortgage statement.'] },
+        NO_SENSITIVE,
       ] },
     ],
   },
