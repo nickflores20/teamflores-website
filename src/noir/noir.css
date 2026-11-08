@@ -397,3 +397,30 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 .n-consent--light { color: var(--ink); }
 .n-flow .n-field { background: var(--white); }
 .n-flow .n-label { font-size: 15px; }
+
+/* tabs */
+.n-tabs__list { display: flex; gap: 8px; flex-wrap: wrap; border-bottom: 1px solid var(--line); }
+.n-tabs__tab { background: none; border: 0; border-bottom: 3px solid transparent; margin-bottom: -1px; padding: 0 4px; min-height: 52px; margin-right: 24px; font: 600 1.0625rem/1 var(--display); color: var(--muted); cursor: pointer; transition: color 150ms ease, border-color 150ms ease; }
+.n-tabs__tab[aria-selected='true'] { color: var(--ink); border-bottom-color: var(--green); }
+.n-tabs__tab:active { opacity: .8; }
+@media (hover: hover) and (pointer: fine) { .n-tabs__tab:hover { color: var(--ink); } }
+.n-tabs__panel { padding-top: 28px; animation: n-tab-in 160ms var(--ease-out); }
+.n-tabs__panel[hidden] { display: none; }
+@keyframes n-tab-in { from { opacity: 0; } to { opacity: 1; } }
+.n-quick { border-top: 1px solid var(--line); background: var(--white); padding: 8px 0 40px; }
+.n-quick .n-tabs__panel p { max-width: 40rem; }
+.n-quick .n-tabs__panel p + p { margin-top: 10px; }
+.n-quick__l1 { font: 600 1.375rem/1.35 var(--display); letter-spacing: -0.01em; }
+
+/* goals and calculator block */
+.n-goals { display: grid; grid-template-columns: repeat(3, 1fr); gap: 48px; margin-top: 28px; }
+.n-goals h3 { font-size: 1.375rem; margin-bottom: 8px; }
+.n-goals p + p { margin-top: 10px; }
+.n-calcblock { display: grid; grid-template-columns: minmax(0, 1fr) 220px; gap: 64px; align-items: center; }
+.n-calcart { width: 200px; height: auto; justify-self: end; }
+.n-calcart rect { fill: none; stroke: var(--ink); stroke-width: 2; }
+.n-calcart .screen { fill: var(--white); stroke: var(--green); }
+.n-calcart .key { stroke: var(--line); stroke-width: 2; }
+.n-calcart .hot { fill: var(--green); stroke: var(--green); }
+@media (max-width: 1023px) { .n-goals { grid-template-columns: 1fr; gap: 28px; } }
+@media (max-width: 767px) { .n-calcblock { grid-template-columns: 1fr; gap: 28px; } .n-calcart { justify-self: start; width: 140px; } .n-tabs__tab { margin-right: 14px; font-size: 1rem; } }

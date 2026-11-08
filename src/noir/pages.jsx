@@ -11,6 +11,7 @@ import LeadForm from '../components/LeadForm';
 import { OFFICER, COMPANY, NMLS_CONSUMER_ACCESS, ZILLOW_PROFILE, FOOTER_DISCLOSURE, EHO_STATEMENT, SHOW_HEADSHOT } from '../config/site';
 import { StepList } from './visuals';
 import UsMap from './UsMap';
+import Tabs from './Tabs';
 import { ctaUrl } from '../lib/cta';
 import { ARTICLES, DRAFT_PAGES } from '../content/articles';
 import { BANKRATE_PAGE } from '../content/reviews';
@@ -51,12 +52,26 @@ const Photo = ({ lazy: isLazy }) => (
 
 // ───────────────────────── Home ─────────────────────────
 // Order: hero, path chooser, "which loan fits" tables, calculators, reviews, meet Nick. Then the footer (in <Page>).
-const PATHS = [
-  { to: '/first-time-buyer', title: "I'm buying a home", text: 'The steps in order, and the questions worth asking early.' },
-  { to: '/refinance', title: "I'm refinancing", text: 'A new loan to replace your current one. When it makes sense and when it does not.' },
-  { to: '/cash-out-refinance', title: 'I want cash from my equity', text: 'Borrowing against your home. The risks come first.' },
-  { to: '/va-loans', title: "I'm a veteran or active duty", text: 'For eligible veterans, service members, and certain surviving spouses.' },
+const QUICK = [
+  { id: 'buying', label: 'Buying', line1: 'The steps in order, and the questions worth asking early.', line2: 'You work with your real estate agent. I stay in touch with both of you.', to: '/first-time-buyer', cta: 'Buying a home' },
+  { id: 'refinancing', label: 'Refinancing', line1: 'A new loan to replace your current one. When it makes sense and when it does not.', line2: 'A refinance does not always lower your payment. I will not promise that it will.', to: '/refinance', cta: 'Refinancing' },
+  { id: 'equity', label: 'Access my equity', line1: 'Borrowing against your home. The risks come first.', line2: 'Your home secures the loan, so the reason you borrow matters.', to: '/cash-out-refinance', cta: 'Cash-out refinance' },
 ];
+const GOAL_LINKS = [
+  { to: '/va-loans', title: 'Veterans and active duty', text: 'For eligible veterans, service members, and certain surviving spouses.', cta: 'VA loans' },
+  { to: '/first-time-buyer', title: 'First-time buyers', text: 'The steps, the paperwork, and the questions worth asking early.', cta: 'First-time buyers' },
+  { to: '/cash-out-refinance', title: 'Equity in your home', text: 'What a cash-out refinance is and what to weigh before you borrow against your home.', cta: 'Cash-out refinance' },
+];
+
+// A simple calculator drawn in code. The screen and keys are blank on purpose: no numbers.
+const CalcIllustration = () => (
+  <svg className="n-calcart" viewBox="0 0 200 240" aria-hidden="true" focusable="false">
+    <rect x="20" y="10" width="160" height="220" rx="16" />
+    <rect className="screen" x="38" y="30" width="124" height="44" rx="8" />
+    {[0, 1, 2].flatMap((r) => [0, 1, 2].map((c) => <rect key={`${r}${c}`} className="key" x={38 + c * 44} y={96 + r * 38} width="36" height="28" rx="8" />))}
+    <rect className="key hot" x="38" y="204" width="124" height="14" rx="7" />
+  </svg>
+);
 
 // Every cell is plain words from the matching page, or carries the same [[VERIFY]] tag that page does.
 const FIT_LOANS = {
@@ -162,36 +177,56 @@ export function Home() {
         </div>
       </header>
 
-      <section className="n-section n-section--rule" aria-labelledby="h-paths">
+      <section className="n-quick" aria-label="Where do you want to start?">
         <div className="n-wrap">
-          <h2 id="h-paths">What do you want to do?</h2>
-          <ul className="n-paths">
-            {PATHS.map((p) => (
-              <li key={p.to}>
-                <Link to={p.to}><span className="t">{p.title}</span><span className="d">{p.text}</span></Link>
+          <Tabs id="quick" label="Where do you want to start?" tabs={QUICK.map((q) => ({
+            id: q.id,
+            label: q.label,
+            content: (
+              <>
+                <p className="n-quick__l1">{q.line1}</p>
+                <p>{q.line2}</p>
+                <p><Link className="n-link" to={q.to}>{q.cta}</Link></p>
+              </>
+            ),
+          }))} />
+        </div>
+      </section>
+
+      <section className="n-section" aria-labelledby="h-fit">
+        <div className="n-wrap">
+          <h2 id="h-fit">See the difference. Find your fit.</h2>
+          <p className="n-note" style={{ margin: '12px 0 28px' }}>Plain comparisons, not quotes. Each loan has its own page with the details and the official sources.</p>
+          <Tabs id="fit" label="Compare loans" tabs={[
+            { id: 'loans', label: 'FHA, VA or conventional', content: <FitTable data={FIT_LOANS} /> },
+            { id: 'cash', label: 'Cash-out or keep your loan', content: <FitTable data={FIT_CASH} /> },
+          ]} />
+        </div>
+      </section>
+
+      <section className="n-section n-section--rule" aria-labelledby="h-goals">
+        <div className="n-wrap">
+          <h2 id="h-goals">What matters most to you?</h2>
+          <ul className="n-goals">
+            {GOAL_LINKS.map((g) => (
+              <li key={g.to}>
+                <h3>{g.title}</h3>
+                <p>{g.text}</p>
+                <p><Link className="n-link" to={g.to}>{g.cta}</Link></p>
               </li>
             ))}
           </ul>
         </div>
       </section>
 
-      <section className="n-section n-section--rule" aria-labelledby="h-fit">
-        <div className="n-wrap">
-          <h2 id="h-fit">Which loan fits you?</h2>
-          <p className="n-note" style={{ margin: '12px 0 28px' }}>Plain comparisons, not quotes. Each loan has its own page with the details and the official sources.</p>
-          <FitTable data={FIT_LOANS} />
-          <h3 className="n-table__h">Cash-out refinance, or keep the loan you have?</h3>
-          <FitTable data={FIT_CASH} />
-        </div>
-      </section>
-
       <section className="n-section n-section--rule" aria-labelledby="h-calc">
-        <div className="n-wrap">
-          <div className="n-statement">
+        <div className="n-wrap n-calcblock">
+          <div>
             <h2 id="h-calc">Calculators</h2>
             <p style={{ marginTop: 16 }}>An educational estimate you run with your own numbers. It is not a rate quote, an offer, or a commitment to lend.</p>
-            <p><Link className="n-link" to="/mortgage-calculator">Open the mortgage calculator</Link></p>
+            <p style={{ marginTop: 20 }}><Link className="n-btn n-btn--outline" to="/mortgage-calculator">Open the mortgage calculator</Link></p>
           </div>
+          <CalcIllustration />
         </div>
       </section>
 
@@ -225,6 +260,13 @@ export function Home() {
               Nick Flores Sr., NMLS #{OFFICER.nmls}. {COMPANY.legalName}, NMLS #{COMPANY.nmls}.
             </p>
           </div>
+        </div>
+      </section>
+
+      <section className="n-section n-section--rule" aria-labelledby="h-where">
+        <div className="n-wrap">
+          <h2 id="h-where">Where we lend</h2>
+          <UsMap compact />
         </div>
       </section>
     </Page>
