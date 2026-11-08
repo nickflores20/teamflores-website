@@ -59,7 +59,7 @@ const Photo = ({ lazy: isLazy }) => (
 const QUICK = [
   { id: 'buying', slot: 'front-door', icon: 'house', label: 'Buying', line1: 'The steps in order, and the questions worth asking early.', line2: 'You work with your real estate agent. I stay in touch with both of you.', to: '/first-time-buyer', cta: 'Buying a home' },
   { id: 'refinancing', slot: 'kitchen', icon: 'refresh', label: 'Refinancing', line1: 'A new loan to replace your current one. When it makes sense and when it does not.', line2: 'A refinance does not always lower your payment. I will not promise that it will.', to: '/refinance', cta: 'Refinancing' },
-  { id: 'equity', slot: 'suburban-house', icon: 'wallet', label: 'Access my equity', line1: 'Borrowing against your home. The risks come first.', line2: 'Your home secures the loan, so the reason you borrow matters.', to: '/cash-out-refinance', cta: 'Cash-out refinance' },
+  { id: 'equity', slot: 'living-room', icon: 'wallet', label: 'Access my equity', line1: 'Borrowing against your home. The risks come first.', line2: 'Your home secures the loan, so the reason you borrow matters.', to: '/cash-out-refinance', cta: 'Cash-out refinance' },
 ];
 const GOAL_LINKS = [
   { to: '/va-loans', icon: 'shield', title: 'Veterans and active duty', text: 'For eligible veterans, service members, and certain surviving spouses.', cta: 'VA loans' },
@@ -207,7 +207,7 @@ export function Home() {
       <header className={`n-hero${SHOW_HEADSHOT ? ' n-hero--photo' : ''}`}>
         <div className="n-wrap n-hero__grid">
           <div className="n-hero__text">
-            <h1>Home loans in Henderson and Las Vegas.</h1>
+            <h1>Home loans in the states where Nick is licensed.</h1>
             <p className="n-hero__lead">I help people buy or refinance a home, and I explain each step in plain words.</p>
             <CtaActions slug="home" />
           </div>
@@ -294,8 +294,7 @@ export function Home() {
           <div className="n-statement">
             <h2 id="h-meet">Meet Nick</h2>
             <p style={{ marginTop: 16 }}>
-              Nick Flores Sr. is a {OFFICER.title} at {COMPANY.name}. His office is in Henderson.{' '}
-              <Pending>NICK: confirm the office is current</Pending>
+              Nick Flores is a {OFFICER.title} at {COMPANY.name}.
             </p>
             <p>
               Nick&apos;s goal is to create lasting relationships with each of his clients so that he may continue providing excellent
@@ -304,7 +303,7 @@ export function Home() {
             <p>
               <a className="n-link" href={OFFICER.phoneHref}>{OFFICER.phoneDisplay}</a>,{' '}
               <a className="n-link" href={`mailto:${OFFICER.email}`}>{OFFICER.email}</a><br />
-              Nick Flores Sr., NMLS #{OFFICER.nmls}. {COMPANY.legalName}, NMLS #{COMPANY.nmls}.
+              Nick Flores, NMLS #{OFFICER.nmls}. {COMPANY.legalName}, NMLS #{COMPANY.nmls}.
             </p>
           </div>
         </div>
@@ -425,14 +424,14 @@ export function ArticlePage({ slug, draft = false }) {
 export function About() {
   return (
     <Page>
-      <PageHero crumbs={[{ label: 'Home', to: '/' }, { label: 'About' }]} h1="About Nick Flores Sr." lead={`${OFFICER.title} at ${COMPANY.name}, helping home buyers and homeowners in Henderson and Las Vegas, Nevada.`} slug="about" />
+      <PageHero crumbs={[{ label: 'Home', to: '/' }, { label: 'About' }]} h1="About Nick Flores" lead={`${OFFICER.title} at ${COMPANY.name}, helping home buyers and homeowners in the states where he is licensed.`} slug="about" />
       <section className="n-section n-section--rule">
         <div className={SHOW_HEADSHOT ? 'n-wrap n-split' : 'n-wrap'}>
           {SHOW_HEADSHOT && <div className="n-split__head"><Photo lazy /></div>}
           <div className="n-article" style={{ display: 'block', maxWidth: 720 }}>
-            <h2>Who is Nick Flores Sr.?</h2>
+            <h2>Who is Nick Flores?</h2>
             <p>
-              Nick Flores Sr. is a {OFFICER.title} at {COMPANY.name}. His NMLS ID is {OFFICER.nmls}. His office is in Henderson.{' '}
+              Nick Flores is a {OFFICER.title} at {COMPANY.name}. His NMLS ID is {OFFICER.nmls}. His office is in Henderson, Nevada.{' '}
               <Pending>NICK: confirm the office and his exact title wording with SunnyHill compliance</Pending>
             </p>
             <p>
@@ -480,7 +479,7 @@ export function About() {
 export function Contact() {
   return (
     <Page>
-      <PageHero crumbs={[{ label: 'Home', to: '/' }, { label: 'Contact' }]} h1="Contact Nick Flores Sr." lead="Call, email, or send a short message. Nick will follow up." slug="contact" />
+      <PageHero crumbs={[{ label: 'Home', to: '/' }, { label: 'Contact' }]} h1="Contact Nick Flores" lead="Call, email, or send a short message. Nick will follow up." slug="contact" />
       <section className="n-section n-section--rule">
         <div className="n-wrap n-split">
           <div className="n-split__head"><h2>How do I reach Nick?</h2></div>
@@ -521,7 +520,7 @@ export function Reviews() {
   const list = visibleReviews();
   return (
     <Page>
-      <PageHero crumbs={[{ label: 'Home', to: '/' }, { label: 'Reviews' }]} h1="Reviews of Nick Flores Sr." lead="Reviews from Zillow and Bankrate, each with its date and a link to where it was posted. Newest first." />
+      <PageHero crumbs={[{ label: 'Home', to: '/' }, { label: 'Reviews' }]} h1="Reviews of Nick Flores" lead="Reviews from Zillow and Bankrate, each with its date and a link to where it was posted. Newest first." />
       <section className="n-section n-section--rule">
         <div className="n-wrap">
           <ReviewAggregate />
@@ -575,12 +574,11 @@ export function WhereWeLend() {
           </p>
           <UsMap />
           <h2>Where is Nick&apos;s office?</h2>
-          <Stock slot="hills" className="n-stock--inline" />
           <p>
-            Nick&apos;s office is in Henderson, Nevada. See <Link className="n-link" to="/henderson-mortgage-loan-officer">Henderson</Link> and{' '}
-            <Link className="n-link" to="/las-vegas-mortgage-loan-officer">Las Vegas</Link>.{' '}
-            <Pending>NICK: confirm the office and the areas he serves</Pending>
+            Nick&apos;s office is in Henderson, Nevada. He lends in every state marked dark on the map, not only there.{' '}
+            <Pending>NICK: confirm the office</Pending>
           </p>
+          <Stock slot="aerial-golden" kind="wide" className="n-stock--inline" />
         </div>
       </section>
       <Band slug="where-we-lend" />
@@ -622,6 +620,13 @@ export function StatePage({ code }) {
           </ul>
           <p><Pending>SUNNYHILL: confirm which of these loan types are offered in {name}</Pending></p>
 
+          {info.places && (
+            <>
+              <h2>Which places in {name} does Nick work in?</h2>
+              <Links items={info.places} />
+            </>
+          )}
+
           <h2>Where can I find help from {name}?</h2>
           <p>
             The state&apos;s housing finance agency is the <a className="n-link" href={info.agency.url} target="_blank" rel="noopener noreferrer">{info.agency.name}</a>.{' '}
@@ -632,6 +637,12 @@ export function StatePage({ code }) {
             You can check a license there and on <Ext href={NMLS_CONSUMER_ACCESS}>NMLS Consumer Access</Ext>.
           </p>
           <p><Pending>COMPLIANCE: confirm the {name} agency and regulator links are the right offices</Pending></p>
+          {info.programs && info.programs.map((sec) => (
+            <Fragment key={sec.h}>
+              <h2>{sec.h}</h2>
+              <Blocks blocks={sec.blocks} />
+            </Fragment>
+          ))}
 
           <h2>What disclosures apply in {name}?</h2>
           <p><Pending>COMPLIANCE: required {name} disclosures, copied from the regulator{code === 'TX' ? '. Texas needs the complaint notice (7 TAC 80.200(b))' : ''}</Pending></p>

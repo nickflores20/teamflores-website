@@ -1,25 +1,56 @@
-// Stock photos. Which photo goes on which page is decided here; the files and their sources come from scripts/make-stock.mjs (STOCK-IMAGES.md).
-// A page whose photo is not in src/content/stock.json simply shows no photo, so every page looks finished either way.
+// Stock photos. Which photo goes on which page is decided here; the files and their sources come from scripts/make-stock.mjs (STOCK-IMAGES.md,
+// ASSETS.md). A page whose photo is not in src/content/stock.json simply shows no photo, so every page looks finished either way.
+// Photos are never captioned as a real place, never put next to reviews, and never called clients.
 import manifest from '../content/stock.json';
 
+// Loan page headers rotate through four rooms and exteriors (countryside house, front door, kitchen, living room).
 export const PAGE_STOCK = {
-  'first-time-buyer': 'boxes', 'nevada-down-payment-assistance': 'keys', 'fha-loans': 'suburban-house', 'va-loans': 'street', 'va-refinance': 'street',
-  'conventional-loans': 'front-door', 'jumbo-loans': 'desert-house', refinance: 'kitchen', 'rate-and-term-refinance': 'kitchen', 'cash-out-refinance': 'front-door',
-  'henderson-mortgage-loan-officer': 'hills', 'las-vegas-mortgage-loan-officer': 'desert-house',
+  'buy-a-home': 'hero',
+  'first-time-buyer': 'boxes',
+  'down-payment-help': 'front-door',
+  'fha-loans': 'countryside',
+  'va-loans': 'front-door',
+  'conventional-loans': 'kitchen',
+  'jumbo-loans': 'living-room',
+  refinance: 'countryside',
+  'rate-and-term-refinance': 'front-door',
+  'va-refinance': 'kitchen',
+  'cash-out-refinance': 'living-room',
+  'henderson-mortgage-loan-officer': 'aerial-pools',
+  'las-vegas-mortgage-loan-officer': 'aerial-golden',
 };
 
-export function Stock({ slot, kind = 'banner', className = '', eager = false }) {
+const SIZES = {
+  hero: '(min-width: 1024px) 50vw, 100vw',
+  wide: '(min-width: 1200px) 1104px, 100vw',
+  tile: '(min-width: 1024px) 360px, (min-width: 768px) 33vw, 100vw',
+  portrait: '(min-width: 1024px) 480px, 100vw',
+  bg: '100vw',
+};
+
+// kind: hero (5:4), wide (21:9), tile (4:3), portrait (4:5), bg (16:9). Only kinds exported for that photo exist.
+export function Stock({ slot, kind = 'wide', className = '', eager = false, fetchHigh = false }) {
   const m = slot && manifest[slot];
-  if (!m) return null;
-  const spec = m[kind];
+  const spec = m && m.kinds && m.kinds[kind];
+  if (!spec) return null;
   const set = (ext) => spec.widths.map((w) => `/stock/${slot}-${kind}-${w}.${ext} ${w}w`).join(', ');
-  const sizes = kind === 'banner' ? '(min-width: 1200px) 1104px, 100vw' : '(min-width: 768px) 320px, 100vw';
+  const sizes = SIZES[kind];
   const largest = spec.widths[spec.widths.length - 1];
   return (
     <picture className={`n-stock n-stock--${kind}${className ? ` ${className}` : ''}`}>
       <source type="image/avif" srcSet={set('avif')} sizes={sizes} />
       <source type="image/webp" srcSet={set('webp')} sizes={sizes} />
-      <img src={`/stock/${slot}-${kind}-${largest}.webp`} alt={m.alt} width={spec.w} height={spec.h} loading={eager ? 'eager' : 'lazy'} decoding="async" />
+      <img
+        src={`/stock/${slot}-${kind}-${largest}.webp`}
+        alt={m.alt}
+        width={spec.w}
+        height={spec.h}
+        loading={eager ? 'eager' : 'lazy'}
+        decoding="async"
+        {...(fetchHigh ? { fetchpriority: 'high' } : {})}
+      />
     </picture>
   );
 }
+
+export const hasStock = (slot, kind) => Boolean(manifest[slot] && manifest[slot].kinds && manifest[slot].kinds[kind]);

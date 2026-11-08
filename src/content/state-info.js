@@ -13,7 +13,24 @@ export const STATE_INFO = {
     slug: 'nevada',
     agency: { name: 'Nevada Housing Division', url: 'https://housing.nv.gov/', programs: 'Its Home Is Possible programs are for first-time buyers, for buyers who are not first-time, and for teachers.', programsUrl: 'https://www.homeispossiblenv.org/' },
     regulator: { name: 'Nevada Division of Mortgage Lending', url: 'https://mld.nv.gov/' },
-    local: 'Nick\'s office is in Henderson, so Nevada is where he is closest. See [Henderson](/henderson-mortgage-loan-officer) and [Las Vegas](/las-vegas-mortgage-loan-officer).',
+    local: 'Nick\'s office is in Henderson, so Nevada is where he is closest.',
+    places: [
+      { to: '/states/nevada/henderson', title: 'Henderson', text: 'Where Nick\'s office is.' },
+      { to: '/states/nevada/las-vegas', title: 'Las Vegas', text: 'How Nick works with buyers across the valley.' },
+      { to: '/states/nevada/summerlin', title: 'Summerlin', text: 'A short page, waiting on Nick\'s local details.' },
+      { to: '/states/nevada/southern-highlands', title: 'Southern Highlands', text: 'A short page, waiting on Nick\'s local details.' },
+    ],
+    // Nevada-only sources and facts live here, not on the shared loan pages.
+    programs: [
+      { h: 'Who runs down payment programs in Nevada?', blocks: [
+        'The Nevada Housing Division runs a homebuyer program called Home Is Possible. Its site talks about down payment help for first-time buyers, a version for buyers who are not first-time, and one for teachers. The program site is [homeispossiblenv.org](nhd), and the agency site is [housing.nv.gov](nhdAgency). The program also lists homebuyer education classes on [its education page](nhdEducation).',
+        'Other help may exist through local governments, employers, or nonprofits. Ask your lender and your agent what they know of. [[VERIFY: NHD: whether any other Nevada programs should be listed]]',
+        'Who qualifies, whether help must be repaid, and which loans a program works with are set by the program. I am not stating amounts or terms. [[VERIFY: NHD: current eligibility rules, how each program works including repayment, and which programs work with which loans]]',
+      ] },
+      { h: 'Does SunnyHill Financial take part?', blocks: [
+        '[[VERIFY: SUNNYHILL: confirm whether SunnyHill is an approved lender for Nevada Housing Division programs]] If I cannot help with a program, I will tell you. The program keeps its own [list of lenders](nhdLenders).',
+      ] },
+    ],
   },
   AZ: {
     slug: 'arizona',

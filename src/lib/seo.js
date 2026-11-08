@@ -1,7 +1,8 @@
 import {
-  ALLOW_INDEXING, SITE_URL, BRAND_NAME, OFFICER, COMPANY, SERVICE_CITIES, ZILLOW_PROFILE, LINKEDIN_URL, NMLS_PERSON_URL, NMLS_COMPANY_URL,
+  ALLOW_INDEXING, SITE_URL, BRAND_NAME, OFFICER, COMPANY, ZILLOW_PROFILE, LINKEDIN_URL, NMLS_PERSON_URL, NMLS_COMPANY_URL,
 } from '../config/site';
 import { ARTICLES } from '../content/articles';
+import { nickStateCodes, stateName } from '../content/states';
 
 const OG_IMAGE = `${SITE_URL}/assets/og-image.jpg`;
 
@@ -10,13 +11,9 @@ export const canonicalFor = (path) => `${SITE_URL}${path === '/' ? '/' : path}`;
 export const robotsContent = (route) =>
   ALLOW_INDEXING && !route.noindexAlways ? 'index, follow' : 'noindex, nofollow';
 
+// Where Nick works comes from the states data (never typed here).
 const areaServed = () =>
-  SERVICE_CITIES.map((c) => ({
-    '@type': 'City',
-    name: `${c.name}, NV`,
-    containedInPlace: { '@type': 'State', name: 'Nevada' },
-  }));
-
+  nickStateCodes().map((c) => ({ '@type': 'State', name: stateName(c) }));
 
 // BreadcrumbList (Home, then this page) and, on loan and local pages, an Article. No ratings, reviews, address or hours.
 function extraNodes(route, orgId, personId) {
@@ -67,7 +64,7 @@ export function buildSchema(route) {
         legalName: COMPANY.legalName,
         sameAs: [NMLS_COMPANY_URL],
         description:
-          'Mortgage loan officer services for home buyers and homeowners in Las Vegas and Henderson, Nevada.',
+          'Mortgage loan officer services for home buyers and homeowners in the states where Nick Flores is licensed.',
         areaServed: areaServed(),
         employee: { '@id': personId },
       },
@@ -131,7 +128,7 @@ export function buildHeadTags(route) {
     `<meta property="og:image" content="${esc(OG_IMAGE)}" />`,
     `<meta property="og:image:width" content="1200" />`,
     `<meta property="og:image:height" content="630" />`,
-    `<meta property="og:image:alt" content="Nick Flores Sr., Division Director at SunnyHill Financial: your home loan, explained clearly" />`,
+    `<meta property="og:image:alt" content="Nick Flores, Division Director at SunnyHill Financial: your home loan, explained clearly" />`,
     `<meta name="twitter:card" content="summary_large_image" />`,
     `<meta name="twitter:title" content="${esc(route.title)}" />`,
     `<meta name="twitter:description" content="${esc(route.description)}" />`,

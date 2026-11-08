@@ -69,12 +69,12 @@
     },
     {
       "source": "/nevada/las-vegas",
-      "destination": "/las-vegas-mortgage-loan-officer",
+      "destination": "/states/nevada/las-vegas",
       "permanent": true
     },
     {
       "source": "/nevada/henderson",
-      "destination": "/henderson-mortgage-loan-officer",
+      "destination": "/states/nevada/henderson",
       "permanent": true
     },
     {
@@ -85,6 +85,31 @@
     {
       "source": "/nevada/sparks",
       "destination": "/sparks-mortgage-loan-officer",
+      "permanent": true
+    },
+    {
+      "source": "/henderson-mortgage-loan-officer",
+      "destination": "/states/nevada/henderson",
+      "permanent": true
+    },
+    {
+      "source": "/las-vegas-mortgage-loan-officer",
+      "destination": "/states/nevada/las-vegas",
+      "permanent": true
+    },
+    {
+      "source": "/summerlin-mortgage-loan-officer",
+      "destination": "/states/nevada/summerlin",
+      "permanent": true
+    },
+    {
+      "source": "/southern-highlands-mortgage-loan-officer",
+      "destination": "/states/nevada/southern-highlands",
+      "permanent": true
+    },
+    {
+      "source": "/nevada-down-payment-assistance",
+      "destination": "/down-payment-help",
       "permanent": true
     },
     {

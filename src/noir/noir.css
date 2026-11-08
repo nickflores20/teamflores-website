@@ -554,3 +554,10 @@ h2 > .n-i--lg { margin-right: 10px; vertical-align: -0.1em; }
   .n-hero--photo .n-hero__grid { grid-template-columns: minmax(0, 1fr); grid-template-areas: 'text' 'photo' 'voice'; row-gap: 32px; }
   .n-hero--photo .n-photo { justify-self: start; }
 }
+
+/* Buy menu: three columns (Popular, Licensed states, Get started) */
+.n-drop--states { grid-template-columns: minmax(170px, 1fr) minmax(200px, 1.2fr) minmax(190px, 220px); min-width: 700px; }
+.n-drop__cols { grid-template-columns: 1fr 1fr; column-gap: 18px; }
+.n-drop--states .n-drop__cols li a { white-space: normal; }
+.n-footer__states { margin-top: 32px; padding-top: 20px; border-top: 1px solid rgba(250, 250, 250, 0.18); font-size: 15px; max-width: 64em; }
+.n-footer__states a { text-underline-offset: 3px; }

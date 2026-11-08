@@ -38,8 +38,8 @@ export function Icon({ name, size = 'md', className = '' }) {
 
 // Which icon goes with which page link, for lists and menus.
 export const PAGE_ICON = {
-  '/first-time-buyer': 'house', '/nevada-down-payment-assistance': 'coins', '/henderson-mortgage-loan-officer': 'pin',
-  '/las-vegas-mortgage-loan-officer': 'pin', '/summerlin-mortgage-loan-officer': 'pin', '/southern-highlands-mortgage-loan-officer': 'pin',
+  '/first-time-buyer': 'house', '/buy-a-home': 'house', '/down-payment-help': 'coins', '/states/nevada/henderson': 'pin',
+  '/states/nevada/las-vegas': 'pin', '/states/nevada/summerlin': 'pin', '/states/nevada/southern-highlands': 'pin',
   '/refinance': 'refresh', '/rate-and-term-refinance': 'sliders', '/va-refinance': 'shield', '/cash-out-refinance': 'wallet',
   '/fha-loans': 'building', '/va-loans': 'shield', '/conventional-loans': 'file', '/jumbo-loans': 'landmark',
   '/mortgage-calculator': 'calculator', '/reviews': 'quote', '/about': 'user', '/contact': 'phone', '/get-started': 'list',

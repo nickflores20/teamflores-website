@@ -22,7 +22,7 @@ export const DRAFT_BANNER_TEXT = MOCK_APPROVED ? 'Draft mockup, not approved.' :
 
 // ── Confirmed facts (FACTS.md) ──────────────────────────────────────────────
 export const OFFICER = {
-  name: 'Nick Flores Sr.',
+  name: 'Nick Flores',
   contactName: 'Nick Flores',
   title: 'Division Director',
   nmls: '422150',
@@ -35,7 +35,7 @@ export const OFFICER = {
 };
 
 export const COMPANY = { name: 'SunnyHill Financial', legalName: 'SunnyHill Financial, Inc.', nmls: '1708856' };
-export const BRAND_NAME = 'SunnyHill Financial - Nick Flores Sr.';
+export const BRAND_NAME = 'SunnyHill Financial - Nick Flores';
 
 // Office, as given by Nick's team. Address and hours still need Nick's confirmation.
 export const OFFICE = {
@@ -46,12 +46,6 @@ export const OFFICE = {
 
 export const NMLS_CONSUMER_ACCESS = 'https://www.nmlsconsumeraccess.org';
 export const ZILLOW_PROFILE = 'https://www.zillow.com/lender-profile/floresnick/';
-
-// Cities used in schema while only these two are confirmed.
-export const SERVICE_CITIES = [
-  { name: 'Las Vegas', slug: 'las-vegas', county: 'Clark County' },
-  { name: 'Henderson', slug: 'henderson', county: 'Clark County' },
-];
 
 export const FOOTER_DISCLOSURE = 'Not a commitment to lend. Subject to underwriting approval.';
 export const EHO_STATEMENT = 'Equal Housing Opportunity';

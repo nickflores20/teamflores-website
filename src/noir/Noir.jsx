@@ -8,6 +8,8 @@ import {
   OFFICER, COMPANY, OFFICE, DRAFT_BANNER, DRAFT_BANNER_TEXT, MOCK_APPROVED, PHOTO_SLOTS, FOOTER_DISCLOSURE, EHO_STATEMENT, NMLS_CONSUMER_ACCESS, ZILLOW_PROFILE,
 } from '../config/site';
 import { ctaUrl } from '../lib/cta';
+import { nickStateCodes, stateName } from '../content/states';
+import { STATE_ORDER, stateLink } from '../content/state-info';
 import LeadForm from '../components/LeadForm';
 import { Icon, IconSprite, PAGE_ICON } from './icons';
 import { ZILLOW, READ_ON, formatDate, heroReview, reviewsFor, visibleReviews } from '../content/reviews';
@@ -80,16 +82,22 @@ export function rich(text) {
 // ───────────────────────── Navigation map ─────────────────────────
 // Four tabs open a short "Popular" list and one "Get started" link. Three tabs are plain links.
 // Every path here is an existing page. Where we lend lives in the footer, not here.
+// The licensed states, Nick's, in the order of the plan (live ad states first). Computed from states.js.
+export const nickStateLinks = () => {
+  const have = nickStateCodes();
+  return [...STATE_ORDER.filter((c) => have.includes(c)), ...have.filter((c) => !STATE_ORDER.includes(c))]
+    .filter((c) => stateLink(c))
+    .map((c) => [stateLink(c), stateName(c)]);
+};
+
 export const MENUS = [
   {
-    key: 'buy', label: 'Buy',
+    key: 'buy', label: 'Buy', states: true,
     popular: [
-      ['/first-time-buyer', 'Buy a home'],
-      ['/nevada-down-payment-assistance', 'Down payment help'],
-      ['/henderson-mortgage-loan-officer', 'Henderson'],
-      ['/las-vegas-mortgage-loan-officer', 'Las Vegas'],
-      ['/summerlin-mortgage-loan-officer', 'Summerlin'],
-      ['/southern-highlands-mortgage-loan-officer', 'Southern Highlands'],
+      ['/buy-a-home', 'Buy a home'],
+      ['/first-time-buyer', 'First-time buyer'],
+      ['/down-payment-help', 'Down payment help'],
+      ['/where-we-lend', 'Where we lend'],
     ],
   },
   {
@@ -115,7 +123,7 @@ export const MENUS = [
 ];
 export const PLAIN_LINKS = [['/mortgage-calculator', 'Calculators'], ['/reviews', 'Reviews'], ['/about', 'About']];
 // Kept for tests and the footer: every page the header can reach.
-export const NAV_LINKS = [...MENUS.flatMap((m) => m.popular), ...PLAIN_LINKS, ['/contact', 'Talk to Nick'], ['/get-started', 'Get started']];
+export const NAV_LINKS = [...MENUS.flatMap((m) => [...m.popular, ...(m.states ? nickStateLinks() : [])]), ...PLAIN_LINKS, ['/contact', 'Talk to Nick'], ['/get-started', 'Get started']];
 
 // The company logo, as supplied by SunnyHill. Used at its natural size. Needs company brand approval (see the footer note).
 const Logo = ({ width = 160, className = '' }) => (
@@ -159,11 +167,17 @@ function DesktopNav() {
             <button type="button" className="n-nav__btn" data-menu={m.key} aria-expanded={open === m.key} aria-controls={`menu-${m.key}`} onClick={() => toggle(m.key)}>
               {m.label}<span className="n-caret" aria-hidden="true" />
             </button>
-            <div className="n-drop n-drop--mega" id={`menu-${m.key}`} hidden={open !== m.key}>
+            <div className={`n-drop n-drop--mega${m.states ? ' n-drop--states' : ''}`} id={`menu-${m.key}`} hidden={open !== m.key}>
               <div>
                 <p className="n-drop__h">Popular</p>
                 <ul>{m.popular.map(([to, label]) => <li key={to + label}><Link to={to} aria-current={pathname === to ? 'page' : undefined}><Icon name={PAGE_ICON[to] || 'file'} size="sm" />{label}</Link></li>)}</ul>
               </div>
+              {m.states && nickStateLinks().length > 0 && (
+                <div>
+                  <p className="n-drop__h">Licensed states</p>
+                  <ul className="n-drop__cols">{nickStateLinks().map(([to, label]) => <li key={to}><Link to={to} aria-current={pathname === to ? 'page' : undefined}>{label}</Link></li>)}</ul>
+                </div>
+              )}
               <div className="n-drop__side">
                 <p>Answer a few questions and Nick will call you.</p>
                 <Link className="n-drop__go" to="/get-started">Get started</Link>
@@ -214,6 +228,7 @@ function MobileMenu({ onClose }) {
             </button>
             <div id={`m-${m.key}`} className="n-acc__panel" hidden={sec !== m.key}>
               {m.popular.map(([to, label]) => <Link key={to + label} to={to} onClick={onClose}><Icon name={PAGE_ICON[to] || 'file'} size="sm" />{label}</Link>)}
+              {m.states && nickStateLinks().map(([to, label]) => <Link key={to} to={to} onClick={onClose}><Icon name="pin" size="sm" />{label}</Link>)}
               <Link to="/get-started" onClick={onClose}>Get started</Link>
             </div>
           </div>
@@ -418,7 +433,7 @@ export function Band({ slug, heading = 'Talk with Nick', text = 'Send a short me
 // ───────────────────────── Footer ─────────────────────────
 const FOOT = [
   ['Loan options', [['/fha-loans', 'FHA loans'], ['/va-loans', 'VA loans'], ['/conventional-loans', 'Conventional loans'], ['/jumbo-loans', 'Jumbo loans'], ['/cash-out-refinance', 'Cash-out refinance']]],
-  ['Buy and refinance', [['/first-time-buyer', 'First-time buyer'], ['/nevada-down-payment-assistance', 'Down payment help'], ['/refinance', 'Refinance'], ['/rate-and-term-refinance', 'Rate-and-term refinance'], ['/va-refinance', 'VA refinance'], ['/henderson-mortgage-loan-officer', 'Henderson'], ['/las-vegas-mortgage-loan-officer', 'Las Vegas'], ['/summerlin-mortgage-loan-officer', 'Summerlin'], ['/southern-highlands-mortgage-loan-officer', 'Southern Highlands']]],
+  ['Buy and refinance', [['/buy-a-home', 'Buy a home'], ['/first-time-buyer', 'First-time buyer'], ['/down-payment-help', 'Down payment help'], ['/refinance', 'Refinance'], ['/rate-and-term-refinance', 'Rate-and-term refinance'], ['/va-refinance', 'VA refinance']]],
   ['SunnyHill and Nick', [['/about', 'About Nick'], ['/reviews', 'Reviews'], ['/mortgage-calculator', 'Calculators'], ['/where-we-lend', 'Where we lend']]],
   ['Legal and support', [['/disclosures-and-licenses', 'Disclosures and licenses'], ['/privacy-disclosures', 'Privacy policy'], ['/terms', 'Terms'], ['/accessibility', 'Accessibility'], ['/contact', 'Talk to us']]],
 ];
@@ -450,6 +465,12 @@ export function Footer() {
             </nav>
           ))}
         </div>
+        {nickStateLinks().length > 0 && (
+          <p className="n-footer__states">
+            <strong>Nick Flores is licensed in:</strong>{' '}
+            {nickStateLinks().map(([to, label], i) => <Fragment key={to}>{i > 0 && ', '}<Link to={to}>{label}</Link></Fragment>)}
+          </p>
+        )}
         <div className="n-footer__legal">
           <p>
             {COMPANY.legalName}, NMLS #{COMPANY.nmls}. {OFFICER.name}, {OFFICER.title}, NMLS #{OFFICER.nmls}.{' '}
@@ -461,6 +482,7 @@ export function Footer() {
             <span><strong>{EHO_STATEMENT}.</strong>{' '}
             <Pending>COMPLIANCE: LOGO: confirm the size and placement of the HUD Equal Housing Opportunity logo (source in ASSETS.md)</Pending></span>
           </p>
+          <p><Pending>NICK: VERIFY NAME: the first version of the site used "Nick Flores Sr." and this site uses "Nick Flores". Confirm which name to show</Pending></p>
           <p><Pending>SUNNYHILL: brand approval for the SunnyHill logo and the green palette taken from sunnyhillfinancial.com</Pending></p>
           <p><Pending>COMPLIANCE: the Apply page this site links to was flagged for showing rate content, confirm it is approved to link</Pending></p>
           <p><Pending>COMPLIANCE: state license numbers and state disclosures, shown only after each state is checked on NMLS Consumer Access</Pending></p>
