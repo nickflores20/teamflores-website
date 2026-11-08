@@ -4,12 +4,12 @@ import { Fragment, lazy, Suspense } from 'react';
 import { Link } from 'react-router-dom';
 import Page, {
   useMounted,
-  Pending, Ext, rich, PageHero, CtaActions, ContactBlock, PhotoSlot, ReviewAggregate, ReviewQuote, ReviewList, LoanReviews, Band,
-  heroReview, visibleReviews, ZILLOW, READ_ON, formatDate,
+  Pending, Ext, rich, PageHero, CtaActions, ContactBlock, PhotoSlot, ReviewAggregate, ReviewList, LoanReviews, Band,
+  visibleReviews, ZILLOW, READ_ON, formatDate,
 } from './Noir';
 import LeadForm from '../components/LeadForm';
 import { OFFICER, COMPANY, NMLS_CONSUMER_ACCESS, ZILLOW_PROFILE, FOOTER_DISCLOSURE, EHO_STATEMENT, SHOW_HEADSHOT } from '../config/site';
-import { Ridge, House, NevadaMap, StepList } from './visuals';
+import { NevadaMap, StepList } from './visuals';
 import { ctaUrl } from '../lib/cta';
 import { ARTICLES, DRAFT_PAGES } from '../content/articles';
 import { BANKRATE_PAGE } from '../content/reviews';
@@ -49,118 +49,236 @@ const Photo = ({ lazy: isLazy }) => (
 );
 
 // ───────────────────────── Home ─────────────────────────
-const WHAT = [
-  { to: '/fha-loans', title: 'FHA loans', text: 'A program insured by the Federal Housing Administration. How it works and what to ask.' },
-  { to: '/va-loans', title: 'VA loans', text: 'For eligible veterans, service members, and certain surviving spouses.' },
-  { to: '/first-time-buyer', title: 'Buying your first home', text: 'The steps in order, and the questions worth asking early.' },
-  { to: '/nevada-down-payment-assistance', title: 'Down payment help', text: 'What the Nevada Housing Division offers, and where to read the rules.' },
-  { to: '/refinance', title: 'Refinancing', text: 'A new loan to replace your current one. When it makes sense and when it does not.' },
-  { to: '/cash-out-refinance', title: 'Cash-out refinance', text: 'Borrowing against your home. The risks come first.' },
-  { to: '/conventional-loans', title: 'Conventional loans', text: 'Fixed and adjustable loans without a government guarantee.' },
-  { to: '/jumbo-loans', title: 'Jumbo loans', text: 'For loan amounts above the usual limit.' },
+// Order: hero, path chooser, "which loan fits" tables, calculators, reviews, meet Nick. Then the footer (in <Page>).
+const PATHS = [
+  { to: '/first-time-buyer', title: "I'm buying a home", text: 'The steps in order, and the questions worth asking early.' },
+  { to: '/refinance', title: "I'm refinancing", text: 'A new loan to replace your current one. When it makes sense and when it does not.' },
+  { to: '/cash-out-refinance', title: 'I want cash from my equity', text: 'Borrowing against your home. The risks come first.' },
+  { to: '/va-loans', title: "I'm a veteran or active duty", text: 'For eligible veterans, service members, and certain surviving spouses.' },
 ];
 
+// Every cell is plain words from the matching page, or carries the same [[VERIFY]] tag that page does.
+const FIT_LOANS = {
+  caption: 'FHA, VA and conventional loans side by side',
+  cols: [
+    { to: '/fha-loans', name: 'FHA loan', read: [['/fha-loans', 'FHA loans'], ['hudFha', 'HUD']] },
+    { to: '/va-loans', name: 'VA loan', read: [['/va-loans', 'VA loans'], ['vaLoans', 'VA']] },
+    { to: '/conventional-loans', name: 'Conventional loan', read: [['/conventional-loans', 'Conventional loans']] },
+  ],
+  rows: [
+    ['Best for', [
+      'A buyer who wants to compare a smaller down payment, or who is still building a credit history. It is not the right fit for everyone.',
+      'Eligible veterans, active-duty service members, and certain surviving spouses. VA decides who qualifies.',
+      'A buyer with steady income and a credit history they are comfortable with, who can plan for the down payment and costs. It is not the right fit for everyone.',
+    ]],
+    ['How it works', [
+      'A bank or mortgage company makes the loan, and the Federal Housing Administration, part of HUD, insures it. The insurance protects the lender if a loan goes bad.',
+      'A bank or mortgage company makes the loan, and the U.S. Department of Veterans Affairs backs it. It is a benefit earned through service.',
+      'A private lender makes the loan, with no government guarantee or insurance. Many follow rules set by Fannie Mae and Freddie Mac. [[VERIFY: SUNNYHILL: confirm Fannie Mae and Freddie Mac wording and add their official links]]',
+    ]],
+    ['How you pay', [
+      'Every FHA loan has mortgage insurance. Part is paid up front, and part is paid each month as part of your payment. [[VERIFY: HUD: how the upfront and monthly premiums work today]]',
+      'There can be a one-time VA funding fee. Some borrowers do not pay it. There are also closing costs, like with any home loan. [[VERIFY: VA: current funding fee rules and exemptions]]',
+      'Often, if you put down a smaller amount, private mortgage insurance applies. With a larger down payment it may not. [[VERIFY: SUNNYHILL: current PMI rules and when it can be removed]]',
+    ]],
+  ],
+};
+const KEEP = '[[VERIFY: SUNNYHILL: confirm this plain-words description of keeping your current loan]]';
+const FIT_CASH = {
+  caption: 'Cash-out refinance and keeping your current loan side by side',
+  cols: [
+    { to: '/cash-out-refinance', name: 'Cash-out refinance', read: [['/cash-out-refinance', 'Cash-out refinance'], ['cfpbEstimate', 'CFPB: the Loan Estimate']] },
+    { to: '/refinance', name: 'Keeping your current loan', read: [['/refinance', 'Refinancing']] },
+  ],
+  rows: [
+    ['Best for', [
+      'People who need cash for home repairs, to pay off other debt, or for another large cost. The reason matters, because your home secures the loan.',
+      `Someone who does not need to borrow more, or who plans to sell or move before a refinance would pay back its costs. ${KEEP}`,
+    ]],
+    ['How it works', [
+      'A new, larger loan pays off your current mortgage, and you keep the difference in cash. Your balance goes up by that amount.',
+      `You keep the mortgage you have, on its current terms. ${KEEP}`,
+    ]],
+    ['How you pay', [
+      'It has closing costs, like any mortgage. Your balance is larger, and a new term can restart the clock, so you may pay interest for longer.',
+      `You keep making your current payment. ${KEEP}`,
+    ]],
+  ],
+};
+
+function FitTable({ data }) {
+  return (
+    <div className="n-tablewrap">
+      <table className="n-table">
+        <caption className="n-sr">{data.caption}</caption>
+        <thead>
+          <tr>
+            <td />
+            {data.cols.map((c) => <th scope="col" key={c.name}><Link to={c.to}>{c.name}</Link></th>)}
+          </tr>
+        </thead>
+        <tbody>
+          {data.rows.map(([label, cells]) => (
+            <tr key={label}>
+              <th scope="row">{label}</th>
+              {cells.map((t, i) => <td key={i} data-label={data.cols[i].name}>{rich(t)}</td>)}
+            </tr>
+          ))}
+          <tr>
+            <th scope="row">Read more</th>
+            {data.cols.map((c) => (
+              <td key={c.name} data-label={c.name}>
+                {c.read.map(([to, l], i) => <Fragment key={to}>{i > 0 && ', '}{to.startsWith('/') ? <Link className="n-link" to={to}>{l}</Link> : <Ext href={to}>{l}</Ext>}</Fragment>)}
+              </td>
+            ))}
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  );
+}
+
+const MeetPhoto = () => (
+  <picture>
+    <source type="image/avif" srcSet="/brand_assets/nick-224.avif" />
+    <source type="image/webp" srcSet="/brand_assets/nick-224.webp" />
+    <img className="n-meet__photo" src="/brand_assets/nick-224.webp" alt={`${OFFICER.name}, ${OFFICER.title} at ${COMPANY.name}`} width="112" height="141" loading="lazy" decoding="async" />
+  </picture>
+);
+
 export function Home() {
-  const quote = heroReview();
+  const three = visibleReviews().slice(0, 3);
   return (
     <Page>
-      <header className={`n-hero${SHOW_HEADSHOT ? ' n-hero--photo' : ''}`} data-hero>
+      <header className={`n-hero${SHOW_HEADSHOT ? ' n-hero--photo' : ''}`}>
         <div className="n-wrap n-hero__grid">
           <div>
             <h1>Home loans in Henderson and Las Vegas.</h1>
-            <p className="n-hero__lead">
-              I help people buy a home or refinance one. I explain each step in plain words, from the first call to closing.
-            </p>
-            <CtaActions slug="home" pricing={false} />
-            <div className="n-voice">
-              <ReviewQuote review={quote} note="One review from a client whose loan closed. Not every review is shown." />
-            </div>
+            <p className="n-hero__lead">I help people buy or refinance a home, and I explain each step in plain words.</p>
+            <CtaActions slug="home" />
           </div>
           {SHOW_HEADSHOT && <Photo />}
         </div>
-        <Ridge />
       </header>
 
-      <section className="n-section n-section--rule" aria-labelledby="h-who">
-        <div className="n-wrap"><div className="n-statement">
-          <h2 id="h-who">Who is Nick?</h2>
-          <p style={{ marginTop: 16 }}>
-            Nick Flores Sr. is a {OFFICER.title} at {COMPANY.name}, NMLS #{OFFICER.nmls}. His office is in Henderson.{' '}
-            <Pending>NICK: confirm the office is current</Pending>
-          </p>
-          <p>
-            Nick&apos;s goal is to create lasting relationships with each of his clients so that he may continue providing excellent
-            service for many years to come. <Link className="n-link" to="/about">More about Nick</Link>.
-          </p>
-          <p>
-            He helps mostly in <Link className="n-link" to="/henderson-mortgage-loan-officer">Henderson</Link> and{' '}
-            <Link className="n-link" to="/las-vegas-mortgage-loan-officer">Las Vegas</Link>. For other states, see{' '}
-            <Link className="n-link" to="/where-we-lend">where we lend</Link>.
-          </p>
-          <PhotoSlot label="The office" note="A real photo of the Henderson office" />
-        </div></div>
-      </section>
-
-      <section className="n-section n-section--rule" aria-labelledby="h-what">
+      <section className="n-section n-section--rule" aria-labelledby="h-paths">
         <div className="n-wrap">
-          <h2 id="h-what">What can I help you with?</h2>
-          <Links items={WHAT} />
+          <h2 id="h-paths">What do you want to do?</h2>
+          <ul className="n-paths">
+            {PATHS.map((p) => (
+              <li key={p.to}>
+                <Link to={p.to}><span className="t">{p.title}</span><span className="d">{p.text}</span></Link>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 
-      <section className="n-section n-section--rule" aria-labelledby="h-how">
-        <div className="n-wrap n-split">
-          <div className="n-split__head">
-            <h2 id="h-how">What happens, step by step?</h2>
-            <House />
+      <section className="n-section n-section--rule" aria-labelledby="h-fit">
+        <div className="n-wrap">
+          <h2 id="h-fit">Which loan fits you?</h2>
+          <p className="n-note" style={{ margin: '12px 0 28px' }}>Plain comparisons, not quotes. Each loan has its own page with the details and the official sources.</p>
+          <FitTable data={FIT_LOANS} />
+          <h3 className="n-table__h">Cash-out refinance, or keep the loan you have?</h3>
+          <FitTable data={FIT_CASH} />
+        </div>
+      </section>
+
+      <section className="n-section n-section--rule" aria-labelledby="h-calc">
+        <div className="n-wrap">
+          <div className="n-statement">
+            <h2 id="h-calc">Calculators</h2>
+            <p style={{ marginTop: 16 }}>An educational estimate you run with your own numbers. It is not a rate quote, an offer, or a commitment to lend.</p>
+            <p><Link className="n-link" to="/mortgage-calculator">Open the mortgage calculator</Link></p>
           </div>
-          <ol className="n-prose-steps">
-            <li><strong>Talk.</strong> A short call or a message. You tell me what you want. I listen.</li>
-            <li><strong>Plan.</strong> We look at your numbers together and go over your options.</li>
-            <li><strong>Get pre-approved.</strong> A pre-approval is a lender&apos;s review of your information. It is not a commitment to lend.</li>
-            <li><strong>Shop and make an offer.</strong> You work with your real estate agent. I stay in touch with both of you.</li>
-            <li><strong>Underwriting and closing.</strong> Your file goes through underwriting. I tell you what I need before I need it.</li>
-          </ol>
         </div>
       </section>
 
-      <section className="n-section n-section--rule" aria-labelledby="h-rating">
-        <div className="n-wrap"><div className="n-statement">
-          <h2 id="h-rating">What do clients say?</h2>
+      <section className="n-section n-section--rule" aria-labelledby="h-rev">
+        <div className="n-wrap">
+          <h2 id="h-rev">What do clients say?</h2>
           <div style={{ marginTop: 16 }}><ReviewAggregate /></div>
-          <p>
-            <Link className="n-link" to="/reviews">Read the reviews I could copy exactly</Link>, each with its date and a link to where it was posted.
+          <ReviewList reviews={three} />
+          <p className="n-note" style={{ marginTop: 20 }}>
+            Not every review is shown. These are the three newest I could read. <Link className="n-link" to="/reviews">See all reviews</Link>.
           </p>
-        </div></div>
+        </div>
       </section>
 
-      <Band slug="home" heading="Ready to talk it through?" />
+      <section className="n-section n-section--rule" aria-labelledby="h-meet">
+        <div className="n-wrap n-meet">
+          <MeetPhoto />
+          <div className="n-statement">
+            <h2 id="h-meet">Meet Nick</h2>
+            <p style={{ marginTop: 16 }}>
+              Nick Flores Sr. is a {OFFICER.title} at {COMPANY.name}. His office is in Henderson.{' '}
+              <Pending>NICK: confirm the office is current</Pending>
+            </p>
+            <p>
+              Nick&apos;s goal is to create lasting relationships with each of his clients so that he may continue providing excellent
+              service for many years to come. <Link className="n-link" to="/about">More about Nick</Link>.
+            </p>
+            <p>
+              <a className="n-link" href={OFFICER.phoneHref}>{OFFICER.phoneDisplay}</a>,{' '}
+              <a className="n-link" href={`mailto:${OFFICER.email}`}>{OFFICER.email}</a><br />
+              Nick Flores Sr., NMLS #{OFFICER.nmls}. {COMPANY.legalName}, NMLS #{COMPANY.nmls}.
+            </p>
+          </div>
+        </div>
+      </section>
     </Page>
   );
 }
 
-// ───────────────────────── Article (loan and local pages) ─────────────────────────
+// ───────────────────────── Article (loan, buyer, refinance and local pages) ─────────────────────────
+// One template: plain H1, one-line summary, Get started and phone, short sections, a "what you need" list,
+// next steps, reviews that match the topic, related pages.
+const STEPS_BUY = [
+  '**Talk.** A short call or a message. You tell me what you want. I listen.',
+  "**Get pre-approved.** A pre-approval is a lender's review of your information. It is not a commitment to lend.",
+  '**Shop and make an offer.** You work with your real estate agent. I stay in touch with both of you.',
+  '**Underwriting and closing.** Your file goes through underwriting. I tell you what I need before I need it.',
+];
+const STEPS_REFI = [
+  '**Talk.** A short call or a message. You tell me what you want. I listen.',
+  '**Plan.** We look at your numbers together and go over your options.',
+  '**Apply.** The lender reviews your information, and an appraisal may be ordered.',
+  '**Underwriting and closing.** Underwriting reviews your file. Then you sign and close.',
+];
+const REFI_SLUGS = ['refinance', 'cash-out-refinance'];
+const bold = (t) => t.split(/(\*\*[^*]+\*\*)/g).map((p, i) => (p.startsWith('**') ? <strong key={i}>{p.slice(2, -2)}</strong> : <Fragment key={i}>{p}</Fragment>));
+
 export function ArticlePage({ slug, draft = false }) {
   const a = draft ? DRAFT_PAGES[slug] : ARTICLES[slug];
+  const need = a.sections.filter((s) => /documents/i.test(s.h));
+  const main = a.sections.filter((s) => !/documents/i.test(s.h));
+  const steps = REFI_SLUGS.includes(slug) ? STEPS_REFI : STEPS_BUY;
   return (
     <Page>
       <PageHero crumbs={a.crumbs || [{ label: 'Home', to: '/' }, { label: 'Draft' }]} h1={a.h1} lead={a.lead} slug={slug} />
       <section className="n-section n-section--rule">
         <div className="n-wrap n-article">
           <article>
-            {a.sections.map((s) => (
+            {main.map((s) => (
               <Fragment key={s.h}>
                 <h2>{s.h}</h2>
                 <Blocks blocks={s.blocks} steps={/steps/i.test(s.h)} />
               </Fragment>
             ))}
+            {need.map((s) => (
+              <Fragment key={s.h}>
+                <h2>What you need</h2>
+                <Blocks blocks={s.blocks} />
+              </Fragment>
+            ))}
+            <h2>Next steps</h2>
+            <StepList items={steps} render={bold} />
           </article>
-          <aside className="n-aside" aria-label="Next steps">
+          <aside className="n-aside" aria-label="Talk with Nick">
             <h3>Talk with Nick</h3>
-            <p>Call directly at <a className="n-link" href={OFFICER.phoneHref}>{OFFICER.phoneDisplay}</a>, or start with the tools below.</p>
+            <p>Call directly at <a className="n-link" href={OFFICER.phoneHref}>{OFFICER.phoneDisplay}</a>, or start online.</p>
             <div className="n-stack">
-              <a className="n-link" href={ctaUrl('getPreApproved', `${slug}-aside`)} rel="noopener">Get Pre-Approved</a>
-              <a className="n-link" href={ctaUrl('checkPricing', `${slug}-aside`)} rel="noopener">Check Pricing</a>
+              <a className="n-link" href={ctaUrl('startApplication', `${slug}-aside`)} rel="noopener">Get started</a>
             </div>
             <hr />
             <h3>About Nick</h3>
@@ -176,7 +294,7 @@ export function ArticlePage({ slug, draft = false }) {
       {a.related && (
         <section className="n-section n-section--rule" aria-labelledby="h-more">
           <div className="n-wrap">
-            <h2 id="h-more">What else should I read?</h2>
+            <h2 id="h-more">Related pages</h2>
             <Links items={a.related} />
           </div>
         </section>
@@ -366,11 +484,11 @@ export function StatePage({ code }) {
   );
 }
 
-// ───────────────────────── Privacy and disclosures ─────────────────────────
+// ───────────────────────── Privacy policy ─────────────────────────
 export function Legal() {
   return (
     <Page>
-      <PageHero crumbs={[{ label: 'Home', to: '/' }, { label: 'Privacy and disclosures' }]} h1="Privacy and disclosures" lead="How this website handles your information, and important notices about licensing and loan products." />
+      <PageHero crumbs={[{ label: 'Home', to: '/' }, { label: 'Privacy policy' }]} h1="Privacy policy" lead="How this website handles your information." />
       <section className="n-section n-section--rule">
         <div className="n-wrap n-article" style={{ display: 'block', maxWidth: 760 }}>
           <p><Pending>COMPLIANCE: this page is a draft and needs review by SunnyHill Financial compliance and legal before launch</Pending></p>
@@ -389,13 +507,45 @@ export function Legal() {
             condition of any purchase or loan, and you can ask to stop at any time. Message and data rates may apply.
           </p>
           <p>This website does not currently use advertising cookies. <Pending>COMPLIANCE: update this if analytics or tracking tools are added</Pending></p>
-          <p>Links to other sites, including the pricing and application pages, are governed by those sites&apos; own privacy policies. <Pending>COMPLIANCE: link to the SunnyHill Financial privacy policy</Pending></p>
+          <p>Links to other sites, including the application page, are governed by those sites&apos; own privacy policies. <Pending>COMPLIANCE: link to the SunnyHill Financial privacy policy</Pending></p>
+          <h2>Where are the licenses and loan disclosures?</h2>
+          <p>See <Link className="n-link" to="/disclosures-and-licenses">disclosures and licenses</Link>.</p>
+        </div>
+      </section>
+    </Page>
+  );
+}
 
+// ───────────────────────── Disclosures and licenses ─────────────────────────
+export function Disclosures() {
+  const verified = STATES.filter((s) => s.verified);
+  return (
+    <Page>
+      <PageHero crumbs={[{ label: 'Home', to: '/' }, { label: 'Disclosures and licenses' }]} h1="Disclosures and licenses" lead="Who is licensed, where to check, and the notices that apply to loans on this site." />
+      <section className="n-section n-section--rule">
+        <div className="n-wrap n-article" style={{ display: 'block', maxWidth: 760 }}>
+          <p><Pending>COMPLIANCE: this page is a draft and needs review by SunnyHill Financial compliance and legal before launch</Pending></p>
           <h2>Who is licensed, and where can I check?</h2>
           <p>
             {OFFICER.name}, {OFFICER.title}, {COMPANY.name}, NMLS #{OFFICER.nmls}. {COMPANY.legalName}, NMLS #{COMPANY.nmls}. Check
             license information on <Ext href={NMLS_CONSUMER_ACCESS}>NMLS Consumer Access</Ext>.
           </p>
+          <h2>Which states are verified?</h2>
+          {verified.length ? (
+            <ul className="n-list">
+              {verified.map((r) => (
+                <li key={r.state + r.scope + r.licenseNumber}>
+                  {r.name}: {r.scope === 'individual' ? `${OFFICER.name}, NMLS #${OFFICER.nmls}` : `${COMPANY.legalName}, NMLS #${COMPANY.nmls}`}, {r.licenseType}, number {r.licenseNumber}, status {r.status}.{' '}
+                  <Ext href={r.source}>NMLS Consumer Access</Ext>
+                </li>
+              ))}
+            </ul>
+          ) : (
+            <p>
+              No state is listed yet. A state appears here only after its license has been checked on NMLS Consumer Access.
+              See <Link className="n-link" to="/where-we-lend">where we lend</Link>.
+            </p>
+          )}
           <p><Pending>COMPLIANCE: state license numbers and state disclosures, added only after each state is checked on NMLS Consumer Access</Pending></p>
           <p><Pending>COMPLIANCE: Texas complaint notice (7 TAC 80.200(b)), paste the approved text if Texas is named</Pending></p>
 
@@ -416,7 +566,43 @@ export function Legal() {
           </p>
 
           <h2>Equal housing</h2>
-          <p>{EHO_STATEMENT}.</p>
+          <p>
+            {EHO_STATEMENT}.{' '}
+            <Pending>COMPLIANCE: LOGO: the Equal Housing Opportunity logo file is not in the repo, so the words are shown instead</Pending>
+          </p>
+        </div>
+      </section>
+    </Page>
+  );
+}
+
+// ───────────────────────── Terms and accessibility (drafts, waiting for approved text) ─────────────────────────
+export function Terms() {
+  return (
+    <Page>
+      <PageHero crumbs={[{ label: 'Home', to: '/' }, { label: 'Terms' }]} h1="Terms of use" lead="The terms for using this website." />
+      <section className="n-section n-section--rule">
+        <div className="n-wrap n-article" style={{ display: 'block', maxWidth: 760 }}>
+          <p><Pending>COMPLIANCE: terms of use for this website, written or approved by SunnyHill Financial legal. Nothing is published here until then.</Pending></p>
+          <p>Until then, see <Link className="n-link" to="/disclosures-and-licenses">disclosures and licenses</Link> and the <Link className="n-link" to="/privacy-disclosures">privacy policy</Link>.</p>
+        </div>
+      </section>
+    </Page>
+  );
+}
+
+export function Accessibility() {
+  return (
+    <Page>
+      <PageHero crumbs={[{ label: 'Home', to: '/' }, { label: 'Accessibility' }]} h1="Accessibility" lead="If any part of this site is hard to use, tell us." />
+      <section className="n-section n-section--rule">
+        <div className="n-wrap n-article" style={{ display: 'block', maxWidth: 760 }}>
+          <p>
+            Call <a className="n-link" href={OFFICER.phoneHref}>{OFFICER.phoneDisplay}</a> or write to{' '}
+            <a className="n-link" href={`mailto:${OFFICER.email}`}>{OFFICER.email}</a>, and say what you were trying to do. Nick will help you
+            directly.
+          </p>
+          <p><Pending>COMPLIANCE: the accessibility statement, written or approved by SunnyHill Financial legal</Pending></p>
         </div>
       </section>
     </Page>
@@ -472,7 +658,7 @@ export function NotFound() {
             { to: '/fha-loans', title: 'FHA loans', text: 'How FHA loans work.' },
             { to: '/va-loans', title: 'VA loans', text: 'How VA loans work.' },
             { to: '/first-time-buyer', title: 'First-time buyers', text: 'The steps from first call to closing.' },
-            { to: '/mortgage-calculator', title: 'Calculator', text: 'An educational estimate.' },
+            { to: '/mortgage-calculator', title: 'Calculators', text: 'An educational estimate.' },
             { to: '/contact', title: 'Contact', text: 'Call, email, or send a message.' },
           ]} />
         </div>

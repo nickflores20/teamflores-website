@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
 import { Routes, Route, Navigate, useLocation } from 'react-router-dom';
-import { Home, ArticlePage, About, Contact, Reviews, WhereWeLend, StatePage, Legal, CalculatorPage, NotFound } from './noir/pages';
+import { Home, ArticlePage, About, Contact, Reviews, WhereWeLend, StatePage, Legal, Disclosures, Terms, Accessibility, CalculatorPage, NotFound } from './noir/pages';
 import { ROUTES, REDIRECTS, findRoute } from './config/routes';
 import { buildSchema, canonicalFor, robotsContent } from './lib/seo';
 
@@ -36,6 +36,9 @@ const elementFor = (r) => {
     case 'about': return <About />;
     case 'contact': return <Contact />;
     case 'legal': return <Legal />;
+    case 'disclosures': return <Disclosures />;
+    case 'terms': return <Terms />;
+    case 'accessibility': return <Accessibility />;
     default: return <NotFound />;
   }
 };

@@ -33,7 +33,11 @@ export const ROUTES = [
   { path: '/mortgage-calculator', kind: 'calculator', title: T('Mortgage Payment Calculator'), description: 'Estimate a monthly mortgage payment with this educational calculator. Not a rate quote or commitment to lend. From Nick Flores Sr.' },
   { path: '/about', kind: 'about', title: 'About Nick Flores Sr. | SunnyHill Financial', description: 'Meet Nick Flores Sr., Division Director at SunnyHill Financial, NMLS #422150, serving home buyers in Henderson and Las Vegas, Nevada.' },
   { path: '/contact', kind: 'contact', title: 'Contact Nick Flores Sr. | SunnyHill Financial', description: 'Call Nick Flores Sr. at (702) 497-6370 or send a short message to talk about your Henderson or Las Vegas home loan goals.' },
-  { path: '/privacy-disclosures', kind: 'legal', title: T('Privacy and Disclosures'), description: 'Privacy practices and important disclosures for the website of Nick Flores Sr., SunnyHill Financial, NMLS #422150.' },
+  { path: '/privacy-disclosures', kind: 'legal', title: T('Privacy Policy'), description: 'How the website of Nick Flores Sr., SunnyHill Financial, NMLS #422150, handles your information when you send a message.' },
+  { path: '/disclosures-and-licenses', kind: 'disclosures', title: T('Disclosures and Licenses'), description: 'Licenses, NMLS numbers and loan disclosures for Nick Flores Sr. and SunnyHill Financial. Only states checked on NMLS Consumer Access are listed.' },
+  // Waiting for approved text: noindex, out of the sitemap.
+  { path: '/terms', kind: 'terms', title: T('Terms of Use'), description: 'Draft page. Terms of use for this website, pending SunnyHill Financial approval. Not published.', noindexAlways: true },
+  { path: '/accessibility', kind: 'accessibility', title: T('Accessibility'), description: 'Draft page. How to get help if any part of this website is hard to use. Statement pending approval. Not published.', noindexAlways: true },
 
   // Drafts kept from the earlier site: noindex, not linked, not in the sitemap.
   { path: '/non-qm-loans', kind: 'draft', slug: 'non-qm-loans', title: T('Non-QM Loans in Nevada'), description: 'Draft page, pending SunnyHill confirmation. Not published.', noindexAlways: true },

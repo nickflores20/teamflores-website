@@ -1,6 +1,6 @@
 // COMPLIANCE REVIEW REQUIRED BEFORE LAUNCH
-// Shell for every page: draft banner, top bar, footer with the contact block, sticky mobile bar,
-// plus small shared pieces (pending notes, review blocks, photo slots). Design rules: DESIGN.md.
+// Shell for every page: draft banner, sticky two-part header with dropdown menus, footer with the contact block,
+// sticky mobile bar, plus small shared pieces (pending notes, review blocks, photo slots). Design rules: DESIGN.md.
 import { useEffect, useRef, useState, useSyncExternalStore, Fragment } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import './noir.css';
@@ -51,62 +51,169 @@ export function rich(text) {
   });
 }
 
-export const NAV_LINKS = [
-  ['/fha-loans', 'FHA loans'],
-  ['/va-loans', 'VA loans'],
-  ['/first-time-buyer', 'First-time buyers'],
-  ['/reviews', 'Reviews'],
-  ['/about', 'About'],
+// ───────────────────────── Navigation map ─────────────────────────
+// Four tabs open a short "Popular" list and one "Get started" link. Three tabs are plain links.
+// Every path here is an existing page. Where we lend lives in the footer, not here.
+export const MENUS = [
+  {
+    key: 'buy', label: 'Buy',
+    popular: [
+      ['/first-time-buyer', 'First-time buyer'],
+      ['/nevada-down-payment-assistance', 'Down payment help'],
+      ['/henderson-mortgage-loan-officer', 'Henderson'],
+      ['/las-vegas-mortgage-loan-officer', 'Las Vegas'],
+      ['/summerlin-mortgage-loan-officer', 'Summerlin'],
+      ['/southern-highlands-mortgage-loan-officer', 'Southern Highlands'],
+    ],
+  },
+  {
+    key: 'refinance', label: 'Refinance',
+    popular: [
+      ['/refinance', 'Rate, term or loan type refinance'],
+      ['/va-loans', 'VA refinance (on the VA loans page)'],
+    ],
+  },
+  { key: 'equity', label: 'Home equity', popular: [['/cash-out-refinance', 'Cash-out refinance']] },
+  {
+    key: 'loans', label: 'Loan options',
+    popular: [
+      ['/fha-loans', 'FHA loans'],
+      ['/va-loans', 'VA loans'],
+      ['/conventional-loans', 'Conventional loans'],
+      ['/jumbo-loans', 'Jumbo loans'],
+    ],
+  },
 ];
+export const PLAIN_LINKS = [['/mortgage-calculator', 'Calculators'], ['/reviews', 'Reviews'], ['/about', 'About']];
+// Kept for tests and the footer: every page the header can reach.
+export const NAV_LINKS = [...MENUS.flatMap((m) => m.popular), ...PLAIN_LINKS];
 
-function Brand({ onClick }) {
+// The company logo, as supplied by SunnyHill. Used at its natural size. Needs company brand approval (see the footer note).
+const Logo = ({ width = 160, className = '' }) => (
+  <img className={className} src="/brand_assets/sunnyhill-logo-current.webp" alt="SunnyHill Financial" width={width} height={Math.round((width * 70) / 224)} />
+);
+
+function DesktopNav() {
+  const { pathname } = useLocation();
+  // Open state belongs to the page it was opened on, so changing page closes it.
+  const [st, setSt] = useState({ path: pathname, key: null });
+  const open = st.path === pathname ? st.key : null;
+  const setOpen = (k) => setSt({ path: pathname, key: typeof k === 'function' ? k(open) : k });
+  const nav = useRef(null);
+  const timer = useRef(0);
+  // Touch and click outside close the menu.
+  useEffect(() => {
+    const away = (e) => { if (nav.current && !nav.current.contains(e.target)) setSt((p) => ({ ...p, key: null })); };
+    document.addEventListener('pointerdown', away);
+    return () => { document.removeEventListener('pointerdown', away); window.clearTimeout(timer.current); };
+  }, []);
+  // Mouse only: hover opens. Touch and keyboard use the button.
+  const enter = (key) => (e) => { if (e.pointerType === 'mouse') { window.clearTimeout(timer.current); setOpen(key); } };
+  const leave = (e) => { if (e.pointerType === 'mouse') { window.clearTimeout(timer.current); timer.current = window.setTimeout(() => setOpen(null), 160); } };
+  const onKeyDown = (e) => {
+    if (e.key === 'Escape' && open) {
+      const btn = nav.current.querySelector(`[data-menu="${open}"]`);
+      setOpen(null);
+      if (btn) btn.focus();
+    }
+  };
+  const onBlur = (e) => { if (!e.currentTarget.contains(e.relatedTarget)) setOpen((k) => (k === e.currentTarget.dataset.item ? null : k)); };
   return (
-    <Link className="n-brand" to="/" onClick={onClick}>
-      <span className="n-brand__name">{OFFICER.name}</span>
-      <span className="n-brand__sub">NMLS #{OFFICER.nmls}, {COMPANY.name}</span>
-    </Link>
+    <nav className="n-nav" aria-label="Main" ref={nav}>
+      <div role="presentation" onKeyDown={onKeyDown}>
+      <ul>
+        {MENUS.map((m) => (
+          <li key={m.key} data-item={m.key} onPointerEnter={enter(m.key)} onPointerLeave={leave} onBlur={onBlur}>
+            <button type="button" className="n-nav__btn" data-menu={m.key} aria-expanded={open === m.key} aria-controls={`menu-${m.key}`} onClick={() => setOpen(open === m.key ? null : m.key)}>
+              {m.label}<span className="n-caret" aria-hidden="true" />
+            </button>
+            <div className="n-drop" id={`menu-${m.key}`} hidden={open !== m.key}>
+              <p className="n-drop__h">Popular</p>
+              <ul>{m.popular.map(([to, label]) => <li key={to + label}><Link to={to} aria-current={pathname === to ? 'page' : undefined}>{label}</Link></li>)}</ul>
+              <a className="n-drop__go" href={ctaUrl('startApplication', `nav-${m.key}`)} rel="noopener">Get started</a>
+            </div>
+          </li>
+        ))}
+        {PLAIN_LINKS.map(([to, label]) => <li key={to}><Link to={to} aria-current={pathname === to ? 'page' : undefined}>{label}</Link></li>)}
+      </ul>
+      </div>
+    </nav>
   );
 }
 
-export function TopBar() {
-  const [open, setOpen] = useState(false);
+function MobileMenu({ onClose }) {
+  const [sec, setSec] = useState(null);
+  const close = useRef(null);
+  useEffect(() => {
+    if (close.current) close.current.focus();
+    const esc = (e) => { if (e.key === 'Escape') onClose(); };
+    document.addEventListener('keydown', esc);
+    return () => document.removeEventListener('keydown', esc);
+  }, [onClose]);
+  return (
+    <div className="n-sheet n-dark" id="n-menu" role="dialog" aria-modal="true" aria-label="Menu">
+      <div className="n-sheet__top">
+        <span className="n-brand__name">{COMPANY.name}</span>
+        <button className="n-sheet__close" type="button" onClick={onClose} ref={close}>Close</button>
+      </div>
+      <nav className="n-sheet__nav" aria-label="Menu">
+        {MENUS.map((m) => (
+          <div className="n-acc" key={m.key}>
+            <button type="button" className="n-acc__btn" aria-expanded={sec === m.key} aria-controls={`m-${m.key}`} onClick={() => setSec(sec === m.key ? null : m.key)}>
+              {m.label}<span className="n-caret" aria-hidden="true" />
+            </button>
+            <div id={`m-${m.key}`} className="n-acc__panel" hidden={sec !== m.key}>
+              {m.popular.map(([to, label]) => <Link key={to + label} to={to} onClick={onClose}>{label}</Link>)}
+              <a href={ctaUrl('startApplication', `menu-${m.key}`)} rel="noopener">Get started</a>
+            </div>
+          </div>
+        ))}
+        {PLAIN_LINKS.map(([to, label]) => <Link key={to} className="n-acc__link" to={to} onClick={onClose}>{label}</Link>)}
+        <Link className="n-acc__link" to="/contact" onClick={onClose}>Talk to us</Link>
+      </nav>
+      <p className="n-sheet__actions">
+        <a className="n-btn n-btn--primary" href={ctaUrl('startApplication', 'menu')} rel="noopener">Apply now</a>
+        <a className="n-link" href={OFFICER.phoneHref}>{OFFICER.phoneDisplay}</a>
+      </p>
+    </div>
+  );
+}
+
+// Sticky two-part header: a thin bar with the phone and Apply now, then the logo and the main tabs.
+export function Header() {
   const { pathname } = useLocation();
+  const [ms, setMs] = useState({ path: pathname, open: false });
+  const menu = ms.path === pathname && ms.open;
+  const setMenu = (open) => setMs({ path: pathname, open });
   return (
     <>
-      <header className="n-top">
-        <div className="n-wrap n-top__in">
-          <Brand />
-          <nav className="n-nav" aria-label="Main">
-            {NAV_LINKS.map(([to, label]) => <Link key={to} to={to} aria-current={pathname === to ? 'page' : undefined}>{label}</Link>)}
-          </nav>
-          <a className="n-btn n-btn--outline n-top__cta" href={ctaUrl('getPreApproved', 'top-bar')} rel="noopener">Get Pre-Approved</a>
-          <button className="n-menu-btn" type="button" aria-expanded={open} aria-controls="n-menu" onClick={() => setOpen(true)}>Menu</button>
+      <header className="n-header">
+        <div className="n-topbar">
+          <div className="n-wrap n-topbar__in">
+            <p className="n-topbar__id">{OFFICER.contactName}, {OFFICER.title}, NMLS #{OFFICER.nmls}</p>
+            <a className="n-topbar__phone" href={OFFICER.phoneHref}>{OFFICER.phoneDisplay}</a>
+            <a className="n-btn n-btn--primary n-btn--sm" href={ctaUrl('startApplication', 'header')} rel="noopener">Apply now</a>
+          </div>
+        </div>
+        <div className="n-mainbar">
+          <div className="n-wrap n-mainbar__in">
+            <Link className="n-logo" to="/" aria-label="SunnyHill Financial, home"><Logo width={160} /></Link>
+            <DesktopNav />
+            <button className="n-menu-btn" type="button" aria-expanded={menu} aria-controls="n-menu" onClick={() => setMenu(true)}>Menu</button>
+          </div>
         </div>
       </header>
-      {open && (
-        <div className="n-sheet n-dark" id="n-menu" data-lenis-prevent role="dialog" aria-modal="true" aria-label="Menu">
-          <div className="n-sheet__top">
-            <span className="n-brand__name">{OFFICER.name}</span>
-            <button className="n-sheet__close" type="button" onClick={() => setOpen(false)}>Close</button>
-          </div>
-          <nav className="n-sheet__nav" aria-label="Menu">
-            {NAV_LINKS.map(([to, label]) => <Link key={to} to={to} onClick={() => setOpen(false)}>{label}</Link>)}
-            <Link to="/contact" onClick={() => setOpen(false)}>Contact</Link>
-            <a href={ctaUrl('getPreApproved', 'menu')} rel="noopener">Get Pre-Approved</a>
-          </nav>
-        </div>
-      )}
+      {menu && <MobileMenu onClose={() => setMenu(false)} />}
     </>
   );
 }
 
-// One button, then quiet text links.
-export function CtaActions({ slug, pricing = true }) {
+// One button, then the phone number.
+export function CtaActions({ slug, label = 'Get started' }) {
   return (
     <p className="n-actions">
-      <a className="n-btn n-btn--primary" href={ctaUrl('getPreApproved', slug)} rel="noopener">Get Pre-Approved</a>
+      <a className="n-btn n-btn--primary" href={ctaUrl('startApplication', slug)} rel="noopener">{label}</a>
       <a className="n-link" href={OFFICER.phoneHref}>{OFFICER.phoneDisplay}</a>
-      {pricing && <a className="n-link" href={ctaUrl('checkPricing', slug)} rel="noopener">Check Pricing</a>}
     </p>
   );
 }
@@ -233,9 +340,14 @@ export function Band({ slug, heading = 'Talk with Nick', text = 'Send a short me
   );
 }
 
-const FOOT_LOANS = [['/fha-loans', 'FHA loans'], ['/va-loans', 'VA loans'], ['/first-time-buyer', 'First-time buyers'], ['/nevada-down-payment-assistance', 'Down payment help'], ['/refinance', 'Refinance'], ['/cash-out-refinance', 'Cash-out refinance'], ['/conventional-loans', 'Conventional loans'], ['/jumbo-loans', 'Jumbo loans']];
-const FOOT_PLACES = [['/henderson-mortgage-loan-officer', 'Henderson'], ['/las-vegas-mortgage-loan-officer', 'Las Vegas'], ['/summerlin-mortgage-loan-officer', 'Summerlin'], ['/southern-highlands-mortgage-loan-officer', 'Southern Highlands'], ['/where-we-lend', 'Where we lend']];
-const FOOT_MORE = [['/reviews', 'Reviews'], ['/mortgage-calculator', 'Calculator'], ['/about', 'About Nick'], ['/contact', 'Contact'], ['/privacy-disclosures', 'Privacy and disclosures']];
+// ───────────────────────── Footer ─────────────────────────
+const FOOT = [
+  ['Loan options', [['/fha-loans', 'FHA loans'], ['/va-loans', 'VA loans'], ['/conventional-loans', 'Conventional loans'], ['/jumbo-loans', 'Jumbo loans'], ['/cash-out-refinance', 'Cash-out refinance']]],
+  ['Buy and refinance', [['/first-time-buyer', 'First-time buyer'], ['/nevada-down-payment-assistance', 'Down payment help'], ['/refinance', 'Refinance'], ['/henderson-mortgage-loan-officer', 'Henderson'], ['/las-vegas-mortgage-loan-officer', 'Las Vegas'], ['/summerlin-mortgage-loan-officer', 'Summerlin'], ['/southern-highlands-mortgage-loan-officer', 'Southern Highlands']]],
+  ['SunnyHill and Nick', [['/about', 'About Nick'], ['/reviews', 'Reviews'], ['/mortgage-calculator', 'Calculators'], ['/where-we-lend', 'Where we lend']]],
+  ['Legal and support', [['/disclosures-and-licenses', 'Disclosures and licenses'], ['/privacy-disclosures', 'Privacy policy'], ['/terms', 'Terms'], ['/accessibility', 'Accessibility'], ['/contact', 'Talk to us']]],
+];
+export const FOOTER_LINKS = FOOT.flatMap(([, items]) => items);
 
 export function Footer() {
   return (
@@ -243,27 +355,38 @@ export function Footer() {
       <div className="n-wrap">
         <div className="n-footer__grid">
           <div className="n-footer__id">
-            <p className="n-footer__name">{OFFICER.name}</p>
+            <Logo className="n-footer__logo" width={150} />
+            <p className="n-footer__name">{COMPANY.name}</p>
             <p>
-              {OFFICER.title}, {COMPANY.name}<br />
-              <a className="n-link" href={NMLS_CONSUMER_ACCESS} target="_blank" rel="noopener noreferrer">NMLS #{OFFICER.nmls}</a><br />
               {COMPANY.legalName}<br />
               <a className="n-link" href={NMLS_CONSUMER_ACCESS} target="_blank" rel="noopener noreferrer">Company NMLS #{COMPANY.nmls}</a>
             </p>
+            <p style={{ marginTop: 14 }}>
+              {OFFICER.name}, {OFFICER.title}<br />
+              <a className="n-link" href={NMLS_CONSUMER_ACCESS} target="_blank" rel="noopener noreferrer">NMLS #{OFFICER.nmls}</a>
+            </p>
             <div style={{ marginTop: 16 }}><ContactBlock /></div>
-            <img className="n-footer__logo" src="/brand_assets/sunnyhill-logo.webp" alt="SunnyHill Financial" width="150" height="60" loading="lazy" />
+            <p style={{ marginTop: 10 }}>Hours: <Pending>NICK: office hours</Pending></p>
           </div>
-          <nav aria-label="Loans"><h3>Loans</h3><ul>{FOOT_LOANS.map(([to, l]) => <li key={to}><Link to={to}>{l}</Link></li>)}</ul></nav>
-          <nav aria-label="Places"><h3>Places</h3><ul>{FOOT_PLACES.map(([to, l]) => <li key={to}><Link to={to}>{l}</Link></li>)}</ul></nav>
-          <nav aria-label="More"><h3>More</h3><ul>{FOOT_MORE.map(([to, l]) => <li key={to}><Link to={to}>{l}</Link></li>)}</ul></nav>
+          {FOOT.map(([h, items]) => (
+            <nav key={h} aria-label={h}>
+              <h3>{h}</h3>
+              <ul>{items.map(([to, l]) => <li key={to}><Link to={to}>{l}</Link></li>)}</ul>
+            </nav>
+          ))}
         </div>
         <div className="n-footer__legal">
           <p>
-            {OFFICER.name}, {OFFICER.title}, NMLS #{OFFICER.nmls}. {COMPANY.legalName}, NMLS #{COMPANY.nmls}. {EHO_STATEMENT}.{' '}
+            {COMPANY.legalName}, NMLS #{COMPANY.nmls}. {OFFICER.name}, {OFFICER.title}, NMLS #{OFFICER.nmls}.{' '}
             <strong>{FOOTER_DISCLOSURE}</strong> Look up licenses on{' '}
             <a className="n-link" href={NMLS_CONSUMER_ACCESS} target="_blank" rel="noopener noreferrer">NMLS Consumer Access</a>.
           </p>
-          <p>[ADD OFFICIAL EQUAL HOUSING OPPORTUNITY LOGO]</p>
+          <p>
+            <strong>{EHO_STATEMENT}.</strong>{' '}
+            <Pending>COMPLIANCE: LOGO: the Equal Housing Opportunity logo file is not in the repo, so the words are shown instead</Pending>
+          </p>
+          <p><Pending>SUNNYHILL: brand approval for the SunnyHill logo and the green palette taken from sunnyhillfinancial.com</Pending></p>
+          <p><Pending>COMPLIANCE: the Apply page this site links to was flagged for showing rate content, confirm it is approved to link</Pending></p>
           <p><Pending>COMPLIANCE: state license numbers and state disclosures, shown only after each state is checked on NMLS Consumer Access</Pending></p>
           <p><Pending>COMPLIANCE: Texas complaint notice (7 TAC 80.200(b)), paste the approved text if Texas is named</Pending></p>
           <p><Pending>COMPLIANCE: rate and APR disclaimer area</Pending></p>
@@ -275,9 +398,9 @@ export function Footer() {
 
 export function StickyBar() {
   return (
-    <aside className="n-bar" aria-label="Call or get pre-approved">
+    <aside className="n-bar" aria-label="Call or apply">
       <a className="n-btn n-btn--call" href={OFFICER.phoneHref}>Call</a>
-      <a className="n-btn n-btn--primary" href={ctaUrl('getPreApproved', 'sticky-bar')} rel="noopener">Get Pre-Approved</a>
+      <a className="n-btn n-btn--primary" href={ctaUrl('startApplication', 'sticky-bar')} rel="noopener">Apply now</a>
     </aside>
   );
 }
@@ -290,8 +413,8 @@ export function useMounted() {
 // True once the first page has mounted. Later pages (client-side navigation) fade in; the first view does not.
 let firstView = true;
 
-// Wraps every page. Below-the-fold sections fade in once (opacity and a 12px rise, 240ms, ease-out). Nothing is hidden in the static HTML.
-// Line drawings with data-draw draw once when they scroll into view. The heavier motion (hero, house, smooth scroll) comes from ../motion/motion.js.
+// Wraps every page. Below-the-fold sections fade in once (opacity and a 12px rise, 240ms, ease-out).
+// Nothing is hidden in the static HTML, and reduced motion shows everything as it is.
 export default function Page({ children }) {
   const js = useMounted();
   const ref = useRef(null);
@@ -301,25 +424,14 @@ export default function Page({ children }) {
     const root = ref.current;
     if (!root) return undefined;
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    document.documentElement.classList.add('anim-io');
     if (reduce || !('IntersectionObserver' in window)) return undefined;
-    let off;
-    let gone = false;
     // Only sections that start below the fold fade in, so nothing flashes on load.
     const els = [...root.querySelectorAll('main .n-section')].filter((el) => el.getBoundingClientRect().top > window.innerHeight);
     els.forEach((el) => el.setAttribute('data-reveal', ''));
-    const watch = (list, cls, opts) => {
-      const io = new IntersectionObserver((entries) => entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add(cls); io.unobserve(e.target); } }), opts);
-      list.forEach((el) => io.observe(el));
-      return io;
-    };
-    const a = watch(els, 'n-in', { threshold: 0, rootMargin: '0px 0px -8% 0px' });
-    const b = watch([...root.querySelectorAll('[data-draw]')], 'n-drawn', { threshold: 0.4 });
-    if (window.__motion) window.__motion.then((m) => { if (m && !gone) off = m.run(root); });
+    const io = new IntersectionObserver((entries) => entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('n-in'); io.unobserve(e.target); } }), { threshold: 0, rootMargin: '0px 0px -8% 0px' });
+    els.forEach((el) => io.observe(el));
     return () => {
-      gone = true;
-      if (off) off();
-      a.disconnect(); b.disconnect();
+      io.disconnect();
       els.forEach((el) => { el.removeAttribute('data-reveal'); el.classList.remove('n-in'); });
     };
   }, []);
@@ -327,7 +439,7 @@ export default function Page({ children }) {
     <div ref={ref} className={`${js ? 'n-js' : ''}${fade ? ' n-nav-fade' : ''}`.trim()}>
       <a className="n-skip" href="#main">Skip to content</a>
       {DRAFT_BANNER && <aside className="n-banner" aria-label="Draft notice">{DRAFT_BANNER_TEXT}</aside>}
-      <TopBar />
+      <Header />
       <main id="main">{children}</main>
       <Footer />
       <StickyBar />
