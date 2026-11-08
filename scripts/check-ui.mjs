@@ -59,6 +59,8 @@ const vis = (p, sel) => p.locator(sel).isVisible();
   ok('keyboard: arrow key moves tabs', (await p.evaluate(() => document.activeElement.id === 'quick-tab-refinancing')) && (await vis(p, '#quick-panel-refinancing')));
   await p.keyboard.press('End');
   ok('keyboard: End jumps to the last tab', await p.evaluate(() => document.activeElement.id === 'quick-tab-equity'));
+  await p.locator('.n-usmap').scrollIntoViewIfNeeded();
+  await p.waitForSelector('.n-usmap path');
   await p.focus('.n-usmap path');
   const first = await p.locator('.n-usmap__info').innerText();
   await p.keyboard.press('ArrowRight');

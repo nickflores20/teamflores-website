@@ -102,7 +102,7 @@ export function buildSchema(route) {
 const esc = (s) =>
   String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
-const FONT_PRELOADS = ['/fonts/schibsted-grotesk-normal-600-800.woff2', '/fonts/public-sans-normal-400-600.woff2'];
+const FONT_PRELOADS = ['/fonts/schibsted-grotesk-normal-700.woff2', '/fonts/public-sans-normal-400-600.woff2'];
 
 function preloadTags() {
   return FONT_PRELOADS.map((h) => '<link rel="preload" href="' + h + '" as="font" type="font/woff2" crossorigin />');

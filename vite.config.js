@@ -50,7 +50,8 @@ export default defineConfig(({ mode, isSsrBuild }) => {
   const env = loadEnv(mode, process.cwd(), '');
   return {
     plugins: [react(), leadApi(env)],
-    server: { port: 3000, open: false },
+    // Do not watch big folders that are not source (screenshots, build output, skills, the old prototype). Keeps the dev server light.
+    server: { port: 3000, open: false, watch: { ignored: ['**/screenshots/**', '**/temporary screenshots/**', '**/dist/**', '**/dist-server/**', '**/.claude/**', '**/.agents/**', '**/warm-noir/**', '**/assets/ai-inbox/**'] } },
     preview: { port: 3000 },
     build: {
       outDir: 'dist',

@@ -642,6 +642,7 @@ export function Terms() {
       <PageHero crumbs={[{ label: 'Home', to: '/' }, { label: 'Terms' }]} h1="Terms of use" lead="The terms for using this website." />
       <section className="n-section n-section--rule">
         <div className="n-wrap n-article" style={{ display: 'block', maxWidth: 760 }}>
+          <h2>What are the terms of use?</h2>
           <p><Pending>COMPLIANCE: terms of use for this website, written or approved by SunnyHill Financial legal. Nothing is published here until then.</Pending></p>
           <p>Until then, see <Link className="n-link" to="/disclosures-and-licenses">disclosures and licenses</Link> and the <Link className="n-link" to="/privacy-disclosures">privacy policy</Link>.</p>
         </div>
@@ -656,6 +657,7 @@ export function Accessibility() {
       <PageHero crumbs={[{ label: 'Home', to: '/' }, { label: 'Accessibility' }]} h1="Accessibility" lead="If any part of this site is hard to use, tell us." />
       <section className="n-section n-section--rule">
         <div className="n-wrap n-article" style={{ display: 'block', maxWidth: 760 }}>
+          <h2>How do I get help using this site?</h2>
           <p>
             Call <a className="n-link" href={OFFICER.phoneHref}>{OFFICER.phoneDisplay}</a> or write to{' '}
             <a className="n-link" href={`mailto:${OFFICER.email}`}>{OFFICER.email}</a>, and say what you were trying to do. Nick will help you

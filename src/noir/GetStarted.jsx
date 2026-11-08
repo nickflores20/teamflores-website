@@ -7,7 +7,7 @@ import { Link } from 'react-router-dom';
 import Page, { Pending } from './Noir';
 import { OFFICER, COMPANY } from '../config/site';
 import { STATES } from '../content/states';
-import { MAP_STATES } from '../content/us-map.generated';
+import { US_STATES as MAP_STATES } from '../content/us-state-names.generated';
 
 const GOALS = [
   { v: 'Buy a home', label: 'Buying a home', text: 'You want to buy, or you are looking.' },

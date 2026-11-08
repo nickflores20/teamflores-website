@@ -1,59 +1,37 @@
-// U.S. license map. Static SVG drawn from src/content/us-map.generated.js (built by scripts/build-us-map.mjs, no map library at runtime).
-// A state is lit ONLY when a row for it has verified: true in src/content/states.js. Every other state stays neutral gray.
-// Nothing here marks a state as licensed on its own. Turn a state on by following VERIFY-STATES.md.
-import { useRef, useState } from 'react';
+// U.S. license map. A state is shaded ONLY when a row for it has verified: true in src/content/states.js. Every other state stays
+// neutral gray. Nothing here marks a state as licensed on its own. Turn a state on by following VERIFY-STATES.md.
+// The drawing (UsMapSvg) is a separate chunk that loads when the map is near the screen. The status line and the plain list
+// of licensed states are in the page itself.
+import { lazy, Suspense, useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { MAP_STATES, MAP_VIEWBOX } from '../content/us-map.generated';
 import { STATES } from '../content/states';
+import { US_STATES } from '../content/us-state-names.generated';
 import { NMLS_CONSUMER_ACCESS, OFFICER, COMPANY } from '../config/site';
 
+const UsMapSvg = lazy(() => import('./UsMapSvg'));
 const verifiedRows = () => STATES.filter((s) => s.verified);
-
-function statusFor(code, name) {
-  const rows = verifiedRows().filter((r) => r.state === code);
-  if (rows.length) return { on: true, text: `${name}: license verified on NMLS Consumer Access.` };
-  return { on: false, text: `${name}: not verified as licensed. Call Nick to confirm.` };
-}
 
 export default function UsMap({ compact = false }) {
   const [active, setActive] = useState(null);
-  const refs = useRef({});
+  const [near, setNear] = useState(() => typeof window !== 'undefined' && !('IntersectionObserver' in window));
+  const box = useRef(null);
+  useEffect(() => {
+    const el = box.current;
+    if (!el) return undefined;
+    if (!('IntersectionObserver' in window)) return undefined;
+    const io = new IntersectionObserver((e) => { if (e.some((x) => x.isIntersecting)) { setNear(true); io.disconnect(); } }, { rootMargin: '600px 0px' });
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
   const lit = new Set(verifiedRows().map((r) => r.state));
-  const info = active ? statusFor(active.code, active.name) : null;
-  const move = (i, dir) => {
-    const next = MAP_STATES[(i + dir + MAP_STATES.length) % MAP_STATES.length];
-    const el = refs.current[next.code];
-    if (el) el.focus();
-  };
-  const onKey = (i) => (e) => {
-    if (e.key === 'ArrowRight' || e.key === 'ArrowDown') { e.preventDefault(); move(i, 1); }
-    if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') { e.preventDefault(); move(i, -1); }
-  };
-  const verified = verifiedRows();
-  const names = [...new Set(verified.map((r) => r.state))].map((c) => MAP_STATES.find((s) => s.code === c)).filter(Boolean);
+  const names = [...lit].map((c) => US_STATES.find((s) => s.code === c)).filter(Boolean);
+  const info = active ? (lit.has(active.code) ? `${active.name}: license verified on NMLS Consumer Access.` : `${active.name}: not verified as licensed. Call Nick to confirm.`) : null;
   return (
     <div className={`n-usmap${compact ? ' is-compact' : ''}`}>
-      <svg viewBox={MAP_VIEWBOX} role="group" aria-label="Map of the United States. Only states with a verified license are shaded green. Use the arrow keys to move between states." onMouseLeave={() => setActive(null)}>
-        {MAP_STATES.map((s, i) => {
-          const on = lit.has(s.code);
-          return (
-            <path
-              key={s.code}
-              ref={(el) => { refs.current[s.code] = el; }}
-              d={s.d}
-              className={on ? 'is-on' : ''}
-              tabIndex={i === 0 ? 0 : -1}
-              role="img"
-              aria-label={`${s.name}, ${on ? 'license verified' : 'not verified as licensed'}`}
-              onMouseEnter={() => setActive(s)}
-              onFocus={() => setActive(s)}
-              onBlur={() => setActive(null)}
-              onKeyDown={onKey(i)}
-            />
-          );
-        })}
-      </svg>
-      <p className="n-usmap__info" aria-live="polite">{info ? info.text : 'Hover over or move to a state to see its status.'}</p>
+      <div className="n-usmap__map" ref={box}>
+        {near && <Suspense fallback={null}><UsMapSvg lit={lit} onInfo={setActive} /></Suspense>}
+      </div>
+      <p className="n-usmap__info" aria-live="polite">{info || 'Hover over or move to a state to see its status.'}</p>
       <div className="n-usmap__list">
         <h3>Licensed states</h3>
         {names.length ? (
