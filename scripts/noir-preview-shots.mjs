@@ -5,7 +5,7 @@ import path from 'node:path';
 const label = process.argv[2] || 'run';
 const out = path.join('screenshots', 'noir-preview', label);
 fs.mkdirSync(out, { recursive: true });
-const pages = { home: '/preview-noir/', fha: '/fha-loans', va: '/va-loans', henderson: '/henderson-mortgage-loan-officer' };
+const pages = { home: '/', fha: '/fha-loans', reviews: '/reviews', henderson: '/henderson-mortgage-loan-officer', calc: '/mortgage-calculator' };
 const b = await puppeteer.launch({ args: ['--no-sandbox'] });
 for (const [name, url] of Object.entries(pages)) {
   for (const w of [375, 1280]) {

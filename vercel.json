@@ -4,7 +4,7 @@
   "redirects": [
     {
       "source": "/states",
-      "destination": "/las-vegas-mortgage-loan-officer",
+      "destination": "/where-we-lend",
       "permanent": true
     },
     {
@@ -28,13 +28,13 @@
       "permanent": true
     },
     {
-      "source": "/loan-programs/va-loans",
-      "destination": "/va-loans",
+      "source": "/loan-programs/fha-loans",
+      "destination": "/fha-loans",
       "permanent": true
     },
     {
-      "source": "/loan-programs/fha-loans",
-      "destination": "/fha-loans",
+      "source": "/loan-programs/va-loans",
+      "destination": "/va-loans",
       "permanent": true
     },
     {
@@ -85,6 +85,11 @@
     {
       "source": "/nevada/sparks",
       "destination": "/sparks-mortgage-loan-officer",
+      "permanent": true
+    },
+    {
+      "source": "/preview-noir",
+      "destination": "/",
       "permanent": true
     }
   ]

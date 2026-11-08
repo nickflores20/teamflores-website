@@ -63,28 +63,17 @@ export function buildSchema(route) {
 const esc = (s) =>
   String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
-const FONT_PRELOADS = {
-  noir: ['/fonts/instrument-serif-normal-400.woff2', '/fonts/instrument-sans-normal-400.woff2'],
-  live: ['/fonts/eb-garamond-normal-400.woff2', '/fonts/nunito-normal-400.woff2'],
-};
+const FONT_PRELOADS = ['/fonts/instrument-serif-normal-400.woff2', '/fonts/instrument-sans-normal-400.woff2'];
 
-function preloadTags(route) {
-  const noir = route.kind && route.kind.startsWith('noir');
-  const tags = (noir ? FONT_PRELOADS.noir : FONT_PRELOADS.live).map(
-    (h) => `<link rel="preload" href="${h}" as="font" type="font/woff2" crossorigin />`
-  );
-  if (noir) {
-    tags.push('<link rel="preload" href="/assets/noir/hero-dusk-home-m.webp" as="image" type="image/webp" media="(max-width: 767px)" fetchpriority="high" />');
-    tags.push('<link rel="preload" href="/assets/noir/hero-dusk-home.webp" as="image" type="image/webp" media="(min-width: 768px)" fetchpriority="high" />');
-  }
-  return tags;
+function preloadTags() {
+  return FONT_PRELOADS.map((h) => '<link rel="preload" href="' + h + '" as="font" type="font/woff2" crossorigin />');
 }
 
 export function buildHeadTags(route) {
   const canonical = canonicalFor(route.path);
   const ld = JSON.stringify(buildSchema(route)).replace(/</g, '\u003c');
   return [
-    ...preloadTags(route),
+    ...preloadTags(),
     `<title>${esc(route.title)}</title>`,
     `<meta name="description" content="${esc(route.description)}" />`,
     `<meta name="robots" content="${robotsContent(route)}" />`,
