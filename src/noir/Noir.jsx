@@ -5,6 +5,7 @@ import { useEffect, useRef, useState, useSyncExternalStore, Fragment } from 'rea
 import { Link, useLocation } from 'react-router-dom';
 import './noir.css';
 import './v6.css';
+import { Stock, headerKind } from './stock';
 import {
   OFFICER, COMPANY, OFFICE, DRAFT_BANNER, DRAFT_BANNER_TEXT, MOCK_APPROVED, PHOTO_SLOTS, FOOTER_DISCLOSURE, EHO_STATEMENT, NMLS_CONSUMER_ACCESS, ZILLOW_PROFILE,
 } from '../config/site';
@@ -301,20 +302,24 @@ export function CtaActions({ slug, label = 'Get started', startTo = '/get-starte
 }
 
 // Inner page hero: plain text on the page.
-export function PageHero({ crumbs, h1, lead, slug, startTo }) {
+export function PageHero({ crumbs, h1, lead, slug, startTo, photo }) {
+  const kind = photo && headerKind(photo);
   return (
-    <header className="n-pagehero">
-      <div className="n-wrap">
-        {crumbs && (
-          <nav className="n-crumbs" aria-label="Breadcrumb">
-            {crumbs.map((c, i) => (
-              <span key={c.label}>{i > 0 && ' / '}{c.to ? <Link to={c.to}>{c.label}</Link> : c.label}</span>
-            ))}
-          </nav>
-        )}
-        <h1>{h1}</h1>
-        {lead && <p className="n-pagehero__lead">{lead}</p>}
-        {slug && <CtaActions slug={slug} startTo={startTo} />}
+    <header className={`n-pagehero${kind ? ' n-pagehero--photo' : ''}`}>
+      <div className={kind ? 'n-wrap n-pagehero__grid' : 'n-wrap'}>
+        <div className="n-pagehero__text">
+          {crumbs && (
+            <nav className="n-crumbs" aria-label="Breadcrumb">
+              {crumbs.map((c, i) => (
+                <span key={c.label}>{i > 0 && ' / '}{c.to ? <Link to={c.to}>{c.label}</Link> : c.label}</span>
+              ))}
+            </nav>
+          )}
+          <h1>{h1}</h1>
+          {lead && <p className="n-pagehero__lead">{lead}</p>}
+          {slug && <CtaActions slug={slug} startTo={startTo} />}
+        </div>
+        {kind && <Stock slot={photo} kind={kind} eager sizes="(min-width: 1024px) 560px, 100vw" />}
       </div>
     </header>
   );

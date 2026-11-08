@@ -3,7 +3,7 @@
 // Photos are never captioned as a real place, never put next to reviews, and never called clients.
 import manifest from '../content/stock.json';
 
-// Loan page headers rotate through four rooms and exteriors (countryside house, front door, kitchen, living room).
+// Loan page headers rotate through rooms and exteriors. The two aerials go on the state pages and Where we lend only, so a photo is never taken for a particular town.
 export const PAGE_STOCK = {
   'buy-a-home': 'hero',
   'first-time-buyer': 'boxes',
@@ -16,8 +16,6 @@ export const PAGE_STOCK = {
   'rate-and-term-refinance': 'front-door',
   'va-refinance': 'kitchen',
   'cash-out-refinance': 'living-room',
-  'henderson-mortgage-loan-officer': 'aerial-pools',
-  'las-vegas-mortgage-loan-officer': 'aerial-golden',
 };
 
 const SIZES = {
@@ -29,12 +27,12 @@ const SIZES = {
 };
 
 // kind: hero (5:4), wide (21:9), tile (4:3), portrait (4:5), bg (16:9). Only kinds exported for that photo exist.
-export function Stock({ slot, kind = 'wide', className = '', eager = false, fetchHigh = false }) {
+export function Stock({ slot, kind = 'wide', className = '', eager = false, fetchHigh = false, sizes: sizesProp }) {
   const m = slot && manifest[slot];
   const spec = m && m.kinds && m.kinds[kind];
   if (!spec) return null;
   const set = (ext) => spec.widths.map((w) => `/stock/${slot}-${kind}-${w}.${ext} ${w}w`).join(', ');
-  const sizes = SIZES[kind];
+  const sizes = sizesProp || SIZES[kind];
   const largest = spec.widths[spec.widths.length - 1];
   return (
     <picture className={`n-stock n-stock--${kind}${className ? ` ${className}` : ''}`}>
@@ -54,3 +52,6 @@ export function Stock({ slot, kind = 'wide', className = '', eager = false, fetc
 }
 
 export const hasStock = (slot, kind) => Boolean(manifest[slot] && manifest[slot].kinds && manifest[slot].kinds[kind]);
+
+// The page-header photo is cropped to 4:3 in CSS, so use whichever exported kind exists for the slot.
+export const headerKind = (slot) => ['tile', 'hero', 'portrait', 'wide'].find((k) => hasStock(slot, k));

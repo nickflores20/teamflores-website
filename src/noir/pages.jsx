@@ -339,8 +339,7 @@ export function ArticlePage({ slug, draft = false }) {
   const steps = REFI_SLUGS.includes(slug) ? STEPS_REFI : STEPS_BUY;
   return (
     <Page>
-      <PageHero crumbs={a.crumbs || [{ label: 'Home', to: '/' }, { label: 'Draft' }]} h1={a.h1} lead={a.lead} slug={slug} />
-      {PAGE_STOCK[slug] && <div className="n-wrap"><Stock slot={PAGE_STOCK[slug]} /></div>}
+      <PageHero crumbs={a.crumbs || [{ label: 'Home', to: '/' }, { label: 'Draft' }]} h1={a.h1} lead={a.lead} slug={slug} photo={PAGE_STOCK[slug]} />
       <section className="n-section n-section--rule">
         <div className="n-wrap n-article">
           <article>
@@ -544,7 +543,7 @@ export function WhereWeLend() {
   const nick = nickStateCodes();
   return (
     <Page>
-      <PageHero crumbs={[{ label: 'Home', to: '/' }, { label: 'Where we lend' }]} h1="Where do you lend?" lead="A loan officer must be licensed in the state where the home is. Here is where Nick Flores and SunnyHill Financial are licensed." slug="where-we-lend" />
+      <PageHero crumbs={[{ label: 'Home', to: '/' }, { label: 'Where we lend' }]} h1="Where do you lend?" lead="A loan officer must be licensed in the state where the home is. Here is where Nick Flores and SunnyHill Financial are licensed." slug="where-we-lend" photo="aerial-golden" />
       <section className="n-section n-section--rule">
         <div className="n-wrap n-article" style={{ display: 'block' }}>
           <h2>Which states can Nick lend in?</h2>
@@ -571,7 +570,6 @@ export function WhereWeLend() {
             Nick&apos;s office is in Henderson, Nevada. He lends in every state shaded solid green on the map, not only there.{' '}
             <Pending>NICK: confirm the office</Pending>
           </p>
-          <Stock slot="aerial-golden" kind="wide" className="n-stock--inline" />
         </div>
       </section>
       <Band slug="where-we-lend" />
@@ -582,6 +580,9 @@ export function WhereWeLend() {
 // ───────────────────────── One page per state Nick is licensed in ─────────────────────────
 // Short on purpose (noindex until Nick adds local detail). No rates, payments or limits. Links to the state housing agency and regulator.
 const STATE_LOANS = [['/fha-loans', 'FHA loans'], ['/va-loans', 'VA loans'], ['/conventional-loans', 'Conventional loans'], ['/jumbo-loans', 'Jumbo loans'], ['/refinance', 'Refinance'], ['/cash-out-refinance', 'Cash-out refinance']];
+
+// The tile-roof aerial reads as the Southwest, so only those states get it. Every other state gets the house photo.
+const SUNBELT = ['NV', 'AZ', 'CA', 'TX', 'FL'];
 
 export function StatePage({ code }) {
   const info = STATE_INFO[code];
@@ -596,6 +597,7 @@ export function StatePage({ code }) {
         lead={nickLit ? `Nick Flores is licensed in ${name}. Here is what he offers and where to check.` : `Nick's license in ${name} is still being checked. Call to confirm.`}
         slug={`state-${code.toLowerCase()}`}
         startTo={`/get-started?state=${code}`}
+        photo={SUNBELT.includes(code) ? 'aerial-pools' : 'countryside'}
       />
       <section className="n-section n-section--rule">
         <div className="n-wrap n-article" style={{ display: 'block' }}>
