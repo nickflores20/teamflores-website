@@ -319,7 +319,7 @@ export function PageHero({ crumbs, h1, lead, slug, startTo, photo }) {
           {lead && <p className="n-pagehero__lead">{lead}</p>}
           {slug && <CtaActions slug={slug} startTo={startTo} />}
         </div>
-        {kind && <Stock slot={photo} kind={kind} eager sizes="(min-width: 1024px) 560px, 100vw" />}
+        {kind && <Stock slot={photo} kind={kind} eager fetchHigh sizes="(min-width: 1024px) 560px, 100vw" />}
       </div>
     </header>
   );
