@@ -48,7 +48,7 @@ saved page text and re-checked against it (`scripts/build-reviews.mjs`). Nothing
   AL, AZ, CA, CO, DC, FL, GA, ID, IL, IA, MD, MI, MN, NV, NC, OH, OR, PA, TN, TX, UT, VA, WA, WI. None is used until checked.
 - **Texas:** if Texas is ever named, add the complaint notice (7 TAC 80.200(b)). A tag marks the spot.
 
-## 3. Photos (all placeholders, marked PHOTO SLOT on the pages)
+## 3. Photos (none shown by default; slots appear only with VITE_PHOTO_SLOTS=on)
 - [ ] [REAL PHOTO NEEDED] Headshot of Nick Sr. `public/brand_assets/nick.webp` is the old 336 x 424 photo. Get a high-resolution original and confirm it is Nick Sr.
 - [ ] Never use Drive file `Flores_Nicholas_Headshot_Cropped.jpg` (that is Nick Jr.).
 - [ ] [REAL PHOTO NEEDED] The Henderson office (home page slot).

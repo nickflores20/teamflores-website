@@ -119,7 +119,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 .n-prose-steps strong { font-family: var(--serif); font-weight: 600; font-size: 1.25rem; color: var(--ink); }
 
 /* pending note: a visible draft marker for every [[VERIFY]] tag */
-.n-pending { display: inline-block; border: 1px dashed var(--clay-deep); border-radius: 2px; padding: 1px 8px; font-size: 14px; line-height: 1.5; color: var(--muted); }
+.n-pending { display: inline-block; border: 1px dashed var(--clay-deep); border-radius: 2px; padding: 3px 8px; font-size: 14px; line-height: 1.5; color: var(--muted); }
 .n-pending::before { content: 'Pending: '; font-weight: 600; color: var(--clay-deep); }
 .n-dark .n-pending { color: var(--paper); border-color: var(--clay); }
 .n-dark .n-pending::before { color: var(--clay); }
@@ -139,10 +139,10 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 .n-review p { white-space: pre-line; }
 .n-review__by { margin-top: 14px; font-size: 15px; line-height: 1.55; color: var(--muted); }
 .n-review__by a { color: var(--clay-deep); text-underline-offset: 3px; }
-.n-note { font-size: 15px; max-width: 46em; color: var(--muted); }
+.n-note { font-size: 15px; max-width: 38em; color: var(--muted); }
 
 /* article pages: one reading column and a quiet sidebar */
-.n-article { display: grid; grid-template-columns: minmax(0, 720px) minmax(0, 280px); column-gap: 96px; align-items: start; }
+.n-article { display: grid; grid-template-columns: minmax(0, 40rem) minmax(0, 280px); column-gap: 96px; align-items: start; }
 .n-article h2 { margin-top: 56px; margin-bottom: 16px; font-size: clamp(1.625rem, 2.8vw, 2rem); }
 .n-article h2:first-child { margin-top: 0; }
 .n-article h3 { margin-top: 28px; margin-bottom: 8px; font-size: 1.375rem; }
@@ -262,3 +262,9 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 
 .n-footer .n-pending { color: var(--paper); border-color: var(--clay); }
 .n-footer .n-pending::before { color: var(--clay); }
+
+/* reading measure, and links that stay readable on the ink surfaces */
+.n-article p, .n-article .n-list, .n-section p { max-width: 40rem; }
+.n-section p, .n-band p, .n-article p { text-wrap: pretty; }
+.n-dark .n-link, .n-band .n-link, .n-footer .n-link { color: var(--paper); text-decoration-color: var(--clay); }
+@media (hover: hover) and (pointer: fine) { .n-dark .n-link:hover, .n-band .n-link:hover, .n-footer .n-link:hover { color: var(--clay); } }

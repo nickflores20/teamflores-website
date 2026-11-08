@@ -259,7 +259,6 @@ export default function MortgageCalculator() {
   return (
     <>
       <style>{`
-        @import url('https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;500;600;700&family=Nunito:wght@400;500;600;700;800&display=swap');
         @keyframes ripple-burst {
           to { transform: translate(-50%,-50%) scale(30); opacity: 0; }
         }
@@ -281,7 +280,7 @@ export default function MortgageCalculator() {
           <h2 style={{ fontFamily: 'Bitter, Georgia, serif', fontSize: 'clamp(28px,4vw,48px)', color: '#1B1511', fontWeight: 600, marginBottom: 8 }}>
             Estimate a Monthly Payment
           </h2>
-          <p style={{ color: '#1B1511', opacity: 0.7, fontFamily: 'Public Sans, system-ui, sans-serif', marginBottom: 48, fontSize: 16 }}>
+          <p style={{ color: '#5C534B', maxWidth: 640, fontFamily: 'Public Sans, system-ui, sans-serif', marginBottom: 48, fontSize: 16 }}>
             Educational estimate only. Enter your own assumptions. Not a rate quote.
           </p>
 
@@ -293,7 +292,7 @@ export default function MortgageCalculator() {
                 onClick={() => setLoanType(t)}
                 className={loanType === t ? 'calc-tab-active' : ''}
                 style={{
-                  padding: '10px 32px',
+                  padding: '0 32px', minHeight: 44,
                   border: '2px solid #E2663A',
                   background: loanType === t ? '#E2663A' : 'transparent',
                   color: loanType === t ? '#1B1511' : '#1B1511',
@@ -472,7 +471,7 @@ export default function MortgageCalculator() {
           </div>
 
           {!ready && (
-            <p style={{ color: '#5C534B', fontSize: 16, marginBottom: 32 }}>
+            <p style={{ color: '#5C534B', maxWidth: 640, fontSize: 16, marginBottom: 32 }}>
               Enter a price, a down payment, and an interest rate of your own to see an estimate.
             </p>
           )}
@@ -570,7 +569,7 @@ export default function MortgageCalculator() {
                           key={v}
                           onClick={() => { setTableView(v); setShowAllRows(false); }}
                           style={{
-                            padding: '7px 22px',
+                            padding: '0 22px', minHeight: 44,
                             border: '2px solid #E2663A',
                             background: tableView === v ? '#E2663A' : 'transparent',
                             color: tableView === v ? '#1B1511' : '#1B1511',
