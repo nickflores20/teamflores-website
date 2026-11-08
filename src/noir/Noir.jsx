@@ -1,11 +1,11 @@
 // COMPLIANCE REVIEW REQUIRED BEFORE LAUNCH
-// Warm Noir shell for every page: banner, top bar, footer with the contact block, sticky mobile bar,
-// plus small shared pieces (pending notes, review blocks, photo slots).
+// Shell for every page: draft banner, top bar, footer with the contact block, sticky mobile bar,
+// plus small shared pieces (pending notes, review blocks, photo slots). Design rules: DESIGN.md.
 import { useEffect, useRef, useState, useSyncExternalStore, Fragment } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import './noir.css';
 import {
-  OFFICER, COMPANY, OFFICE, DRAFT_BANNER, DRAFT_BANNER_TEXT, FOOTER_DISCLOSURE, EHO_STATEMENT, NMLS_CONSUMER_ACCESS, ZILLOW_PROFILE,
+  OFFICER, COMPANY, OFFICE, DRAFT_BANNER, DRAFT_BANNER_TEXT, PHOTO_SLOTS, FOOTER_DISCLOSURE, EHO_STATEMENT, NMLS_CONSUMER_ACCESS, ZILLOW_PROFILE,
 } from '../config/site';
 import { ctaUrl } from '../lib/cta';
 import LeadForm from '../components/LeadForm';
@@ -59,38 +59,34 @@ export const NAV_LINKS = [
   ['/about', 'About'],
 ];
 
-const Mark = () => (
-  <svg viewBox="0 0 48 40" fill="none" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-    <g stroke="#E2663A"><path d="M24 2v4M14 5l2 3.4M34 5l-2 3.4M7 11l3.2 2M41 11l-3.2 2" /></g>
-    <g stroke="#F1EADF"><path d="M5 38V20l9-7 5 4" /><path d="M13 38V22l11-9 11 9v16" /><path d="M5 38h38" /></g>
-    <rect x="21" y="26" width="3" height="3" fill="#E2663A" stroke="none" /><rect x="25" y="26" width="3" height="3" fill="#E2663A" stroke="none" />
-  </svg>
-);
+function Brand({ onClick }) {
+  return (
+    <Link className="n-brand" to="/" onClick={onClick}>
+      <span className="n-brand__name">{OFFICER.name}</span>
+      <span className="n-brand__sub">NMLS #{OFFICER.nmls}, {COMPANY.name}</span>
+    </Link>
+  );
+}
 
 export function TopBar() {
   const [open, setOpen] = useState(false);
+  const { pathname } = useLocation();
   return (
     <>
-      <header className="n-top n-dark">
+      <header className="n-top">
         <div className="n-wrap n-top__in">
-          <Link className="n-brand" to="/">
-            <Mark />
-            <span>
-              <span className="n-brand__name">Nick Flores Sr.</span>
-              <span className="n-brand__sub">SunnyHill Financial</span>
-            </span>
-          </Link>
+          <Brand />
           <nav className="n-nav" aria-label="Main">
-            {NAV_LINKS.map(([to, label]) => <Link key={to} to={to}>{label}</Link>)}
+            {NAV_LINKS.map(([to, label]) => <Link key={to} to={to} aria-current={pathname === to ? 'page' : undefined}>{label}</Link>)}
           </nav>
           <a className="n-btn n-btn--outline n-top__cta" href={ctaUrl('getPreApproved', 'top-bar')} rel="noopener">Get Pre-Approved</a>
-          <button className="n-menu-btn" type="button" aria-expanded={open} aria-controls="n-menu" onClick={() => setOpen(true)}>MENU</button>
+          <button className="n-menu-btn" type="button" aria-expanded={open} aria-controls="n-menu" onClick={() => setOpen(true)}>Menu</button>
         </div>
       </header>
       {open && (
         <div className="n-sheet n-dark" id="n-menu" role="dialog" aria-modal="true" aria-label="Menu">
           <div className="n-sheet__top">
-            <span className="n-brand__name">Nick Flores Sr.</span>
+            <span className="n-brand__name">{OFFICER.name}</span>
             <button className="n-sheet__close" type="button" onClick={() => setOpen(false)}>Close</button>
           </div>
           <nav className="n-sheet__nav" aria-label="Menu">
@@ -104,19 +100,21 @@ export function TopBar() {
   );
 }
 
-export function CtaActions({ slug }) {
+// One button, then quiet text links.
+export function CtaActions({ slug, pricing = true }) {
   return (
     <p className="n-actions">
       <a className="n-btn n-btn--primary" href={ctaUrl('getPreApproved', slug)} rel="noopener">Get Pre-Approved</a>
-      <a className="n-link" href={ctaUrl('checkPricing', slug)} rel="noopener">Check Pricing</a>
+      <a className="n-link" href={OFFICER.phoneHref}>{OFFICER.phoneDisplay}</a>
+      {pricing && <a className="n-link" href={ctaUrl('checkPricing', slug)} rel="noopener">Check Pricing</a>}
     </p>
   );
 }
 
-// Inner page hero: plain espresso block, breadcrumb, headline, one button.
+// Inner page hero: plain text on the page.
 export function PageHero({ crumbs, h1, lead, slug }) {
   return (
-    <header className="n-pagehero n-dark">
+    <header className="n-pagehero">
       <div className="n-wrap">
         {crumbs && (
           <nav className="n-crumbs" aria-label="Breadcrumb">
@@ -130,20 +128,6 @@ export function PageHero({ crumbs, h1, lead, slug }) {
         {slug && <CtaActions slug={slug} />}
       </div>
     </header>
-  );
-}
-
-// NMLS numbers, Equal Housing and the review link, on every page under the hero.
-export function Facts() {
-  return (
-    <div className="n-facts">
-      <div className="n-wrap n-facts__in">
-        <a href={NMLS_CONSUMER_ACCESS} target="_blank" rel="noopener noreferrer">{OFFICER.name}, NMLS #{OFFICER.nmls}</a>
-        <a href={NMLS_CONSUMER_ACCESS} target="_blank" rel="noopener noreferrer">{COMPANY.legalName}, NMLS #{COMPANY.nmls}</a>
-        <span>{EHO_STATEMENT}</span>
-        <a href={ZILLOW_PROFILE} target="_blank" rel="noopener noreferrer">Reviews on Zillow</a>
-      </div>
-    </div>
   );
 }
 
@@ -161,25 +145,22 @@ export function ContactBlock() {
   );
 }
 
-// A clearly marked spot for a real photo. Dashed box so it cannot be mistaken for finished work.
+// A marked spot for a real photo. Hidden unless VITE_PHOTO_SLOTS=on so every page looks finished without one.
 export function PhotoSlot({ label, note }) {
+  if (!PHOTO_SLOTS) return null;
   return (
     <div className="n-slot" role="img" aria-label={`Photo slot: ${label}`}>
-      <strong>PHOTO SLOT</strong>
-      {label}
-      <span>{note || 'Drop a real photo here'}</span>
+      <strong>PHOTO SLOT: {label}</strong>
+      {note || 'Drop a real photo here'}
     </div>
   );
 }
 
-export function ReviewAggregate({ className = '' }) {
+export function ReviewAggregate() {
   return (
-    <p className={`n-rating ${className}`}>
-      <strong>{ZILLOW.rating}</strong> out of 5 on Zillow, {ZILLOW.count} reviews.
-      <small>
-        This is Nick&apos;s own Zillow profile. Read live on {formatDate(READ_ON)}.{' '}
-        <a href={ZILLOW_PROFILE} target="_blank" rel="noopener noreferrer">See every review on Zillow</a>
-      </small>
+    <p className="n-rating">
+      <strong>{ZILLOW.rating}</strong> out of 5 on Zillow, {ZILLOW.count} reviews. Nick&apos;s own Zillow profile, read on {formatDate(READ_ON)}.{' '}
+      <a className="n-link" href={ZILLOW_PROFILE} target="_blank" rel="noopener noreferrer">See every review</a>
     </p>
   );
 }
@@ -193,7 +174,7 @@ export function ReviewQuote({ review, note }) {
       <blockquote>{review.text}</blockquote>
       <figcaption>
         {byline(review)}, {formatDate(review.date)}. {review.source}.{' '}
-        <a href={review.link} target="_blank" rel="noopener noreferrer">Read on {review.source}</a>
+        <a className="n-link" href={review.link} target="_blank" rel="noopener noreferrer">Read on {review.source}</a>
         {note && <><br />{note}</>}
       </figcaption>
     </figure>
@@ -236,16 +217,18 @@ export function LoanReviews({ loanType, chip, city, name }) {
   );
 }
 
-// Closing band: plain words and the contact block on one side, the form on the other.
+// Closing block: plain words and the contact block beside the form.
 export function Band({ slug, heading = 'Talk with Nick', text = 'Send a short message. Bring your questions. I will bring a plan.' }) {
   return (
     <section className="n-band n-dark" id="book" aria-labelledby="n-band-h">
-      <div className="n-band__text">
-        <h2 id="n-band-h">{heading}</h2>
-        <p>{text}</p>
-        <ContactBlock />
+      <div className="n-wrap n-band__grid">
+        <div>
+          <h2 id="n-band-h">{heading}</h2>
+          <p style={{ marginTop: 16, maxWidth: '30em' }}>{text}</p>
+          <ContactBlock />
+        </div>
+        <LeadForm page={slug} heading="Send a message" id="noir-lead" />
       </div>
-      <div className="n-band__form"><LeadForm page={slug} heading="Send a message" id="noir-lead" /></div>
     </section>
   );
 }
@@ -268,27 +251,22 @@ export function Footer() {
               <a className="n-link" href={NMLS_CONSUMER_ACCESS} target="_blank" rel="noopener noreferrer">Company NMLS #{COMPANY.nmls}</a>
             </p>
             <div style={{ marginTop: 16 }}><ContactBlock /></div>
-            <img className="n-footer__logo" src="/brand_assets/sunnyhill-logo.webp" alt="SunnyHill Financial" width="160" height="64" loading="lazy" />
+            <img className="n-footer__logo" src="/brand_assets/sunnyhill-logo.webp" alt="SunnyHill Financial" width="150" height="60" loading="lazy" />
           </div>
           <nav aria-label="Loans"><h3>Loans</h3><ul>{FOOT_LOANS.map(([to, l]) => <li key={to}><Link to={to}>{l}</Link></li>)}</ul></nav>
           <nav aria-label="Places"><h3>Places</h3><ul>{FOOT_PLACES.map(([to, l]) => <li key={to}><Link to={to}>{l}</Link></li>)}</ul></nav>
           <nav aria-label="More"><h3>More</h3><ul>{FOOT_MORE.map(([to, l]) => <li key={to}><Link to={to}>{l}</Link></li>)}</ul></nav>
         </div>
         <div className="n-footer__legal">
-          <div className="n-ehobox" role="img" aria-label="Equal Housing Opportunity logo placeholder">
-            <span>Equal<br />Housing<br />Opportunity</span>
-            <span>[ADD OFFICIAL LOGO]</span>
-          </div>
-          <div>
-            <p>
-              {OFFICER.name}, {OFFICER.title}, NMLS #{OFFICER.nmls}. {COMPANY.legalName}, NMLS #{COMPANY.nmls}. {EHO_STATEMENT}.{' '}
-              <strong>{FOOTER_DISCLOSURE}</strong> Look up licenses on{' '}
-              <a className="n-link" href={NMLS_CONSUMER_ACCESS} target="_blank" rel="noopener noreferrer">NMLS Consumer Access</a>.
-            </p>
-            <p><Pending>COMPLIANCE: state license numbers and state disclosures, shown only after each state is checked on NMLS Consumer Access</Pending></p>
-            <p><Pending>COMPLIANCE: Texas complaint notice (7 TAC 80.200(b)), paste the approved text if Texas is named</Pending></p>
-            <p><Pending>COMPLIANCE: rate and APR disclaimer area</Pending></p>
-          </div>
+          <p>
+            {OFFICER.name}, {OFFICER.title}, NMLS #{OFFICER.nmls}. {COMPANY.legalName}, NMLS #{COMPANY.nmls}. {EHO_STATEMENT}.{' '}
+            <strong>{FOOTER_DISCLOSURE}</strong> Look up licenses on{' '}
+            <a className="n-link" href={NMLS_CONSUMER_ACCESS} target="_blank" rel="noopener noreferrer">NMLS Consumer Access</a>.
+          </p>
+          <p>[ADD OFFICIAL EQUAL HOUSING OPPORTUNITY LOGO]</p>
+          <p><Pending>COMPLIANCE: state license numbers and state disclosures, shown only after each state is checked on NMLS Consumer Access</Pending></p>
+          <p><Pending>COMPLIANCE: Texas complaint notice (7 TAC 80.200(b)), paste the approved text if Texas is named</Pending></p>
+          <p><Pending>COMPLIANCE: rate and APR disclaimer area</Pending></p>
         </div>
       </div>
     </footer>
@@ -309,17 +287,21 @@ export function useMounted() {
   return useSyncExternalStore(() => () => {}, () => true, () => false);
 }
 
-// Wraps every page: banner, skip link, top bar, footer, sticky mobile bar. Small fade-in only.
+// Wraps every page. Below-the-fold sections fade in once (opacity only, 240ms, ease-out). Nothing is hidden in the static HTML.
 export default function Page({ children }) {
   const js = useMounted();
   const ref = useRef(null);
   useEffect(() => {
-    const els = ref.current ? ref.current.querySelectorAll('[data-reveal]') : [];
+    const root = ref.current;
+    if (!root) return undefined;
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (reduce || !('IntersectionObserver' in window)) { els.forEach((el) => el.classList.add('n-in')); return undefined; }
+    if (reduce || !('IntersectionObserver' in window)) return undefined;
+    // Only sections that start below the fold fade in, so nothing flashes on load.
+    const els = [...root.querySelectorAll('main .n-section')].filter((el) => el.getBoundingClientRect().top > window.innerHeight);
+    els.forEach((el) => el.setAttribute('data-reveal', ''));
     const io = new IntersectionObserver((entries) => entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('n-in'); io.unobserve(e.target); } }), { threshold: 0, rootMargin: '0px 0px -8% 0px' });
     els.forEach((el) => io.observe(el));
-    return () => io.disconnect();
+    return () => { io.disconnect(); els.forEach((el) => { el.removeAttribute('data-reveal'); el.classList.remove('n-in'); }); };
   }, []);
   return (
     <div ref={ref} className={js ? 'n-js' : ''}>

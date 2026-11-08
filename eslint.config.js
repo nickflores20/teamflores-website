@@ -5,7 +5,7 @@ import reactHooks from 'eslint-plugin-react-hooks';
 import jsxA11y from 'eslint-plugin-jsx-a11y';
 
 export default [
-  { ignores: ['dist/**', 'dist-server/**', 'node_modules/**', 'warm-noir/**', 'screenshots/**', 'temporary screenshots/**', '.vercel/**'] },
+  { ignores: ['dist/**', 'dist-server/**', 'node_modules/**', 'warm-noir/**', '.claude/**', '.agents/**', 'screenshots/**', 'temporary screenshots/**', '.vercel/**'] },
   js.configs.recommended,
   {
     files: ['src/**/*.{js,jsx}'],

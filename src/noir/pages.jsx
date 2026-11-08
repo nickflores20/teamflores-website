@@ -1,26 +1,27 @@
 // Page components. Every page is wrapped in <Page> (banner, top bar, footer with the contact block, sticky bar).
+// Structure differs section to section on purpose (DESIGN.md): statement, link list, numbered prose, one large review.
 import { Fragment, lazy, Suspense } from 'react';
 import { Link } from 'react-router-dom';
 import Page, {
   useMounted,
-  Pending, Ext, rich, PageHero, Facts, CtaActions, ContactBlock, PhotoSlot, ReviewAggregate, ReviewQuote, ReviewList, LoanReviews, Band,
+  Pending, Ext, rich, PageHero, CtaActions, ContactBlock, PhotoSlot, ReviewAggregate, ReviewQuote, ReviewList, LoanReviews, Band,
   heroReview, visibleReviews, ZILLOW, READ_ON, formatDate,
 } from './Noir';
 import LeadForm from '../components/LeadForm';
-import { OFFICER, COMPANY, NMLS_CONSUMER_ACCESS, ZILLOW_PROFILE, FOOTER_DISCLOSURE, EHO_STATEMENT } from '../config/site';
+import { OFFICER, COMPANY, NMLS_CONSUMER_ACCESS, ZILLOW_PROFILE, FOOTER_DISCLOSURE, EHO_STATEMENT, PHOTO_SLOTS } from '../config/site';
 import { ctaUrl } from '../lib/cta';
 import { ARTICLES, DRAFT_PAGES } from '../content/articles';
 import { BANKRATE_PAGE } from '../content/reviews';
 import { STATES } from '../content/states';
 
-const Rows = ({ items }) => (
-  <ul className="n-rows">
+// Two-column list of links: a title and one line each. No cards, no arrows.
+const Links = ({ items }) => (
+  <ul className="n-links2">
     {items.map((r) => (
       <li key={r.to}>
-        <Link className="n-row" to={r.to}>
-          <span className="n-row__title">{r.title}</span>
-          <span className="n-row__text">{r.text}</span>
-          <span className="n-row__arrow" aria-hidden="true">→</span>
+        <Link to={r.to}>
+          <span className="t">{r.title}</span>
+          <span className="d">{r.text}</span>
         </Link>
       </li>
     ))}
@@ -32,6 +33,13 @@ const Blocks = ({ blocks }) => blocks.map((b, i) => {
   if (b.list) return <ul key={i} className="n-list">{b.list.map((x, j) => <li key={j}>{rich(x)}</li>)}</ul>;
   return null;
 });
+
+const Photo = ({ lazy: isLazy }) => (
+  <figure className="n-photo">
+    <img src={OFFICER.photo} alt={`${OFFICER.name}, ${OFFICER.title} at ${COMPANY.name}`} width="336" height="424" {...(isLazy ? { loading: 'lazy' } : { fetchPriority: 'high' })} />
+    <figcaption>Draft photo, replace with a high-resolution one</figcaption>
+  </figure>
+);
 
 // ───────────────────────── Home ─────────────────────────
 const WHAT = [
@@ -49,88 +57,72 @@ export function Home() {
   const quote = heroReview();
   return (
     <Page>
-      <header className="n-hero n-dark">
+      <header className={`n-hero${PHOTO_SLOTS ? ' n-hero--photo' : ''}`}>
         <div className="n-wrap n-hero__grid">
           <div>
-            <p className="n-eyebrow">{OFFICER.name}, {OFFICER.title}, {COMPANY.name}</p>
             <h1>Home loans in Henderson and Las Vegas.</h1>
             <p className="n-hero__lead">
               I help people buy a home or refinance one. I explain each step in plain words, from the first call to closing.
-              FHA and VA loans are two I help with most.
             </p>
-            <CtaActions slug="home" />
-            <div className="n-hero__proof">
-              <ReviewAggregate />
-              <div style={{ marginTop: 20 }}>
-                <ReviewQuote review={quote} note="One review from a client whose loan closed. Not every review is shown." />
-              </div>
+            <CtaActions slug="home" pricing={false} />
+            <div className="n-voice">
+              <ReviewQuote review={quote} note="One review from a client whose loan closed. Not every review is shown." />
             </div>
           </div>
-          <figure className="n-photo">
-            <img src={OFFICER.photo} alt={`${OFFICER.name}, ${OFFICER.title} at ${COMPANY.name}`} width="336" height="424" fetchPriority="high" />
-            <figcaption>PHOTO SLOT: draft photo, replace with a high-resolution one</figcaption>
-          </figure>
+          {PHOTO_SLOTS && <Photo />}
         </div>
       </header>
-      <Facts />
 
-      <section className="n-section" aria-labelledby="h-what">
+      <section className="n-section n-section--rule" aria-labelledby="h-who">
+        <div className="n-wrap"><div className="n-statement">
+          <h2 id="h-who">Who is Nick?</h2>
+          <p style={{ marginTop: 16 }}>
+            Nick Flores Sr. is a {OFFICER.title} at {COMPANY.name}, NMLS #{OFFICER.nmls}. His office is in Henderson.{' '}
+            <Pending>NICK: confirm the office is current</Pending>
+          </p>
+          <p>
+            Nick&apos;s goal is to create lasting relationships with each of his clients so that he may continue providing excellent
+            service for many years to come. <Link className="n-link" to="/about">More about Nick</Link>.
+          </p>
+          <p>
+            He helps mostly in <Link className="n-link" to="/henderson-mortgage-loan-officer">Henderson</Link> and{' '}
+            <Link className="n-link" to="/las-vegas-mortgage-loan-officer">Las Vegas</Link>. For other states, see{' '}
+            <Link className="n-link" to="/where-we-lend">where we lend</Link>.
+          </p>
+          <PhotoSlot label="The office" note="A real photo of the Henderson office" />
+        </div></div>
+      </section>
+
+      <section className="n-section n-section--rule" aria-labelledby="h-what">
         <div className="n-wrap">
           <h2 id="h-what">What can I help you with?</h2>
-          <Rows items={WHAT} />
+          <Links items={WHAT} />
         </div>
       </section>
 
       <section className="n-section n-section--rule" aria-labelledby="h-how">
         <div className="n-wrap n-split">
           <div className="n-split__head">
-            <p className="n-eyebrow">How it works</p>
             <h2 id="h-how">What happens, step by step?</h2>
           </div>
-          <ol className="n-steps">
-            <li><div><strong>Talk</strong>A short call or a message. You tell me what you want. I listen.</div></li>
-            <li><div><strong>Plan</strong>We look at your numbers together and go over your options.</div></li>
-            <li><div><strong>Get pre-approved</strong>A pre-approval is a lender&apos;s review of your information. It is not a commitment to lend.</div></li>
-            <li><div><strong>Shop and make an offer</strong>You work with your real estate agent. I stay in touch with both of you.</div></li>
-            <li><div><strong>Underwriting and closing</strong>Your file goes through underwriting. I tell you what I need before I need it.</div></li>
+          <ol className="n-prose-steps">
+            <li><strong>Talk.</strong> A short call or a message. You tell me what you want. I listen.</li>
+            <li><strong>Plan.</strong> We look at your numbers together and go over your options.</li>
+            <li><strong>Get pre-approved.</strong> A pre-approval is a lender&apos;s review of your information. It is not a commitment to lend.</li>
+            <li><strong>Shop and make an offer.</strong> You work with your real estate agent. I stay in touch with both of you.</li>
+            <li><strong>Underwriting and closing.</strong> Your file goes through underwriting. I tell you what I need before I need it.</li>
           </ol>
         </div>
       </section>
 
-      <section className="n-section n-section--rule" aria-labelledby="h-who">
-        <div className="n-wrap n-split">
-          <div className="n-split__head">
-            <p className="n-eyebrow">About</p>
-            <h2 id="h-who">Who is Nick?</h2>
-          </div>
-          <div>
-            <p>
-              Nick Flores Sr. is a {OFFICER.title} at {COMPANY.name}, NMLS #{OFFICER.nmls}. His office is in Henderson.{' '}
-              <Pending>NICK: confirm the office is current</Pending>
-            </p>
-            <p>
-              Nick&apos;s goal is to create lasting relationships with each of his clients so that he may continue providing excellent
-              service for many years to come. <Link className="n-link" to="/about">More about Nick</Link>.
-            </p>
-            <div style={{ marginTop: 28 }}><PhotoSlot label="The office" note="A real photo of the Henderson office" /></div>
-          </div>
-        </div>
-      </section>
-
-      <section className="n-section n-section--rule" aria-labelledby="h-where">
-        <div className="n-wrap n-split">
-          <div className="n-split__head">
-            <p className="n-eyebrow">Places</p>
-            <h2 id="h-where">Where do you help?</h2>
-          </div>
-          <div>
-            <p>
-              Mostly in <Link className="n-link" to="/henderson-mortgage-loan-officer">Henderson</Link> and{' '}
-              <Link className="n-link" to="/las-vegas-mortgage-loan-officer">Las Vegas</Link>. For other states, see{' '}
-              <Link className="n-link" to="/where-we-lend">where we lend</Link>.
-            </p>
-          </div>
-        </div>
+      <section className="n-section n-section--rule" aria-labelledby="h-rating">
+        <div className="n-wrap"><div className="n-statement">
+          <h2 id="h-rating">What do clients say?</h2>
+          <div style={{ marginTop: 16 }}><ReviewAggregate /></div>
+          <p>
+            <Link className="n-link" to="/reviews">Read the reviews I could copy exactly</Link>, each with its date and a link to where it was posted.
+          </p>
+        </div></div>
       </section>
 
       <Band slug="home" heading="Ready to talk it through?" />
@@ -144,8 +136,7 @@ export function ArticlePage({ slug, draft = false }) {
   return (
     <Page>
       <PageHero crumbs={a.crumbs || [{ label: 'Home', to: '/' }, { label: 'Draft' }]} h1={a.h1} lead={a.lead} slug={slug} />
-      <Facts />
-      <section className="n-section">
+      <section className="n-section n-section--rule">
         <div className="n-wrap n-article">
           <article>
             {a.sections.map((s) => (
@@ -156,20 +147,19 @@ export function ArticlePage({ slug, draft = false }) {
             ))}
           </article>
           <aside className="n-aside" aria-label="Next steps">
-            <div className="n-aside__cta n-dark">
-              <h3>Talk with Nick</h3>
-              <p>Call directly at <a className="n-link" href={OFFICER.phoneHref}>{OFFICER.phoneDisplay}</a>, or start with the tools below.</p>
-              <a className="n-btn n-btn--primary" href={ctaUrl('getPreApproved', `${slug}-aside`)} rel="noopener">Get Pre-Approved</a>
+            <h3>Talk with Nick</h3>
+            <p>Call directly at <a className="n-link" href={OFFICER.phoneHref}>{OFFICER.phoneDisplay}</a>, or start with the tools below.</p>
+            <div className="n-stack">
+              <a className="n-link" href={ctaUrl('getPreApproved', `${slug}-aside`)} rel="noopener">Get Pre-Approved</a>
               <a className="n-link" href={ctaUrl('checkPricing', `${slug}-aside`)} rel="noopener">Check Pricing</a>
             </div>
-            <div className="n-box">
-              <h3>About Nick</h3>
-              <p>
-                {OFFICER.name} is a {OFFICER.title} at {COMPANY.name} (NMLS #{OFFICER.nmls}). Nick&apos;s goal is to create lasting
-                relationships with each of his clients so that he may continue providing excellent service for many years to come.
-              </p>
-              <p style={{ marginTop: 10 }}><Link className="n-link" to="/about">More about Nick</Link></p>
-            </div>
+            <hr />
+            <h3>About Nick</h3>
+            <p>
+              {OFFICER.name} is a {OFFICER.title} at {COMPANY.name} (NMLS #{OFFICER.nmls}). Nick&apos;s goal is to create lasting
+              relationships with each of his clients so that he may continue providing excellent service for many years to come.
+            </p>
+            <p><Link className="n-link" to="/about">More about Nick</Link></p>
           </aside>
         </div>
       </section>
@@ -178,7 +168,7 @@ export function ArticlePage({ slug, draft = false }) {
         <section className="n-section n-section--rule" aria-labelledby="h-more">
           <div className="n-wrap">
             <h2 id="h-more">What else should I read?</h2>
-            <Rows items={a.related} />
+            <Links items={a.related} />
           </div>
         </section>
       )}
@@ -192,16 +182,10 @@ export function About() {
   return (
     <Page>
       <PageHero crumbs={[{ label: 'Home', to: '/' }, { label: 'About' }]} h1="About Nick Flores Sr." lead={`${OFFICER.title} at ${COMPANY.name}, helping home buyers and homeowners in Henderson and Las Vegas, Nevada.`} slug="about" />
-      <Facts />
-      <section className="n-section">
-        <div className="n-wrap n-split">
-          <div className="n-split__head">
-            <figure className="n-photo">
-              <img src={OFFICER.photo} alt={`${OFFICER.name}, ${OFFICER.title} at ${COMPANY.name}`} width="336" height="424" loading="lazy" />
-              <figcaption style={{ color: '#A8421C' }}>PHOTO SLOT: draft photo, replace with a high-resolution one</figcaption>
-            </figure>
-          </div>
-          <div className="n-article" style={{ display: 'block' }}>
+      <section className="n-section n-section--rule">
+        <div className={PHOTO_SLOTS ? 'n-wrap n-split' : 'n-wrap'}>
+          {PHOTO_SLOTS && <div className="n-split__head"><Photo lazy /></div>}
+          <div className="n-article" style={{ display: 'block', maxWidth: 720 }}>
             <h2>Who is Nick Flores Sr.?</h2>
             <p>
               Nick Flores Sr. is a {OFFICER.title} at {COMPANY.name}. His NMLS ID is {OFFICER.nmls}. His office is in Henderson.{' '}
@@ -239,7 +223,7 @@ export function About() {
 
             <h2>How do I reach Nick?</h2>
             <ContactBlock />
-            <div style={{ marginTop: 28 }}><PhotoSlot label="A client closing" note="A real photo from a closing, with the client's permission" /></div>
+            <PhotoSlot label="A client closing" note="A real photo from a closing, with the client's permission" />
           </div>
         </div>
       </section>
@@ -253,8 +237,7 @@ export function Contact() {
   return (
     <Page>
       <PageHero crumbs={[{ label: 'Home', to: '/' }, { label: 'Contact' }]} h1="Contact Nick Flores Sr." lead="Call, email, or send a short message. Nick will follow up." slug="contact" />
-      <Facts />
-      <section className="n-section">
+      <section className="n-section n-section--rule">
         <div className="n-wrap n-split">
           <div className="n-split__head"><h2>How do I reach Nick?</h2></div>
           <div>
@@ -283,15 +266,9 @@ export function Reviews() {
   return (
     <Page>
       <PageHero crumbs={[{ label: 'Home', to: '/' }, { label: 'Reviews' }]} h1="Reviews of Nick Flores Sr." lead="These are reviews from Zillow and Bankrate. Each has a date and a link to its source. Newest first." />
-      <Facts />
-      <section className="n-section">
+      <section className="n-section n-section--rule">
         <div className="n-wrap">
-          <div style={{ marginBottom: 24 }}>
-            <p className="n-rating" style={{ color: '#17110E' }}>
-              <strong style={{ color: '#A8421C' }}>{ZILLOW.rating}</strong> out of 5 on Zillow, {ZILLOW.count} reviews.
-              <small>Nick&apos;s own Zillow profile, read live on {formatDate(READ_ON)}. <a className="n-link" href={ZILLOW_PROFILE} target="_blank" rel="noopener noreferrer">See every review on Zillow</a></small>
-            </p>
-          </div>
+          <ReviewAggregate />
           <ReviewList reviews={list} />
         </div>
       </section>
@@ -318,8 +295,7 @@ export function WhereWeLend() {
   return (
     <Page>
       <PageHero crumbs={[{ label: 'Home', to: '/' }, { label: 'Where we lend' }]} h1="Where do you lend?" lead="Nick helps home buyers and homeowners in Henderson and Las Vegas, Nevada. Other states are listed only after they are checked." slug="where-we-lend" />
-      <Facts />
-      <section className="n-section">
+      <section className="n-section n-section--rule">
         <div className="n-wrap n-article" style={{ display: 'block' }}>
           <h2>Which states is Nick licensed in?</h2>
           <p>
@@ -354,8 +330,7 @@ export function StatePage({ code }) {
   return (
     <Page>
       <PageHero crumbs={[{ label: 'Home', to: '/' }, { label: 'Where we lend', to: '/where-we-lend' }, { label: name }]} h1={`Home loans in ${name}`} lead={`Licenses for ${name}, checked on NMLS Consumer Access.`} slug={`state-${code.toLowerCase()}`} />
-      <Facts />
-      <section className="n-section">
+      <section className="n-section n-section--rule">
         <div className="n-wrap n-article" style={{ display: 'block' }}>
           <h2>What are the licenses for {name}?</h2>
           <ul className="n-list">
@@ -381,8 +356,7 @@ export function Legal() {
   return (
     <Page>
       <PageHero crumbs={[{ label: 'Home', to: '/' }, { label: 'Privacy and disclosures' }]} h1="Privacy and disclosures" lead="How this website handles your information, and important notices about licensing and loan products." />
-      <Facts />
-      <section className="n-section">
+      <section className="n-section n-section--rule">
         <div className="n-wrap n-article" style={{ display: 'block', maxWidth: 760 }}>
           <p><Pending>COMPLIANCE: this page is a draft and needs review by SunnyHill Financial compliance and legal before launch</Pending></p>
           <h2>What information does this site collect?</h2>
@@ -445,9 +419,8 @@ export function CalculatorPage() {
   return (
     <Page>
       <PageHero crumbs={[{ label: 'Home', to: '/' }, { label: 'Calculator' }]} h1="Mortgage payment calculator" lead="An educational estimate you run with your own numbers. It is not a rate quote, an offer, or a commitment to lend." slug="calculator" />
-      <Facts />
       {/* Static text so crawlers and AI search can read what the calculator does, even before JavaScript runs. */}
-      <section className="n-section">
+      <section className="n-section n-section--rule">
         <div className="n-wrap n-article" style={{ display: 'block' }}>
           <h2>How is a monthly mortgage payment calculated?</h2>
           <p>A monthly mortgage payment is made of principal and interest on the loan, plus property taxes, homeowners insurance, and sometimes mortgage insurance or HOA dues.</p>
@@ -463,7 +436,7 @@ export function CalculatorPage() {
         </div>
       </section>
       <section className="n-calc">
-        <ClientOnly fallback={<div style={{ minHeight: 480, padding: '64px 20px', textAlign: 'center' }}>Loading calculator...</div>}>
+        <ClientOnly fallback={<div style={{ minHeight: 480, padding: '64px 24px' }}>Loading calculator...</div>}>
           <MortgageCalculator />
         </ClientOnly>
       </section>
@@ -477,9 +450,9 @@ export function NotFound() {
   return (
     <Page>
       <PageHero h1="Page not found" lead="That page may have moved. Try one of these." />
-      <section className="n-section">
+      <section className="n-section n-section--rule">
         <div className="n-wrap">
-          <Rows items={[
+          <Links items={[
             { to: '/', title: 'Home', text: 'Start here.' },
             { to: '/fha-loans', title: 'FHA loans', text: 'How FHA loans work.' },
             { to: '/va-loans', title: 'VA loans', text: 'How VA loans work.' },
