@@ -2,9 +2,10 @@
 
 ## Where this stands
 
-**No stock photos are on the site yet.** On 2026-11-08 both Unsplash and Pexels refused automated access (Unsplash returned 403 "Access Denied" and Pexels showed
-a Cloudflare bot check). I did not try to get around that. The pipeline and the places for the photos are built, so every page looks finished without photos, and each
-photo shows up on its own once a person adds it. Nick (or anyone) can do this in a normal browser in about 15 minutes.
+Nine Pexels photos are on the site (2026-11-08), chosen and downloaded by hand. Their sources are in `ASSETS.md` and `assets/stock-inbox/sources.json`.
+- **Not used:** the desk photo (5520296) because a contract on it is readable and the laptop keyboard is not a US layout, and the blue dusk house (35174505), held back for the dark band (decided in the design critique).
+- **Edited:** the golden-hour aerial (6794794) has its bottom 20 percent cropped off to remove a stop sign (cropped out, not blurred or painted over). The pool aerial (14869680) has its saturation lowered a little more than the shared grade.
+- **Pexels License (read 2026-11-08):** free for commercial use, no attribution required, editing allowed. Not allowed: showing identifiable people in a bad light, implying a person or brand endorses us, selling unaltered copies, reselling on stock sites, using a photo in a trademark or business name. No footer credit is needed because the API was not used.
 
 ## What to download
 

@@ -1,59 +1,77 @@
 // Stock image pipeline. Usage: node scripts/make-stock.mjs
 //
-// A person downloads free-license photos (Unsplash, Pexels) in a normal browser and drops them in assets/stock-inbox/ named by slot:
-//   front-door, suburban-house, desert-house, kitchen, keys, boxes, street, hills   (.jpg, .jpeg, .png or .webp)
-// plus assets/stock-inbox/sources.json with one entry per slot:
-//   { "front-door": { "alt": "A front door with a warm light beside it", "url": "https://...", "photographer": "Name", "site": "Unsplash", "license": "Unsplash License", "date": "2026-11-08" } }
-// Rules (STOCK-IMAGES.md): no recognizable faces, no casino or Strip or tourist images, no flags or military images, no fake signs.
+// Originals live in assets/stock-inbox/ (not committed: they are large). assets/stock-inbox/sources.json says what each one is:
+//   "<slot>": { "file": "pexels-...-ID.jpg", "alt": "...", "url": "...", "photographer": "...", "site": "Pexels", "license": "Pexels License",
+//               "date": "2026-11-08", "kinds": ["tile", "wide"], "crop": { "bottom": 0.2 }, "saturation": 0.88, "position": "centre" }
+//   kinds: which shapes to export. hero 5:4, wide 21:9, tile 4:3, portrait 4:5, bg 16:9.
+//   crop: fractions to cut from each side BEFORE resizing (used to remove a stray sign: it is cut out, never blurred or painted over).
+//   saturation: an extra multiplier for one photo that is too vivid, on top of the shared grade.
 //
-// For each photo this script applies ONE light color grade shared by all (a touch less saturation and a very slight warm shift: no
-// retouching, no effects), crops a 4:1 banner (480, 800, 1200 wide) and a 4:3 tile (360, 640 wide), writes AVIF and WebP into
-// public/stock/, writes src/content/stock.json (what the pages read) and rewrites the stock section of ASSETS.md.
+// Every photo gets ONE shared light grade (a touch less saturation, a very slight warm shift). Nothing is retouched. A photo narrower than the
+// biggest width asked for is exported only up to its own size (never enlarged). Output: AVIF and WebP at several widths in public/stock/,
+// src/content/stock.json (what the pages read), and the stock table in ASSETS.md (file, source URL, photographer, site, license, date).
 import fs from 'node:fs';
 import path from 'node:path';
 import sharp from 'sharp';
 
-const SLOTS = ['front-door', 'suburban-house', 'desert-house', 'kitchen', 'keys', 'boxes', 'street', 'hills'];
+const KINDS = {
+  hero: { ratio: 5 / 4, widths: [800, 1200, 1600] },
+  wide: { ratio: 21 / 9, widths: [640, 1000, 1400] },
+  tile: { ratio: 4 / 3, widths: [480, 800] },
+  portrait: { ratio: 4 / 5, widths: [560, 900] },
+  bg: { ratio: 16 / 9, widths: [800, 1400] },
+};
 const inbox = 'assets/stock-inbox';
 const out = 'public/stock';
+fs.rmSync(out, { recursive: true, force: true });
 fs.mkdirSync(out, { recursive: true });
 const sources = fs.existsSync(`${inbox}/sources.json`) ? JSON.parse(fs.readFileSync(`${inbox}/sources.json`, 'utf8')) : {};
-const files = fs.existsSync(inbox) ? fs.readdirSync(inbox) : [];
 const manifest = {};
 const problems = [];
 
 // The shared grade: slightly softer color, a touch warmer. The same numbers for every image.
-const grade = (img) => img.modulate({ saturation: 0.92 }).recomb([[1.02, 0, 0], [0, 1, 0], [0, 0, 0.96]]);
+const grade = (img, extraSat = 1) => img.modulate({ saturation: 0.92 * extraSat }).recomb([[1.02, 0, 0], [0, 1, 0], [0, 0, 0.96]]);
 
-for (const slot of SLOTS) {
-  const file = files.find((f) => f.replace(/\.[^.]+$/, '') === slot && /\.(jpe?g|png|webp)$/i.test(f));
-  if (!file) continue;
-  const src = sources[slot];
-  if (!src || !src.alt || !src.url || !src.photographer || !src.license) { problems.push(`${slot}: sources.json needs alt, url, photographer and license`); continue; }
-  const input = path.join(inbox, file);
-  const meta = await sharp(input).metadata();
-  if (meta.width < 1200) { problems.push(`${slot}: the photo is ${meta.width}px wide, 1200 or more is needed (it would be enlarged)`); continue; }
-  const entry = { alt: src.alt, banner: { w: 1200, h: 300, widths: [480, 800, 1200] }, tile: { w: 640, h: 480, widths: [360, 640] } };
-  for (const [kind, ratio, widths] of [['banner', 4, [480, 800, 1200]], ['tile', 4 / 3, [360, 640]]]) {
+for (const [slot, src] of Object.entries(sources)) {
+  if (src.unused) continue;
+  const input = path.join(inbox, src.file || '');
+  if (!src.file || !fs.existsSync(input)) { problems.push(`${slot}: file ${src.file} is missing from ${inbox}`); continue; }
+  if (!src.alt || !src.url || !src.photographer || !src.license || !Array.isArray(src.kinds)) { problems.push(`${slot}: needs alt, url, photographer, license and kinds`); continue; }
+  const meta = await sharp(input).rotate().metadata();
+  const c = { top: 0, right: 0, bottom: 0, left: 0, ...(src.crop || {}) };
+  const cropBox = {
+    left: Math.round(meta.width * c.left), top: Math.round(meta.height * c.top),
+    width: Math.round(meta.width * (1 - c.left - c.right)), height: Math.round(meta.height * (1 - c.top - c.bottom)),
+  };
+  const entry = { alt: src.alt, kinds: {} };
+  for (const kind of src.kinds) {
+    const spec = KINDS[kind];
+    if (!spec) { problems.push(`${slot}: unknown kind ${kind}`); continue; }
+    // the biggest crop the photo can give at this shape, so nothing is ever enlarged
+    const maxW = Math.min(cropBox.width, Math.floor(cropBox.height * spec.ratio));
+    const widths = spec.widths.filter((w) => w <= maxW);
+    if (!widths.length) widths.push(maxW);
     for (const w of widths) {
-      const h = Math.round(w / ratio);
-      const base = grade(sharp(input).rotate().resize(w, h, { fit: 'cover', position: 'centre' }));
-      await base.clone().avif({ quality: 55 }).toFile(`${out}/${slot}-${kind}-${w}.avif`);
-      await base.clone().webp({ quality: 78 }).toFile(`${out}/${slot}-${kind}-${w}.webp`);
+      const h = Math.round(w / spec.ratio);
+      const base = grade(sharp(input).rotate().extract(cropBox).resize(w, h, { fit: 'cover', position: src.position || 'centre' }), src.saturation || 1);
+      await base.clone().avif({ quality: 52 }).toFile(`${out}/${slot}-${kind}-${w}.avif`);
+      await base.clone().webp({ quality: 76 }).toFile(`${out}/${slot}-${kind}-${w}.webp`);
     }
+    const top = widths[widths.length - 1];
+    entry.kinds[kind] = { w: top, h: Math.round(top / spec.ratio), widths };
   }
+  entry.source = { url: src.url, photographer: src.photographer, site: src.site || '', license: src.license, date: src.date || new Date().toISOString().slice(0, 10), file: src.file };
   manifest[slot] = entry;
-  manifest[slot].source = { url: src.url, photographer: src.photographer, site: src.site || '', license: src.license, date: src.date || new Date().toISOString().slice(0, 10) };
 }
 
 fs.writeFileSync('src/content/stock.json', JSON.stringify(manifest, null, 2) + '\n');
 
 // ASSETS.md: replace everything between the two markers
-const rows = Object.entries(manifest).map(([slot, m]) => `| public/stock/${slot}-banner-*.avif, .webp and ${slot}-tile-*.avif, .webp | ${m.alt} | ${m.source.url} | ${m.source.photographer} | ${m.source.license} | ${m.source.date} |`);
-const section = `<!-- stock:start -->\n## Stock images\n\nFree-license photos, color-graded together (one light grade, no retouching) by \`scripts/make-stock.mjs\`. None shows a recognizable face.\n\n| File | What it shows | Source URL | Photographer | License | Date |\n| --- | --- | --- | --- | --- | --- |\n${rows.length ? rows.join('\n') : '| none yet | | | | | |'}\n<!-- stock:end -->`;
+const rows = Object.entries(manifest).map(([slot, m]) => `| public/stock/${slot}-*.avif and .webp (${Object.keys(m.kinds).join(', ')}) | ${m.alt} | ${m.source.url} | ${m.source.photographer} | ${m.source.site} | ${m.source.license} | ${m.source.date} |`);
+const section = `<!-- stock:start -->\n## Stock images\n\nFree-license photos, color-graded together (one light grade, no retouching) by \`scripts/make-stock.mjs\`. No recognizable faces, no readable signs, logos or house numbers. No footer credit is required.\n\n| File | What it shows | Source URL | Photographer | Site | License | Date |\n| --- | --- | --- | --- | --- | --- | --- |\n${rows.length ? rows.join('\n') : '| none yet | | | | | | |'}\n<!-- stock:end -->`;
 let assets = fs.readFileSync('ASSETS.md', 'utf8');
 assets = /<!-- stock:start -->[\s\S]*<!-- stock:end -->/.test(assets) ? assets.replace(/<!-- stock:start -->[\s\S]*<!-- stock:end -->/, section) : `${assets.trimEnd()}\n\n${section}\n`;
 fs.writeFileSync('ASSETS.md', assets);
 
-console.log(`${Object.keys(manifest).length} of ${SLOTS.length} slots done.`);
+console.log(`${Object.keys(manifest).length} photos done.`);
 if (problems.length) { console.error('Problems:\n - ' + problems.join('\n - ')); process.exit(1); }

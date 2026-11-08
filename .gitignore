@@ -11,3 +11,9 @@ screenshots
 .vercel
 .env*
 .cache
+
+# Original stock photos are large. Only sources.json and the processed files in public/stock are kept in git.
+assets/stock-inbox/*.jpg
+assets/stock-inbox/*.jpeg
+assets/stock-inbox/*.png
+assets/stock-inbox/*.webp

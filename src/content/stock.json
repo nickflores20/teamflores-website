@@ -1,1 +1,289 @@
-{}
+{
+  "hero": {
+    "alt": "A two-story home with blue shingle gables, a stone front and a white garage door on a sunny day",
+    "kinds": {
+      "hero": {
+        "w": 1600,
+        "h": 1280,
+        "widths": [
+          800,
+          1200,
+          1600
+        ]
+      },
+      "wide": {
+        "w": 1400,
+        "h": 600,
+        "widths": [
+          640,
+          1000,
+          1400
+        ]
+      }
+    },
+    "source": {
+      "url": "https://www.pexels.com/photo/white-and-brown-concrete-house-under-blue-sky-7710011/",
+      "photographer": "Get Lost Mike",
+      "site": "Pexels",
+      "license": "Pexels License",
+      "date": "2026-11-08",
+      "file": "pexels-michaelgaultphotos-7710011.jpg"
+    }
+  },
+  "front-door": {
+    "alt": "A covered porch with a white double front door, a wooden bench and a brick walkway",
+    "kinds": {
+      "tile": {
+        "w": 800,
+        "h": 600,
+        "widths": [
+          480,
+          800
+        ]
+      },
+      "wide": {
+        "w": 1400,
+        "h": 600,
+        "widths": [
+          640,
+          1000,
+          1400
+        ]
+      },
+      "portrait": {
+        "w": 900,
+        "h": 1125,
+        "widths": [
+          560,
+          900
+        ]
+      }
+    },
+    "source": {
+      "url": "https://www.pexels.com/photo/a-front-door-with-a-brick-walkway-and-a-bench-28272344/",
+      "photographer": "The R.E Editor",
+      "site": "Pexels",
+      "license": "Pexels License",
+      "date": "2026-11-08",
+      "file": "pexels-the-r-e-editor-849420489-28272344.jpg"
+    }
+  },
+  "keys": {
+    "alt": "One hand handing a house key on a small house-shaped keychain to another open hand",
+    "kinds": {
+      "tile": {
+        "w": 800,
+        "h": 600,
+        "widths": [
+          480,
+          800
+        ]
+      },
+      "wide": {
+        "w": 1400,
+        "h": 600,
+        "widths": [
+          640,
+          1000,
+          1400
+        ]
+      }
+    },
+    "source": {
+      "url": "https://www.pexels.com/photo/a-person-holding-a-key-8292791/",
+      "photographer": "RDNE Stock project",
+      "site": "Pexels",
+      "license": "Pexels License",
+      "date": "2026-11-08",
+      "file": "pexels-rdne-8292791.jpg"
+    }
+  },
+  "kitchen": {
+    "alt": "A bright white kitchen with a long island, three black stools and glass pendant lights",
+    "kinds": {
+      "tile": {
+        "w": 800,
+        "h": 600,
+        "widths": [
+          480,
+          800
+        ]
+      },
+      "wide": {
+        "w": 1400,
+        "h": 600,
+        "widths": [
+          640,
+          1000,
+          1400
+        ]
+      },
+      "portrait": {
+        "w": 900,
+        "h": 1125,
+        "widths": [
+          560,
+          900
+        ]
+      }
+    },
+    "source": {
+      "url": "https://www.pexels.com/photo/modern-kitchen-design-15409513/",
+      "photographer": "Curtis Adams",
+      "site": "Pexels",
+      "license": "Pexels License",
+      "date": "2026-11-08",
+      "file": "pexels-curtis-adams-1694007-15409513.jpg"
+    }
+  },
+  "living-room": {
+    "alt": "A cream sofa with pillows beside tall windows, a table lamp and built-in white shelves",
+    "kinds": {
+      "tile": {
+        "w": 800,
+        "h": 600,
+        "widths": [
+          480,
+          800
+        ]
+      },
+      "wide": {
+        "w": 1400,
+        "h": 600,
+        "widths": [
+          640,
+          1000,
+          1400
+        ]
+      }
+    },
+    "source": {
+      "url": "https://www.pexels.com/photo/sofa-in-living-room-16641324/",
+      "photographer": "Curtis Adams",
+      "site": "Pexels",
+      "license": "Pexels License",
+      "date": "2026-11-08",
+      "file": "pexels-curtis-adams-1694007-16641324.jpg"
+    }
+  },
+  "countryside": {
+    "alt": "A single-story house with a dark green roof behind a garden, under a blue sky with white clouds",
+    "kinds": {
+      "portrait": {
+        "w": 900,
+        "h": 1125,
+        "widths": [
+          560,
+          900
+        ]
+      },
+      "wide": {
+        "w": 1400,
+        "h": 600,
+        "widths": [
+          640,
+          1000,
+          1400
+        ]
+      }
+    },
+    "source": {
+      "url": "https://www.pexels.com/photo/countryside-landscape-with-house-and-clouds-in-blue-sky-12087135/",
+      "photographer": "Robert So",
+      "site": "Pexels",
+      "license": "Pexels License",
+      "date": "2026-11-08",
+      "file": "pexels-robertkso-12087135.jpg"
+    }
+  },
+  "aerial-pools": {
+    "alt": "An overhead view of a street of homes with orange tile roofs, backyards and swimming pools",
+    "kinds": {
+      "bg": {
+        "w": 1400,
+        "h": 788,
+        "widths": [
+          800,
+          1400
+        ]
+      },
+      "wide": {
+        "w": 1400,
+        "h": 600,
+        "widths": [
+          640,
+          1000,
+          1400
+        ]
+      }
+    },
+    "source": {
+      "url": "https://www.pexels.com/photo/houses-with-swimming-pools-14869680/",
+      "photographer": "jd garrett",
+      "site": "Pexels",
+      "license": "Pexels License",
+      "date": "2026-11-08",
+      "file": "pexels-jdgarrettdotcom-14869680.jpg"
+    }
+  },
+  "aerial-golden": {
+    "alt": "A neighborhood of low homes among palm trees at golden hour, with brown mountains behind",
+    "kinds": {
+      "bg": {
+        "w": 1400,
+        "h": 788,
+        "widths": [
+          800,
+          1400
+        ]
+      },
+      "wide": {
+        "w": 1400,
+        "h": 600,
+        "widths": [
+          640,
+          1000,
+          1400
+        ]
+      }
+    },
+    "source": {
+      "url": "https://www.pexels.com/photo/drone-photography-of-a-residential-area-surrounded-with-palm-trees-6794794/",
+      "photographer": "Zachary Vessels",
+      "site": "Pexels",
+      "license": "Pexels License",
+      "date": "2026-11-08",
+      "file": "pexels-zachary-vessels-26649727-6794794.jpg"
+    }
+  },
+  "boxes": {
+    "alt": "Cardboard moving boxes stacked in a bright room beside a yellow sofa and a floor lamp",
+    "kinds": {
+      "wide": {
+        "w": 1400,
+        "h": 600,
+        "widths": [
+          640,
+          1000,
+          1400
+        ]
+      },
+      "tile": {
+        "w": 800,
+        "h": 600,
+        "widths": [
+          480,
+          800
+        ]
+      }
+    },
+    "source": {
+      "url": "https://www.pexels.com/photo/black-backpack-on-yellow-couch-beside-boxes-8962864/",
+      "photographer": "Ivan S.",
+      "site": "Pexels",
+      "license": "Pexels License",
+      "date": "2026-11-08",
+      "file": "pexels-ivan-s-8962864.jpg"
+    }
+  }
+}
