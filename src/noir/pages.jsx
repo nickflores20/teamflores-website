@@ -206,13 +206,13 @@ export function Home() {
     <Page>
       <header className={`n-hero${SHOW_HEADSHOT ? ' n-hero--photo' : ''}`}>
         <div className="n-wrap n-hero__grid">
-          <div>
+          <div className="n-hero__text">
             <h1>Home loans in Henderson and Las Vegas.</h1>
             <p className="n-hero__lead">I help people buy or refinance a home, and I explain each step in plain words.</p>
             <CtaActions slug="home" />
-            <div className="n-voice"><ReviewQuote review={heroReview()} /></div>
           </div>
           {SHOW_HEADSHOT && <Photo />}
+          <div className="n-voice"><ReviewQuote review={heroReview()} /></div>
         </div>
       </header>
 
@@ -332,7 +332,7 @@ const STEPS_BUY = [
 const STEPS_REFI = [
   '**Talk.** A short call or a message. You tell me what you want. I listen.',
   '**Plan.** We look at your numbers together and go over your options.',
-  '**Apply.** The lender reviews your information, and an appraisal may be ordered.',
+  '**Apply.** The lender reviews your information and may order an appraisal.',
   '**Underwriting and closing.** Underwriting reviews your file. Then you sign and close.',
 ];
 const REFI_SLUGS = ['refinance', 'cash-out-refinance'];

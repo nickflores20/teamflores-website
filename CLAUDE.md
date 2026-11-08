@@ -69,6 +69,8 @@ The Taste Skill (design-taste-frontend) is NOT used: it has a Stop hook that run
 
 Brand: SunnyHill Financial logo and green from sunnyhillfinancial.com. Use the logo file as supplied, never draw or invent one. Do not name or imitate any other lender.
 Banned: gradient text, glows, glass cards, blurred blobs, parallax, floating shapes, emoji, icon-in-a-circle grids, pill badges, fake stats, stock or AI photos, placeholder people icons, heavy rounding, soft shadows. Words never to use: seamless, unlock, elevate, journey, empower, tailored, streamline, "Welcome to", "look no further".
-Motion: only what DESIGN.md lists. Ease-out, under 300ms, nothing under reduced motion, no counters, no number motion. No animation library. Mobile Lighthouse performance stays at or above 75.
+Motion: only what DESIGN.md lists. Ease-out, each under one second, nothing over 300ms on hover and press, nothing at all under reduced motion, no counters, no number motion. CSS plus a 0.4 KB viewport hook: no animation library, no smooth-scroll library. Mobile Lighthouse performance stays at or above 75, layout shift at 0.
+Mockup mode: the site is a mockup of the approved site (VITE_MOCK_APPROVED, MOCKUP-MODE.md). Never turn on SITE_LIVE. A live build fails if mock mode is on or a [[VERIFY]] remains.
+Icons: Lucide only, one stroke width, inline sprite (src/noir/icons.jsx). Reviews: always with the selected-reviews label (REVIEWS-POLICY.md). Leads: LEADS.md.
 Photos: the headshot shows by default; office and closing slots are hidden unless `VITE_PHOTO_SLOTS=on`. Never alter his face, body or background.
-Map: the license map lights only states with `verified: true` in `src/content/states.js`. Never mark a state verified without reading NMLS Consumer Access (VERIFY-STATES.md).
+Map: the license map comes only from `src/content/states.js` (owner-confirmed in mock mode, `verified: true` otherwise). Never mark a state verified without reading NMLS Consumer Access (VERIFY-STATES.md). Never type a state count into copy.

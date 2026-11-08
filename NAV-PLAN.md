@@ -43,9 +43,15 @@ Never copied or used: the reference brand's logo, red, photos, illustrations, wo
 ## Navigation map (every link is a real page)
 
 - **Buy:** Buy a home (first-time buyer page), Down payment help, Henderson, Las Vegas, Summerlin, Southern Highlands. Get started: `/get-started`.
-- **Refinance:** Refinance, VA refinance (on the VA loans page), Cash-out refinance. Get started: `/get-started`.
+- **Refinance:** Refinance, Rate-and-term refinance (`/rate-and-term-refinance`), VA refinance (`/va-refinance`), Cash-out refinance. Get started: `/get-started`.
 - **Home equity:** Cash-out refinance only. No home equity loan or HELOC is claimed.
 - **Loan options:** FHA, VA, Conventional, Jumbo, Fixed and adjustable rate (on the conventional page).
 - **Calculators, Reviews, About:** plain links.
 - **Talk to Nick:** phone, email, link to the contact page.
 - **Footer only:** Where we lend, Disclosures and licenses, Privacy policy, Terms, Accessibility, Talk to us.
+
+## Added later
+
+- `/va-refinance` and `/rate-and-term-refinance` are real pages now and are linked from the Refinance menu and the footer.
+- `/states/<state>` pages exist for the states Nick is licensed in. They are reached from the map, the list under it and the home page list, not from the main nav.
+- `/get-started?state=NV` opens the flow with the state already chosen. State pages use it.

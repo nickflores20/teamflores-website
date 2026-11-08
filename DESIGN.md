@@ -121,11 +121,37 @@ Buttons, fields, tabs panels, notices and menus have an 8px radius. No pills, no
 
 ## Motion
 
-Small and short. Ease-out only, under 300ms, nothing at all under reduced motion.
+Small and short. Ease-out only (`cubic-bezier(0.23, 1, 0.32, 1)`), each piece under one second, nothing over 300ms on hover and press. Only transform and opacity move.
+No animation library, no smooth-scroll library. Under reduced motion every drawing and every line is shown finished and nothing plays.
 
-- 180ms fade between pages, a 240ms fade with a 12px rise as a section scrolls in (once), mega menu open (140ms), tab change (160ms), button press (scale 0.97), link and tab hover color.
-- Never: smooth-scroll libraries, parallax, scroll-drawn graphics, counters, anything that moves a rate, a payment or a loan number, glows, particles, looping motion.
-- No animation library is installed.
+- **Page change:** a 180ms opacity fade on the main area. **Section fade:** 240ms with a 12px rise, once. **Tabs:** a 160ms fade. **Mega menu:** a 140ms fade. **Buttons:** press scale 0.97 at 160ms.
+- **Home hero:** the headline rises in once (420ms), then the support line (300ms) and the buttons fade in. The headline is never hidden, so the largest paint is not delayed.
+- **Map (signature):** when it scrolls into view the states fill in: Nick's states one by one (45ms apart), then the states only SunnyHill is licensed in (12ms apart). Finishes in under a second.
+- **Calculator picture:** the two knobs slide and the three bars grow when it scrolls into view. The picture has no numbers, no dollar signs and no percentages.
+- **How it works:** four steps and a line that draws from each to the next as it enters view. No day counts.
+- **Never:** counters, anything that moves a rate, a payment or a loan number; parallax, looping motion, glows, particles, floating shapes.
+- **How it is built:** the finished state is what the HTML shows. After load, anything below the fold is "armed" and `is-in` plays it once (`src/noir/useReveal.js`, about 0.4 KB). With reduced motion nothing is armed.
+- **Performance gate:** mobile Lighthouse performance stays at or above 75, layout shift at 0.
+
+## Icons
+
+Lucide only (ISC license). One set, one stroke width (1.75), three sizes (16, 20, 24). Drawn once in a hidden inline SVG sprite and used with `<Icon />` (`src/noir/icons.jsx`);
+only the icons listed there are in the bundle. Decorative (aria-hidden), in the text color or green, aligned to the text. No icon fonts, no icons in circles.
+
+## Mockup mode
+
+The site shows how it will look once everything is approved (`VITE_MOCK_APPROVED`, on by default; see MOCKUP-MODE.md). The banner reads "Draft mockup, not approved." `[[VERIFY]]` notes stay in the page
+source but are hidden on screen (`?showTags=1` reveals them). A live build fails if mock mode is on or any `[[VERIFY]]` remains.
+
+## The license map
+
+Dark green: Nick Flores is licensed. Hatched light green: only SunnyHill Financial is licensed. Gray: neither. The legend says "Nick Flores is licensed" and "SunnyHill Financial is licensed".
+The sentence under the legend is required: "A loan officer must be licensed in the state where the home is. Nick lends only in the states marked dark." Hover and focus show the state's name and group. Nick's states link to their pages.
+Shading comes only from `src/content/states.js`. Never hardcode a state count.
+
+## Photos
+
+The headshot is the only person shown by face, at its native size (336 x 424) or smaller. Stock photos (no recognizable faces, no casino, Strip, flags or military images, no fake signs) come through `scripts/make-stock.mjs` (STOCK-IMAGES.md). A page without its photo shows none.
 
 ## Do's and Don'ts
 

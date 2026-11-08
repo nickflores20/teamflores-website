@@ -96,7 +96,7 @@ export default function GetStarted() {
           <h1 id="gs-h1" className="n-flow__h1">Get started</h1>
           {!done && (
             <div className="n-progress" role="progressbar" aria-label="Progress" aria-valuemin={1} aria-valuemax={TOTAL} aria-valuenow={step} aria-valuetext={`Step ${step} of ${TOTAL}`}>
-              <span style={{ width: `${(step / TOTAL) * 100}%` }} />
+              <div className="n-progress__track"><span style={{ width: `${(step / TOTAL) * 100}%` }} /></div>
               <p>Step {step} of {TOTAL}</p>
             </div>
           )}
