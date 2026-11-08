@@ -69,6 +69,15 @@ export const SONAR_URLS = {
   getPreApproved: env.VITE_SONAR_PRE_APPROVAL_URL || 'https://sunnyhillfinancial.secure-clix.com/',
 };
 
+// The consent text, the same on every form, and its version. Each lead record stores both, so what the visitor agreed to is on file.
+// Change the text, change the version. Wording is a [[VERIFY]] for compliance. The checkbox is never checked by default.
+export const CONSENT_VERSION = '2026-11-08-v1';
+export const CONSENT_TEXT =
+  `I agree that ${OFFICER.name} of ${COMPANY.name} may contact me by phone, text, or email about my inquiry, ` +
+  'including with automated technology. Consent is not a condition of any purchase or loan. Message and data rates may apply.';
+// Booking link. Empty until Nick gives a real one: set VITE_CALENDLY_URL. [[VERIFY]] is shown next to it in the pages that use it.
+export const CALENDLY_URL = env.VITE_CALENDLY_URL || '';
+
 export const UTM = { source: 'website', medium: 'cta', campaign: 'nv-lead-gen' };
 
 export const CTAS = {

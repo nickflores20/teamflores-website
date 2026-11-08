@@ -1,65 +1,62 @@
-// POST /api/lead: validates a short lead form and forwards it to Follow Up Boss.
-// Runs as a Vercel serverless function (and through the Vite dev/preview plugin).
+// POST /api/lead: validates a short lead form, builds ONE structured record, and sends it to the outputs that are configured.
+// Runs as a Vercel serverless function (and through the Vite dev/preview plugin). See LEADS.md.
 //
-// Environment variables (never commit values):
-//   FUB_API_KEY      required. Follow Up Boss API key.
-//   FUB_SYSTEM       optional. X-System header (default "SunnyHill-NV-Website").
-//   FUB_SYSTEM_KEY   optional. X-System-Key header, if FUB issued one.
-//   FUB_SOURCE       optional. Lead source label (default "Website - Nick Flores Sr.").
-//   ALLOWED_ORIGIN   optional. If set, requests with a different Origin are rejected.
-//   RESEND_API_KEY   optional but recommended. Sends the two emails below through Resend (https://resend.com).
-//   LEAD_NOTIFY_TO   where each new lead is emailed (Nick's inbox). Comma-separate for more than one.
-//   LEAD_EMAIL_FROM  verified sender, e.g. "Nick Flores Sr. <leads@yourdomain.com>".
-//   LEAD_REPLY_TO    optional reply-to for the confirmation email (defaults to LEAD_NOTIFY_TO).
-//   Each lead is (1) sent to Follow Up Boss and (2) emailed to LEAD_NOTIFY_TO, then (3) the lead gets a
-//   confirmation email. The request succeeds if at least one of (1) or (2) was delivered. If neither
-//   is configured the endpoint returns 503, so leads are never silently dropped.
-//   DEMO_MODE        set to "1" for demos: input is still validated (SSN-like text is still
-//                    rejected) but nothing is sent to Follow Up Boss and success is returned.
-//                    Without DEMO_MODE and without FUB_API_KEY the endpoint returns 503, so
-//                    leads are never silently dropped.
+// LEADS_MODE=mock|live   default mock.
+//   mock: the lead is validated and the record is built, but NOTHING is sent anywhere. The record is returned to the browser so a
+//         tester can see exactly what would be sent. No personal data is logged.
+//   live: the record goes to every output below that is configured. At least one must be, or the endpoint returns 503, so leads are never
+//         silently dropped.
+//
+// Outputs (all behind environment variables, nothing hardcoded; never commit values):
+//   Google Sheet     LEADS_SHEET_WEBHOOK_URL  the Apps Script web app URL (apps-script/Code.gs). The record is posted as form field "data".
+//   Follow Up Boss   FUB_API_KEY  (+ FUB_SYSTEM, FUB_SYSTEM_KEY, FUB_SOURCE default "Website")
+//   Emails (Resend)  RESEND_API_KEY, LEAD_EMAIL_FROM, LEAD_NOTIFY_TO (Nick@sunnyhillfinancial.com), optional LEAD_REPLY_TO
+//                    one notification email to LEAD_NOTIFY_TO, one confirmation email to the lead.
+//   ALLOWED_ORIGIN   optional. Requests with a different Origin are rejected.
+// No texts are sent. The form never asks for a Social Security number, date of birth, income, credit or account numbers, and the
+// handler rejects anything that looks like one. It never tells anyone they are approved or qualified.
 
-const GOALS = ['Buy a home', 'Refinance my home', 'Access my equity', 'Buy an investment property', 'Not sure yet'];
+export const GOALS = ['Buy a home', 'Refinance my home', 'Access my equity', 'Buy an investment property', 'Not sure yet'];
 const SSN_LIKE = /\b\d{3}[- ]?\d{2}[- ]?\d{4}\b/;
-const SENSITIVE_WORDS = /\b(ssn|social security|card number|routing number|account number)\b/i;
+const SENSITIVE_WORDS = /\b(ssn|social security|date of birth|card number|routing number|account number)\b/i;
 const FUB_URL = 'https://api.followupboss.com/v1/events';
 const RESEND_URL = 'https://api.resend.com/emails';
+export const SOURCE_LABEL = 'Website Sunnyhill';
 
 const esc = (t) => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+// eslint-disable-next-line no-control-regex -- control characters are stripped on purpose
+const clean = (v, max) => String(v ?? '').replace(/[\u0000-\u001f\u007f]/g, ' ').trim().slice(0, max);
 
 async function sendMail({ from, to, subject, text, html, replyTo }) {
   const r = await fetch(RESEND_URL, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${process.env.RESEND_API_KEY}` },
-    body: JSON.stringify({
-      from, to: Array.isArray(to) ? to : [to], subject, text, html,
-      ...(replyTo ? { reply_to: replyTo } : {}),
-    }),
+    body: JSON.stringify({ from, to: Array.isArray(to) ? to : [to], subject, text, html, ...(replyTo ? { reply_to: replyTo } : {}) }),
   });
   if (!r.ok) throw new Error(`Resend responded ${r.status}`);
 }
 
-// Confirmation copy needs compliance review (see COMPLIANCE-REVIEW.md).
+// Confirmation copy needs compliance review. It promises no response time.
 function confirmationEmail(firstName) {
   const text = [
     `Hi ${firstName},`,
     '',
-    'Thanks for reaching out. Nick Flores Sr., Division Director at SunnyHill Financial (NMLS #422150), received your message and will follow up.',
+    'Thanks for reaching out. Nick Flores, Division Director at SunnyHill Financial (NMLS #422150), or someone on his team, received your message and will contact you.',
     '',
     'This message is not a loan application and is not a commitment to lend. Please do not reply with your Social Security number, bank account numbers, or other sensitive details.',
     '',
     'Questions? Call 702-497-6370.',
     '',
-    'Nick Flores Sr., Division Director, NMLS #422150',
+    'Nick Flores, Division Director, NMLS #422150',
     'SunnyHill Financial, NMLS #1708856',
     'Equal Housing Opportunity',
   ].join('\n');
-  const html = `<div style="font-family:Arial,sans-serif;font-size:16px;line-height:1.6;color:#17110E">` +
+  const html = '<div style="font-family:Arial,sans-serif;font-size:16px;line-height:1.6;color:#2E2E2E">' +
     `<p>Hi ${esc(firstName)},</p>` +
-    `<p>Thanks for reaching out. Nick Flores Sr., Division Director at SunnyHill Financial (NMLS #422150), received your message and will follow up.</p>` +
-    `<p>This message is not a loan application and is not a commitment to lend. Please do not reply with your Social Security number, bank account numbers, or other sensitive details.</p>` +
-    `<p>Questions? Call <a href="tel:+17024976370">702-497-6370</a>.</p>` +
-    `<p style="font-size:14px;color:#5E534B">Nick Flores Sr., Division Director, NMLS #422150<br>SunnyHill Financial, NMLS #1708856<br>Equal Housing Opportunity</p></div>`;
+    '<p>Thanks for reaching out. Nick Flores, Division Director at SunnyHill Financial (NMLS #422150), or someone on his team, received your message and will contact you.</p>' +
+    '<p>This message is not a loan application and is not a commitment to lend. Please do not reply with your Social Security number, bank account numbers, or other sensitive details.</p>' +
+    '<p>Questions? Call <a href="tel:+17024976370">702-497-6370</a>.</p>' +
+    '<p style="font-size:14px;color:#5F5F5F">Nick Flores, Division Director, NMLS #422150<br>SunnyHill Financial, NMLS #1708856<br>Equal Housing Opportunity</p></div>';
   return { text, html };
 }
 
@@ -96,31 +93,60 @@ async function readBody(req) {
   return JSON.parse(Buffer.concat(chunks).toString('utf8') || '{}');
 }
 
-// eslint-disable-next-line no-control-regex -- control characters are stripped on purpose
-const clean = (v, max) => String(v ?? '').replace(/[\u0000-\u001f\u007f]/g, ' ').trim().slice(0, max);
-
 export function validate(input) {
   const name = clean(input.name, 100);
   const email = clean(input.email, 150);
   const phone = clean(input.phone, 30);
-  const location = clean(input.location, 80);
+  const state = clean(input.state || input.location, 80);
   const goal = clean(input.goal, 60);
+  const timeline = clean(input.timeline, 80);
+  const preferredContactTime = clean(input.preferredContactTime, 60);
   const note = String(input.note ?? '').replace(/\r/g, '').trim().slice(0, 1000);
 
   if (name.length < 2) return { error: 'Please enter your name.' };
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return { error: 'Please enter a valid email address.' };
   const digits = phone.replace(/\D/g, '');
   if (digits.length < 10 || digits.length > 15) return { error: 'Please enter a valid phone number.' };
-  if (location.length < 2) return { error: 'Please enter a ZIP code or city.' };
+  if (state.length < 2) return { error: 'Please tell us the state, ZIP code or city.' };
   if (!GOALS.includes(goal)) return { error: 'Please choose a goal.' };
+  // Consent must be a real, unchecked-by-default choice that the visitor made.
   if (input.consent !== true) return { error: 'Consent is required.' };
 
   // Never accept SSNs or similar sensitive data.
-  if ([name, location, note].some((t) => SSN_LIKE.test(t) || SENSITIVE_WORDS.test(t))) {
-    return { error: 'Please do not include Social Security numbers or financial account details.' };
+  if ([name, state, timeline, preferredContactTime, note].some((t) => SSN_LIKE.test(t) || SENSITIVE_WORDS.test(t))) {
+    return { error: 'Please do not include Social Security numbers, dates of birth or financial account details.' };
   }
-  return { value: { name, email, phone, digits, location, goal, note } };
+  return { value: { name, email, phone, state, goal, timeline, preferredContactTime, note } };
 }
+
+// One structured record per lead. This is what every output receives.
+export function buildRecord(value, input, now = new Date()) {
+  const utm = input.utm && typeof input.utm === 'object' ? input.utm : {};
+  return {
+    name: value.name,
+    phone: value.phone,
+    email: value.email,
+    goal: value.goal,
+    state: value.state,
+    timeline: value.timeline,
+    preferredContactTime: value.preferredContactTime,
+    note: value.note,
+    source: SOURCE_LABEL,
+    page: clean(input.page, 80) || 'unknown',
+    pageUrl: clean(input.pageUrl, 300),
+    utm_source: clean(utm.utm_source, 100),
+    utm_medium: clean(utm.utm_medium, 100),
+    utm_campaign: clean(utm.utm_campaign, 100),
+    utm_term: clean(utm.utm_term, 100),
+    utm_content: clean(utm.utm_content, 100),
+    timestamp: now.toISOString(),
+    consent: true,
+    consentVersion: clean(input.consentVersion, 40) || 'unknown',
+    consentText: clean(input.consentText, 600),
+  };
+}
+
+const modeOf = () => (process.env.LEADS_MODE === 'live' ? 'live' : 'mock');
 
 export default async function handler(req, res) {
   if (req.method !== 'POST') {
@@ -129,9 +155,7 @@ export default async function handler(req, res) {
   }
 
   const allowed = process.env.ALLOWED_ORIGIN;
-  if (allowed && req.headers.origin && req.headers.origin !== allowed) {
-    return send(res, 403, { error: 'Forbidden.' });
-  }
+  if (allowed && req.headers.origin && req.headers.origin !== allowed) return send(res, 403, { error: 'Forbidden.' });
 
   const ip = String(req.headers['x-forwarded-for'] || req.socket?.remoteAddress || 'unknown').split(',')[0].trim();
   if (rateLimited(ip)) return send(res, 429, { error: 'Too many requests. Please try again later.' });
@@ -148,54 +172,59 @@ export default async function handler(req, res) {
 
   const { value, error } = validate(input);
   if (error) return send(res, 400, { error });
+  const record = buildRecord(value, input);
 
-  if (process.env.DEMO_MODE === '1') return send(res, 200, { ok: true, demo: true });
+  // Mock mode (the default): nothing leaves the server. DEMO_MODE=1 is the older name for the same thing.
+  if (modeOf() === 'mock' || process.env.DEMO_MODE === '1') return send(res, 200, { ok: true, mock: true, record });
 
-  const apiKey = process.env.FUB_API_KEY;
+  const sheetUrl = process.env.LEADS_SHEET_WEBHOOK_URL;
+  const fubKey = process.env.FUB_API_KEY;
   const mailReady = Boolean(process.env.RESEND_API_KEY && process.env.LEAD_NOTIFY_TO && process.env.LEAD_EMAIL_FROM);
-  if (!apiKey && !mailReady) {
-    console.error('lead: neither Follow Up Boss nor email is configured');
+  if (!sheetUrl && !fubKey && !mailReady) {
+    console.error('lead: LEADS_MODE=live but no output is configured');
     return send(res, 503, { error: 'Lead capture is not configured yet.' });
   }
 
-  const [firstName, ...rest] = value.name.split(/\s+/);
-  const utm = input.utm && typeof input.utm === 'object' ? input.utm : {};
-  const source = process.env.FUB_SOURCE || 'Website - Nick Flores Sr.';
+  const [firstName, ...rest] = record.name.split(/\s+/);
   const message = [
-    `Goal: ${value.goal}`,
-    `ZIP or city: ${value.location}`,
-    value.note ? `Note: ${value.note}` : null,
-    'Consent to be contacted: yes',
-    `Submitted from: ${clean(input.page, 80) || 'unknown'}`,
+    `Goal: ${record.goal}`,
+    `State: ${record.state}`,
+    record.timeline ? `Timeline: ${record.timeline}` : null,
+    record.preferredContactTime ? `Best time to call: ${record.preferredContactTime}` : null,
+    record.note ? `Note: ${record.note}` : null,
+    `Consent to be contacted: yes (${record.consentVersion})`,
+    `Submitted from: ${record.page}`,
   ].filter(Boolean).join('\n');
 
-  const sendToFub = async () => {
+  const toSheet = async () => {
+    // Same shape the old Apps Script endpoint took: one form field named "data" holding the JSON.
+    const r = await fetch(sheetUrl, { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams({ data: JSON.stringify(record) }).toString() });
+    if (!r.ok) throw new Error(`Sheet webhook responded ${r.status}`);
+  };
+
+  const toFub = async () => {
     const payload = {
-      source,
+      source: process.env.FUB_SOURCE || 'Website',
       system: process.env.FUB_SYSTEM || 'SunnyHill-NV-Website',
       type: 'Registration',
       message,
-      pageUrl: clean(input.pageUrl, 300),
+      pageUrl: record.pageUrl,
       person: {
         firstName,
         lastName: rest.join(' ') || undefined,
-        emails: [{ value: value.email }],
-        phones: [{ value: value.phone }],
-        tags: ['Website Lead', value.goal],
+        emails: [{ value: record.email }],
+        phones: [{ value: record.phone }],
+        tags: ['Website Lead', record.goal],
       },
       campaign: {
-        source: clean(utm.utm_source, 100) || undefined,
-        medium: clean(utm.utm_medium, 100) || undefined,
-        campaign: clean(utm.utm_campaign, 100) || undefined,
-        term: clean(utm.utm_term, 100) || undefined,
-        content: clean(utm.utm_content, 100) || undefined,
+        source: record.utm_source || undefined,
+        medium: record.utm_medium || undefined,
+        campaign: record.utm_campaign || undefined,
+        term: record.utm_term || undefined,
+        content: record.utm_content || undefined,
       },
     };
-    const headers = {
-      'Content-Type': 'application/json',
-      Authorization: `Basic ${Buffer.from(`${apiKey}:`).toString('base64')}`,
-      'X-System': payload.system,
-    };
+    const headers = { 'Content-Type': 'application/json', Authorization: `Basic ${Buffer.from(`${fubKey}:`).toString('base64')}`, 'X-System': payload.system };
     if (process.env.FUB_SYSTEM_KEY) headers['X-System-Key'] = process.env.FUB_SYSTEM_KEY;
     const r = await fetch(FUB_URL, { method: 'POST', headers, body: JSON.stringify(payload) });
     if (!r.ok) throw new Error(`Follow Up Boss responded ${r.status}`);
@@ -206,23 +235,25 @@ export default async function handler(req, res) {
     await sendMail({
       from: process.env.LEAD_EMAIL_FROM,
       to,
-      replyTo: value.email,
-      subject: `New website lead: ${value.name} (${value.goal})`,
-      text: [`Name: ${value.name}`, `Phone: ${value.phone}`, `Email: ${value.email}`, message].join('\n'),
+      replyTo: record.email,
+      subject: `New website lead: ${record.name} (${record.goal}, ${record.state})`,
+      text: [`Name: ${record.name}`, `Phone: ${record.phone}`, `Email: ${record.email}`, message].join('\n'),
     });
   };
 
-  // Never log the lead itself or any key. Log which channel failed.
-  const [fub, notify] = await Promise.allSettled([
-    apiKey ? sendToFub() : Promise.reject(new Error('skipped')),
-    mailReady ? notifyNick() : Promise.reject(new Error('skipped')),
-  ]);
-  if (apiKey && fub.status === 'rejected') console.error(`lead: ${fub.reason.message}`);
-  if (mailReady && notify.status === 'rejected') console.error(`lead: notification email failed (${notify.reason.message})`);
-
-  if (fub.status !== 'fulfilled' && notify.status !== 'fulfilled') {
-    return send(res, 502, { error: 'We could not send your message right now.' });
-  }
+  // Never log the lead itself or any key. Log which output failed.
+  const outputs = [
+    ['sheet', sheetUrl, toSheet],
+    ['follow up boss', fubKey, toFub],
+    ['notification email', mailReady, notifyNick],
+  ];
+  const results = await Promise.allSettled(outputs.map(([, on, fn]) => (on ? fn() : Promise.reject(new Error('skipped')))));
+  let delivered = 0;
+  results.forEach((r, i) => {
+    if (r.status === 'fulfilled') delivered++;
+    else if (outputs[i][1]) console.error(`lead: ${outputs[i][0]} failed (${r.reason.message})`);
+  });
+  if (!delivered) return send(res, 502, { error: 'We could not send your message right now.' });
 
   // Confirmation to the lead: best effort, never blocks success.
   if (mailReady) {
@@ -230,7 +261,7 @@ export default async function handler(req, res) {
       const c = confirmationEmail(firstName);
       await sendMail({
         from: process.env.LEAD_EMAIL_FROM,
-        to: value.email,
+        to: record.email,
         replyTo: process.env.LEAD_REPLY_TO || process.env.LEAD_NOTIFY_TO.split(',')[0].trim(),
         subject: 'We received your message',
         text: c.text,

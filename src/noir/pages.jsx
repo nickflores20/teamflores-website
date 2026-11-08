@@ -8,7 +8,7 @@ import Page, {
   visibleReviews, heroReview, ZILLOW, READ_ON, formatDate,
 } from './Noir';
 import LeadForm from '../components/LeadForm';
-import { OFFICER, COMPANY, NMLS_CONSUMER_ACCESS, ZILLOW_PROFILE, FOOTER_DISCLOSURE, EHO_STATEMENT, SHOW_HEADSHOT } from '../config/site';
+import { OFFICER, COMPANY, NMLS_CONSUMER_ACCESS, ZILLOW_PROFILE, FOOTER_DISCLOSURE, EHO_STATEMENT, SHOW_HEADSHOT, CALENDLY_URL } from '../config/site';
 import { StepList } from './visuals';
 import UsMap from './UsMap';
 import Tabs from './Tabs';
@@ -463,6 +463,8 @@ export function Contact() {
             email right away. {FOOTER_DISCLOSURE}{' '}
             <Pending>NICK: say who will contact the visitor and how soon, in your own words. No time is promised on this page until you give a real one</Pending>
           </p>
+          {CALENDLY_URL ? <p><a className="n-link" href={CALENDLY_URL} target="_blank" rel="noopener noreferrer">Book a time to talk</a></p> : null}
+          <p><Pending>NICK: Calendly link: set VITE_CALENDLY_URL to your real booking link and it shows here and on the Get started done screen</Pending></p>
         </div>
       </section>
     </Page>

@@ -6,7 +6,7 @@ import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import Page, { Pending } from './Noir';
 import { Icon } from './icons';
-import { OFFICER, COMPANY } from '../config/site';
+import { OFFICER, COMPANY, CONSENT_TEXT, CONSENT_VERSION, CALENDLY_URL } from '../config/site';
 import { nickStateCodes, companyOnlyStateCodes } from '../content/states';
 import { US_STATES as MAP_STATES } from '../content/us-state-names.generated';
 
@@ -18,10 +18,6 @@ const GOALS = [
 const TIMING = ['As soon as possible', 'In the next few months', 'In six months or more', 'I am just researching'];
 const BEST = ['Morning', 'Afternoon', 'Evening', 'Any time'];
 const SSN_LIKE = /\b\d{3}[- ]?\d{2}[- ]?\d{4}\b/;
-
-const CONSENT_TEXT =
-  `I agree that ${OFFICER.name} of ${COMPANY.name} may contact me by phone, text, or email about my inquiry, ` +
-  'including with automated technology. Consent is not a condition of any purchase or loan. Message and data rates may apply.';
 
 const TOTAL = 4;
 // A state page sends people here with ?state=NV so the state is already chosen. They can still change it.
@@ -37,6 +33,7 @@ export default function GetStarted() {
   const [errors, setErrors] = useState({});
   const [status, setStatus] = useState('idle'); // idle | sending | done | error
   const [message, setMessage] = useState('');
+  const [mock, setMock] = useState(false);
   const head = useRef(null);
   const first = useRef(true);
   const nick = nickStateCodes();
@@ -68,15 +65,16 @@ export default function GetStarted() {
     const params = new URLSearchParams(window.location.search);
     const utm = {};
     ['utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content'].forEach((k) => { if (params.get(k)) utm[k] = params.get(k); });
-    const note = `State: ${stateName}. Timing: ${a.timing}. Best time to call: ${a.best}.${notLicensed ? ' Nick is not licensed in this state.' : ''}`;
+    const note = notLicensed ? 'Nick is not licensed in this state. Point the visitor to the right person.' : '';
     try {
       const res = await fetch('/api/lead', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ name: a.name, email: a.email, phone: a.phone, location: stateName, goal: a.goal, note, consent: true, page: 'get-started', pageUrl: window.location.href.split('#')[0], utm }),
+        body: JSON.stringify({ name: a.name, email: a.email, phone: a.phone, state: stateName, goal: a.goal, timeline: a.timing, preferredContactTime: a.best, note, consent: true, consentVersion: CONSENT_VERSION, consentText: CONSENT_TEXT, page: 'get-started', pageUrl: window.location.href.split('#')[0], utm }),
       });
       const json = await res.json().catch(() => ({}));
       if (!res.ok) throw new Error(json.error || 'Something went wrong.');
+      setMock(Boolean(json.mock));
       setStatus('done');
       setStep(5);
     } catch (err) {
@@ -212,6 +210,9 @@ export default function GetStarted() {
                 call <a className="n-link" href={OFFICER.phoneHref}>{OFFICER.phoneDisplay}</a>.{' '}
                 <Pending>NICK: say who will contact the visitor and how soon, in your own words. No time is promised here until you give a real one</Pending>
               </p>
+              {mock && <p className="n-note" role="status">Mockup mode: nothing was sent.</p>}
+              {CALENDLY_URL ? <p><a className="n-link" href={CALENDLY_URL} target="_blank" rel="noopener noreferrer">Book a time to talk</a></p> : null}
+              <p><Pending>NICK: Calendly link: set VITE_CALENDLY_URL to your real booking link and it shows here and on the contact page</Pending></p>
               {notLicensed && <p className="n-notice" role="status">Nick is not licensed in {stateName}. Call us and we will point you to the right person.</p>}
               <h3 className="n-flow__h3">What happens next</h3>
               <ol className="n-steps">

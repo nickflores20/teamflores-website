@@ -13,11 +13,11 @@ Still true, and not in those files:
 - `RESEND_API_KEY`, `LEAD_EMAIL_FROM`, `LEAD_NOTIFY_TO`, optional `LEAD_REPLY_TO` so each lead emails Nick and the lead gets a confirmation.
 - `VITE_SITE_URL` (final domain). Until it is set the canonical URLs use `PLACEHOLDER-DOMAIN.example`.
 
-## The Get started flow (/get-started)
-It posts to the same `/api/lead` handler as the contact form, so no new service is needed. The handler now accepts a third goal,
-"Access my equity" (a one-line change in `api/lead.js`), so **the API must be redeployed** (Vercel does that on your next deploy;
-nothing was deployed from here). The state, timing and best time to call are added to the lead's note in Follow Up Boss and in the
-email to Nick. The consent wording on that page is tagged for compliance.
+## Lead intake (the Get started flow and the contact form)
+Both post to the same `/api/lead` handler. It runs in `LEADS_MODE=mock` until you set `LEADS_MODE=live` and at least one output (see `LEADS.md` for
+every variable). **Redeploy the API so it picks up the "Access my equity" goal and the new record fields**. Vercel does that on your next deploy;
+nothing was deployed from here. Create the Google Sheet and paste `apps-script/Code.gs` (steps in `LEADS.md`). Give Nick's real booking link as
+`VITE_CALENDLY_URL`, and his real "who will contact you and how soon" wording (a [[VERIFY]] is on the done screen and the contact page).
 
 ## Apply now
 The "Apply now" buttons go to SunnyHill's own application page (`secure-clix.com`). That page was flagged for showing rate content.

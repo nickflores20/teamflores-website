@@ -32,7 +32,7 @@ function leadApi(env) {
     });
     server.middlewares.use('/api/lead', async (req, res) => {
       // Make .env values visible to the handler locally (never printed).
-      for (const k of ['FUB_API_KEY', 'FUB_SYSTEM', 'FUB_SYSTEM_KEY', 'FUB_SOURCE', 'ALLOWED_ORIGIN', 'DEMO_MODE', 'RESEND_API_KEY', 'LEAD_NOTIFY_TO', 'LEAD_EMAIL_FROM', 'LEAD_REPLY_TO']) {
+      for (const k of ['FUB_API_KEY', 'FUB_SYSTEM', 'FUB_SYSTEM_KEY', 'FUB_SOURCE', 'ALLOWED_ORIGIN', 'DEMO_MODE', 'LEADS_MODE', 'LEADS_SHEET_WEBHOOK_URL', 'RESEND_API_KEY', 'LEAD_NOTIFY_TO', 'LEAD_EMAIL_FROM', 'LEAD_REPLY_TO']) {
         if (env[k] && !process.env[k]) process.env[k] = env[k];
       }
       const { default: handler } = await import(/* @vite-ignore */ `${pathToFileURL(path.resolve('api/lead.js')).href}?t=${Date.now()}`);

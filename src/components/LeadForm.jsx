@@ -1,11 +1,7 @@
 import { useState } from 'react';
-import { OFFICER, COMPANY } from '../config/site';
+import { OFFICER, CONSENT_TEXT, CONSENT_VERSION } from '../config/site';
 
 const GOALS = ['Buy a home', 'Refinance my home', 'Buy an investment property', 'Not sure yet'];
-
-const CONSENT_TEXT =
-  `I agree that ${OFFICER.name} of ${COMPANY.name} may contact me by phone, text, or email about my inquiry, ` +
-  'including with automated technology. Consent is not a condition of any purchase or loan. Message and data rates may apply.';
 
 const SSN_LIKE = /\b\d{3}[- ]?\d{2}[- ]?\d{4}\b/;
 
@@ -44,11 +40,11 @@ export default function LeadForm({ page = 'home', heading = 'Talk with Nick', id
       const res = await fetch('/api/lead', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ ...data, page, pageUrl: window.location.href.split('#')[0], utm }),
+        body: JSON.stringify({ ...data, page, pageUrl: window.location.href.split('#')[0], utm, consentVersion: CONSENT_VERSION, consentText: CONSENT_TEXT }),
       });
       const json = await res.json().catch(() => ({}));
       if (!res.ok) throw new Error(json.error || 'Something went wrong.');
-      setDemo(Boolean(json.demo));
+      setDemo(Boolean(json.mock || json.demo));
       setStatus('done');
       form.reset();
     } catch (err) {
@@ -71,7 +67,7 @@ export default function LeadForm({ page = 'home', heading = 'Talk with Nick', id
       {status === 'done' ? (
         <div role="status" className="n-done">
           {demo ? (
-            <p><strong>Demo mode. Nothing was sent.</strong></p>
+            <p><strong>Mockup mode. Nothing was sent.</strong></p>
           ) : (
             <>
               <p><strong>Thanks, your message was sent.</strong></p>
