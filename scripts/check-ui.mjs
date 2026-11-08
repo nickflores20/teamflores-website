@@ -30,8 +30,7 @@ const vis = (p, sel) => p.locator(sel).isVisible();
   await p.waitForTimeout(250);
   ok('mouse: Talk to Nick shows phone and email', (await p.locator('#menu-talk a[href^="tel:"]').count()) === 1 && (await p.locator('#menu-talk a[href^="mailto:"]').count()) === 1 && (await vis(p, '#menu-talk')));
   await p.mouse.move(10, 10);
-  await p.click('#quick-tab-refinancing');
-  ok('mouse: quick tab switches', (await vis(p, '#quick-panel-refinancing')) && !(await vis(p, '#quick-panel-buying')));
+  ok('mouse: three photo tiles link to the buy, refinance and equity pages', (await p.locator('.n-tiles a.n-tile').evaluateAll((a) => a.map((x) => x.getAttribute('href')))).join() === '/first-time-buyer,/refinance,/cash-out-refinance');
   await p.click('#fit-tab-cash');
   ok('mouse: comparison tab switches', (await vis(p, '#fit-panel-cash')) && !(await vis(p, '#fit-panel-loans')));
   ok('mouse: no console errors', errs.length === 0, JSON.stringify(errs));
@@ -54,11 +53,11 @@ const vis = (p, sel) => p.locator(sel).isVisible();
   await p.keyboard.press('Space');
   ok('keyboard: Space opens', await vis(p, '#menu-refinance'));
   await p.keyboard.press('Escape');
-  await p.focus('#quick-tab-buying');
+  await p.focus('#fit-tab-loans');
   await p.keyboard.press('ArrowRight');
-  ok('keyboard: arrow key moves tabs', (await p.evaluate(() => document.activeElement.id === 'quick-tab-refinancing')) && (await vis(p, '#quick-panel-refinancing')));
-  await p.keyboard.press('End');
-  ok('keyboard: End jumps to the last tab', await p.evaluate(() => document.activeElement.id === 'quick-tab-equity'));
+  ok('keyboard: arrow key moves tabs', (await p.evaluate(() => document.activeElement.id === 'fit-tab-cash')) && (await vis(p, '#fit-panel-cash')));
+  await p.keyboard.press('Home');
+  ok('keyboard: Home jumps to the first tab', await p.evaluate(() => document.activeElement.id === 'fit-tab-loans'));
   await p.locator('.n-usmap').scrollIntoViewIfNeeded();
   await p.waitForSelector('.n-usmap__s');
   await p.focus('.n-usmap__s');
@@ -189,6 +188,52 @@ const vis = (p, sel) => p.locator(sel).isVisible();
   ok('mock: the map is lit for owner-confirmed states', await (async () => { await p.goto(base + '/where-we-lend', { waitUntil: 'networkidle' }); await p.locator('.n-usmap').scrollIntoViewIfNeeded(); await p.waitForSelector('.n-usmap__over'); return (await p.locator('.n-usmap__over.is-nick').count()) === 10; })());
   ok('mock: the Equal Housing logo is in the footer', (await p.locator('footer img[alt="Equal Housing Opportunity logo"]').count()) === 1);
   await ctx.close();
+}
+
+// ── hero card: the goal and state carry into Get started ──
+{
+  const ctx = await browser.newContext({ viewport: { width: 1280, height: 900 } });
+  const p = await ctx.newPage();
+  await p.goto(base + '/', { waitUntil: 'networkidle' });
+  ok('hero: card is on screen without scrolling', await p.locator('.n-gs').evaluate((e) => e.getBoundingClientRect().bottom <= window.innerHeight));
+  ok('hero: Buying is selected to start with', await p.locator('.n-seg input[value="buy"]').isChecked());
+  await p.locator('.n-seg input[value="buy"]').focus();
+  await p.keyboard.press('ArrowRight');
+  ok('hero: arrow key moves the segmented control', await p.locator('.n-seg input[value="refinance"]').isChecked());
+  await p.selectOption('#gs-card-state', 'NV');
+  await p.click('.n-gs button[type="submit"]');
+  await p.waitForURL(/\/get-started/);
+  ok('hero: the URL carries goal and state', /goal=refinance/.test(p.url()) && /state=NV/.test(p.url()), p.url());
+  await p.waitForSelector('#gs-h1');
+  await p.waitForTimeout(300);
+  ok('hero: Get started opens at step 3 with the answers kept', (await p.locator('.n-progress p').innerText()).includes('Step 3 of 4'));
+  await p.click('text=Back');
+  ok('hero: going back shows the chosen state', (await p.inputValue('#gs-state')) === 'NV');
+  await ctx.close();
+  const c2 = await browser.newContext({ viewport: { width: 1280, height: 900 } });
+  const q = await c2.newPage();
+  await q.goto(base + '/get-started?goal=buy', { waitUntil: 'networkidle' });
+  await q.waitForTimeout(300);
+  ok('hero: a goal alone opens at step 2 (state)', (await q.locator('.n-progress p').innerText()).includes('Step 2 of 4'));
+  await c2.close();
+}
+
+// ── reduced motion: nothing moves and nothing is left hidden ──
+{
+  const ctx = await browser.newContext({ viewport: { width: 1280, height: 900 }, reducedMotion: 'reduce' });
+  const p = await ctx.newPage();
+  await p.goto(base + '/', { waitUntil: 'networkidle' });
+  await p.waitForTimeout(400);
+  ok('reduced motion: no section is armed (hidden)', (await p.locator('.n-fade.is-armed').count()) === 0);
+  ok('reduced motion: the hero photo has no animation', await p.locator('.n-home__media img').first().evaluate((e) => getComputedStyle(e).animationName === 'none'));
+  ok('reduced motion: nothing is animating', await p.evaluate(() => document.getAnimations().length === 0));
+  await ctx.close();
+  const c2 = await browser.newContext({ viewport: { width: 1280, height: 900 } });
+  const q = await c2.newPage();
+  await q.goto(base + '/', { waitUntil: 'networkidle' });
+  await q.waitForTimeout(300);
+  ok('motion on: the header gains its blur after scrolling', await (async () => { await q.evaluate(() => window.scrollTo(0, 600)); await q.waitForTimeout(300); return (await q.locator('.n-header').getAttribute('data-scrolled')) === 'true'; })());
+  await c2.close();
 }
 
 await browser.close();

@@ -8,7 +8,7 @@ import { allPaths } from './lib-routes.mjs';
 const axeSource = fs.readFileSync(process.argv[2], 'utf8');
 const base = process.argv[3] || 'http://localhost:3100';
 const sitemapPaths = allPaths();
-const extra = ['/get-started', '/terms', '/accessibility', '/disclosures-and-licenses', '/summerlin-mortgage-loan-officer', '/southern-highlands-mortgage-loan-officer', '/non-qm-loans', '/dscr-investor-loans', '/reno-mortgage-loan-officer', '/sparks-mortgage-loan-officer'];
+const extra = ['/get-started', '/terms', '/accessibility', '/disclosures-and-licenses', '/states/nevada/summerlin', '/states/nevada/southern-highlands', '/non-qm-loans', '/dscr-investor-loans', '/reno-mortgage-loan-officer', '/sparks-mortgage-loan-officer'];
 const routes = [...new Set([...sitemapPaths, ...extra])];
 
 const b = await puppeteer.launch({ args: ['--no-sandbox'] });
