@@ -1,6 +1,6 @@
 // Page components. Every page is wrapped in <Page> (banner, top bar, footer with the contact block, sticky bar).
 // Structure differs section to section on purpose (DESIGN.md): statement, link list, numbered prose, one large review.
-import { Fragment, lazy, Suspense } from 'react';
+import { Fragment, lazy, Suspense, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import Page, {
   useMounted,
@@ -13,6 +13,7 @@ import { StepList } from './visuals';
 import UsMap from './UsMap';
 import Tabs from './Tabs';
 import { Stock, PAGE_STOCK } from './stock';
+import { useReveal } from './useReveal';
 import { Icon, PAGE_ICON } from './icons';
 import { ctaUrl } from '../lib/cta';
 import { ARTICLES, DRAFT_PAGES } from '../content/articles';
@@ -66,15 +67,47 @@ const GOAL_LINKS = [
   { to: '/cash-out-refinance', icon: 'wallet', title: 'Equity in your home', text: 'What a cash-out refinance is and what to weigh before you borrow against your home.', cta: 'Cash-out refinance' },
 ];
 
-// A simple calculator drawn in code. The screen and keys are blank on purpose: no numbers.
-const CalcIllustration = () => (
-  <svg className="n-calcart" viewBox="0 0 200 240" aria-hidden="true" focusable="false">
-    <rect x="20" y="10" width="160" height="220" rx="16" />
-    <rect className="screen" x="38" y="30" width="124" height="44" rx="8" />
-    {[0, 1, 2].flatMap((r) => [0, 1, 2].map((c) => <rect key={`${r}${c}`} className="key" x={38 + c * 44} y={96 + r * 38} width="36" height="28" rx="8" />))}
-    <rect className="key hot" x="38" y="204" width="124" height="14" rx="7" />
-  </svg>
-);
+// A calculator-style picture drawn in code: two sliders and three bars. When it scrolls into view the knobs slide and the bars grow, once.
+// It holds no numbers, dollar signs or percentages: it is a picture of adjusting, not a result.
+const CalcIllustration = () => {
+  const ref = useRef(null);
+  useReveal(ref);
+  return (
+    <svg ref={ref} className="n-calcart" viewBox="0 0 200 240" aria-hidden="true" focusable="false">
+      <rect className="panel" x="10" y="10" width="180" height="220" rx="14" />
+      <rect className="screen" x="28" y="28" width="144" height="28" rx="6" />
+      <line className="track" x1="32" y1="86" x2="168" y2="86" />
+      <circle className="knob" cx="32" cy="86" r="8" style={{ '--x': '78px' }} />
+      <line className="track" x1="32" y1="116" x2="168" y2="116" />
+      <circle className="knob" cx="32" cy="116" r="8" style={{ '--x': '44px' }} />
+      <rect className="bar" x="40" y="136" width="30" height="78" rx="4" style={{ '--d': '0ms' }} />
+      <rect className="bar" x="85" y="156" width="30" height="58" rx="4" style={{ '--d': '90ms' }} />
+      <rect className="bar" x="130" y="146" width="30" height="68" rx="4" style={{ '--d': '180ms' }} />
+    </svg>
+  );
+};
+
+// Four steps joined by a line that draws as each step comes into view. No day counts.
+const HOW = [
+  { t: 'Talk to Nick', d: 'A short call or a message. You tell Nick what you want.' },
+  { t: 'Pre-approval', d: "A pre-approval is a lender's review of your information. It is not a commitment to lend." },
+  { t: 'Find your home', d: 'You work with your real estate agent. Nick stays in touch with both of you.' },
+  { t: 'Close', d: 'Underwriting reviews your file. Then you sign and close.' },
+];
+function HowItWorks() {
+  const ref = useRef(null);
+  useReveal(ref, { each: true, threshold: 0.6 });
+  return (
+    <ol className="n-how" ref={ref}>
+      {HOW.map((h) => (
+        <li key={h.t}>
+          <h3>{h.t}</h3>
+          <p>{h.d}</p>
+        </li>
+      ))}
+    </ol>
+  );
+}
 
 // Every cell is plain words from the matching page, or carries the same [[VERIFY]] tag that page does.
 const FIT_LOANS = {
@@ -225,6 +258,13 @@ export function Home() {
               </li>
             ))}
           </ul>
+        </div>
+      </section>
+
+      <section className="n-section n-section--rule" aria-labelledby="h-how">
+        <div className="n-wrap">
+          <h2 id="h-how">How does it work?</h2>
+          <HowItWorks />
         </div>
       </section>
 

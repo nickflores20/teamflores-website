@@ -30,7 +30,8 @@ export default function UsMapSvg({ groups, links, onInfo }) {
   const nickCount = MAP_STATES.filter((s) => groups[s.code] === 'nick').length;
   let n = 0;
   let c = 0;
-  const delayOf = (g) => (g === 'nick' ? 80 * n++ : 120 + nickCount * 80 + 28 * c++);
+  // Nick's states fill in one by one (45ms apart), then the company-only states follow (12ms apart). The whole thing ends in under a second.
+  const delayOf = (g) => (g === 'nick' ? 45 * n++ : 100 + nickCount * 45 + 12 * c++);
 
   return (
     <svg ref={svg} className={seen ? 'is-seen' : ''} viewBox={MAP_VIEWBOX} role="group" aria-label="Map of the United States. Dark green states are where Nick Flores is licensed. Hatched states are where only SunnyHill Financial is licensed. Gray states are neither. Use the arrow keys to move between states." onMouseLeave={() => onInfo(null)}>

@@ -316,7 +316,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 .n-usmap__map svg { display: block; width: 100%; height: auto; }
 .n-usmap__key svg { display: block; width: 26px; height: 16px; }
 .n-usmap__base { fill: #E4E4E4; stroke: var(--paper); stroke-width: 1; }
-.n-usmap__over { stroke: var(--paper); stroke-width: 1; opacity: 0; transition: opacity 260ms var(--ease-out); pointer-events: none; }
+.n-usmap__over { stroke: var(--paper); stroke-width: 1; opacity: 0; transition: opacity 220ms var(--ease-out); pointer-events: none; }
 .n-usmap__over.is-nick { fill: var(--green); }
 .n-usmap__over.is-company { fill: url(#n-hatch); stroke: #fff; }
 .n-usmap__map svg.is-seen .n-usmap__over { opacity: 1; }
@@ -435,11 +435,6 @@ a.n-usmap__s { cursor: pointer; }
 .n-goals h3 { font-size: 1.375rem; margin-bottom: 8px; }
 .n-goals p + p { margin-top: 10px; }
 .n-calcblock { display: grid; grid-template-columns: minmax(0, 1fr) 220px; gap: 64px; align-items: center; }
-.n-calcart { width: 200px; height: auto; justify-self: end; }
-.n-calcart rect { fill: none; stroke: var(--ink); stroke-width: 2; }
-.n-calcart .screen { fill: var(--white); stroke: var(--green); }
-.n-calcart .key { stroke: var(--line); stroke-width: 2; }
-.n-calcart .hot { fill: var(--green); stroke: var(--green); }
 @media (max-width: 1023px) { .n-goals { grid-template-columns: 1fr; gap: 28px; } }
 @media (max-width: 767px) { .n-calcblock { grid-template-columns: 1fr; gap: 28px; } .n-calcart { justify-self: start; width: 140px; } .n-tabs__tab { margin-right: 14px; font-size: 1rem; } }
 
@@ -502,3 +497,42 @@ h2 > .n-i--lg { margin-right: 10px; vertical-align: -0.1em; }
 .n-quick__panel { display: flex; gap: 40px; align-items: flex-start; justify-content: space-between; }
 .n-quick__panel > picture { flex: none; width: 320px; }
 @media (max-width: 767px) { .n-quick__panel { flex-direction: column; gap: 20px; } .n-quick__panel > picture { width: 100%; max-width: 320px; } .n-stock--banner { aspect-ratio: 2 / 1; } }
+
+/* ---------- Home animation (CSS only, ease-out, each under 1s, transform and opacity, reduced motion shows the finished state) ---------- */
+/* 1. hero: the headline rises in once, then the line and the buttons fade in. Only the headline moves first, and it is never hidden. */
+@keyframes n-rise { from { opacity: 0.01; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+@keyframes n-fade { from { opacity: 0.01; } to { opacity: 1; } }
+.n-hero h1 { animation: n-rise 420ms var(--ease-out) both; }
+.n-hero .n-hero__lead { animation: n-fade 300ms var(--ease-out) 160ms both; }
+.n-hero .n-actions { animation: n-fade 300ms var(--ease-out) 260ms both; }
+
+/* 3. the calculator picture: sliders slide and bars grow (no numbers in it) */
+.n-calcart { width: 200px; height: auto; justify-self: end; }
+.n-calcart .panel { fill: var(--white); stroke: var(--ink); stroke-width: 2; }
+.n-calcart .screen { fill: var(--paper); stroke: var(--line); stroke-width: 2; }
+.n-calcart .track { stroke: var(--line); stroke-width: 4; stroke-linecap: round; }
+.n-calcart .knob { fill: var(--green); transform: translateX(var(--x)); }
+.n-calcart .bar { fill: var(--green); transform-box: fill-box; transform-origin: bottom; }
+.n-calcart.is-armed .knob { transform: translateX(0); }
+.n-calcart.is-armed .bar { transform: scaleY(0); }
+.n-calcart.is-in .knob { transform: translateX(var(--x)); transition: transform 560ms var(--ease-out); }
+.n-calcart.is-in .bar { transform: scaleY(1); transition: transform 520ms var(--ease-out) var(--d, 0ms); }
+.n-calcart.is-in .knob:nth-of-type(2) { transition-delay: 80ms; }
+
+/* 4. how it works: four steps, a line that draws from each one to the next as it comes into view */
+.n-how { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; counter-reset: how; margin-top: 32px; }
+.n-how li { position: relative; counter-increment: how; padding: 48px 28px 0 0; }
+.n-how li::before { content: counter(how); position: absolute; top: 0; left: 0; width: 32px; height: 32px; border-radius: 8px; background: var(--green); color: #fff; font: 700 1rem/32px var(--display); text-align: center; }
+.n-how li:not(:last-child)::after { content: ''; position: absolute; top: 15px; left: 44px; right: 12px; height: 2px; background: var(--green); transform-origin: left; }
+.n-how h3 { font-size: 1.25rem; margin-bottom: 6px; }
+.n-how p { font-size: 16px; color: var(--muted); max-width: 18em; }
+.n-how li.is-armed::after { transform: scaleX(0); }
+.n-how li.is-in::after { transform: scaleX(1); transition: transform 460ms var(--ease-out) calc(var(--i, 0) * 110ms); }
+@media (max-width: 767px) {
+  .n-how { grid-template-columns: 1fr; }
+  .n-how li { padding: 0 0 28px 52px; }
+  .n-how li:not(:last-child)::after { top: 40px; bottom: 6px; left: 15px; right: auto; width: 2px; height: auto; transform-origin: top; }
+  .n-how li.is-armed::after { transform: scaleY(0); }
+  .n-how li.is-in::after { transform: scaleY(1); }
+  .n-how p { max-width: none; }
+}
