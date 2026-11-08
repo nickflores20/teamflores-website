@@ -10,9 +10,9 @@ for (const f of walk('dist')) {
   if (f.endsWith('404.html')) continue;
   const page = '/' + path.relative('dist', path.dirname(f)).split(path.sep).join('/');
   const html = fs.readFileSync(f, 'utf8');
-  const body = html.slice(html.indexOf('<div id="root">')).replace(/<!-- -->/g, '').replace(/<[^>]+>/g, '\u0000');
+  const body = html.slice(html.indexOf('<div id="root">')).replace(/<!-- -->/g, '').replace(/<[^>]+>/g, '');
   for (const m of body.matchAll(/\[\[VERIFY:\s*([^\]]*?)\]\]/g)) {
-    const text = m[1].replace(/\u0000/g, '').replace(/\s+/g, ' ').trim();
+    const text = m[1].replace(/\s+/g, ' ').trim();
     const who = (text.match(/^([A-Z]+(?: and [A-Z]+)*):/) || [null, 'UNASSIGNED'])[1];
     const body2 = text.replace(/^[A-Z]+(?: and [A-Z]+)*:\s*/, '');
     for (const w of who.split(' and ')) {
