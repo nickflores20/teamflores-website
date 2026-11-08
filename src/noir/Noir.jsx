@@ -321,18 +321,31 @@ export function PhotoSlot({ label, note }) {
   );
 }
 
+// The label that goes next to every block of reviews. Wording is a [[VERIFY]] for compliance.
+export function SelectedLabel() {
+  return (
+    <p className="n-selected">
+      <strong>Selected reviews.</strong> Not all reviews are shown.{' '}
+      <a className="n-link" href={ZILLOW_PROFILE} target="_blank" rel="noopener noreferrer">Read all {ZILLOW.count} reviews on Zillow.</a>{' '}
+      <Pending>COMPLIANCE: VERIFY COMPLIANCE: approve the selected-reviews wording</Pending>
+    </p>
+  );
+}
+
+// The Zillow rating covers every review on Zillow. It is not the average of the reviews shown on a page.
 export function ReviewAggregate() {
   return (
     <p className="n-rating">
-      <strong>{ZILLOW.rating}</strong> out of 5 on Zillow, {ZILLOW.count} reviews. Nick&apos;s own Zillow profile, read on {formatDate(READ_ON)}.{' '}
-      <a className="n-link" href={ZILLOW_PROFILE} target="_blank" rel="noopener noreferrer">See every review</a>
+      Zillow rating: <strong>{ZILLOW.rating}</strong> out of 5, from all {ZILLOW.count} reviews on Zillow (read {formatDate(READ_ON)}).{' '}
+      <a className="n-link" href={ZILLOW_PROFILE} target="_blank" rel="noopener noreferrer">See Nick&apos;s Zillow profile</a>
     </p>
   );
 }
 
 const byline = (r) => `${r.name}${r.location ? `, ${r.location}` : ''}`;
 
-export function ReviewQuote({ review, note }) {
+// One review, set large, with the selected-reviews label under it.
+export function ReviewQuote({ review }) {
   if (!review) return null;
   return (
     <figure className="n-quote">
@@ -340,43 +353,48 @@ export function ReviewQuote({ review, note }) {
       <figcaption>
         {byline(review)}, {formatDate(review.date)}. {review.source}.{' '}
         <a className="n-link" href={review.link} target="_blank" rel="noopener noreferrer">Read on {review.source}</a>
-        {note && <><br />{note}</>}
       </figcaption>
+      <SelectedLabel />
     </figure>
   );
 }
 
+// A block of reviews: the label first, then each review in full with name, date, source and link, newest first.
 export function ReviewList({ reviews }) {
   return (
-    <div className="n-reviews">
-      {reviews.map((r) => (
-        <article className="n-review" key={r.id}>
-          <p>{r.text}</p>
-          <p className="n-review__by">
-            {byline(r)}, {formatDate(r.date)}. {r.source}{r.loanType ? `, ${r.loanType.toLowerCase()}` : ''}.{' '}
-            <a href={r.link} target="_blank" rel="noopener noreferrer">Read on {r.source}</a>
-          </p>
-        </article>
-      ))}
+    <div>
+      <SelectedLabel />
+      <div className="n-reviews">
+        {reviews.map((r) => (
+          <article className="n-review" key={r.id}>
+            <p>{r.text}</p>
+            <p className="n-review__by">
+              {byline(r)}, {formatDate(r.date)}. {r.source}{r.loanType ? `, ${r.loanType.toLowerCase()}` : ''}.{' '}
+              <a href={r.link} target="_blank" rel="noopener noreferrer">Read on {r.source}</a>
+            </p>
+          </article>
+        ))}
+      </div>
     </div>
   );
 }
 
-// On loan and local pages: reviews picked by loan type or the reviewer's city, never by rating.
+// On loan and local pages: reviews that match the loan type or the reviewer's city, newest first.
 export function LoanReviews({ loanType, chip, city, name }) {
   const list = reviewsFor({ loanType, chip, city });
-  const by = city ? 'where the reviewer lives' : 'loan type';
   const heading = city ? `What do clients in ${name} say?` : `What do clients say about ${name}?`;
   return (
     <section className="n-section n-section--rule" aria-labelledby="n-loan-reviews-h">
       <div className="n-wrap">
         <h2 id="n-loan-reviews-h">{heading}</h2>
-        <p className="n-note" style={{ margin: '12px 0 20px' }}>
-          Zillow rating: {ZILLOW.rating} out of 5 from {ZILLOW.count} reviews, read on {formatDate(READ_ON)}.
-          {list.length ? ` Below are the newest reviews I could read that match ${city ? 'this place' : 'this loan type'}. They are picked by ${by}, not by rating, and not every review is shown.` : ` None of the reviews I could read match ${city ? 'this place' : 'this loan type'}.`}{' '}
-          <a className="n-link" href={ZILLOW_PROFILE} target="_blank" rel="noopener noreferrer">Read all {ZILLOW.count} on Zillow</a>, or see <Link className="n-link" to="/reviews">the reviews page</Link>.
-        </p>
-        {list.length > 0 && <ReviewList reviews={list} />}
+        <div style={{ margin: '12px 0 8px' }}><ReviewAggregate /></div>
+        {list.length ? <ReviewList reviews={list} /> : (
+          <>
+            <SelectedLabel />
+            <p className="n-note">None of the reviews I could read match {city ? 'this place' : 'this loan type'}.</p>
+          </>
+        )}
+        <p className="n-note" style={{ marginTop: 16 }}>See <Link className="n-link" to="/reviews">the reviews page</Link>.</p>
       </div>
     </section>
   );

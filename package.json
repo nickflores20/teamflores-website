@@ -10,7 +10,8 @@
     "test": "echo \"No tests configured\"",
     "demo": "node scripts/demo.mjs",
     "lint": "eslint .",
-    "verify:list": "node scripts/list-verify.mjs"
+    "verify:list": "node scripts/list-verify.mjs",
+    "reviews:live": "node scripts/refresh-zillow.mjs"
   },
   "dependencies": {
     "framer-motion": "^11.12.0",

@@ -206,7 +206,11 @@ export default function GetStarted() {
           {done && (
             <div>
               {q(<>Thanks{a.name ? `, ${a.name.trim().split(' ')[0]}` : ''}. Nick will be in touch.</>)}
-              <p>He will call at your best time ({a.best.toLowerCase()}). If you would rather talk now, call <a className="n-link" href={OFFICER.phoneHref}>{OFFICER.phoneDisplay}</a>.</p>
+              <p>
+                Nick, or someone on his team at {COMPANY.name}, will call you at the number you gave. You said {a.best.toLowerCase()} is best. If you would rather talk now,
+                call <a className="n-link" href={OFFICER.phoneHref}>{OFFICER.phoneDisplay}</a>.{' '}
+                <Pending>NICK: say who will contact the visitor and how soon, in your own words. No time is promised here until you give a real one</Pending>
+              </p>
               {notLicensed && <p className="n-notice" role="status">Nick is not licensed in {stateName}. Call us and we will point you to the right person.</p>}
               <h3 className="n-flow__h3">What happens next</h3>
               <ol className="n-steps">

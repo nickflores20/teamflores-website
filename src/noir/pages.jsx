@@ -4,8 +4,8 @@ import { Fragment, lazy, Suspense } from 'react';
 import { Link } from 'react-router-dom';
 import Page, {
   useMounted,
-  Pending, Ext, rich, PageHero, CtaActions, ContactBlock, PhotoSlot, ReviewAggregate, ReviewList, LoanReviews, Band,
-  visibleReviews, ZILLOW, READ_ON, formatDate,
+  Pending, Ext, rich, PageHero, CtaActions, ContactBlock, PhotoSlot, ReviewAggregate, ReviewQuote, ReviewList, LoanReviews, Band,
+  visibleReviews, heroReview, ZILLOW, READ_ON, formatDate,
 } from './Noir';
 import LeadForm from '../components/LeadForm';
 import { OFFICER, COMPANY, NMLS_CONSUMER_ACCESS, ZILLOW_PROFILE, FOOTER_DISCLOSURE, EHO_STATEMENT, SHOW_HEADSHOT } from '../config/site';
@@ -14,7 +14,7 @@ import UsMap from './UsMap';
 import Tabs from './Tabs';
 import { ctaUrl } from '../lib/cta';
 import { ARTICLES, DRAFT_PAGES } from '../content/articles';
-import { BANKRATE_PAGE } from '../content/reviews';
+import { BANKRATE_PAGE, BANKRATE } from '../content/reviews';
 import { stateName, nickStateCodes, companyOnlyStateCodes } from '../content/states';
 import { STATE_INFO } from '../content/state-info';
 
@@ -173,6 +173,7 @@ export function Home() {
             <h1>Home loans in Henderson and Las Vegas.</h1>
             <p className="n-hero__lead">I help people buy or refinance a home, and I explain each step in plain words.</p>
             <CtaActions slug="home" />
+            <div className="n-voice"><ReviewQuote review={heroReview()} /></div>
           </div>
           {SHOW_HEADSHOT && <Photo />}
         </div>
@@ -236,9 +237,7 @@ export function Home() {
           <h2 id="h-rev">What do clients say?</h2>
           <div style={{ marginTop: 16 }}><ReviewAggregate /></div>
           <ReviewList reviews={three} />
-          <p className="n-note" style={{ marginTop: 20 }}>
-            Not every review is shown. These are the three newest I could read. <Link className="n-link" to="/reviews">See all reviews</Link>.
-          </p>
+          <p className="n-note" style={{ marginTop: 20 }}><Link className="n-link" to="/reviews">See more selected reviews</Link>.</p>
         </div>
       </section>
 
@@ -305,6 +304,10 @@ export function ArticlePage({ slug, draft = false }) {
       <section className="n-section n-section--rule">
         <div className="n-wrap n-article">
           <article>
+            <p className="n-byline">
+              Written by Nick Flores, NMLS {OFFICER.nmls}.{' '}
+              <Pending>NICK: reviewed by (name and role) and the date this page was last reviewed. Leave both off until a person has reviewed it</Pending>
+            </p>
             {intro && (
               <>
                 <h2>{intro.h}</h2>
@@ -338,6 +341,7 @@ export function ArticlePage({ slug, draft = false }) {
                 </div>
               </>
             )}
+            {a.disclaimer && <p className="n-note n-disclaimer">{a.disclaimer}</p>}
           </article>
           <aside className="n-aside" aria-label="Talk with Nick">
             <h3>Talk with Nick</h3>
@@ -447,7 +451,17 @@ export function Contact() {
           </div>
         </div>
       </section>
-      <section className="n-section n-section--rule"><div className="n-wrap" style={{ maxWidth: 720 }}><LeadForm page="contact" heading="Send a message" id="contact-form" /></div></section>
+      <section className="n-section n-section--rule">
+        <div className="n-wrap" style={{ maxWidth: 720 }}>
+          <LeadForm page="contact" heading="Send a message" id="contact-form" />
+          <h2 style={{ marginTop: 56, fontSize: '1.5rem' }}>What happens after I send a message?</h2>
+          <p style={{ marginTop: 12 }}>
+            Nick, or someone on his team at {COMPANY.name}, will call or write to you at the number or email you gave. You will get a confirmation
+            email right away. {FOOTER_DISCLOSURE}{' '}
+            <Pending>NICK: say who will contact the visitor and how soon, in your own words. No time is promised on this page until you give a real one</Pending>
+          </p>
+        </div>
+      </section>
     </Page>
   );
 }
@@ -457,7 +471,7 @@ export function Reviews() {
   const list = visibleReviews();
   return (
     <Page>
-      <PageHero crumbs={[{ label: 'Home', to: '/' }, { label: 'Reviews' }]} h1="Reviews of Nick Flores Sr." lead="These are reviews from Zillow and Bankrate. Each has a date and a link to its source. Newest first." />
+      <PageHero crumbs={[{ label: 'Home', to: '/' }, { label: 'Reviews' }]} h1="Reviews of Nick Flores Sr." lead="Reviews from Zillow and Bankrate, each with its date and a link to where it was posted. Newest first." />
       <section className="n-section n-section--rule">
         <div className="n-wrap">
           <ReviewAggregate />
@@ -468,12 +482,13 @@ export function Reviews() {
         <div className="n-wrap n-article" style={{ display: 'block' }}>
           <h2 id="h-about-reviews">What should I know about these reviews?</h2>
           <ul className="n-list">
-            <li>Not every review is shown. Zillow lists {ZILLOW.count} for Nick. I could read {ZILLOW.readInFull} in full on {formatDate(READ_ON)}. <Pending>NICK: add the rest from Zillow</Pending></li>
-            <li>Bankrate lists 17 reviews for SunnyHill Financial, the company. Only a review that names Nick is shown here. See the <Ext href={BANKRATE_PAGE}>Bankrate page</Ext>.</li>
+            <li>These are selected reviews, not all of them. The full set is on <Ext href={ZILLOW.link}>Nick&apos;s Zillow profile</Ext>, where Zillow shows its own rating from all {ZILLOW.count} reviews.</li>
+            <li>Bankrate lists {BANKRATE.count} reviews for SunnyHill Financial, the company. Only a review that names Nick is shown here. See the <Ext href={BANKRATE_PAGE}>Bankrate page</Ext>.</li>
             <li>Reviews that are about other loan officers are not used.</li>
             <li>Review text is copied exactly as the source shows it. Nothing is shortened or reworded.</li>
             <li>Reviews are opinions of the people who wrote them. They are not a promise of any result, rate, or approval.</li>
             <li><Pending>COMPLIANCE: approve showing third-party reviews, and check the Zillow and Bankrate terms for displaying them</Pending></li>
+            <li><Pending>COMPLIANCE: ZILLOW REPLY: the public Zillow reply to the 2026-07-23 review needs a compliance review and likely an edit. It shares client file details and makes rate and superlative claims. It is not published here</Pending></li>
           </ul>
         </div>
       </section>

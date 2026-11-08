@@ -462,3 +462,12 @@ a.n-usmap__s { cursor: pointer; }
 .n-eho { display: flex; align-items: center; gap: 12px; }
 .n-eho img { flex: none; width: 48px; height: auto; background: var(--white); padding: 4px; border-radius: 4px; }
 .n-hero--photo .n-photo { justify-self: end; width: 100%; }
+
+.n-byline { font-size: 15px; color: var(--muted); margin-bottom: 28px; }
+.n-disclaimer { margin-top: 40px; padding-top: 16px; border-top: 1px solid var(--line); }
+
+/* selected-reviews label and the hero review */
+.n-selected { font-size: 15px; line-height: 1.5; color: var(--ink); max-width: 46em; margin: 0 0 14px; padding: 10px 14px; border-left: 4px solid var(--green); background: var(--white); border-radius: 0 8px 8px 0; }
+.n-quote .n-selected { margin-top: 14px; }
+.n-hero .n-voice { margin-top: 40px; }
+.n-hero .n-quote blockquote { font-size: clamp(1.0625rem, 1.6vw, 1.25rem); font-weight: 400; font-family: var(--sans); line-height: 1.55; }
