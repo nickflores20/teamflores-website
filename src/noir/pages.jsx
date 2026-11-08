@@ -293,8 +293,10 @@ const bold = (t) => t.split(/(\*\*[^*]+\*\*)/g).map((p, i) => (p.startsWith('**'
 
 export function ArticlePage({ slug, draft = false }) {
   const a = draft ? DRAFT_PAGES[slug] : ARTICLES[slug];
-  const need = a.sections.filter((s) => /documents/i.test(s.h));
-  const main = a.sections.filter((s) => !/documents/i.test(s.h));
+  const [intro, ...rest] = a.sections;
+  const fit = rest.find((s) => /(good fit|right fit|who is)/i.test(s.h));
+  const need = rest.filter((s) => /documents/i.test(s.h));
+  const faq = rest.filter((s) => s !== fit && !need.includes(s));
   const steps = REFI_SLUGS.includes(slug) ? STEPS_REFI : STEPS_BUY;
   return (
     <Page>
@@ -302,12 +304,18 @@ export function ArticlePage({ slug, draft = false }) {
       <section className="n-section n-section--rule">
         <div className="n-wrap n-article">
           <article>
-            {main.map((s) => (
-              <Fragment key={s.h}>
-                <h2>{s.h}</h2>
-                <Blocks blocks={s.blocks} steps={/steps/i.test(s.h)} />
-              </Fragment>
-            ))}
+            {intro && (
+              <>
+                <h2>{intro.h}</h2>
+                <Blocks blocks={intro.blocks} />
+              </>
+            )}
+            {fit && (
+              <div className="n-fit">
+                <h2>Is this right for you?</h2>
+                <Blocks blocks={fit.blocks} />
+              </div>
+            )}
             {need.map((s) => (
               <Fragment key={s.h}>
                 <h2>What you need</h2>
@@ -316,12 +324,25 @@ export function ArticlePage({ slug, draft = false }) {
             ))}
             <h2>Next steps</h2>
             <StepList items={steps} render={bold} />
+            {faq.length > 0 && (
+              <>
+                <h2>Questions and answers</h2>
+                <div className="n-faq">
+                  {faq.map((s) => (
+                    <details key={s.h}>
+                      <summary>{s.h}</summary>
+                      <div className="n-faq__a"><Blocks blocks={s.blocks} steps={/steps/i.test(s.h)} /></div>
+                    </details>
+                  ))}
+                </div>
+              </>
+            )}
           </article>
           <aside className="n-aside" aria-label="Talk with Nick">
             <h3>Talk with Nick</h3>
             <p>Call directly at <a className="n-link" href={OFFICER.phoneHref}>{OFFICER.phoneDisplay}</a>, or start online.</p>
             <div className="n-stack">
-              <a className="n-link" href={ctaUrl('startApplication', `${slug}-aside`)} rel="noopener">Get started</a>
+              <Link className="n-link" to="/get-started">Get started</Link>
             </div>
             <hr />
             <h3>About Nick</h3>
@@ -337,7 +358,7 @@ export function ArticlePage({ slug, draft = false }) {
       {a.related && (
         <section className="n-section n-section--rule" aria-labelledby="h-more">
           <div className="n-wrap">
-            <h2 id="h-more">Related pages</h2>
+            <h2 id="h-more">Related loan options</h2>
             <Links items={a.related} />
           </div>
         </section>

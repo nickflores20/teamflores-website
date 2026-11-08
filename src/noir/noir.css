@@ -424,3 +424,16 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 .n-calcart .hot { fill: var(--green); stroke: var(--green); }
 @media (max-width: 1023px) { .n-goals { grid-template-columns: 1fr; gap: 28px; } }
 @media (max-width: 767px) { .n-calcblock { grid-template-columns: 1fr; gap: 28px; } .n-calcart { justify-self: start; width: 140px; } .n-tabs__tab { margin-right: 14px; font-size: 1rem; } }
+
+/* inner page template: fit block and FAQ */
+.n-fit { margin-top: 56px; padding: 28px 28px 24px; border: 1px solid var(--line); border-left: 4px solid var(--green); border-radius: 8px; background: var(--white); }
+.n-fit h2 { margin-top: 0 !important; }
+.n-faq { border-top: 1px solid var(--line); margin-top: 8px; }
+.n-faq details { border-bottom: 1px solid var(--line); }
+.n-faq summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; gap: 16px; align-items: center; padding: 18px 0; min-height: 56px; font: 700 1.125rem/1.35 var(--display); letter-spacing: -0.01em; }
+.n-faq summary::-webkit-details-marker { display: none; }
+.n-faq summary::after { content: ''; flex: none; width: 9px; height: 9px; border-right: 2px solid var(--ink); border-bottom: 2px solid var(--ink); transform: rotate(45deg); transition: transform 150ms var(--ease-out); }
+.n-faq details[open] summary::after { transform: rotate(225deg); }
+.n-faq__a { padding: 0 0 24px; }
+.n-faq__a p + p, .n-faq__a p + .n-list, .n-faq__a .n-list + p { margin-top: 14px; }
+@media (hover: hover) and (pointer: fine) { .n-faq summary:hover { color: var(--green); } }

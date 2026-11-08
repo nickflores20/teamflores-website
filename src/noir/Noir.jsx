@@ -103,6 +103,7 @@ function DesktopNav() {
   const setOpen = (k) => setSt({ path: pathname, key: typeof k === 'function' ? k(open) : k });
   const nav = useRef(null);
   const timer = useRef(0);
+  const by = useRef(null); // how the open menu was opened: 'hover' or 'click'
   // Touch and click outside close the menu.
   useEffect(() => {
     const away = (e) => { if (nav.current && !nav.current.contains(e.target)) setSt((p) => ({ ...p, key: null })); };
@@ -110,7 +111,9 @@ function DesktopNav() {
     return () => { document.removeEventListener('pointerdown', away); window.clearTimeout(timer.current); };
   }, []);
   // Mouse only: hover opens. Touch and keyboard use the button.
-  const enter = (key) => (e) => { if (e.pointerType === 'mouse') { window.clearTimeout(timer.current); setOpen(key); } };
+  const enter = (key) => (e) => { if (e.pointerType === 'mouse') { window.clearTimeout(timer.current); if (open !== key) by.current = 'hover'; setOpen(key); } };
+  // A click on a menu that hover just opened keeps it open. Otherwise a click toggles.
+  const toggle = (key) => { if (open === key && by.current === 'hover') { by.current = 'click'; return; } by.current = 'click'; setOpen(open === key ? null : key); };
   const leave = (e) => { if (e.pointerType === 'mouse') { window.clearTimeout(timer.current); timer.current = window.setTimeout(() => setOpen(null), 160); } };
   const onKeyDown = (e) => {
     if (e.key === 'Escape' && open) {
@@ -126,7 +129,7 @@ function DesktopNav() {
       <ul>
         {MENUS.map((m) => (
           <li key={m.key} data-item={m.key} onPointerEnter={enter(m.key)} onPointerLeave={leave} onBlur={onBlur}>
-            <button type="button" className="n-nav__btn" data-menu={m.key} aria-expanded={open === m.key} aria-controls={`menu-${m.key}`} onClick={() => setOpen(open === m.key ? null : m.key)}>
+            <button type="button" className="n-nav__btn" data-menu={m.key} aria-expanded={open === m.key} aria-controls={`menu-${m.key}`} onClick={() => toggle(m.key)}>
               {m.label}<span className="n-caret" aria-hidden="true" />
             </button>
             <div className="n-drop n-drop--mega" id={`menu-${m.key}`} hidden={open !== m.key}>
@@ -143,7 +146,7 @@ function DesktopNav() {
         ))}
         {PLAIN_LINKS.map(([to, label]) => <li key={to}><Link to={to} aria-current={pathname === to ? 'page' : undefined}>{label}</Link></li>)}
         <li data-item="talk" className="n-nav__talk" onPointerEnter={enter('talk')} onPointerLeave={leave} onBlur={onBlur}>
-          <button type="button" className="n-nav__btn" data-menu="talk" aria-expanded={open === 'talk'} aria-controls="menu-talk" onClick={() => setOpen(open === 'talk' ? null : 'talk')}>
+          <button type="button" className="n-nav__btn" data-menu="talk" aria-expanded={open === 'talk'} aria-controls="menu-talk" onClick={() => toggle('talk')}>
             Talk to Nick<span className="n-caret" aria-hidden="true" />
           </button>
           <div className="n-drop n-drop--talk" id="menu-talk" hidden={open !== 'talk'}>
