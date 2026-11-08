@@ -11,6 +11,8 @@ export const DRAFT_BANNER = env.VITE_DRAFT_BANNER !== 'false';
 export const ALLOW_INDEXING = env.VITE_ALLOW_INDEXING === 'true';
 // Photo slots (dashed boxes where real photos go) are hidden unless VITE_PHOTO_SLOTS=on. Every page must look finished without them.
 export const PHOTO_SLOTS = env.VITE_PHOTO_SLOTS === 'on';
+// The headshot (the one real photo) shows unless VITE_HEADSHOT=off.
+export const SHOW_HEADSHOT = env.VITE_HEADSHOT !== 'off';
 export const DRAFT_BANNER_TEXT = 'DRAFT, pending company compliance approval';
 
 // ── Confirmed facts (FACTS.md) ──────────────────────────────────────────────

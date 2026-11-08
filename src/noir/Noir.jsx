@@ -84,7 +84,7 @@ export function TopBar() {
         </div>
       </header>
       {open && (
-        <div className="n-sheet n-dark" id="n-menu" role="dialog" aria-modal="true" aria-label="Menu">
+        <div className="n-sheet n-dark" id="n-menu" data-lenis-prevent role="dialog" aria-modal="true" aria-label="Menu">
           <div className="n-sheet__top">
             <span className="n-brand__name">{OFFICER.name}</span>
             <button className="n-sheet__close" type="button" onClick={() => setOpen(false)}>Close</button>
@@ -287,24 +287,44 @@ export function useMounted() {
   return useSyncExternalStore(() => () => {}, () => true, () => false);
 }
 
-// Wraps every page. Below-the-fold sections fade in once (opacity only, 240ms, ease-out). Nothing is hidden in the static HTML.
+// True once the first page has mounted. Later pages (client-side navigation) fade in; the first view does not.
+let firstView = true;
+
+// Wraps every page. Below-the-fold sections fade in once (opacity and a 12px rise, 240ms, ease-out). Nothing is hidden in the static HTML.
+// Line drawings with data-draw draw once when they scroll into view. The heavier motion (hero, house, smooth scroll) comes from ../motion/motion.js.
 export default function Page({ children }) {
   const js = useMounted();
   const ref = useRef(null);
+  const [fade] = useState(() => !firstView);
   useEffect(() => {
+    firstView = false;
     const root = ref.current;
     if (!root) return undefined;
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    document.documentElement.classList.add('anim-io');
     if (reduce || !('IntersectionObserver' in window)) return undefined;
+    let off;
+    let gone = false;
     // Only sections that start below the fold fade in, so nothing flashes on load.
     const els = [...root.querySelectorAll('main .n-section')].filter((el) => el.getBoundingClientRect().top > window.innerHeight);
     els.forEach((el) => el.setAttribute('data-reveal', ''));
-    const io = new IntersectionObserver((entries) => entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('n-in'); io.unobserve(e.target); } }), { threshold: 0, rootMargin: '0px 0px -8% 0px' });
-    els.forEach((el) => io.observe(el));
-    return () => { io.disconnect(); els.forEach((el) => { el.removeAttribute('data-reveal'); el.classList.remove('n-in'); }); };
+    const watch = (list, cls, opts) => {
+      const io = new IntersectionObserver((entries) => entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add(cls); io.unobserve(e.target); } }), opts);
+      list.forEach((el) => io.observe(el));
+      return io;
+    };
+    const a = watch(els, 'n-in', { threshold: 0, rootMargin: '0px 0px -8% 0px' });
+    const b = watch([...root.querySelectorAll('[data-draw]')], 'n-drawn', { threshold: 0.4 });
+    if (window.__motion) window.__motion.then((m) => { if (m && !gone) off = m.run(root); });
+    return () => {
+      gone = true;
+      if (off) off();
+      a.disconnect(); b.disconnect();
+      els.forEach((el) => { el.removeAttribute('data-reveal'); el.classList.remove('n-in'); });
+    };
   }, []);
   return (
-    <div ref={ref} className={js ? 'n-js' : ''}>
+    <div ref={ref} className={`${js ? 'n-js' : ''}${fade ? ' n-nav-fade' : ''}`.trim()}>
       <a className="n-skip" href="#main">Skip to content</a>
       {DRAFT_BANNER && <aside className="n-banner" aria-label="Draft notice">{DRAFT_BANNER_TEXT}</aside>}
       <TopBar />

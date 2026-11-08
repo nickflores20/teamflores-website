@@ -71,10 +71,10 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 .n-menu-btn:active { transform: scale(0.97); }
 
 /* home hero: plain text on the page. A photo slot is an optional second column, off by default. */
-.n-hero { padding: 80px 0 64px; }
+.n-hero { padding: 72px 0 0; }
 .n-hero__grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 56px; }
-.n-hero--photo .n-hero__grid { grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); align-items: end; }
-.n-hero h1 { max-width: 12em; }
+.n-hero--photo .n-hero__grid { grid-template-columns: minmax(0, 8fr) minmax(0, 4fr); align-items: start; column-gap: 72px; }
+.n-hero h1 { max-width: 14em; }
 .n-hero__lead { margin-top: 24px; max-width: 34em; font-size: 1.25rem; line-height: 1.55; color: var(--ink); }
 .n-photo img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 12%; background: var(--line); }
 .n-photo figcaption { font-size: 14px; color: var(--clay-deep); margin-top: 8px; }
@@ -201,8 +201,8 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 .n-calc { background: var(--white); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
 
 /* one short fade as a section scrolls in (opacity only, after hydration so nothing is hidden in the static HTML) */
-.n-js [data-reveal] { opacity: 0; transition: opacity 240ms var(--ease-out); }
-.n-js [data-reveal].n-in { opacity: 1; }
+.n-js [data-reveal] { opacity: 0; transform: translateY(12px); transition: opacity 240ms var(--ease-out), transform 240ms var(--ease-out); }
+.n-js [data-reveal].n-in { opacity: 1; transform: none; }
 
 @media (max-width: 1023px) {
   :root { --pad: 32px; }
@@ -242,7 +242,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition: none !important; animation: none !important; }
   .n-btn:active, .n-menu-btn:active, .n-sheet__close:active { transform: none; }
-  .n-js [data-reveal] { opacity: 1; }
+  .n-js [data-reveal] { opacity: 1; transform: none; }
 }
 
 /* print: loan pages read as plain documents */
@@ -257,7 +257,8 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
   a { color: #000; text-decoration: underline; }
   .n-article a[href^='http']::after { content: ' (' attr(href) ')'; font-size: 9pt; word-break: break-all; }
   .n-pending { border: 1px dashed #000; color: #000; }
-  .n-js [data-reveal] { opacity: 1 !important; }
+  .n-js [data-reveal] { opacity: 1 !important; transform: none !important; }
+  .n-ridge, .n-house, .n-map, .n-stepline { display: none; }
 }
 
 .n-footer .n-pending { color: var(--paper); border-color: var(--clay); }
@@ -268,3 +269,48 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 .n-section p, .n-band p, .n-article p { text-wrap: pretty; }
 .n-dark .n-link, .n-band .n-link, .n-footer .n-link { color: var(--paper); text-decoration-color: var(--clay); }
 @media (hover: hover) and (pointer: fine) { .n-dark .n-link:hover, .n-band .n-link:hover, .n-footer .n-link:hover { color: var(--clay); } }
+
+/* ---------- custom visuals and the small motion budget ---------- */
+/* Motion is only switched on by an inline script in <head> when reduced motion is not requested (html.anim).
+   Without it, or without JavaScript, every drawing and every line of text is simply shown. */
+.n-ridge { display: block; width: 100%; height: auto; aspect-ratio: 1200 / 140; margin-top: 56px; overflow: visible; }
+.n-ridge path, .n-house path, .n-map__outline, .n-stepline path { fill: none; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: 0; }
+.n-ridge__back { stroke: var(--line); stroke-width: 2; }
+.n-ridge__front { stroke: var(--ink); stroke-width: 1.5; }
+.n-ridge__sun { stroke: var(--clay-deep); stroke-width: 2; }
+.n-house { display: block; width: min(220px, 70%); height: auto; margin-top: 32px; overflow: visible; }
+.n-house path { stroke: var(--ink); stroke-width: 1.5; }
+.n-house .n-house__door { stroke: var(--clay-deep); }
+.n-map { display: block; height: 340px; width: auto; max-width: 100%; overflow: visible; }
+.n-map__outline { stroke: var(--ink); stroke-width: 2; fill: none; }
+.n-map.is-verified .n-map__outline { fill: var(--line); }
+.n-map__dot { fill: var(--clay-deep); }
+.n-mapfig figcaption { margin-top: 12px; font-size: 15px; color: var(--muted); max-width: 22em; }
+.n-mapfig { display: flex; gap: 48px; align-items: flex-start; flex-wrap: wrap; margin-top: 32px; }
+
+/* ordered steps with a thin line from one number to the next */
+.n-steps { counter-reset: step; max-width: 40rem; margin-top: 16px; }
+.n-steps li { counter-increment: step; position: relative; padding: 0 0 28px 52px; }
+.n-steps li::before { content: counter(step); position: absolute; left: 0; top: 0; width: 28px; text-align: center; font: 600 1.25rem/1.5 var(--serif); color: var(--clay-deep); }
+.n-stepline { position: absolute; left: 13px; top: 36px; bottom: 6px; width: 2px; height: auto; overflow: visible; }
+.n-stepline path { stroke: var(--clay-deep); stroke-width: 1; }
+
+/* drawing: hidden first only when motion is allowed, then drawn */
+html.anim .n-gsap-draw { stroke-dashoffset: 1; }
+html.anim:not(.anim-gsap) .n-gsap-draw { animation: n-draw-in 600ms var(--ease-out) 2s forwards; }
+html.anim [data-draw]:not(.n-drawn) .n-io-draw { stroke-dashoffset: 1; }
+.n-io-draw { transition: stroke-dashoffset 600ms var(--ease-out); }
+html.anim:not(.anim-io) [data-draw] .n-io-draw { animation: n-draw-in 600ms var(--ease-out) 2s forwards; }
+@keyframes n-draw-in { to { stroke-dashoffset: 0; } }
+/* the first view of the home page: text lines rise out of a mask, the rest fades in. If the script is late, a fallback shows everything. */
+html.anim [data-hero] h1, html.anim [data-hero-fade] { opacity: 0; }
+html.anim:not(.anim-gsap) [data-hero] h1, html.anim:not(.anim-gsap) [data-hero-fade] { animation: n-fade-in 1ms linear 1.4s forwards; }
+@keyframes n-fade-in { to { opacity: 1; } }
+.n-line-mask { padding-bottom: 0.14em; margin-bottom: -0.14em; }
+/* short fade between pages (client-side navigation only) */
+.n-nav-fade main { animation: n-page-in 180ms var(--ease-out); }
+@keyframes n-page-in { from { opacity: 0; } to { opacity: 1; } }
+/* Lenis */
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-stopped { overflow: hidden; }

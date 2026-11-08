@@ -8,7 +8,8 @@ import Page, {
   heroReview, visibleReviews, ZILLOW, READ_ON, formatDate,
 } from './Noir';
 import LeadForm from '../components/LeadForm';
-import { OFFICER, COMPANY, NMLS_CONSUMER_ACCESS, ZILLOW_PROFILE, FOOTER_DISCLOSURE, EHO_STATEMENT, PHOTO_SLOTS } from '../config/site';
+import { OFFICER, COMPANY, NMLS_CONSUMER_ACCESS, ZILLOW_PROFILE, FOOTER_DISCLOSURE, EHO_STATEMENT, SHOW_HEADSHOT } from '../config/site';
+import { Ridge, House, NevadaMap, StepList } from './visuals';
 import { ctaUrl } from '../lib/cta';
 import { ARTICLES, DRAFT_PAGES } from '../content/articles';
 import { BANKRATE_PAGE } from '../content/reviews';
@@ -28,16 +29,22 @@ const Links = ({ items }) => (
   </ul>
 );
 
-const Blocks = ({ blocks }) => blocks.map((b, i) => {
+const Blocks = ({ blocks, steps = false }) => blocks.map((b, i) => {
   if (typeof b === 'string') return <p key={i}>{rich(b)}</p>;
+  if (b.list && steps) return <StepList key={i} items={b.list} render={(x) => rich(x)} />;
   if (b.list) return <ul key={i} className="n-list">{b.list.map((x, j) => <li key={j}>{rich(x)}</li>)}</ul>;
   return null;
 });
 
+// The headshot: AVIF and WebP at two sizes, the original JPG as the fallback. The file is 336 x 424, so it is never enlarged.
 const Photo = ({ lazy: isLazy }) => (
   <figure className="n-photo">
-    <img src={OFFICER.photo} alt={`${OFFICER.name}, ${OFFICER.title} at ${COMPANY.name}`} width="336" height="424" {...(isLazy ? { loading: 'lazy' } : { fetchPriority: 'high' })} />
-    <figcaption>Draft photo, replace with a high-resolution one</figcaption>
+    <picture>
+      <source type="image/avif" srcSet="/brand_assets/nick-224.avif 224w, /brand_assets/nick-336.avif 336w" sizes="(min-width: 1024px) 336px, 224px" />
+      <source type="image/webp" srcSet="/brand_assets/nick-224.webp 224w, /brand_assets/nick-336.webp 336w" sizes="(min-width: 1024px) 336px, 224px" />
+      <img src="/brand_assets/nick.jpg" alt={`${OFFICER.name}, ${OFFICER.title} at ${COMPANY.name}, in a dark suit and tie`} width="336" height="424" {...(isLazy ? { loading: 'lazy', decoding: 'async' } : { fetchpriority: 'high' })} />
+    </picture>
+    <figcaption><Pending>NICK: replace with a high-resolution headshot</Pending></figcaption>
   </figure>
 );
 
@@ -57,20 +64,21 @@ export function Home() {
   const quote = heroReview();
   return (
     <Page>
-      <header className={`n-hero${PHOTO_SLOTS ? ' n-hero--photo' : ''}`}>
+      <header className={`n-hero${SHOW_HEADSHOT ? ' n-hero--photo' : ''}`} data-hero>
         <div className="n-wrap n-hero__grid">
           <div>
             <h1>Home loans in Henderson and Las Vegas.</h1>
-            <p className="n-hero__lead">
+            <p className="n-hero__lead" data-hero-fade>
               I help people buy a home or refinance one. I explain each step in plain words, from the first call to closing.
             </p>
-            <CtaActions slug="home" pricing={false} />
-            <div className="n-voice">
+            <div data-hero-fade><CtaActions slug="home" pricing={false} /></div>
+            <div className="n-voice" data-hero-fade>
               <ReviewQuote review={quote} note="One review from a client whose loan closed. Not every review is shown." />
             </div>
           </div>
-          {PHOTO_SLOTS && <Photo />}
+          {SHOW_HEADSHOT && <Photo />}
         </div>
+        <Ridge />
       </header>
 
       <section className="n-section n-section--rule" aria-labelledby="h-who">
@@ -104,6 +112,7 @@ export function Home() {
         <div className="n-wrap n-split">
           <div className="n-split__head">
             <h2 id="h-how">What happens, step by step?</h2>
+            <House />
           </div>
           <ol className="n-prose-steps">
             <li><strong>Talk.</strong> A short call or a message. You tell me what you want. I listen.</li>
@@ -142,7 +151,7 @@ export function ArticlePage({ slug, draft = false }) {
             {a.sections.map((s) => (
               <Fragment key={s.h}>
                 <h2>{s.h}</h2>
-                <Blocks blocks={s.blocks} />
+                <Blocks blocks={s.blocks} steps={/steps/i.test(s.h)} />
               </Fragment>
             ))}
           </article>
@@ -183,8 +192,8 @@ export function About() {
     <Page>
       <PageHero crumbs={[{ label: 'Home', to: '/' }, { label: 'About' }]} h1="About Nick Flores Sr." lead={`${OFFICER.title} at ${COMPANY.name}, helping home buyers and homeowners in Henderson and Las Vegas, Nevada.`} slug="about" />
       <section className="n-section n-section--rule">
-        <div className={PHOTO_SLOTS ? 'n-wrap n-split' : 'n-wrap'}>
-          {PHOTO_SLOTS && <div className="n-split__head"><Photo lazy /></div>}
+        <div className={SHOW_HEADSHOT ? 'n-wrap n-split' : 'n-wrap'}>
+          {SHOW_HEADSHOT && <div className="n-split__head"><Photo lazy /></div>}
           <div className="n-article" style={{ display: 'block', maxWidth: 720 }}>
             <h2>Who is Nick Flores Sr.?</h2>
             <p>
@@ -316,6 +325,12 @@ export function WhereWeLend() {
             <li><Link className="n-link" to="/las-vegas-mortgage-loan-officer">Las Vegas, Nevada</Link></li>
           </ul>
           <p style={{ marginTop: 16 }}><Pending>NICK: confirm these are the places he is licensed to help, and which other states to add</Pending></p>
+          <figure className="n-mapfig">
+            <NevadaMap />
+            <figcaption>
+              Nevada, drawn from its border corners and not to scale. The dot is Henderson, where the office is. No state is shaded until its license has been checked on NMLS Consumer Access.
+            </figcaption>
+          </figure>
         </div>
       </section>
       <Band slug="where-we-lend" />
