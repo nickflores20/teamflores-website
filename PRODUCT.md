@@ -54,7 +54,7 @@ office at 871 Coronado Center Drive, Suite 200, Office 230, Henderson NV (office
 ## Brand Commitments
 
 Name: Nick Flores Sr. Title: Division Director. Voice: first person, plain words, short sentences, no marketing language. The
-client named the palette "Warm Noir" and asked for one accent. The old navy and gold identity and the "Team Flores" name are retired.
+the palette and logo now come from sunnyhillfinancial.com (green, neutral greys, the company logo file), with Schibsted Grotesk headings and Public Sans body. The owner asked for the structure and flow of a large lender site (see NAV-PLAN.md). The old navy and gold identity, the Warm Noir palette and the "Team Flores" name are retired.
 
 ## Evidence on Hand
 

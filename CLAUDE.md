@@ -55,18 +55,20 @@
 
 
 ## Design System
-The design lives in two files. Read them before any UI work, and keep them up to date:
+The design lives in these files. Read them before any UI work, and keep them up to date:
 - **PRODUCT.md**: who the site is for, what it is for, and the content constraints.
 - **DESIGN.md**: colors, type, layout, components, motion, and the do's and don'ts.
+- **NAV-PLAN.md**: the header, menus, home, flow and template patterns, and what is left out.
 
-These override the older navy and gold brand rules at the top of this file. When rules conflict, the order is:
+These override the older navy and gold brand rules at the top of this file (and the Tailwind, gradient, grain and shadow guardrails: this site is plain CSS, flat, with SunnyHill's own green). When rules conflict, the order is:
 1. Compliance and content rules (no rates, APRs, payments, loan limits, fee percentages, credit cutoffs or DTI numbers; NMLS numbers, disclosures and Equal Housing on every page; every unconfirmed item is a `[[VERIFY: WHO: what]]` tag).
 2. This file's design rules.
 3. The Impeccable skill (`.claude/skills/impeccable`) for structure, type, color and critique. Its detector: `.claude/skills/impeccable/scripts/impeccable.cmd detect --json dist src`.
 4. The Emil Kowalski skill (`.claude/skills/emil-design-eng`) for motion and small details.
 The Taste Skill (design-taste-frontend) is NOT used: it has a Stop hook that runs shell commands and rules that conflict with the compliance rules.
 
-Banned: gradient text, glows, glass cards, blurred blobs, purple or blue gradients, grain overlays, emoji, icon-in-a-circle grids, rows of three identical cards, pill badges, fake stats, parallax, stock or AI photos, placeholder people icons, centered-everything layouts, heavy rounding, soft shadows.
-Eyebrow labels: none (the limit is two). Words never to use: seamless, unlock, elevate, journey, empower, tailored, streamline, "Welcome to", "look no further".
-Motion: the budget in DESIGN.md (hero line reveal and ridge draw, scroll fade with 12px rise, Lenis, three scroll or enter line drawings, 180ms page fade, button and link micro motion). Ease-out only, under 300ms on hover and press, nothing at all under reduced motion, no counters or number motion, mobile Lighthouse performance at or above 71. GSAP is installed (skills in .claude/skills/gsap-*).
-Photos: the headshot (the one real photo) shows by default; office and closing slots are hidden unless `VITE_PHOTO_SLOTS=on`. Every page must look finished with no extra photo. Never alter his face, body or background.
+Brand: SunnyHill Financial logo and green from sunnyhillfinancial.com. Use the logo file as supplied, never draw or invent one. Do not name or imitate any other lender.
+Banned: gradient text, glows, glass cards, blurred blobs, parallax, floating shapes, emoji, icon-in-a-circle grids, pill badges, fake stats, stock or AI photos, placeholder people icons, heavy rounding, soft shadows. Words never to use: seamless, unlock, elevate, journey, empower, tailored, streamline, "Welcome to", "look no further".
+Motion: only what DESIGN.md lists. Ease-out, under 300ms, nothing under reduced motion, no counters, no number motion. No animation library. Mobile Lighthouse performance stays at or above 75.
+Photos: the headshot shows by default; office and closing slots are hidden unless `VITE_PHOTO_SLOTS=on`. Never alter his face, body or background.
+Map: the license map lights only states with `verified: true` in `src/content/states.js`. Never mark a state verified without reading NMLS Consumer Access (VERIFY-STATES.md).

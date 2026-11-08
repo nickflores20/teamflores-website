@@ -1,45 +1,45 @@
 ---
-name: Nick Flores Sr. mortgage site
-description: Plain, calm, local. Warm Noir: an espresso ink, a warm white page, one clay accent.
+name: Nick Flores Sr. mortgage site (SunnyHill Financial)
+description: A clean lender site: white page, bold sans headlines, SunnyHill green, one person on it.
 colors:
-  ink: "#1B1511"
-  ink-soft: "#2A211B"
-  paper: "#F9F8F5"
+  ink: "#2E2E2E"
+  muted: "#5F5F5F"
+  paper: "#FAFAFA"
   white: "#FFFFFF"
-  line: "#D9D5CC"
-  muted: "#5C534B"
-  clay: "#E2663A"
-  clay-deep: "#A8421C"
+  line: "#CCCCCC"
+  green: "#1E771E"
+  green-bright: "#73C13F"
+  error: "#B3261E"
 typography:
   display:
-    fontFamily: "Bitter, Georgia, serif"
-    fontSize: "4rem"
-    fontWeight: 600
-    lineHeight: 1.08
-    letterSpacing: "-0.01em"
+    fontFamily: "Schibsted Grotesk, Public Sans, sans-serif"
+    fontSize: "4.25rem"
+    fontWeight: 700
+    lineHeight: 1.04
+    letterSpacing: "-0.03em"
   headline:
-    fontFamily: "Bitter, Georgia, serif"
+    fontFamily: "Schibsted Grotesk, Public Sans, sans-serif"
     fontSize: "2.25rem"
-    fontWeight: 600
+    fontWeight: 700
     lineHeight: 1.15
-    letterSpacing: "0em"
+    letterSpacing: "-0.02em"
   title:
-    fontFamily: "Bitter, Georgia, serif"
+    fontFamily: "Schibsted Grotesk, Public Sans, sans-serif"
     fontSize: "1.5rem"
-    fontWeight: 600
+    fontWeight: 700
     lineHeight: 1.25
   body:
-    fontFamily: "Public Sans, system-ui, sans-serif"
+    fontFamily: "Public Sans, sans-serif"
     fontSize: "1.125rem"
     fontWeight: 400
     lineHeight: 1.65
   label:
-    fontFamily: "Public Sans, system-ui, sans-serif"
+    fontFamily: "Public Sans, sans-serif"
     fontSize: "0.875rem"
     fontWeight: 500
     lineHeight: 1.5
 rounded:
-  sm: "2px"
+  md: "8px"
 spacing:
   xs: "8px"
   sm: "16px"
@@ -48,18 +48,18 @@ spacing:
   xl: "96px"
 components:
   button-primary:
-    backgroundColor: "{colors.clay}"
-    textColor: "{colors.ink}"
-    rounded: "{rounded.sm}"
+    backgroundColor: "{colors.green}"
+    textColor: "{colors.white}"
+    rounded: "{rounded.md}"
     height: "52px"
     padding: "0 28px"
   button-primary-hover:
     backgroundColor: "{colors.ink}"
-    textColor: "{colors.paper}"
+    textColor: "{colors.white}"
   field:
     backgroundColor: "{colors.white}"
     textColor: "{colors.ink}"
-    rounded: "{rounded.sm}"
+    rounded: "{rounded.md}"
     height: "48px"
 ---
 
@@ -67,98 +67,79 @@ components:
 
 ## Overview
 
-A person built this, not a brand. The page is a warm white sheet with dark brown ink, set in a sturdy slab serif for headings
-and a plain humanist sans for reading. One accent, clay, is used for the single button on a page and for small marks. Everything
-is left aligned. Sections differ from one another: a plain statement, a two-column list of links, a numbered list in prose, a
-single review set large, a dark contact block. No section is a row of identical cards.
+A clean lender site with one person on it. White page, large bold headlines, generous space, flat surfaces, thin dividers,
+simple rounded buttons, almost no shadow. Colors and the logo come from sunnyhillfinancial.com: its green, its neutral greys, its
+logo file. Navigation and flow follow the standard pattern of a large lender: a two-part sticky header with mega menus, a hero
+with the loan officer's photo, tabbed comparisons, a guided Get started flow, a multi-column footer. See NAV-PLAN.md.
 
 Scene: someone on a phone in the evening, reading about a loan they do not fully understand yet. Light page, large type,
-calm contrast, nothing moving that does not need to.
-
-Why not the usual look: cream paper with a high-contrast display serif and a terracotta accent is the most common look of
-AI-generated sites, and Instrument Sans and Newsreader sit on the list of reflex fonts. This system keeps the warm brown ink
-and clay accent the owner chose, but moves the page to a near-white paper, swaps in Bitter and Public Sans, drops every
-decorative label and glow, and lets plain text and a few hairlines do the work.
+calm contrast, one clear next step.
 
 ## Colors
 
-Restrained. Neutrals tinted warm from the ink, plus one accent.
+Taken from sunnyhillfinancial.com, then checked for contrast. No shade was adjusted: they pass as they are.
 
-### Primary
-- **Ink** `#1B1511`: text, the dark contact band and footer, and the hover state of the button.
-- **Clay** `#E2663A`: the one filled button on a page, the selection color, and small marks on dark. Text on clay is ink (5.3:1).
+- **Green** `#1E771E` (the site's button green): buttons, links, small marks. White on it is 5.66:1; on the page it is 5.33:1.
+- **Bright green** `#73C13F` (the site's light green): only on dark surfaces (the contact band, the footer, the menu sheet), where it passes. Never as text on a light surface (2.1:1).
+- **Ink** `#2E2E2E` and **muted** `#5F5F5F` (the site's text greys): text. 12.8:1 and 6.0:1 on the page.
+- **Paper** `#FAFAFA` page, **white** for fields and panels, **line** `#CCCCCC` for 1px dividers.
+- The logo's yellow sun appears only inside the logo file. It is not a UI color.
 
-### Neutral
-- **Paper** `#F9F8F5`: the page. Chosen to pass Impeccable's cream check; anything warmer than `#F8F7F4` is flagged as the default AI surface.
-- **White** `#FFFFFF`: form fields and the review list ground.
-- **Line** `#D9D5CC`: hairlines and field borders. **Muted** `#5C534B`: secondary text (7.4:1 on paper).
-- **Clay deep** `#A8421C`: links and small accent text on paper (5.0:1). Never use clay itself for text on paper.
-
-### Named Rules
-- One filled button per screen. Everything else is a text link.
-- No gradients, no glows, no translucent glass, no grain.
+Rules: one filled green button per area. No gradients, glows or glass. Error text on light surfaces is `#B3261E`.
 
 ## Typography
 
-- **Display and headings: Bitter**, 600. A sturdy slab with a friendly, local-shop feel. Self-hosted, latin subset.
-- **Body: Public Sans**, 400 and 500, 18px on desktop and 17px on phones, line height 1.65, measure 65 to 72 characters.
-- Headings are sentences or questions, left aligned, balanced. No italics for display, no tracked capitals, no tiny labels above headings.
-- Numerals in the calculator and review dates use tabular figures.
-
-### Named Rules
-- At most two small all-caps labels on the whole site, and the target is zero.
-- Never set text smaller than 14px.
+- **Headings: Schibsted Grotesk**, 700, tight tracking (-0.02em to -0.03em), self-hosted, one weight (25 KB).
+- **Body: Public Sans**, 400 to 600, 18px on desktop and 17px on phones, line height 1.65, measure about 65 to 72 characters. Self-hosted.
+- No Inter, Roboto, Arial or system fonts. No serif, no italics for display.
 
 ## Layout
 
-- Wrap 1200px, side padding 24px on phones and 48px on desktop. Text measure 720px. One column of reading, with a narrow sidebar on loan pages.
-- Spacing on an 8px scale. More space above a heading than below it. Sections are separated by space and, at most, one hairline.
-- Vary structure section to section. Allowed patterns: statement, two-column link list, numbered prose list, split with a sticky heading
-  (once per page at most), one large review, dark contact block.
+- Wrap 1200px, side padding 24px on phones and 48px on desktop. Reading column 40rem, with a narrow sidebar on loan pages.
+- 8px spacing scale. Sections are separated by space and one hairline.
+- Header: a white top bar (name and NMLS, phone, Apply now) and a main row (logo, tabs). Sticky. Under 768px the top bar goes and a sticky bottom bar (Call, Apply now) appears.
+- Patterns: hero with headshot at the right, tabs, tables, plain link lists, FAQ accordions, a "fit" block with a green rule, a dark contact band, a dark footer.
 
 ## Elevation & Depth
 
-None. Surfaces are flat. Separation comes from space and 1px hairlines. The only dark surfaces are the contact band and the footer.
+None. Surfaces are flat. Separation is space and 1px lines. The only dark surfaces are the contact band, the footer and the phone menu sheet. The mega menu is a white panel with a 1px border.
 
 ## Shapes
 
-Corners are square to 2px. No pills, no circles, no rounded cards. Photos, when real ones arrive, are rectangles.
+Buttons, fields, tabs panels, notices and menus have an 8px radius. No pills, no circles, no heavy rounding.
 
 ## Components
 
-- **Primary button:** clay fill, ink text, 52px tall. Hover turns it ink with paper text. Press scales to 0.97. Focus is a 2px clay-deep ring, offset 3px.
-- **Text link:** clay-deep, 1px underline with a 4px offset that darkens on hover. On dark: paper text, clay underline.
-- **Field:** white, 1px line border, 2px radius, 48px tall, 16px text. Labels sit above, always visible.
-- **Review:** the text in full, then a small line with name, place, date, and a link to its source. Plain list with hairlines, no carousel, no quote marks as decoration.
+- **Primary button:** green fill, white text, 8px radius, 52px tall. Hover turns it ink. Press scales to 0.97. On dark surfaces it is bright green with ink text.
+- **Mega menu:** a white panel under the tab: a "Popular" list on the left, a "Get started" box on the right. Opens on hover, click, touch or Enter and Space. Closes on Escape, outside click or leaving. Focus returns to the tab.
+- **Tabs:** underline tabs with arrow-key, Home and End support. Every panel is in the HTML.
+- **Comparison table:** plain, hairlines, stacks into labeled blocks on phones. Every cell is sourced or tagged.
+- **Get started flow:** one question per screen, a thin progress bar, a Back button, 72px choices.
+- **Map:** gray states, green only for verified ones, arrow keys move between states, a plain list below.
 - **Pending note:** a dashed 1px box with a small "Pending" word, for every `[[VERIFY]]` tag. It is visibly a draft on purpose.
-- **Photo slot:** a dashed box labeled PHOTO SLOT. Hidden unless `VITE_PHOTO_SLOTS=on`. Every page must look finished with the slots off.
-- **Top bar:** the name and NMLS number as plain text, five links, one outline button. No logo mark.
+- **Photo slot:** a dashed box labeled PHOTO SLOT. Hidden unless `VITE_PHOTO_SLOTS=on`.
 
-## Motion and drawings
+## Motion
 
-Calm and short. Everything below is the whole budget; anything not listed does not move.
+Small and short. Ease-out only, under 300ms, nothing at all under reduced motion.
 
-- **Hero (Home only):** the headline rises line by line out of a mask (SplitText), then the ridge line draws. About 1.1 seconds, once.
-- **Scroll reveal:** a section fades in with a 12px rise, once, 240ms, ease-out.
-- **Smooth scroll:** Lenis, gentle (lerp 0.12), started on the first mouse-wheel turn. Off on touch devices and under reduced motion.
-- **Drawings** (inline SVG, ink on the page, one clay mark each): the ridge line (Home hero), a house outline drawn by scroll position (Home steps), a thin line between numbered steps drawn as each step enters (first-time buyer page), the Nevada outline with a Henderson dot (Where we lend). One kind of drawing per page.
-- **Page change:** a 180ms opacity fade on the main area.
-- **Buttons and links:** press scale 0.97 at 160ms, color change at 150ms, hover only on devices that hover.
-- **Never:** counters, stats, anything that moves a rate, a payment or a loan number; glows, particles, floating shapes, parallax, looping motion.
-- **Rules:** transform, opacity and stroke offset only. Reduced motion shows the final state with no motion and does not even load the animation code. Content is never hidden from search or screen readers (the static HTML is complete; only the headline waits, and a CSS fallback shows it after 1.2s if the script is late). The animation code is its own chunk (GSAP core about 29 KB gzipped; SplitText, ScrollTrigger and Lenis load only where used).
-- **Performance gate:** mobile Lighthouse performance must stay at or above 71. If it drops, remove animation until it does not.
+- 180ms fade between pages, a 240ms fade with a 12px rise as a section scrolls in (once), mega menu open (140ms), tab change (160ms), button press (scale 0.97), link and tab hover color.
+- Never: smooth-scroll libraries, parallax, scroll-drawn graphics, counters, anything that moves a rate, a payment or a loan number, glows, particles, looping motion.
+- No animation library is installed.
 
 ## Do's and Don'ts
 
 ### Do:
-- Keep motion to the budget in the Motion section below. Ease-out only. Nothing over 300ms on hover or press.
+- Keep motion to the Motion section above. Ease-out only, under 300ms, off under reduced motion.
 - Show every state: hover, focus, active, disabled, error.
-- Theme the browser parts: selection, caret, scrollbar, focus ring.
 - Keep the DRAFT banner and every `[[VERIFY]]` tag until the owner clears them.
+- Light a state on the map only when its row in `src/content/states.js` is `verified: true` (see VERIFY-STATES.md).
+- Use the logo file as supplied. It still needs SunnyHill's brand approval (a [[VERIFY]] note in the footer says so).
 
 ### Don't:
-- No gradient text, glows, glass cards, blurred blobs, purple or blue gradients, grain overlays, parallax, floating shapes, particles or looping background motion.
-- No emoji, no icon-in-a-circle grids, no rows of three identical cards, no pill badges, no fake stats.
-- No stock or AI photos, no placeholder people icons, no drawn imitation of a logo.
-- No centered everything, no heavy rounding, no soft drop shadows.
-- Never write: seamless, unlock, elevate, journey, empower, tailored, streamline, "Welcome to", "look no further".
+- No rates, APRs, payments, loan limits, fee percentages, credit cutoffs or DTI numbers in text. No "approved" or "qualified" wording.
+- No gradient text, glows, glass cards, blurred blobs, parallax, floating shapes, particles or looping background motion.
+- No emoji, no icon-in-a-circle grids, no pill badges, no fake stats, no stock or AI photos, no drawn imitation of a logo.
+- No heavy rounding, no soft drop shadows.
+- Never write: seamless (outside copied reviews), unlock, elevate, journey, empower, tailored, streamline, "Welcome to", "look no further".
+- Never name or imitate another lender's brand, logo, colors, photos, wording or code.
