@@ -3,7 +3,7 @@
 // `hold` = not displayed until compliance clears it. See COMPLIANCE-REVIEW.md.
 
 export const ZILLOW_PROFILE = 'https://www.zillow.com/lender-profile/floresnick/';
-export const BANKRATE_PAGE = 'https://www.bankrate.com/mortgage/lenders/SunnyHillFinancial/10553/';
+export const BANKRATE_PAGE = 'https://www.bankrate.com/mortgages/reviews/sunnyhillfinancial/';
 
 // Aggregates read live on READ_ON. Re-read before launch.
 export const READ_ON = '2026-11-07';
@@ -17,7 +17,7 @@ export const REVIEWS = [
     "location": "Las Vegas, NV",
     "date": "2026-10-19",
     "source": "Bankrate",
-    "link": "https://www.bankrate.com/mortgage/lenders/SunnyHillFinancial/10553/",
+    "link": "https://www.bankrate.com/mortgages/reviews/sunnyhillfinancial/",
     "text": "My experience with Sunnyhill Financial couldn't have gone any better. Nick and Andrea made the process quick and seamless. I'd recommend them to anyone looking to make the loan process as stress-free as possible.",
     "title": null,
     "loanType": null,

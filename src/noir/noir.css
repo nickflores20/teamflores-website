@@ -150,7 +150,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 .n-aside__cta h3 { color: var(--bone); margin-bottom: 10px; }
 .n-aside__cta p { font-size: 16px; color: var(--bone); }
 .n-aside__cta .n-btn { margin-top: 18px; width: 100%; }
-.n-aside__cta .n-link { display: inline-block; margin-top: 14px; }
+.n-aside__cta .n-link { display: inline-flex; align-items: center; min-height: 44px; margin-top: 6px; }
 .n-box { border-top: 1px solid var(--line); padding-top: 20px; font-size: 15px; }
 .n-box h3 { font-size: 24px; margin-bottom: 10px; }
 
@@ -182,7 +182,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 .n-footer__grid { display: grid; grid-template-columns: 1.5fr 1fr 1fr 1fr; gap: 40px; }
 .n-footer__name { font-family: var(--serif); font-size: 26px; color: var(--espresso); margin-bottom: 8px; }
 .n-footer h3 { font: 500 13px var(--sans); text-transform: uppercase; letter-spacing: .14em; color: var(--deep-clay); margin-bottom: 12px; }
-.n-footer li a { text-decoration: none; display: inline-flex; align-items: center; min-height: 40px; transition: color 200ms; }
+.n-footer li a { text-decoration: none; display: inline-flex; align-items: center; min-height: 44px; transition: color 200ms; }
 .n-footer li a:hover { color: var(--deep-clay); text-decoration: underline; text-underline-offset: 4px; }
 .n-footer__logo { margin-top: 20px; width: 160px; height: auto; }
 .n-footer__legal { margin-top: 40px; padding-top: 24px; border-top: 1px solid var(--line-soft); display: flex; gap: 24px; align-items: flex-start; font-size: 14px; }

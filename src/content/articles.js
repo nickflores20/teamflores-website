@@ -28,7 +28,7 @@ export const ARTICLES = {
     sections: [
       { h: 'What is an FHA loan?', blocks: [
         'An FHA loan is a mortgage that is insured by the Federal Housing Administration, which is part of the U.S. Department of Housing and Urban Development (HUD). The government does not lend you the money. A bank or mortgage company does. The insurance protects that lender if a loan goes bad.',
-        'HUD set up the program to help more people buy homes. First-time buyers use FHA loans. So do people who have owned before. You can read HUD\'s own overview on [hud.gov](hudFha).',
+        'HUD says FHA loans have been helping people become homeowners since 1934. First-time buyers use FHA loans. So do people who have owned before. [[VERIFY: HUD: confirm FHA is open to both first-time and repeat buyers]] You can read HUD\'s own overview on [hud.gov](hudFha).',
         'SunnyHill Financial offers FHA loans. FHA and VA loans are the two programs I help with most.',
       ] },
       { h: 'Who is an FHA loan a good fit for?', blocks: [
@@ -37,7 +37,7 @@ export const ARTICLES = {
         'An FHA loan is for a home you will live in. It is not meant for investment properties. [[VERIFY: HUD: current occupancy rules]]',
       ] },
       { h: 'How much do I need for a down payment?', blocks: [
-        'HUD lists a minimum down payment of 3.5 percent of the purchase price for FHA loans, with conditions. [[VERIFY: HUD: current minimum and any credit score conditions]] Check the rule on [HUD\'s site](hudFha) before you plan around it.',
+        'HUD says your down payment can be as low as 3.5 percent of the purchase price. [[VERIFY: HUD: the conditions that go with it, and the current rule]] Check the rule on [HUD\'s site](hudFha) before you plan around it.',
         'Most buyers need cash for more than the down payment. Closing costs, prepaid items, and moving costs add up. Ask me for an estimate early, so the total does not surprise you.',
       ] },
       { h: 'Do FHA loans require mortgage insurance?', blocks: [
@@ -54,8 +54,8 @@ export const ARTICLES = {
         'If the appraiser finds a problem, such as a safety issue, the lender may ask for repairs before closing. This matters most on older homes and homes that need work. Tell your agent early that you plan to use an FHA loan. They can help you choose homes that are more likely to pass.',
       ] },
       { h: 'Can I get help with the down payment?', blocks: [
-        'Maybe. The Nevada Housing Division runs programs that help some buyers. I explain what I can, and what I cannot, on my [down payment help page](/nevada-down-payment-assistance). I am not stating amounts or terms, because they change.',
-        'Start with the official [Nevada Housing Division site](nhd). Then ask me how a program fits with the loan you are considering.',
+        'Maybe. The Nevada Housing Division runs a homebuyer program called Home Is Possible, and its site talks about down payment help. I explain what I can, and what I cannot, on my [down payment help page](/nevada-down-payment-assistance). I am not stating amounts or terms, because they change.',
+        'Start with the official [Home Is Possible site](nhd). Then ask me how a program fits with the loan you are considering.',
       ] },
       { h: 'What documents should I gather?', blocks: [
         'I will give you the exact list for your situation. Most lenders ask for the same kinds of things:',
@@ -69,7 +69,7 @@ export const ARTICLES = {
       ] },
       { h: 'How do I compare an FHA loan with another loan?', blocks: [
         'Ask for the same numbers on each loan: the Loan Estimate, the monthly payment, the cash you need at closing, and the total cost over the time you expect to keep the loan.',
-        'The [CFPB\'s home buying guide](cfpbBuying) is a good place to learn what to look for. You can also use the Check Pricing tool to see options. I do not post rates on this site. A [HUD-approved housing counselor](hudCounselors) can look at your numbers too.',
+        'The [CFPB\'s home buying guide](cfpbBuying) is a good place to learn what to look for. You can also use the Check Pricing tool to see options. I do not post rates on this site. A housing counselor from [HUD\'s network](hudCounselors) can look at your numbers too.',
       ] },
       { h: 'What are the current FHA numbers and rules?', blocks: [
         'These change, so they are not stated here until they are confirmed against the official source.',
@@ -90,7 +90,7 @@ export const ARTICLES = {
     ],
     sections: [
       { h: 'What is a VA loan?', blocks: [
-        'A VA loan is a mortgage that the U.S. Department of Veterans Affairs backs with a guarantee. VA does not lend you the money. A bank or mortgage company does. The guarantee protects that lender, and it is a benefit you earned through your service.',
+        'A VA loan is a home loan backed by the U.S. Department of Veterans Affairs. With the VA-backed kind, a bank or mortgage company makes the loan, and VA backs it. It is a benefit you earned through your service. [[VERIFY: VA: VA also has a separate direct loan program for some borrowers, which is not what this page covers]]',
         'You can read VA\'s own explanation on [va.gov](vaLoans). SunnyHill Financial offers VA loans, and VA loans are one of my specialties. Thank you for your service.',
       ] },
       { h: 'Who is eligible for a VA loan?', blocks: [
@@ -102,11 +102,11 @@ export const ARTICLES = {
         'You do not need a COE to start a conversation with me. I can walk you through how to request it. VA explains the steps on [its COE page](vaCoe). [[VERIFY: VA: which documents VA asks for]]',
       ] },
       { h: 'What is entitlement?', blocks: [
-        'Entitlement is the amount VA guarantees on your loan. Your COE shows what you have. It affects how much a lender can lend you under the program.',
+        'Entitlement is the part of a loan that VA backs. Your COE shows what you have. It affects how much a lender can lend you under the program. [[VERIFY: VA: confirm this plain-words description]]',
         'If you have used your benefit before, tell me. Some people can use it more than once. How that works depends on your history, and VA has the final word. [[VERIFY: VA: current entitlement rules]]',
       ] },
       { h: 'What does a VA loan cost?', blocks: [
-        'VA loans have their own cost rules. Most borrowers pay a one-time VA funding fee, and some borrowers are exempt. There are also closing costs, like with any home loan.',
+        'VA loans have their own cost rules. There can be a one-time VA funding fee. Some borrowers do not pay it, and VA explains who. There are also closing costs, like with any home loan.',
         'I am not listing percentages here. VA sets them, and they depend on things like the type of service, the size of your down payment, and whether you have used the benefit before. VA lays it out on its [funding fee page](vaFee). [[VERIFY: VA: current funding fee rules and exemptions]]',
         'On your Loan Estimate, you will see the exact numbers for your loan. The [CFPB explains how to read it](cfpbEstimate).',
       ] },
@@ -168,7 +168,7 @@ export const ARTICLES = {
         'Ask me for an estimate early. Your Loan Estimate will show the cash needed to close. The [CFPB explains how to read it](cfpbEstimate).',
       ] },
       { h: 'Is there help with the down payment?', blocks: [
-        'Maybe. The Nevada Housing Division runs programs for some buyers. Read my [down payment help page](/nevada-down-payment-assistance) first, then check the official [Nevada Housing Division site](nhd). I do not state amounts or terms, because they change.',
+        'Maybe. The Nevada Housing Division runs programs for some buyers. Read my [down payment help page](/nevada-down-payment-assistance) first, then check the official [Home Is Possible site](nhd). I do not state amounts or terms, because they change.',
       ] },
       { h: 'What documents should I gather?', blocks: [
         'I will give you the exact list. Most lenders ask for the same kinds of things:',
@@ -185,7 +185,7 @@ export const ARTICLES = {
         'Your Loan Estimate lists the lender\'s side. Your agent can explain the rest. See my [Henderson page](/henderson-mortgage-loan-officer) for how I think about HOAs.',
       ] },
       { h: 'Where can I learn more?', blocks: [
-        'The [CFPB home buying guide](cfpbBuying) is free and written for first-time buyers. A [HUD-approved housing counselor](hudCounselors) can help you with your budget at no cost to start. [[VERIFY: HUD: confirm the counselor service is free]]',
+        'The [CFPB home buying guide](cfpbBuying) has an explainer for the Loan Estimate, and it warns about mortgage closing scams. A housing counselor from [HUD\'s network](hudCounselors) can look at your budget with you.',
       ] },
     ],
   },
@@ -204,10 +204,10 @@ export const ARTICLES = {
     sections: [
       { h: 'What is down payment assistance?', blocks: [
         'Down payment assistance is help with the cash a buyer needs for a down payment or closing costs. It comes from programs with their own rules.',
-        'In Nevada, the Nevada Housing Division runs programs for eligible home buyers. [[VERIFY: NHD: current program names and what each one covers]]',
+        'In Nevada, the Nevada Housing Division runs a homebuyer program called Home Is Possible. Its site talks about down payment help for first-time buyers, a version for buyers who are not first-time, and one for teachers. [[VERIFY: NHD: current program names and what each one covers]]',
       ] },
       { h: 'Who runs down payment programs in Nevada?', blocks: [
-        'The Nevada Housing Division is the place to start. Read its official page at [housing.nv.gov](nhd).',
+        'The Nevada Housing Division is the place to start. The program site is [homeispossiblenv.org](nhd), and the agency site is [housing.nv.gov](nhdAgency). The program also lists homebuyer education classes on [its education page](nhdEducation).',
         'Other help may exist through local governments, employers, or nonprofits. Ask your lender and your agent what they know of. [[VERIFY: NHD: whether any other Nevada programs should be listed]]',
       ] },
       { h: 'Who are these programs for?', blocks: [
@@ -221,14 +221,14 @@ export const ARTICLES = {
         'That depends on the program and the lender. Ask me before you apply, so you do not pick a program that does not fit your loan. [[VERIFY: NHD and SUNNYHILL: which programs work with which loans]]',
       ] },
       { h: 'Does SunnyHill Financial take part in these programs?', blocks: [
-        '[[VERIFY: SUNNYHILL: confirm whether SunnyHill is an approved lender for Nevada Housing Division programs]] If I cannot help with a program, I will tell you, and I will point you to the official list of lenders that can.',
+        '[[VERIFY: SUNNYHILL: confirm whether SunnyHill is an approved lender for Nevada Housing Division programs]] If I cannot help with a program, I will tell you. The program keeps its own [list of lenders](nhdLenders).',
       ] },
       { h: 'What should I do first?', blocks: [
-        { list: ['Read the program pages on the [Nevada Housing Division site](nhd).', 'Talk with me about your goals and your budget.', 'Ask whether the program you like fits the loan you are considering.', 'Get pre-approved before you make an offer.'] },
-        'Be careful with anyone who promises free money or asks for a fee to find assistance for you. The [CFPB home buying guide](cfpbBuying) explains what to watch for. [[VERIFY: CFPB: confirm the guide covers this]]',
+        { list: ['Read the program pages on the [Home Is Possible site](nhd).', 'Talk with me about your goals and your budget.', 'Ask whether the program you like fits the loan you are considering.', 'Get pre-approved before you make an offer.'] },
+        'Be careful near closing. The [CFPB home buying page](cfpbBuying) warns about mortgage closing scams.',
       ] },
-      { h: 'Where can I get free help with my budget?', blocks: [
-        'A [HUD-approved housing counselor](hudCounselors) can go over your budget with you. [[VERIFY: HUD: confirm the counselor service is free]]',
+      { h: 'Where can I get help with my budget?', blocks: [
+        'A housing counselor from [HUD\'s network](hudCounselors) can go over your budget with you.',
       ] },
     ],
   },
@@ -429,7 +429,7 @@ export const ARTICLES = {
         'Ask your agent for the HOA details early. Some associations have rules that matter to a lender. [[VERIFY: NICK: Henderson-specific HOA and property tax notes]]',
       ] },
       { h: 'Is down payment help available?', blocks: [
-        'Maybe. The Nevada Housing Division runs programs for some buyers. Read my [down payment help page](/nevada-down-payment-assistance), then check the official [Nevada Housing Division site](nhd). I do not state amounts or terms, because they change.',
+        'Maybe. The Nevada Housing Division runs a homebuyer program called Home Is Possible. Read my [down payment help page](/nevada-down-payment-assistance), then check the official [Home Is Possible site](nhd). I do not state amounts or terms, because they change.',
       ] },
       { h: 'How do I work with my real estate agent and you?', blocks: [
         'If you already have an agent, I will work with them so everyone is using the same timeline. [[VERIFY: NICK: how he works with agents and what he can offer]]',
@@ -473,7 +473,7 @@ export const ARTICLES = {
         'If a home is in a community with a homeowners association, the monthly dues count toward your housing costs when a lender reviews your loan. [[VERIFY: SUNNYHILL: how HOA dues are treated]] Ask your agent for the HOA details early.',
       ] },
       { h: 'Is down payment help available?', blocks: [
-        'Maybe. Read my [down payment help page](/nevada-down-payment-assistance), then check the official [Nevada Housing Division site](nhd). I do not state amounts or terms, because they change.',
+        'Maybe. Read my [down payment help page](/nevada-down-payment-assistance), then check the official [Home Is Possible site](nhd). I do not state amounts or terms, because they change.',
       ] },
       { h: 'How do I get started?', blocks: [
         { list: ['Talk with me, or send the form on this page.', 'Use Check Pricing to see your options. I do not post rates on this site.', 'Get pre-approved. A pre-approval is not a commitment to lend.', 'Shop with your agent, make an offer, and go through underwriting to closing.'] },

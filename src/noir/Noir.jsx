@@ -1,7 +1,7 @@
 // COMPLIANCE REVIEW REQUIRED BEFORE LAUNCH
 // Warm Noir shell for every page: banner, top bar, footer with the contact block, sticky mobile bar,
 // plus small shared pieces (pending notes, review blocks, photo slots).
-import { useEffect, useRef, useState, Fragment } from 'react';
+import { useEffect, useRef, useState, useSyncExternalStore, Fragment } from 'react';
 import { Link } from 'react-router-dom';
 import './noir.css';
 import {
@@ -21,7 +21,10 @@ export const SOURCES = {
   vaFee: 'https://www.va.gov/housing-assistance/home-loans/funding-fee-and-closing-costs/',
   cfpbBuying: 'https://www.consumerfinance.gov/owning-a-home/',
   cfpbEstimate: 'https://www.consumerfinance.gov/owning-a-home/loan-estimate/',
-  nhd: 'https://housing.nv.gov/',
+  nhd: 'https://www.homeispossiblenv.org/',
+  nhdLenders: 'https://www.homeispossiblenv.org/find-lender-agent/find-lender.php',
+  nhdEducation: 'https://www.homeispossiblenv.org/page/buyers-education',
+  nhdAgency: 'https://www.housing.nv.gov/',
   nmls: NMLS_CONSUMER_ACCESS,
   zillow: ZILLOW_PROFILE,
 };
@@ -68,7 +71,7 @@ export function TopBar() {
   const [open, setOpen] = useState(false);
   return (
     <>
-      <div className="n-top n-dark">
+      <header className="n-top n-dark">
         <div className="n-wrap n-top__in">
           <Link className="n-brand" to="/">
             <Mark />
@@ -83,7 +86,7 @@ export function TopBar() {
           <a className="n-btn n-btn--outline n-top__cta" href={ctaUrl('getPreApproved', 'top-bar')} rel="noopener">Get Pre-Approved</a>
           <button className="n-menu-btn" type="button" aria-expanded={open} aria-controls="n-menu" onClick={() => setOpen(true)}>MENU</button>
         </div>
-      </div>
+      </header>
       {open && (
         <div className="n-sheet n-dark" id="n-menu" role="dialog" aria-modal="true" aria-label="Menu">
           <div className="n-sheet__top">
@@ -294,19 +297,23 @@ export function Footer() {
 
 export function StickyBar() {
   return (
-    <div className="n-bar">
+    <aside className="n-bar" aria-label="Call or get pre-approved">
       <a className="n-btn n-btn--call" href={OFFICER.phoneHref}>Call</a>
       <a className="n-btn n-btn--primary" href={ctaUrl('getPreApproved', 'sticky-bar')} rel="noopener">Get Pre-Approved</a>
-    </div>
+    </aside>
   );
+}
+
+// False on the server and while hydrating, true afterwards. Used for things that must only run in the browser.
+export function useMounted() {
+  return useSyncExternalStore(() => () => {}, () => true, () => false);
 }
 
 // Wraps every page: banner, skip link, top bar, footer, sticky mobile bar. Small fade-in only.
 export default function Page({ children }) {
-  const [js, setJs] = useState(false);
+  const js = useMounted();
   const ref = useRef(null);
   useEffect(() => {
-    setJs(true);
     const els = ref.current ? ref.current.querySelectorAll('[data-reveal]') : [];
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (reduce || !('IntersectionObserver' in window)) { els.forEach((el) => el.classList.add('n-in')); return undefined; }
@@ -317,7 +324,7 @@ export default function Page({ children }) {
   return (
     <div ref={ref} className={js ? 'n-js' : ''}>
       <a className="n-skip" href="#main">Skip to content</a>
-      {DRAFT_BANNER && <div className="n-banner" role="status">{DRAFT_BANNER_TEXT}</div>}
+      {DRAFT_BANNER && <aside className="n-banner" aria-label="Draft notice">{DRAFT_BANNER_TEXT}</aside>}
       <TopBar />
       <main id="main">{children}</main>
       <Footer />

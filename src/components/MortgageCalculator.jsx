@@ -315,12 +315,12 @@ export default function MortgageCalculator() {
 
             {/* Purchase Price */}
             <div>
-              <label style={{ display: 'block', marginBottom: 6, fontSize: 14, fontWeight: 700, color: '#17110E', textTransform: 'uppercase', letterSpacing: '0.06em' }}>
+              <label htmlFor="calc-price" style={{ display: 'block', marginBottom: 6, fontSize: 14, fontWeight: 700, color: '#17110E', textTransform: 'uppercase', letterSpacing: '0.06em' }}>
                 {loanType === 'refinance' ? 'Home Value' : 'Purchase Price'}
               </label>
               <div style={prefixWrapper}>
                 <span style={prefix}>$</span>
-                <input
+                <input id="calc-price"
                   type="number"
                   className="calc-input"
                   value={purchasePriceRaw}
@@ -332,13 +332,13 @@ export default function MortgageCalculator() {
 
             {/* Down Payment */}
             <div>
-              <label style={{ display: 'block', marginBottom: 6, fontSize: 14, fontWeight: 700, color: '#17110E', textTransform: 'uppercase', letterSpacing: '0.06em' }}>
+              <label htmlFor="calc-down" style={{ display: 'block', marginBottom: 6, fontSize: 14, fontWeight: 700, color: '#17110E', textTransform: 'uppercase', letterSpacing: '0.06em' }}>
                 {loanType === 'refinance' ? 'Current Balance' : 'Down Payment'}
-                <span style={{ marginLeft: 8, fontWeight: 400, color: '#E2663A', fontSize: 14, textTransform: 'none' }}>({downPct}%)</span>
+                <span style={{ marginLeft: 8, fontWeight: 400, color: '#A8421C', fontSize: 14, textTransform: 'none' }}>({downPct}%)</span>
               </label>
               <div style={prefixWrapper}>
                 <span style={prefix}>$</span>
-                <input
+                <input id="calc-down"
                   type="number"
                   className="calc-input"
                   value={downPaymentRaw}
@@ -350,8 +350,8 @@ export default function MortgageCalculator() {
 
             {/* Loan Term */}
             <div>
-              <label style={{ display: 'block', marginBottom: 6, fontSize: 14, fontWeight: 700, color: '#17110E', textTransform: 'uppercase', letterSpacing: '0.06em' }}>Loan Term</label>
-              <select
+              <label htmlFor="calc-term" style={{ display: 'block', marginBottom: 6, fontSize: 14, fontWeight: 700, color: '#17110E', textTransform: 'uppercase', letterSpacing: '0.06em' }}>Loan Term</label>
+              <select id="calc-term"
                 className="calc-input"
                 value={termYears}
                 onChange={(e) => setTermYears(Number(e.target.value))}
@@ -365,9 +365,9 @@ export default function MortgageCalculator() {
 
             {/* Interest Rate */}
             <div>
-              <label style={{ display: 'block', marginBottom: 6, fontSize: 14, fontWeight: 700, color: '#17110E', textTransform: 'uppercase', letterSpacing: '0.06em' }}>Interest Rate (your assumption)</label>
+              <label htmlFor="calc-rate" style={{ display: 'block', marginBottom: 6, fontSize: 14, fontWeight: 700, color: '#17110E', textTransform: 'uppercase', letterSpacing: '0.06em' }}>Interest Rate (your assumption)</label>
               <div style={prefixWrapper}>
-                <input
+                <input id="calc-rate"
                   type="number"
                   className="calc-input"
                   value={interestRateRaw}
@@ -381,10 +381,10 @@ export default function MortgageCalculator() {
 
             {/* Property Tax */}
             <div>
-              <label style={{ display: 'block', marginBottom: 6, fontSize: 14, fontWeight: 700, color: '#17110E', textTransform: 'uppercase', letterSpacing: '0.06em' }}>Property Tax / yr</label>
+              <label htmlFor="calc-tax" style={{ display: 'block', marginBottom: 6, fontSize: 14, fontWeight: 700, color: '#17110E', textTransform: 'uppercase', letterSpacing: '0.06em' }}>Property Tax / yr</label>
               <div style={prefixWrapper}>
                 <span style={prefix}>$</span>
-                <input
+                <input id="calc-tax"
                   type="number"
                   className="calc-input"
                   value={propertyTaxRaw}
@@ -396,9 +396,9 @@ export default function MortgageCalculator() {
 
             {/* PMI */}
             <div>
-              <label style={{ display: 'block', marginBottom: 6, fontSize: 14, fontWeight: 700, color: '#17110E', textTransform: 'uppercase', letterSpacing: '0.06em' }}>PMI Rate</label>
+              <label htmlFor="calc-pmi" style={{ display: 'block', marginBottom: 6, fontSize: 14, fontWeight: 700, color: '#17110E', textTransform: 'uppercase', letterSpacing: '0.06em' }}>PMI Rate</label>
               <div style={prefixWrapper}>
-                <input
+                <input id="calc-pmi"
                   type="number"
                   className="calc-input"
                   value={pmiRateRaw}
@@ -412,10 +412,10 @@ export default function MortgageCalculator() {
 
             {/* Property Insurance */}
             <div>
-              <label style={{ display: 'block', marginBottom: 6, fontSize: 14, fontWeight: 700, color: '#17110E', textTransform: 'uppercase', letterSpacing: '0.06em' }}>Property Insurance / yr</label>
+              <label htmlFor="calc-insurance" style={{ display: 'block', marginBottom: 6, fontSize: 14, fontWeight: 700, color: '#17110E', textTransform: 'uppercase', letterSpacing: '0.06em' }}>Property Insurance / yr</label>
               <div style={prefixWrapper}>
                 <span style={prefix}>$</span>
-                <input
+                <input id="calc-insurance"
                   type="number"
                   className="calc-input"
                   value={propertyInsuranceRaw}
@@ -427,9 +427,9 @@ export default function MortgageCalculator() {
 
             {/* Start Date */}
             <div>
-              <label style={{ display: 'block', marginBottom: 6, fontSize: 14, fontWeight: 700, color: '#17110E', textTransform: 'uppercase', letterSpacing: '0.06em' }}>Start Date</label>
+              <label htmlFor="calc-start-month" style={{ display: 'block', marginBottom: 6, fontSize: 14, fontWeight: 700, color: '#17110E', textTransform: 'uppercase', letterSpacing: '0.06em' }}>Start Date</label>
               <div style={{ display: 'flex', gap: 8 }}>
-                <select
+                <select id="calc-start-month"
                   className="calc-input"
                   value={startMonth}
                   onChange={(e) => setStartMonth(Number(e.target.value))}
@@ -443,7 +443,7 @@ export default function MortgageCalculator() {
                   type="number"
                   className="calc-input"
                   value={startYear}
-                  onChange={(e) => setStartYear(Number(e.target.value))}
+                  aria-label="Start year" onChange={(e) => setStartYear(Number(e.target.value))}
                   style={{ ...inputStyle, width: 90, flex: '0 0 90px' }}
                 />
               </div>
@@ -669,7 +669,7 @@ export default function MortgageCalculator() {
           </AnimatePresence>
 
           {/* Disclaimer */}
-          <p style={{ fontFamily: 'Instrument Sans, system-ui, sans-serif', fontSize: 14, color: '#17110E', opacity: 0.55, textAlign: 'center', marginTop: 32, lineHeight: 1.7, maxWidth: 700, margin: '32px auto 0' }}>
+          <p style={{ fontFamily: 'Instrument Sans, system-ui, sans-serif', fontSize: 14, color: '#17110E', opacity: 0.85, textAlign: 'center', marginTop: 32, lineHeight: 1.7, maxWidth: 700, margin: '32px auto 0' }}>
             *This calculator is an educational estimate only. It is not a rate quote, an offer, or a commitment to lend. Results use the assumptions you enter, including an example interest rate that is not a current or available rate. Actual loan terms, rates, and payments depend on the loan program, your finances, the property, and underwriting approval. Contact a licensed mortgage professional for personalized information.
           </p>
         </div>

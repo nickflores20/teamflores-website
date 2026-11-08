@@ -1,49 +1,33 @@
-# DEMO_NOTES: SunnyHill Financial - Nick Flores Sr. (restructure branch)
+# DEMO_NOTES.md
 
-Safe to show. Nothing is deployed, nothing is indexed, and no lead leaves the machine in demo mode.
+Safe to show. Nothing is deployed, nothing is indexed, and in demo mode no lead leaves the machine.
 
-## Run the demo
+## Run it
 ```
-npm run demo        # builds, then serves http://localhost:3000 with DEMO_MODE=1
+npm run dev      # http://localhost:3000, live reload
+npm run demo     # builds, then serves the built site with DEMO_MODE=1 (the form validates but sends nothing)
 ```
-Plain `npm run build && npm run preview` also works, but the form then returns an error (no Follow Up Boss key), which is intentional: leads are never silently dropped.
 
-## (a) What works live
-- All 17 pages: Home, 4 city pages, 8 loan program pages, About, Contact, Privacy and Disclosures, Mortgage Calculator (plus a 404 and a "Link coming soon" page).
-- Navigation, breadcrumbs, FAQ accordions, mobile menu, sticky Call / Get Pre-Approved bar on phones.
-- Lead form: full validation, honeypot, consent checkbox, SSN-like text is rejected. In demo mode it shows "Demo mode. Nothing was sent."
-- Calculator: working payment math, chart and amortization table (educational estimate only).
-- SEO plumbing: per-page title, description, canonical, one H1, Person + FinancialService schema with the 4 cities, sitemap.xml, robots.txt. Site is `noindex` and robots is `Disallow: /`.
-- DRAFT banner ("DRAFT, pending company compliance approval") on every page.
-- Redirects from old URLs (/states, /learning-center, /loan-types, /price-your-loan, /apply).
+## What works live
+- 23 pages in one Warm Noir design: home, loan pages (FHA, VA, first-time buyer, down payment help, refinance, cash-out refinance, conventional, jumbo),
+  local pages (Henderson, Las Vegas, plus Summerlin and Southern Highlands as drafts), reviews, where we lend, about, contact, privacy, calculator.
+- Reviews from the live Zillow and Bankrate pages, with dates and links.
+- The contact form: validation, SSN-like text rejected, honeypot, consent box. In demo mode it shows "Demo mode. Nothing was sent."
+- The calculator, blank until a visitor types numbers.
+- Redirects from every old URL, a 404 page, sitemap, robots files, titles, descriptions, canonical tags.
+- The DRAFT banner and `noindex` on every page.
 
-## (b) What is fake or placeholder
-- **Domain:** canonical URLs and sitemap use `PLACEHOLDER-DOMAIN.example`.
-- **Sonar buttons:** Check Pricing opens SunnyHill's price tool and Start Application / Get Pre-Approved open the Apply page, in the same tab, with UTM parameters added.
-- **Lead form:** in demo mode nothing is sent. Without DEMO_MODE and without `FUB_API_KEY` it returns an error. Follow Up Boss is not connected.
-- **Every `[[VERIFY]]` / "Pending confirmation" box:** company NMLS, licensed states, program guidelines (limits, down payment, credit, insurance), Nick's bio, privacy-policy link.
-- **Hidden until real:** Calendly scheduling, Zillow/reviews, email, street address. None appear on the site.
-- **Calculator inputs:** the pre-filled price, down payment and 6% rate are example assumptions, not a quote.
-- **City page details:** neighborhood and local notes are general and unreviewed.
-- **Privacy and Disclosures page:** a draft for compliance/legal review.
+## What is a placeholder
+- Photos: every PHOTO SLOT (the headshot is a low-resolution draft).
+- Every `[[VERIFY]]` note (see VERIFY-LIST.md): office hours, licensed states, local details, program rules.
+- The domain (`PLACEHOLDER-DOMAIN.example`).
+- Licensed states: none are listed until each is checked on NMLS Consumer Access.
 
-## (c) 5-minute walkthrough for Nick Sr.
-1. **Home (1 min):** hero and the three CTAs, the loan program cards, the four markets, the footer disclosures. Point out the draft banner.
-2. **A city page, e.g. Las Vegas (1 min):** breadcrumb, local content, loan programs to explore, FAQ accordions. Ask him to correct anything that is wrong locally.
-3. **A loan page, e.g. VA Loans (1 min):** plain-English education, the "Pending confirmation" guideline boxes (no rules or limits are published until confirmed), FAQ.
-4. **The form (1 min):** submit a test lead. Show the "Demo mode. Nothing was sent." message. Try typing an SSN in the note to show it is blocked. Click a CTA to show it opens the real SunnyHill tool.
-5. **Mobile view (1 min):** resize the browser to phone width (or open on a phone on the same network). Show the menu, the sticky Call / Get Pre-Approved bar, and the form.
+## Five-minute walkthrough for Nick Sr.
+1. Home: headline, rating, the one review, the photo slot.
+2. FHA loans: question headings, answers in the first sentence, the sources, the pending notes.
+3. Henderson: how thin the page is on purpose, and what Nick needs to supply.
+4. Reviews: the dates, the links, and the note that not every review is shown.
+5. Contact form and a phone view (resize the window to 375px).
 
-## (d) What we need from Nick Sr. / SunnyHill Financial
-- [ ] Company NMLS number
-- [ ] Contact email to show publicly
-- [ ] Confirmed licensed states (and license numbers if they should be shown): NV, AZ, CA, FL, TX, WA, OR
-- [ ] Approved bio (background, years of experience)
-- [ ] Calendly link (if it should be used)
-- [ ] Zillow / review links (only if compliance approves)
-- [ ] Sonar URLs: Check Pricing, Start Application, Get Pre-Approved
-- [ ] Final domain
-- [ ] Follow Up Boss API key (and any system key) for the real form
-- [ ] Compliance sign-off, then flip `VITE_DRAFT_BANNER=false` and `VITE_ALLOW_INDEXING=true`
-
-See `TODO_FOR_HUMAN.md` for the full launch checklist, including how to shut down the old Google Apps Script.
+What we need from him is in VERIFY-LIST.md.

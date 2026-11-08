@@ -1,12 +1,13 @@
 // Page components. Every page is wrapped in <Page> (banner, top bar, footer with the contact block, sticky bar).
-import { Fragment, lazy, Suspense, useEffect, useState } from 'react';
+import { Fragment, lazy, Suspense } from 'react';
 import { Link } from 'react-router-dom';
 import Page, {
+  useMounted,
   Pending, Ext, rich, PageHero, Facts, CtaActions, ContactBlock, PhotoSlot, ReviewAggregate, ReviewQuote, ReviewList, LoanReviews, Band,
   heroReview, visibleReviews, ZILLOW, READ_ON, formatDate,
 } from './Noir';
 import LeadForm from '../components/LeadForm';
-import { OFFICER, COMPANY, OFFICE, NMLS_CONSUMER_ACCESS, ZILLOW_PROFILE, FOOTER_DISCLOSURE, EHO_STATEMENT } from '../config/site';
+import { OFFICER, COMPANY, NMLS_CONSUMER_ACCESS, ZILLOW_PROFILE, FOOTER_DISCLOSURE, EHO_STATEMENT } from '../config/site';
 import { ctaUrl } from '../lib/cta';
 import { ARTICLES, DRAFT_PAGES } from '../content/articles';
 import { BANKRATE_PAGE } from '../content/reviews';
@@ -66,7 +67,7 @@ export function Home() {
             </div>
           </div>
           <figure className="n-photo">
-            <img src={OFFICER.photo} alt={`${OFFICER.name}, ${OFFICER.title} at ${COMPANY.name}`} width="336" height="424" fetchpriority="high" />
+            <img src={OFFICER.photo} alt={`${OFFICER.name}, ${OFFICER.title} at ${COMPANY.name}`} width="336" height="424" fetchPriority="high" />
             <figcaption>PHOTO SLOT: draft photo, replace with a high-resolution one</figcaption>
           </figure>
         </div>
@@ -436,8 +437,7 @@ export function Legal() {
 // ───────────────────────── Calculator ─────────────────────────
 const MortgageCalculator = lazy(() => import('../components/MortgageCalculator'));
 function ClientOnly({ children, fallback }) {
-  const [ready, setReady] = useState(false);
-  useEffect(() => setReady(true), []);
+  const ready = useMounted();
   return ready ? <Suspense fallback={fallback}>{children}</Suspense> : fallback;
 }
 
