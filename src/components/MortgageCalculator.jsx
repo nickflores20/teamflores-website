@@ -665,7 +665,7 @@ export default function MortgageCalculator() {
           </AnimatePresence>
 
           {/* Disclaimer */}
-          <p style={{ fontFamily: 'Public Sans, system-ui, sans-serif', fontSize: 14, color: '#1B1511', opacity: 0.85, marginTop: 32, lineHeight: 1.7, maxWidth: 700, margin: '32px auto 0' }}>
+          <p style={{ fontFamily: 'Public Sans, system-ui, sans-serif', fontSize: 14, color: '#5C534B', lineHeight: 1.7, maxWidth: 560, margin: '32px 0 0' }}>
             *This calculator is an educational estimate only. It is not a rate quote, an offer, or a commitment to lend. Results use the assumptions you enter, including an example interest rate that is not a current or available rate. Actual loan terms, rates, and payments depend on the loan program, your finances, the property, and underwriting approval. Contact a licensed mortgage professional for personalized information.
           </p>
         </div>

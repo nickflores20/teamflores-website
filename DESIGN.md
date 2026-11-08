@@ -134,16 +134,30 @@ Corners are square to 2px. No pills, no circles, no rounded cards. Photos, when 
 - **Photo slot:** a dashed box labeled PHOTO SLOT. Hidden unless `VITE_PHOTO_SLOTS=on`. Every page must look finished with the slots off.
 - **Top bar:** the name and NMLS number as plain text, five links, one outline button. No logo mark.
 
+## Motion and drawings
+
+Calm and short. Everything below is the whole budget; anything not listed does not move.
+
+- **Hero (Home only):** the headline rises line by line out of a mask (SplitText), then the ridge line draws. About 1.1 seconds, once.
+- **Scroll reveal:** a section fades in with a 12px rise, once, 240ms, ease-out.
+- **Smooth scroll:** Lenis, gentle (lerp 0.12), started on the first mouse-wheel turn. Off on touch devices and under reduced motion.
+- **Drawings** (inline SVG, ink on the page, one clay mark each): the ridge line (Home hero), a house outline drawn by scroll position (Home steps), a thin line between numbered steps drawn as each step enters (first-time buyer page), the Nevada outline with a Henderson dot (Where we lend). One kind of drawing per page.
+- **Page change:** a 180ms opacity fade on the main area.
+- **Buttons and links:** press scale 0.97 at 160ms, color change at 150ms, hover only on devices that hover.
+- **Never:** counters, stats, anything that moves a rate, a payment or a loan number; glows, particles, floating shapes, parallax, looping motion.
+- **Rules:** transform, opacity and stroke offset only. Reduced motion shows the final state with no motion and does not even load the animation code. Content is never hidden from search or screen readers (the static HTML is complete; only the headline waits, and a CSS fallback shows it after 1.2s if the script is late). The animation code is its own chunk (GSAP core about 29 KB gzipped; SplitText, ScrollTrigger and Lenis load only where used).
+- **Performance gate:** mobile Lighthouse performance must stay at or above 71. If it drops, remove animation until it does not.
+
 ## Do's and Don'ts
 
 ### Do:
-- Keep motion to a button press, link hover, menu open, and one 200ms fade as a section scrolls in. Ease-out only, under 300ms.
+- Keep motion to the budget in the Motion section below. Ease-out only. Nothing over 300ms on hover or press.
 - Show every state: hover, focus, active, disabled, error.
 - Theme the browser parts: selection, caret, scrollbar, focus ring.
 - Keep the DRAFT banner and every `[[VERIFY]]` tag until the owner clears them.
 
 ### Don't:
-- No gradient text, glows, glass cards, blurred blobs, purple or blue gradients, grain overlays, parallax, or hero motion.
+- No gradient text, glows, glass cards, blurred blobs, purple or blue gradients, grain overlays, parallax, floating shapes, particles or looping background motion.
 - No emoji, no icon-in-a-circle grids, no rows of three identical cards, no pill badges, no fake stats.
 - No stock or AI photos, no placeholder people icons, no drawn imitation of a logo.
 - No centered everything, no heavy rounding, no soft drop shadows.

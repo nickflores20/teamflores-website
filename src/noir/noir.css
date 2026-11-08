@@ -139,7 +139,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 .n-review p { white-space: pre-line; }
 .n-review__by { margin-top: 14px; font-size: 15px; line-height: 1.55; color: var(--muted); }
 .n-review__by a { color: var(--clay-deep); text-underline-offset: 3px; }
-.n-note { font-size: 15px; max-width: 38em; color: var(--muted); }
+.n-section .n-note { font-size: 15px; max-width: 34em; color: var(--muted); }
 
 /* article pages: one reading column and a quiet sidebar */
 .n-article { display: grid; grid-template-columns: minmax(0, 40rem) minmax(0, 280px); column-gap: 96px; align-items: start; }
@@ -162,7 +162,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 
 /* form */
 .n-form h2 { font-size: 1.75rem; margin-bottom: 8px; }
-.n-form__intro { font-size: 15px; margin-bottom: 20px; }
+.n-form .n-form__intro { font-size: 15px; margin-bottom: 20px; max-width: 30em; }
 .n-form__grid { display: grid; gap: 16px; }
 .n-form__two { display: grid; gap: 16px; grid-template-columns: 1fr 1fr; }
 .n-label { display: block; font-weight: 500; font-size: 14px; margin-bottom: 6px; }
@@ -314,3 +314,4 @@ html.anim:not(.anim-gsap) [data-hero] h1 { animation: n-fade-in 1ms linear 1.2s 
 html.lenis, html.lenis body { height: auto; }
 .lenis.lenis-smooth { scroll-behavior: auto !important; }
 .lenis.lenis-stopped { overflow: hidden; }
+.n-list li, .n-steps li, .n-review p, .n-pagehero__lead, .n-hero__lead, .n-links2 .d, .n-contact { text-wrap: pretty; }

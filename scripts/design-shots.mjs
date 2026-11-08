@@ -6,7 +6,7 @@ import puppeteer from 'puppeteer';
 
 const label = process.argv[2] || 'run';
 const base = process.argv[3] || 'http://localhost:3000';
-const out = path.join('screenshots', 'design-v2', label);
+const out = path.join('screenshots', process.env.SHOTS_DIR || 'design-v2', label);
 fs.mkdirSync(out, { recursive: true });
 
 const sitemap = fs.existsSync('dist/sitemap.xml')
@@ -22,7 +22,9 @@ for (const r of routes) {
     await p.emulateMediaFeatures([{ name: 'prefers-reduced-motion', value: 'no-preference' }]);
     await p.setViewport({ width: w, height: w === 1280 ? 900 : 812 });
     await p.goto(base + r, { waitUntil: 'networkidle0', timeout: 45000 });
-    await p.evaluate(async () => { for (let y = 0; y < document.body.scrollHeight; y += 500) { window.scrollTo(0, y); await new Promise((x) => setTimeout(x, 60)); } window.scrollTo(0, 0); });
+    await p.evaluate(async () => { for (let y = 0; y < document.body.scrollHeight; y += 400) { window.scrollTo(0, y); await new Promise((x) => setTimeout(x, 150)); } window.scrollTo(0, 0); });
+    // The house outline is drawn by scroll position, so show the page with it in view (and drawn).
+    await p.evaluate(async () => { const h = document.querySelector('[data-house]'); if (h) { const sec = h.closest('section'); window.scrollTo(0, sec.getBoundingClientRect().bottom + window.scrollY - window.innerHeight * 0.6); await new Promise((x) => setTimeout(x, 1200)); } });
     await new Promise((x) => setTimeout(x, 500));
     await p.screenshot({ path: path.join(out, `${slug}-${w}.png`), fullPage: true });
     await p.close();

@@ -68,5 +68,5 @@ The Taste Skill (design-taste-frontend) is NOT used: it has a Stop hook that run
 
 Banned: gradient text, glows, glass cards, blurred blobs, purple or blue gradients, grain overlays, emoji, icon-in-a-circle grids, rows of three identical cards, pill badges, fake stats, parallax, stock or AI photos, placeholder people icons, centered-everything layouts, heavy rounding, soft shadows.
 Eyebrow labels: none (the limit is two). Words never to use: seamless, unlock, elevate, journey, empower, tailored, streamline, "Welcome to", "look no further".
-Motion: button press, link hover, menu open, one short fade on scroll. Ease-out only, under 300ms, nothing at all under reduced motion.
-Photos: slots are hidden unless `VITE_PHOTO_SLOTS=on`. Every page must look finished with no photo.
+Motion: the budget in DESIGN.md (hero line reveal and ridge draw, scroll fade with 12px rise, Lenis, three scroll or enter line drawings, 180ms page fade, button and link micro motion). Ease-out only, under 300ms on hover and press, nothing at all under reduced motion, no counters or number motion, mobile Lighthouse performance at or above 71. GSAP is installed (skills in .claude/skills/gsap-*).
+Photos: the headshot (the one real photo) shows by default; office and closing slots are hidden unless `VITE_PHOTO_SLOTS=on`. Every page must look finished with no extra photo. Never alter his face, body or background.
