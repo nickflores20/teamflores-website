@@ -258,3 +258,17 @@ main > .n-section.n-cta { background: var(--green); color: #fff; }
 .n-pagehero--photo .n-stock img { width: 100%; height: 100%; object-fit: cover; }
 .n-pagehero--photo { padding-block: clamp(32px, 5vw, 64px); }
 @media (max-width: 899px) { .n-pagehero__grid { grid-template-columns: minmax(0, 1fr); } .n-pagehero--photo .n-stock { aspect-ratio: 16 / 10; } }
+
+/* ---- motion: ease-out, transform and opacity only, once. Reduced motion shows the final state. ---- */
+.n-fade.is-armed { opacity: 0; transform: translateY(16px); }
+.n-fade.is-in { opacity: 1; transform: none; transition: opacity 420ms var(--ease-out), transform 420ms var(--ease-out); }
+@keyframes n-settle { from { transform: scale(1.05); } to { transform: none; } }
+.n-home__media .n-stock img { animation: n-settle 900ms var(--ease-out) both; }
+.n-home__text > * { animation: n-rise 420ms var(--ease-out) both; }
+.n-home__text > .n-home__lead { animation-delay: 80ms; }
+.n-home__text > .n-gs { animation-delay: 160ms; }
+.n-officer { animation: n-rise 420ms var(--ease-out) 320ms both; }
+@media (prefers-reduced-motion: reduce) {
+  .n-fade.is-armed, .n-fade.is-in { opacity: 1; transform: none; }
+  .n-home__media .n-stock img, .n-home__text > *, .n-officer { animation: none; }
+}

@@ -23,3 +23,21 @@ export function useReveal(ref, { each = false, threshold = 0.35 } = {}) {
     };
   }, [ref, each, threshold]);
 }
+
+// Home: each section's content fades up 16px once as it scrolls in. Sections already on screen at load are left alone, and under reduced
+// motion nothing is armed, so the finished page is what shows. Classes only, no React state.
+export function useSectionReveal() {
+  useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return undefined;
+    const targets = [...document.querySelectorAll('main > .n-section > .n-wrap')].filter((el) => el.getBoundingClientRect().top > window.innerHeight * 0.85);
+    targets.forEach((el) => el.classList.add('n-fade', 'is-armed'));
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); } });
+    }, { threshold: 0.08 });
+    targets.forEach((el) => io.observe(el));
+    return () => {
+      io.disconnect();
+      targets.forEach((el) => el.classList.remove('n-fade', 'is-armed', 'is-in'));
+    };
+  }, []);
+}

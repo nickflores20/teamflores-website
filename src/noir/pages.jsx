@@ -14,7 +14,7 @@ import UsMap from './UsMap';
 import Tabs from './Tabs';
 import Hero from './Hero';
 import { Stock, PAGE_STOCK } from './stock';
-import { useReveal } from './useReveal';
+import { useReveal, useSectionReveal } from './useReveal';
 import { Icon, PAGE_ICON } from './icons';
 import { ctaUrl } from '../lib/cta';
 import { ARTICLES, DRAFT_PAGES } from '../content/articles';
@@ -201,6 +201,7 @@ const MeetPhoto = () => (
 
 export function Home() {
   const three = visibleReviews().slice(0, 3);
+  useSectionReveal();
   return (
     <Page>
       <Hero>
