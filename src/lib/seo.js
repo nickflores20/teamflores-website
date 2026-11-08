@@ -1,6 +1,7 @@
 import {
   ALLOW_INDEXING, SITE_URL, BRAND_NAME, OFFICER, COMPANY, SERVICE_CITIES,
 } from '../config/site';
+import { ARTICLES } from '../content/articles';
 
 const OG_IMAGE = `${SITE_URL}/assets/og-image.jpg`;
 
@@ -16,10 +17,42 @@ const areaServed = () =>
     containedInPlace: { '@type': 'State', name: 'Nevada' },
   }));
 
+
+// BreadcrumbList (Home, then this page) and, on loan and local pages, an Article. No ratings, reviews, address or hours.
+function extraNodes(route, orgId, personId) {
+  const nodes = [];
+  const art = route.kind === 'article' ? ARTICLES[route.slug] : null;
+  if (route.path !== '/') {
+    const last = (art && art.crumbs && art.crumbs[art.crumbs.length - 1].label) || route.title.split(' | ')[0];
+    nodes.push({
+      '@type': 'BreadcrumbList',
+      '@id': `${canonicalFor(route.path)}#breadcrumb`,
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE_URL}/` },
+        { '@type': 'ListItem', position: 2, name: last, item: canonicalFor(route.path) },
+      ],
+    });
+  }
+  if (art && !route.noindexAlways) {
+    nodes.push({
+      '@type': 'Article',
+      '@id': `${canonicalFor(route.path)}#article`,
+      headline: art.h1,
+      description: route.description,
+      mainEntityOfPage: { '@id': `${canonicalFor(route.path)}#webpage` },
+      author: { '@id': personId },
+      publisher: { '@id': orgId },
+      image: OG_IMAGE,
+    });
+  }
+  return nodes;
+}
+
 // Person + FinancialService. No street address, email, or company NMLS until confirmed.
 export function buildSchema(route) {
   const orgId = `${SITE_URL}/#financialservice`;
   const personId = `${SITE_URL}/#person`;
+  const siteId = `${SITE_URL}/#website`;
   return {
     '@context': 'https://schema.org',
     '@graph': [
@@ -29,6 +62,9 @@ export function buildSchema(route) {
         name: BRAND_NAME,
         url: `${SITE_URL}/`,
         telephone: OFFICER.phoneE164,
+        email: OFFICER.email,
+        identifier: { '@type': 'PropertyValue', propertyID: 'NMLS', value: COMPANY.nmls },
+        legalName: COMPANY.legalName,
         description:
           'Mortgage loan officer services for home buyers and homeowners in Las Vegas and Henderson, Nevada.',
         areaServed: areaServed(),
@@ -40,6 +76,7 @@ export function buildSchema(route) {
         name: OFFICER.name,
         jobTitle: OFFICER.title,
         telephone: OFFICER.phoneE164,
+        email: OFFICER.email,
         url: `${SITE_URL}/about`,
         image: `${SITE_URL}${OFFICER.photo}`,
         identifier: { '@type': 'PropertyValue', propertyID: 'NMLS', value: OFFICER.nmls },
@@ -53,9 +90,11 @@ export function buildSchema(route) {
         url: canonicalFor(route.path),
         name: route.title,
         description: route.description,
-        isPartOf: { '@type': 'WebSite', name: BRAND_NAME, url: `${SITE_URL}/` },
+        isPartOf: { '@id': siteId },
         about: { '@id': orgId },
       },
+      { '@type': 'WebSite', '@id': siteId, name: BRAND_NAME, url: `${SITE_URL}/`, publisher: { '@id': orgId } },
+      ...extraNodes(route, orgId, personId),
     ],
   };
 }
