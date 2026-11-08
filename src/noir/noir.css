@@ -99,7 +99,8 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 .n-hero--photo .n-hero__grid { grid-template-columns: minmax(0, 8fr) minmax(0, 4fr); align-items: start; column-gap: 72px; }
 .n-hero h1 { max-width: 14em; }
 .n-hero__lead { margin-top: 24px; max-width: 34em; font-size: 1.25rem; line-height: 1.55; color: var(--ink); }
-.n-photo img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 12%; background: var(--line); }
+.n-photo { max-width: 336px; }
+.n-photo img { width: 100%; max-width: 336px; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 8%; background: var(--line); border-radius: 8px; }
 .n-photo figcaption { font-size: 14px; color: var(--green); margin-top: 8px; }
 
 /* one review, set large */
@@ -438,3 +439,10 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 .n-faq__a { padding: 0 0 24px; }
 .n-faq__a p + p, .n-faq__a p + .n-list, .n-faq__a .n-list + p { margin-top: 14px; }
 @media (hover: hover) and (pointer: fine) { .n-faq summary:hover { color: var(--green); } }
+
+/* mock mode: [[VERIFY]] notes stay in the HTML but are hidden on screen unless ?showTags=1 */
+.n-pending[hidden] { display: none; }
+.n-hours:has(> .n-pending[hidden]) { display: none; }
+.n-eho { display: flex; align-items: center; gap: 12px; }
+.n-eho img { flex: none; width: 48px; height: auto; background: var(--white); padding: 4px; border-radius: 4px; }
+.n-hero--photo .n-photo { justify-self: end; width: 100%; }

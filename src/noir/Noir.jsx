@@ -5,7 +5,7 @@ import { useEffect, useRef, useState, useSyncExternalStore, Fragment } from 'rea
 import { Link, useLocation } from 'react-router-dom';
 import './noir.css';
 import {
-  OFFICER, COMPANY, OFFICE, DRAFT_BANNER, DRAFT_BANNER_TEXT, PHOTO_SLOTS, FOOTER_DISCLOSURE, EHO_STATEMENT, NMLS_CONSUMER_ACCESS, ZILLOW_PROFILE,
+  OFFICER, COMPANY, OFFICE, DRAFT_BANNER, DRAFT_BANNER_TEXT, MOCK_APPROVED, PHOTO_SLOTS, FOOTER_DISCLOSURE, EHO_STATEMENT, NMLS_CONSUMER_ACCESS, ZILLOW_PROFILE,
 } from '../config/site';
 import { ctaUrl } from '../lib/cta';
 import LeadForm from '../components/LeadForm';
@@ -34,9 +34,29 @@ export const SOURCES = {
   zillow: ZILLOW_PROFILE,
 };
 
+// Show or hide the [[VERIFY]] notes. In mock mode they stay in the HTML (so the VERIFY-LIST and the launch guard see them) but are
+// hidden on screen. Add ?showTags=1 to the address to reveal them for review; ?showTags=0 hides them again. Outside mock mode they
+// are always shown.
+let tagsShown = false;
+const tagListeners = new Set();
+const detectTags = () => {
+  if (typeof window === 'undefined') return false;
+  try {
+    const q = new URLSearchParams(window.location.search).get('showTags');
+    if (q === '1') { tagsShown = true; window.sessionStorage.setItem('showTags', '1'); }
+    else if (q === '0') { tagsShown = false; window.sessionStorage.removeItem('showTags'); }
+    else if (!tagsShown && window.sessionStorage.getItem('showTags') === '1') tagsShown = true;
+  } catch { /* storage blocked: the address parameter still works for this page */ }
+  return tagsShown;
+};
+function useShowTags() {
+  return useSyncExternalStore((cb) => { tagListeners.add(cb); return () => tagListeners.delete(cb); }, detectTags, () => false);
+}
+
 // Small dashed note for anything not yet confirmed. Starts with who must answer, e.g. "NICK: ...".
 export function Pending({ children }) {
-  return <span className="n-pending">[[VERIFY: {children}]]</span>;
+  const show = useShowTags();
+  return <span className="n-pending" hidden={MOCK_APPROVED && !show}>[[VERIFY: {children}]]</span>;
 }
 
 export function Ext({ href, children }) {
@@ -403,7 +423,7 @@ export function Footer() {
               <a className="n-link" href={NMLS_CONSUMER_ACCESS} target="_blank" rel="noopener noreferrer">NMLS #{OFFICER.nmls}</a>
             </p>
             <div style={{ marginTop: 16 }}><ContactBlock /></div>
-            <p style={{ marginTop: 10 }}>Hours: <Pending>NICK: office hours</Pending></p>
+            <p className="n-hours" style={{ marginTop: 10 }}>Hours: <Pending>NICK: office hours</Pending></p>
           </div>
           {FOOT.map(([h, items]) => (
             <nav key={h} aria-label={h}>
@@ -418,9 +438,10 @@ export function Footer() {
             <strong>{FOOTER_DISCLOSURE}</strong> Look up licenses on{' '}
             <a className="n-link" href={NMLS_CONSUMER_ACCESS} target="_blank" rel="noopener noreferrer">NMLS Consumer Access</a>.
           </p>
-          <p>
-            <strong>{EHO_STATEMENT}.</strong>{' '}
-            <Pending>COMPLIANCE: LOGO: the Equal Housing Opportunity logo file is not in the repo, so the words are shown instead</Pending>
+          <p className="n-eho">
+            <img src="/brand_assets/equal-housing-opportunity.webp" alt="Equal Housing Opportunity logo" width="48" height="51" loading="lazy" />
+            <span><strong>{EHO_STATEMENT}.</strong>{' '}
+            <Pending>COMPLIANCE: LOGO: confirm the size and placement of the HUD Equal Housing Opportunity logo (source in ASSETS.md)</Pending></span>
           </p>
           <p><Pending>SUNNYHILL: brand approval for the SunnyHill logo and the green palette taken from sunnyhillfinancial.com</Pending></p>
           <p><Pending>COMPLIANCE: the Apply page this site links to was flagged for showing rate content, confirm it is approved to link</Pending></p>

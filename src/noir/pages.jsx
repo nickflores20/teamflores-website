@@ -46,7 +46,7 @@ const Photo = ({ lazy: isLazy }) => (
       <source type="image/webp" srcSet="/brand_assets/nick-224.webp 224w, /brand_assets/nick-336.webp 336w" sizes="(min-width: 1024px) 336px, 224px" />
       <img src="/brand_assets/nick.jpg" alt={`${OFFICER.name}, ${OFFICER.title} at ${COMPANY.name}, in a dark suit and tie`} width="336" height="424" {...(isLazy ? { loading: 'lazy', decoding: 'async' } : { fetchpriority: 'high' })} />
     </picture>
-    <figcaption><Pending>NICK: replace with a high-resolution headshot</Pending></figcaption>
+    <figcaption><Pending>NICK: NEW HEADSHOT: the file is 336 x 424, so it is shown at that size or smaller. Send a larger one and it will be sharper</Pending></figcaption>
   </figure>
 );
 
@@ -433,7 +433,7 @@ export function Contact() {
           <div className="n-split__head"><h2>How do I reach Nick?</h2></div>
           <div>
             <ContactBlock />
-            <p style={{ marginTop: 20 }}>Hours: <Pending>NICK: office hours</Pending></p>
+            <p className="n-hours" style={{ marginTop: 20 }}>Hours: <Pending>NICK: office hours</Pending></p>
             <p>
               Please do not send your Social Security number, bank numbers, or other sensitive details by email or through the form.
               Nick will tell you how to share documents safely.
@@ -635,35 +635,69 @@ export function Disclosures() {
   );
 }
 
-// ───────────────────────── Terms and accessibility (drafts, waiting for approved text) ─────────────────────────
+// ───────────────────────── Terms and accessibility ─────────────────────────
+// Draft pending compliance review. Plain-words text so the mockup reads as finished. SunnyHill legal must approve or replace it.
 export function Terms() {
   return (
     <Page>
-      <PageHero crumbs={[{ label: 'Home', to: '/' }, { label: 'Terms' }]} h1="Terms of use" lead="The terms for using this website." />
+      <PageHero crumbs={[{ label: 'Home', to: '/' }, { label: 'Terms' }]} h1="Terms of use" lead="The plain terms for using this website." />
       <section className="n-section n-section--rule">
         <div className="n-wrap n-article" style={{ display: 'block', maxWidth: 760 }}>
-          <h2>What are the terms of use?</h2>
-          <p><Pending>COMPLIANCE: terms of use for this website, written or approved by SunnyHill Financial legal. Nothing is published here until then.</Pending></p>
-          <p>Until then, see <Link className="n-link" to="/disclosures-and-licenses">disclosures and licenses</Link> and the <Link className="n-link" to="/privacy-disclosures">privacy policy</Link>.</p>
+          <p><Pending>COMPLIANCE: the terms of use text is a draft and needs review by SunnyHill Financial legal before launch</Pending></p>
+          <h2>What is this website for?</h2>
+          <p>
+            This website is run by {OFFICER.name}, {OFFICER.title} at {COMPANY.name}. It explains home loans in general terms and helps you
+            get in touch. It is not a loan application, an offer, or a commitment to lend.
+          </p>
+          <h2>Is the information on this site advice?</h2>
+          <p>
+            No. It is general education. Loan programs, eligibility and guidelines change and depend on you, the home and the state. Talk with
+            Nick about your own situation before you decide anything. Nothing here is legal, tax or financial advice.
+          </p>
+          <h2>What about the calculator?</h2>
+          <p>
+            The mortgage calculator gives educational estimates from the numbers you enter. It is not a rate quote. Real payments depend on the
+            loan program, your finances, the property and underwriting approval.
+          </p>
+          <h2>What about reviews and links to other sites?</h2>
+          <p>
+            Reviews are the opinions of the people who wrote them, copied from the source with a link back to it. Not every review is shown.
+            Links to other sites, including the application page and government sites, are for your convenience. Each of those sites has its own
+            terms and privacy practices, and we do not control them.
+          </p>
+          <h2>How do you use what I send?</h2>
+          <p>See the <Link className="n-link" to="/privacy-disclosures">privacy policy</Link>. Please do not send a Social Security number, bank numbers or other sensitive details through this site.</p>
+          <h2>Can these terms change?</h2>
+          <p>Yes. The current version is the one on this page. Questions: call <a className="n-link" href={OFFICER.phoneHref}>{OFFICER.phoneDisplay}</a>.</p>
+          <p>See also <Link className="n-link" to="/disclosures-and-licenses">disclosures and licenses</Link>.</p>
         </div>
       </section>
     </Page>
   );
 }
 
+// Draft pending compliance review.
 export function Accessibility() {
   return (
     <Page>
-      <PageHero crumbs={[{ label: 'Home', to: '/' }, { label: 'Accessibility' }]} h1="Accessibility" lead="If any part of this site is hard to use, tell us." />
+      <PageHero crumbs={[{ label: 'Home', to: '/' }, { label: 'Accessibility' }]} h1="Accessibility" lead="We want everyone to be able to use this site. If something is hard, tell us." />
       <section className="n-section n-section--rule">
         <div className="n-wrap n-article" style={{ display: 'block', maxWidth: 760 }}>
+          <p><Pending>COMPLIANCE: the accessibility statement is a draft and needs review by SunnyHill Financial legal before launch</Pending></p>
+          <h2>What are you doing about it?</h2>
+          <p>
+            This site is built to work with a keyboard, a screen reader and zoom. Text is set large with strong contrast, every link and button
+            can be reached and used without a mouse, and motion switches off if your device asks for less motion. We aim to meet the Web Content
+            Accessibility Guidelines (WCAG) 2.2, level AA, and we check pages with automated tools and by hand.
+          </p>
           <h2>How do I get help using this site?</h2>
           <p>
             Call <a className="n-link" href={OFFICER.phoneHref}>{OFFICER.phoneDisplay}</a> or write to{' '}
             <a className="n-link" href={`mailto:${OFFICER.email}`}>{OFFICER.email}</a>, and say what you were trying to do. Nick will help you
-            directly.
+            directly, by phone or email, and can send information in another form if that works better for you.
           </p>
-          <p><Pending>COMPLIANCE: the accessibility statement, written or approved by SunnyHill Financial legal</Pending></p>
+          <h2>What if I find a problem?</h2>
+          <p>Please tell us the page and what went wrong. We read every message and will fix what we can.</p>
         </div>
       </section>
     </Page>

@@ -36,9 +36,8 @@ export const ROUTES = [
   { path: '/contact', kind: 'contact', title: 'Contact Nick Flores Sr. | SunnyHill Financial', description: 'Call Nick Flores Sr. at (702) 497-6370 or send a short message to talk about your Henderson or Las Vegas home loan goals.' },
   { path: '/privacy-disclosures', kind: 'legal', title: T('Privacy Policy'), description: 'How the website of Nick Flores Sr., SunnyHill Financial, NMLS #422150, handles your information when you send a message.' },
   { path: '/disclosures-and-licenses', kind: 'disclosures', title: T('Disclosures and Licenses'), description: 'Licenses, NMLS numbers and loan disclosures for Nick Flores Sr. and SunnyHill Financial. Only states checked on NMLS Consumer Access are listed.' },
-  // Waiting for approved text: noindex, out of the sitemap.
-  { path: '/terms', kind: 'terms', title: T('Terms of Use'), description: 'Draft page. Terms of use for this website, pending SunnyHill Financial approval. Not published.', noindexAlways: true },
-  { path: '/accessibility', kind: 'accessibility', title: T('Accessibility'), description: 'Draft page. How to get help if any part of this website is hard to use. Statement pending approval. Not published.', noindexAlways: true },
+  { path: '/terms', kind: 'terms', title: T('Terms of Use'), description: 'The plain terms for using the website of Nick Flores, SunnyHill Financial, NMLS #422150. Education only, not an offer or a commitment to lend.' },
+  { path: '/accessibility', kind: 'accessibility', title: T('Accessibility'), description: 'How the website of Nick Flores, SunnyHill Financial, is built for keyboards, screen readers and zoom, and how to get help if anything is hard to use.' },
 
   // Drafts kept from the earlier site: noindex, not linked, not in the sitemap.
   { path: '/non-qm-loans', kind: 'draft', slug: 'non-qm-loans', title: T('Non-QM Loans in Nevada'), description: 'Draft page, pending SunnyHill confirmation. Not published.', noindexAlways: true },

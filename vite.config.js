@@ -49,6 +49,8 @@ function leadApi(env) {
 export default defineConfig(({ mode, isSsrBuild }) => {
   const env = loadEnv(mode, process.cwd(), '');
   return {
+    // Expose SITE_LIVE (no VITE_ prefix) to the code, next to the VITE_ variables.
+    envPrefix: ['VITE_', 'SITE_LIVE'],
     plugins: [react(), leadApi(env)],
     // Do not watch big folders that are not source (screenshots, build output, skills, the old prototype). Keeps the dev server light.
     server: { port: 3000, open: false, watch: { ignored: ['**/node_modules/**', '**/.git/**', '**/screenshots/**', '**/temporary screenshots/**', '**/dist/**', '**/dist-server/**', '**/.claude/**', '**/.agents/**', '**/warm-noir/**', '**/assets/ai-inbox/**'] } },

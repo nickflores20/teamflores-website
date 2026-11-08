@@ -12,7 +12,7 @@ const dist = path.join(root, 'dist');
 const serverEntry = path.join(root, 'dist-server', 'entry-server.js');
 
 const {
-  render, ROUTES, NOT_FOUND_ROUTE, REDIRECTS, buildHeadTags, ALLOW_INDEXING, SITE_URL, PLACEHOLDER_SITE_URL,
+  render, ROUTES, NOT_FOUND_ROUTE, REDIRECTS, buildHeadTags, ALLOW_INDEXING, SITE_LIVE, MOCK_APPROVED, SITE_URL, PLACEHOLDER_SITE_URL,
 } = await import(pathToFileURL(serverEntry).href);
 
 const template = fs.readFileSync(path.join(dist, 'index.html'), 'utf8');
@@ -35,7 +35,6 @@ function build(route, renderUrl, outFile) {
     .replace('<!--app-html-->', render(renderUrl));
   const h1s = (html.match(/<h1[\s>]/g) || []).length;
   if (h1s !== 1) problems.push(`${route.path}: expected 1 <h1>, found ${h1s}`);
-  if (ALLOW_INDEXING && html.includes('[[VERIFY')) problems.push(`${route.path}: unresolved [[VERIFY]] placeholders`);
   write(outFile, html);
   pages.push({ route, html });
 }
@@ -45,6 +44,24 @@ for (const route of ROUTES) {
   build(route, route.path, out);
 }
 build(NOT_FOUND_ROUTE, '/__not-found__', path.join(dist, '404.html'));
+
+// ---- launch guard. SITE_LIVE=true must never ship a mockup or an unresolved [[VERIFY]] tag.
+// Tags stay in the HTML even when mock mode hides them on screen, so this scan sees every one.
+if (SITE_LIVE) {
+  if (MOCK_APPROVED) problems.push('LAUNCH GUARD: SITE_LIVE=true but VITE_MOCK_APPROVED is on. Build with VITE_MOCK_APPROVED=false (see MOCKUP-MODE.md).');
+  const found = new Map();
+  for (const { route, html } of pages) {
+    for (const m of html.replace(/<!-- -->/g, '').matchAll(/\[\[VERIFY:[^\]]*\]\]/g)) {
+      const t = m[0].replace(/\s+/g, ' ');
+      if (!found.has(t)) found.set(t, new Set());
+      found.get(t).add(route.path);
+    }
+  }
+  if (found.size) {
+    problems.push(`LAUNCH GUARD: SITE_LIVE=true but ${found.size} different [[VERIFY]] tags remain. Clear them first (npm run verify:list shows who answers each):`);
+    for (const [t, ps] of found) problems.push(`  ${t}  (${[...ps].slice(0, 3).join(', ')}${ps.size > 3 ? `, +${ps.size - 3} more` : ''})`);
+  }
+}
 
 // ---- SEO length and uniqueness checks (indexable pages fail the build, drafts only warn)
 const seenTitles = new Map();
@@ -100,7 +117,7 @@ for (const r of REDIRECTS) {
 }
 
 // ---- launch guard
-if (ALLOW_INDEXING && SITE_URL === PLACEHOLDER_SITE_URL) problems.push('VITE_ALLOW_INDEXING=true but VITE_SITE_URL is still the placeholder.');
+if (ALLOW_INDEXING && SITE_URL === PLACEHOLDER_SITE_URL) problems.push('SITE_LIVE=true but VITE_SITE_URL is still the placeholder.');
 warnings.forEach((w) => console.warn('warning (draft page): ' + w));
 if (problems.length) {
   console.error('\nPrerender failed:\n - ' + problems.join('\n - '));
@@ -115,7 +132,7 @@ write(path.join(dist, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<
 // ---- robots: draft blocks everything; the launch version allows search and AI crawlers
 const BOTS = ['Googlebot', 'Bingbot', 'OAI-SearchBot', 'GPTBot', 'ClaudeBot', 'PerplexityBot', 'Google-Extended'];
 const launchRobots = [
-  '# Launch version. Swap in as robots.txt (or build with VITE_ALLOW_INDEXING=true).',
+  '# Launch version. Swap in as robots.txt (or build with SITE_LIVE=true).',
   ...BOTS.map((b) => `User-agent: ${b}\nAllow: /\nDisallow: /api/\nDisallow: /preview-noir/\n`),
   'User-agent: *\nAllow: /\nDisallow: /api/\nDisallow: /preview-noir/\n',
   `Sitemap: ${SITE_URL}/sitemap.xml\n`,

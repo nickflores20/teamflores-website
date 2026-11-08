@@ -5,15 +5,20 @@
 const env = import.meta.env || {};
 
 // ── Launch flags ────────────────────────────────────────────────────────────
+// SITE_LIVE is the one switch that lets search engines in. It is false unless the build sets SITE_LIVE=true. Never set it
+// from code. When it is false every page is noindex and robots.txt disallows everything (see LAUNCH-CHECKLIST.md).
+export const SITE_LIVE = env.SITE_LIVE === 'true' || env.VITE_SITE_LIVE === 'true';
+export const ALLOW_INDEXING = SITE_LIVE;
+// Mock mode shows the site the way it will look once everything is approved: no "pending" notes, owner-confirmed states lit on the
+// map. It is ON unless VITE_MOCK_APPROVED=false. A live build with mock mode on fails (scripts/prerender.mjs). See MOCKUP-MODE.md.
+export const MOCK_APPROVED = env.VITE_MOCK_APPROVED !== 'false';
 // Draft banner is ON unless VITE_DRAFT_BANNER=false at build time.
 export const DRAFT_BANNER = env.VITE_DRAFT_BANNER !== 'false';
-// Site is noindex unless VITE_ALLOW_INDEXING=true at build time.
-export const ALLOW_INDEXING = env.VITE_ALLOW_INDEXING === 'true';
 // Photo slots (dashed boxes where real photos go) are hidden unless VITE_PHOTO_SLOTS=on. Every page must look finished without them.
 export const PHOTO_SLOTS = env.VITE_PHOTO_SLOTS === 'on';
 // The headshot (the one real photo) shows unless VITE_HEADSHOT=off.
 export const SHOW_HEADSHOT = env.VITE_HEADSHOT !== 'off';
-export const DRAFT_BANNER_TEXT = 'DRAFT, pending company compliance approval';
+export const DRAFT_BANNER_TEXT = MOCK_APPROVED ? 'Draft mockup, not approved.' : 'DRAFT, pending company compliance approval';
 
 // ── Confirmed facts (FACTS.md) ──────────────────────────────────────────────
 export const OFFICER = {
