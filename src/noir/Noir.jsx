@@ -58,7 +58,7 @@ export const MENUS = [
   {
     key: 'buy', label: 'Buy',
     popular: [
-      ['/first-time-buyer', 'First-time buyer'],
+      ['/first-time-buyer', 'Buy a home'],
       ['/nevada-down-payment-assistance', 'Down payment help'],
       ['/henderson-mortgage-loan-officer', 'Henderson'],
       ['/las-vegas-mortgage-loan-officer', 'Las Vegas'],
@@ -69,8 +69,9 @@ export const MENUS = [
   {
     key: 'refinance', label: 'Refinance',
     popular: [
-      ['/refinance', 'Rate, term or loan type refinance'],
-      ['/va-loans', 'VA refinance (on the VA loans page)'],
+      ['/refinance', 'Refinance'],
+      ['/va-loans', 'VA refinance'],
+      ['/cash-out-refinance', 'Cash-out refinance'],
     ],
   },
   { key: 'equity', label: 'Home equity', popular: [['/cash-out-refinance', 'Cash-out refinance']] },
@@ -81,12 +82,13 @@ export const MENUS = [
       ['/va-loans', 'VA loans'],
       ['/conventional-loans', 'Conventional loans'],
       ['/jumbo-loans', 'Jumbo loans'],
+      ['/conventional-loans', 'Fixed and adjustable rate'],
     ],
   },
 ];
 export const PLAIN_LINKS = [['/mortgage-calculator', 'Calculators'], ['/reviews', 'Reviews'], ['/about', 'About']];
 // Kept for tests and the footer: every page the header can reach.
-export const NAV_LINKS = [...MENUS.flatMap((m) => m.popular), ...PLAIN_LINKS];
+export const NAV_LINKS = [...MENUS.flatMap((m) => m.popular), ...PLAIN_LINKS, ['/contact', 'Talk to Nick'], ['/get-started', 'Get started']];
 
 // The company logo, as supplied by SunnyHill. Used at its natural size. Needs company brand approval (see the footer note).
 const Logo = ({ width = 160, className = '' }) => (
@@ -127,14 +129,32 @@ function DesktopNav() {
             <button type="button" className="n-nav__btn" data-menu={m.key} aria-expanded={open === m.key} aria-controls={`menu-${m.key}`} onClick={() => setOpen(open === m.key ? null : m.key)}>
               {m.label}<span className="n-caret" aria-hidden="true" />
             </button>
-            <div className="n-drop" id={`menu-${m.key}`} hidden={open !== m.key}>
-              <p className="n-drop__h">Popular</p>
-              <ul>{m.popular.map(([to, label]) => <li key={to + label}><Link to={to} aria-current={pathname === to ? 'page' : undefined}>{label}</Link></li>)}</ul>
-              <a className="n-drop__go" href={ctaUrl('startApplication', `nav-${m.key}`)} rel="noopener">Get started</a>
+            <div className="n-drop n-drop--mega" id={`menu-${m.key}`} hidden={open !== m.key}>
+              <div>
+                <p className="n-drop__h">Popular</p>
+                <ul>{m.popular.map(([to, label]) => <li key={to + label}><Link to={to} aria-current={pathname === to ? 'page' : undefined}>{label}</Link></li>)}</ul>
+              </div>
+              <div className="n-drop__side">
+                <p>Answer a few questions and Nick will call you.</p>
+                <Link className="n-drop__go" to="/get-started">Get started</Link>
+              </div>
             </div>
           </li>
         ))}
         {PLAIN_LINKS.map(([to, label]) => <li key={to}><Link to={to} aria-current={pathname === to ? 'page' : undefined}>{label}</Link></li>)}
+        <li data-item="talk" className="n-nav__talk" onPointerEnter={enter('talk')} onPointerLeave={leave} onBlur={onBlur}>
+          <button type="button" className="n-nav__btn" data-menu="talk" aria-expanded={open === 'talk'} aria-controls="menu-talk" onClick={() => setOpen(open === 'talk' ? null : 'talk')}>
+            Talk to Nick<span className="n-caret" aria-hidden="true" />
+          </button>
+          <div className="n-drop n-drop--talk" id="menu-talk" hidden={open !== 'talk'}>
+            <p className="n-drop__h">{OFFICER.contactName}, NMLS #{OFFICER.nmls}</p>
+            <ul>
+              <li><a href={OFFICER.phoneHref}>{OFFICER.phoneDisplay}</a></li>
+              <li><a href={`mailto:${OFFICER.email}`}>{OFFICER.email}</a></li>
+              <li><Link to="/contact">Send a message</Link></li>
+            </ul>
+          </div>
+        </li>
       </ul>
       </div>
     </nav>
@@ -164,12 +184,21 @@ function MobileMenu({ onClose }) {
             </button>
             <div id={`m-${m.key}`} className="n-acc__panel" hidden={sec !== m.key}>
               {m.popular.map(([to, label]) => <Link key={to + label} to={to} onClick={onClose}>{label}</Link>)}
-              <a href={ctaUrl('startApplication', `menu-${m.key}`)} rel="noopener">Get started</a>
+              <Link to="/get-started" onClick={onClose}>Get started</Link>
             </div>
           </div>
         ))}
         {PLAIN_LINKS.map(([to, label]) => <Link key={to} className="n-acc__link" to={to} onClick={onClose}>{label}</Link>)}
-        <Link className="n-acc__link" to="/contact" onClick={onClose}>Talk to us</Link>
+        <div className="n-acc">
+          <button type="button" className="n-acc__btn" aria-expanded={sec === 'talk'} aria-controls="m-talk" onClick={() => setSec(sec === 'talk' ? null : 'talk')}>
+            Talk to Nick<span className="n-caret" aria-hidden="true" />
+          </button>
+          <div id="m-talk" className="n-acc__panel" hidden={sec !== 'talk'}>
+            <a href={OFFICER.phoneHref}>{OFFICER.phoneDisplay}</a>
+            <a href={`mailto:${OFFICER.email}`}>{OFFICER.email}</a>
+            <Link to="/contact" onClick={onClose}>Send a message</Link>
+          </div>
+        </div>
       </nav>
       <p className="n-sheet__actions">
         <a className="n-btn n-btn--primary" href={ctaUrl('startApplication', 'menu')} rel="noopener">Apply now</a>
@@ -212,7 +241,7 @@ export function Header() {
 export function CtaActions({ slug, label = 'Get started' }) {
   return (
     <p className="n-actions">
-      <a className="n-btn n-btn--primary" href={ctaUrl('startApplication', slug)} rel="noopener">{label}</a>
+      <Link className="n-btn n-btn--primary" to="/get-started" data-from={slug}>{label}</Link>
       <a className="n-link" href={OFFICER.phoneHref}>{OFFICER.phoneDisplay}</a>
     </p>
   );

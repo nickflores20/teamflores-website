@@ -24,6 +24,7 @@ export const ROUTES = [
   article('summerlin-mortgage-loan-officer', 'Summerlin Mortgage Loan Officer', 'Draft: mortgage help near Summerlin from Nick Flores Sr. Waiting on local details from Nick. Not published.', { noindexAlways: true }),
   article('southern-highlands-mortgage-loan-officer', 'Southern Highlands Mortgage Loan Officer', 'Draft: mortgage help near Southern Highlands from Nick Flores Sr. Waiting on local details from Nick. Not published.', { noindexAlways: true }),
 
+  { path: '/get-started', kind: 'getstarted', title: T('Get Started'), description: 'Answer a few questions and Nick Flores Sr. will call you. This is not an application and not a commitment to lend.', noindexAlways: true },
   { path: '/reviews', kind: 'reviews', title: T('Reviews of Nick Flores Sr.'), description: 'Read what clients say about Nick Flores Sr. on Zillow and Bankrate, with dates and a link to each source. Newest first.' },
   { path: '/where-we-lend', kind: 'where', title: T('Where We Lend'), description: 'Where Nick Flores Sr. helps with home loans. States are listed only after each one is checked on NMLS Consumer Access.' },
   ...verifiedStateCodes().map((code) => {

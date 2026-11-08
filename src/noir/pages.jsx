@@ -9,7 +9,8 @@ import Page, {
 } from './Noir';
 import LeadForm from '../components/LeadForm';
 import { OFFICER, COMPANY, NMLS_CONSUMER_ACCESS, ZILLOW_PROFILE, FOOTER_DISCLOSURE, EHO_STATEMENT, SHOW_HEADSHOT } from '../config/site';
-import { NevadaMap, StepList } from './visuals';
+import { StepList } from './visuals';
+import UsMap from './UsMap';
 import { ctaUrl } from '../lib/cta';
 import { ARTICLES, DRAFT_PAGES } from '../content/articles';
 import { BANKRATE_PAGE } from '../content/reviews';
@@ -437,18 +438,13 @@ export function WhereWeLend() {
           <p>
             <Pending>COMPLIANCE: read NMLS Consumer Access for NMLS 422150 by hand and set each state to verified in src/content/states.js. A page is built for each verified state.</Pending>
           </p>
+          <UsMap />
           <h2>Where do you help today?</h2>
           <ul className="n-list">
             <li><Link className="n-link" to="/henderson-mortgage-loan-officer">Henderson, Nevada</Link></li>
             <li><Link className="n-link" to="/las-vegas-mortgage-loan-officer">Las Vegas, Nevada</Link></li>
           </ul>
           <p style={{ marginTop: 16 }}><Pending>NICK: confirm these are the places he is licensed to help, and which other states to add</Pending></p>
-          <figure className="n-mapfig">
-            <NevadaMap />
-            <figcaption>
-              Nevada, drawn from its border corners and not to scale. The dot is Henderson, where the office is. No state is shaded until its license has been checked on NMLS Consumer Access.
-            </figcaption>
-          </figure>
         </div>
       </section>
       <Band slug="where-we-lend" />

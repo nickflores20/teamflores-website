@@ -19,7 +19,7 @@
 //                    Without DEMO_MODE and without FUB_API_KEY the endpoint returns 503, so
 //                    leads are never silently dropped.
 
-const GOALS = ['Buy a home', 'Refinance my home', 'Buy an investment property', 'Not sure yet'];
+const GOALS = ['Buy a home', 'Refinance my home', 'Access my equity', 'Buy an investment property', 'Not sure yet'];
 const SSN_LIKE = /\b\d{3}[- ]?\d{2}[- ]?\d{4}\b/;
 const SENSITIVE_WORDS = /\b(ssn|social security|card number|routing number|account number)\b/i;
 const FUB_URL = 'https://api.followupboss.com/v1/events';
