@@ -62,10 +62,8 @@ const QUICK = [
   { id: 'refinancing', slot: 'kitchen', icon: 'refresh', label: 'Refinancing', line1: 'A new loan to replace your current one. When it makes sense and when it does not.', line2: 'A refinance does not always lower your payment. I will not promise that it will.', to: '/refinance', cta: 'Refinancing' },
   { id: 'equity', slot: 'living-room', icon: 'wallet', label: 'Access my equity', line1: 'Borrowing against your home. The risks come first.', line2: 'Your home secures the loan, so the reason you borrow matters.', to: '/cash-out-refinance', cta: 'Cash-out refinance' },
 ];
-const GOAL_LINKS = [
-  { to: '/va-loans', icon: 'shield', title: 'Veterans and active duty', text: 'For eligible veterans, service members, and certain surviving spouses.', cta: 'VA loans' },
-  { to: '/first-time-buyer', icon: 'key', title: 'First-time buyers', text: 'The steps, the paperwork, and the questions worth asking early.', cta: 'First-time buyers' },
-  { to: '/cash-out-refinance', icon: 'wallet', title: 'Equity in your home', text: 'What a cash-out refinance is and what to weigh before you borrow against your home.', cta: 'Cash-out refinance' },
+const ALSO = [
+  ['/va-loans', 'VA loans'], ['/first-time-buyer', 'First-time buyers'], ['/down-payment-help', 'Down payment help'], ['/mortgage-calculator', 'Calculators'],
 ];
 
 // A calculator-style picture drawn in code: two sliders and three bars. When it scrolls into view the knobs slide and the bars grow, once.
@@ -99,7 +97,7 @@ function HowItWorks() {
   const ref = useRef(null);
   useReveal(ref, { each: true, threshold: 0.6 });
   return (
-    <ol className="n-how" ref={ref}>
+    <ol className="n-how n-how--col" ref={ref}>
       {HOW.map((h) => (
         <li key={h.t}>
           <h3>{h.t}</h3>
@@ -195,9 +193,9 @@ function FitTable({ data }) {
 
 const MeetPhoto = () => (
   <picture>
-    <source type="image/avif" srcSet="/brand_assets/nick-224.avif" />
-    <source type="image/webp" srcSet="/brand_assets/nick-224.webp" />
-    <img className="n-meet__photo" src="/brand_assets/nick-224.webp" alt={`${OFFICER.name}, ${OFFICER.title} at ${COMPANY.name}`} width="112" height="141" loading="lazy" decoding="async" />
+    <source type="image/avif" srcSet="/brand_assets/nick-224.avif 224w, /brand_assets/nick-336.avif 336w" sizes="(min-width: 768px) 280px, 224px" />
+    <source type="image/webp" srcSet="/brand_assets/nick-224.webp 224w, /brand_assets/nick-336.webp 336w" sizes="(min-width: 768px) 280px, 224px" />
+    <img className="n-meet__photo" src="/brand_assets/nick-336.webp" alt={`${OFFICER.name}, ${OFFICER.title} at ${COMPANY.name}`} width="336" height="424" loading="lazy" decoding="async" />
   </picture>
 );
 
@@ -209,29 +207,29 @@ export function Home() {
         <div className="n-voice"><ReviewQuote review={heroReview()} /></div>
       </Hero>
 
-      <section className="n-quick" aria-label="Where do you want to start?">
+      <section className="n-section n-bg-white" aria-labelledby="h-paths">
         <div className="n-wrap">
-          <Tabs id="quick" label="Where do you want to start?" tabs={QUICK.map((q) => ({
-            id: q.id,
-            label: <><Icon name={q.icon} size="md" />{q.label}</>,
-            content: (
-              <div className="n-quick__panel">
-                <div>
-                  <p className="n-quick__l1">{q.line1}</p>
-                  <p>{q.line2}</p>
-                  <p><Link className="n-link" to={q.to}>{q.cta}</Link></p>
-                </div>
-                <Stock slot={q.slot} kind="tile" />
-              </div>
-            ),
-          }))} />
+          <h2 id="h-paths">What do you want to do?</h2>
+          <div className="n-tiles">
+            {QUICK.map((q, i) => (
+              <Link key={q.id} className={`n-tile n-tile--${i}`} to={q.to}>
+                <Stock slot={q.slot} kind={i === 0 ? 'portrait' : 'tile'} />
+                <span className="n-tile__t"><strong>{q.label}</strong><span>{q.line1}</span></span>
+              </Link>
+            ))}
+          </div>
+          <p className="n-also">Also see{' '}
+            {ALSO.map(([to, label], i) => <Fragment key={to}>{i > 0 && ', '}<Link className="n-link" to={to}>{label}</Link></Fragment>)}.
+          </p>
         </div>
       </section>
 
-      <section className="n-section" aria-labelledby="h-fit">
+      <section className="n-section n-bg-warm" aria-labelledby="h-fit">
         <div className="n-wrap">
-          <h2 id="h-fit">See the difference. Find your fit.</h2>
-          <p className="n-note" style={{ margin: '12px 0 28px' }}>Plain comparisons, not quotes. Each loan has its own page with the details and the official sources.</p>
+          <div className="n-head2">
+            <h2 id="h-fit">See the difference. Find your fit.</h2>
+            <p className="n-note">Plain comparisons, not quotes. Each loan has its own page with the details and the official sources.</p>
+          </div>
           <Tabs id="fit" label="Compare loans" tabs={[
             { id: 'loans', label: 'FHA, VA or conventional', content: <FitTable data={FIT_LOANS} /> },
             { id: 'cash', label: 'Cash-out or keep your loan', content: <FitTable data={FIT_CASH} /> },
@@ -239,40 +237,36 @@ export function Home() {
         </div>
       </section>
 
-      <section className="n-section n-section--rule" aria-labelledby="h-goals">
-        <div className="n-wrap">
-          <h2 id="h-goals">What matters most to you?</h2>
-          <ul className="n-goals">
-            {GOAL_LINKS.map((g) => (
-              <li key={g.to}>
-                <h3><Icon name={g.icon} size="lg" className="n-i--accent" />{g.title}</h3>
-                <p>{g.text}</p>
-                <p><Link className="n-link" to={g.to}>{g.cta}</Link></p>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
-
-      <section className="n-section n-section--rule" aria-labelledby="h-how">
-        <div className="n-wrap">
-          <h2 id="h-how">How does it work?</h2>
+      <section className="n-section n-bg-white" aria-labelledby="h-how">
+        <div className="n-wrap n-sticky">
+          <div className="n-sticky__side">
+            <h2 id="h-how">How does it work?</h2>
+            <p>Four steps, in order. Nick tells you what he needs before he needs it.</p>
+            <Stock slot="keys" kind="tile" />
+          </div>
           <HowItWorks />
         </div>
       </section>
 
-      <section className="n-section n-section--rule" aria-labelledby="h-calc">
-        <div className="n-wrap n-calcblock">
-          <div>
-            <h2 id="h-calc"><Icon name="calculator" size="lg" className="n-i--accent" />Calculators</h2>
-            <p style={{ marginTop: 16 }}>An educational estimate you run with your own numbers. It is not a rate quote, an offer, or a commitment to lend.</p>
-            <p style={{ marginTop: 20 }}><Link className="n-btn n-btn--outline" to="/mortgage-calculator">Open the mortgage calculator</Link></p>
-          </div>
-          <CalcIllustration />
+      <section className="n-section n-deep n-dark" aria-labelledby="h-where">
+        <div className="n-wrap">
+          <h2 id="h-where">Where we lend</h2>
+          <UsMap compact />
         </div>
       </section>
 
-      <section className="n-section n-section--rule" aria-labelledby="h-rev">
+      <section className="n-section n-bg-white" aria-labelledby="h-calc">
+        <div className="n-wrap n-calcblock">
+          <CalcIllustration />
+          <div>
+            <h2 id="h-calc">Calculators</h2>
+            <p style={{ marginTop: 16 }}>An educational estimate you run with your own numbers. It is not a rate quote, an offer, or a commitment to lend.</p>
+            <p style={{ marginTop: 28 }}><Link className="n-btn n-btn--outline" to="/mortgage-calculator">Open the mortgage calculator</Link></p>
+          </div>
+        </div>
+      </section>
+
+      <section className="n-section n-bg-warm" aria-labelledby="h-rev">
         <div className="n-wrap">
           <h2 id="h-rev">What do clients say?</h2>
           <div style={{ marginTop: 16 }}><ReviewAggregate /></div>
@@ -281,31 +275,37 @@ export function Home() {
         </div>
       </section>
 
-      <section className="n-section n-section--rule" aria-labelledby="h-meet">
-        <div className="n-wrap n-meet">
-          <MeetPhoto />
-          <div className="n-statement">
-            <h2 id="h-meet">Meet Nick</h2>
-            <p style={{ marginTop: 16 }}>
-              Nick Flores is a {OFFICER.title} at {COMPANY.name}.
-            </p>
-            <p>
-              Nick&apos;s goal is to create lasting relationships with each of his clients so that he may continue providing excellent
-              service for many years to come. <Link className="n-link" to="/about">More about Nick</Link>.
-            </p>
-            <p>
-              <a className="n-link" href={OFFICER.phoneHref}>{OFFICER.phoneDisplay}</a>,{' '}
-              <a className="n-link" href={`mailto:${OFFICER.email}`}>{OFFICER.email}</a><br />
-              Nick Flores, NMLS #{OFFICER.nmls}. {COMPANY.legalName}, NMLS #{COMPANY.nmls}.
-            </p>
+      <section className="n-section n-bg-white" aria-labelledby="h-meet">
+        <div className="n-wrap">
+          <div className="n-meet">
+            <MeetPhoto />
+            <div className="n-statement">
+              <h2 id="h-meet">Meet Nick</h2>
+              <p style={{ marginTop: 16 }}>
+                Nick Flores is a {OFFICER.title} at {COMPANY.name}.
+              </p>
+              <p>
+                Nick&apos;s goal is to create lasting relationships with each of his clients so that he may continue providing excellent
+                service for many years to come. <Link className="n-link" to="/about">More about Nick</Link>.
+              </p>
+              <p>
+                <a className="n-link" href={OFFICER.phoneHref}>{OFFICER.phoneDisplay}</a>,{' '}
+                <a className="n-link" href={`mailto:${OFFICER.email}`}>{OFFICER.email}</a><br />
+                Nick Flores, NMLS #{OFFICER.nmls}. {COMPANY.legalName}, NMLS #{COMPANY.nmls}.
+              </p>
+            </div>
           </div>
         </div>
       </section>
 
-      <section className="n-section n-section--rule" aria-labelledby="h-where">
-        <div className="n-wrap">
-          <h2 id="h-where">Where we lend</h2>
-          <UsMap compact />
+      <section className="n-section n-cta" aria-labelledby="h-cta">
+        <div className="n-wrap n-cta__in">
+          <h2 id="h-cta">Start with your state.</h2>
+          <p>A few short questions, and Nick follows up. Not a commitment to lend.</p>
+          <p className="n-actions">
+            <Link className="n-btn n-btn--primary" to="/get-started" data-from="home-close">Get started</Link>
+            <a className="n-link" href={OFFICER.phoneHref}>{OFFICER.phoneDisplay}</a>
+          </p>
         </div>
       </section>
     </Page>
@@ -550,7 +550,7 @@ export function WhereWeLend() {
           <h2>Which states can Nick lend in?</h2>
           {nick.length > 0 ? (
             <p>
-              Nick lends in {nick.length === 1 ? 'one state' : `${nick.length} states`}, the dark ones on the map. {COMPANY.name} is licensed in more.
+              Nick lends in {nick.length === 1 ? 'one state' : `${nick.length} states`}, the solid green ones on the map. {COMPANY.name} is licensed in more.
               Pick your state on the map, or in the list under it.
             </p>
           ) : (
@@ -568,7 +568,7 @@ export function WhereWeLend() {
           <UsMap />
           <h2>Where is Nick&apos;s office?</h2>
           <p>
-            Nick&apos;s office is in Henderson, Nevada. He lends in every state marked dark on the map, not only there.{' '}
+            Nick&apos;s office is in Henderson, Nevada. He lends in every state shaded solid green on the map, not only there.{' '}
             <Pending>NICK: confirm the office</Pending>
           </p>
           <Stock slot="aerial-golden" kind="wide" className="n-stock--inline" />

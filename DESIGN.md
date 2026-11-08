@@ -155,7 +155,7 @@ source but are hidden on screen (`?showTags=1` reveals them). A live build fails
 ## The license map
 
 Dark green: Nick Flores is licensed. Hatched light green: only SunnyHill Financial is licensed. Gray: neither. The legend says "Nick Flores is licensed" and "SunnyHill Financial is licensed".
-The sentence under the legend is required: "A loan officer must be licensed in the state where the home is. Nick lends only in the states marked dark." Hover and focus show the state's name and group. Nick's states link to their pages.
+The sentence under the legend is required: "A loan officer must be licensed in the state where the home is. Nick lends only in the states shaded solid green." Hover and focus show the state's name and group. Nick's states link to their pages.
 Shading comes only from `src/content/states.js`. Never hardcode a state count.
 
 ## Photos

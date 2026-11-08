@@ -81,7 +81,7 @@ export default function UsMap({ compact = false }) {
 
   return (
     <div className={`n-usmap${compact ? ' is-compact' : ''}`}>
-      <p className="n-usmap__rule">A loan officer must be licensed in the state where the home is. Nick lends only in the states marked dark.</p>
+      <p className="n-usmap__rule">A loan officer must be licensed in the state where the home is. Nick lends only in the states shaded solid green.</p>
       <ul className="n-usmap__legend" aria-label="Map legend">
         <Key kind="nick">Nick Flores is licensed</Key>
         <Key kind="company">{COMPANY.name} is licensed</Key>
