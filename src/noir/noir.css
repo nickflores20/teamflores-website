@@ -1,10 +1,14 @@
 /* Design system: see DESIGN.md. White page, ink text, Sunnyhill green, Schibsted Grotesk and Public Sans.
    Flat surfaces, hairlines, square corners. Motion: press, hover, menu open, one short fade. Ease-out only. */
+/* Fallback faces sized to match the web fonts (measured against Arial: Public Sans is 3.4% wider, Schibsted Grotesk Bold 0.9% wider),
+   so text does not reflow and layout does not shift when the web font arrives. */
+@font-face { font-family: 'Public Sans Fallback'; src: local('Arial'), local('Helvetica'); size-adjust: 103.4%; }
+@font-face { font-family: 'Schibsted Grotesk Fallback'; src: local('Arial Bold'), local('Arial-BoldMT'), local('Arial'); font-weight: 700; size-adjust: 100.9%; }
 :root {
   --ink: #2E2E2E; --ink-soft: #3A3A3A; --paper: #FAFAFA; --white: #FFFFFF; --line: #CCCCCC; --muted: #5F5F5F;
   --green: #1E771E; --green-bright: #73C13F;
-  --display: 'Schibsted Grotesk', 'Public Sans', sans-serif;
-  --sans: 'Public Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --display: 'Schibsted Grotesk', 'Schibsted Grotesk Fallback', 'Public Sans', sans-serif;
+  --sans: 'Public Sans', 'Public Sans Fallback', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
   --pad: 48px;
   caret-color: var(--green);
@@ -484,7 +488,8 @@ a.n-usmap__s { cursor: pointer; }
 .n-contact { display: grid; gap: 6px; }
 .n-contact__row { display: flex; gap: 10px; align-items: flex-start; }
 .n-contact__row .n-i { margin-top: 0.28em; }
-.n-src { display: inline-flex; align-items: center; gap: 5px; }
+.n-src { display: inline; white-space: nowrap; }
+.n-src .n-i { margin-right: 5px; vertical-align: -0.2em; }
 .n-label .n-i { margin-right: 2px; }
 h2 > .n-i--lg { margin-right: 10px; vertical-align: -0.1em; }
 
