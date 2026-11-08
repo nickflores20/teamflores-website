@@ -25,6 +25,11 @@ export const SOURCES = {
   nhdLenders: 'https://www.homeispossiblenv.org/find-lender-agent/find-lender.php',
   nhdEducation: 'https://www.homeispossiblenv.org/page/buyers-education',
   nhdAgency: 'https://www.housing.nv.gov/',
+  hudOwnerOcc: 'https://answers.hud.gov/FHA/s/article/How-does-FHA-define-owner-occupant',
+  hudMip: 'https://www.hud.gov/hud-partners/housing-premium-calculation',
+  vaEligibility: 'https://www.va.gov/housing-assistance/home-loans/eligibility/',
+  vaLimits: 'https://www.va.gov/housing-assistance/home-loans/loan-limits/',
+  cfpbRescind: 'https://www.consumerfinance.gov/ask-cfpb/can-i-change-my-mind-after-i-sign-the-loan-closing-documents-for-my-second-mortgage-or-refinance-what-is-the-right-of-rescission-en-186/',
   nmls: NMLS_CONSUMER_ACCESS,
   zillow: ZILLOW_PROFILE,
 };

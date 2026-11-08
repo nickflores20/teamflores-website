@@ -28,20 +28,20 @@ export const ARTICLES = {
     sections: [
       { h: 'What is an FHA loan?', blocks: [
         'An FHA loan is a mortgage that is insured by the Federal Housing Administration, which is part of the U.S. Department of Housing and Urban Development (HUD). The government does not lend you the money. A bank or mortgage company does. The insurance protects that lender if a loan goes bad.',
-        'HUD says FHA loans have been helping people become homeowners since 1934. First-time buyers use FHA loans. So do people who have owned before. [[VERIFY: HUD: confirm FHA is open to both first-time and repeat buyers]] You can read HUD\'s own overview on [hud.gov](hudFha).',
+        'HUD says FHA loans have been helping people become homeowners since 1934. First-time buyers use FHA loans. So do people who have owned before. You can read HUD\'s own overview on [hud.gov](hudFha).',
         'SunnyHill Financial offers FHA loans. FHA and VA loans are the two programs I help with most.',
       ] },
       { h: 'Who is an FHA loan a good fit for?', blocks: [
         'An FHA loan can fit a buyer who wants to compare a smaller down payment, or who is still building a credit history. It is not the right fit for everyone.',
         'The honest answer depends on your numbers. A conventional loan costs less over time for some buyers. An FHA loan costs less for others. I will show you both side by side if you want to see them.',
-        'An FHA loan is for a home you will live in. It is not meant for investment properties. [[VERIFY: HUD: current occupancy rules]]',
+        'An FHA loan is for a home you will live in. It is not meant for investment properties. [HUD defines an owner occupant](hudOwnerOcc).',
       ] },
       { h: 'How much do I need for a down payment?', blocks: [
-        'HUD says your down payment can be as low as 3.5 percent of the purchase price. [[VERIFY: HUD: the conditions that go with it, and the current rule]] Check the rule on [HUD\'s site](hudFha) before you plan around it.',
+        'HUD says your down payment can be as low as 3.5 percent of the purchase price. Check the rule on [HUD\'s site](hudFha) before you plan around it.',
         'Most buyers need cash for more than the down payment. Closing costs, prepaid items, and moving costs add up. Ask me for an estimate early, so the total does not surprise you.',
       ] },
       { h: 'Do FHA loans require mortgage insurance?', blocks: [
-        'Yes. Every FHA loan has mortgage insurance. You pay part of it up front, and you pay part of it each month as part of your payment. [[VERIFY: HUD: how the upfront and monthly premiums work today]]',
+        'Yes. Every FHA loan has mortgage insurance. You pay part of it up front, and you pay part of it each month as part of your payment. [HUD explains how the premiums are calculated](hudMip).',
         'I am not quoting amounts on this page. They change, and they depend on your loan. You will see the exact figures on your Loan Estimate. The [CFPB explains each line of that form](cfpbEstimate).',
         'One question matters a lot: how long does the monthly insurance last, and can you ever remove it? Ask me. [[VERIFY: HUD: current rules for how long it lasts and when it can end]]',
       ] },
@@ -90,19 +90,19 @@ export const ARTICLES = {
     ],
     sections: [
       { h: 'What is a VA loan?', blocks: [
-        'A VA loan is a home loan backed by the U.S. Department of Veterans Affairs. With the VA-backed kind, a bank or mortgage company makes the loan, and VA backs it. It is a benefit you earned through your service. [[VERIFY: VA: VA also has a separate direct loan program for some borrowers, which is not what this page covers]]',
+        'A VA loan is a home loan backed by the U.S. Department of Veterans Affairs. With the VA-backed kind, a bank or mortgage company makes the loan, and VA backs it. It is a benefit you earned through your service.',
         'You can read VA\'s own explanation on [va.gov](vaLoans). SunnyHill Financial offers VA loans, and VA loans are one of my specialties. Thank you for your service.',
       ] },
       { h: 'Who is eligible for a VA loan?', blocks: [
         'VA loans are for eligible veterans, active-duty service members, and certain surviving spouses. VA decides who qualifies, based on your service history.',
-        'Service history alone does not mean a loan is approved. You still need to meet the lender\'s rules on income, credit, and the property. [[VERIFY: VA: current service requirements]]',
+        'Service history alone does not mean a loan is approved. You still need to meet the lender\'s rules on income, credit, and the property. [VA lists who is eligible](vaEligibility).',
       ] },
       { h: 'What is a Certificate of Eligibility?', blocks: [
         'A Certificate of Eligibility, or COE, is the document that shows a lender you are eligible for the VA home loan benefit. You can request one from VA, and a lender can often help you get it.',
         'You do not need a COE to start a conversation with me. I can walk you through how to request it. VA explains the steps on [its COE page](vaCoe). [[VERIFY: VA: which documents VA asks for]]',
       ] },
       { h: 'What is entitlement?', blocks: [
-        'Entitlement is the part of a loan that VA backs. Your COE shows what you have. It affects how much a lender can lend you under the program. [[VERIFY: VA: confirm this plain-words description]]',
+        'Entitlement is the part of a loan that VA backs. Your COE shows what you have. It affects how much a lender can lend you under the program. [VA explains entitlement](vaLimits).',
         'If you have used your benefit before, tell me. Some people can use it more than once. How that works depends on your history, and VA has the final word. [[VERIFY: VA: current entitlement rules]]',
       ] },
       { h: 'What does a VA loan cost?', blocks: [
@@ -111,11 +111,11 @@ export const ARTICLES = {
         'On your Loan Estimate, you will see the exact numbers for your loan. The [CFPB explains how to read it](cfpbEstimate).',
       ] },
       { h: 'Does the home have to meet VA standards?', blocks: [
-        'Yes. VA has its own property requirements and its own appraisal process. The home also has to be a place you plan to live in. [[VERIFY: VA: current occupancy and minimum property requirements]]',
+        'Yes. VA has its own property requirements and its own appraisal process. The home also has to be a place you plan to live in. [VA explains the eligibility and property rules](vaEligibility).',
         'If the appraisal finds a problem, repairs may be needed before closing. Tell your agent early that you plan to use a VA loan. They can help you choose homes that are more likely to pass.',
       ] },
       { h: 'Can I use a VA loan to refinance?', blocks: [
-        'Yes, VA has refinance options for eligible borrowers. Which one fits depends on your current loan and your goals. [[VERIFY: VA: which refinance options exist today and how they work]]',
+        'Yes, VA has refinance options for eligible borrowers. Which one fits depends on your current loan and your goals. [VA lists its refinance options](vaLoans).',
         'A refinance has costs, and a lower payment is not guaranteed. See my [refinance page](/refinance) and my [cash-out refinance page](/cash-out-refinance) for the questions to ask first.',
       ] },
       { h: 'What should families near Nellis Air Force Base know?', blocks: [
@@ -204,7 +204,7 @@ export const ARTICLES = {
     sections: [
       { h: 'What is down payment assistance?', blocks: [
         'Down payment assistance is help with the cash a buyer needs for a down payment or closing costs. It comes from programs with their own rules.',
-        'In Nevada, the Nevada Housing Division runs a homebuyer program called Home Is Possible. Its site talks about down payment help for first-time buyers, a version for buyers who are not first-time, and one for teachers. [[VERIFY: NHD: current program names and what each one covers]]',
+        'In Nevada, the Nevada Housing Division runs a homebuyer program called Home Is Possible. Its site talks about down payment help for first-time buyers, a version for buyers who are not first-time, and one for teachers.',
       ] },
       { h: 'Who runs down payment programs in Nevada?', blocks: [
         'The Nevada Housing Division is the place to start. The program site is [homeispossiblenv.org](nhd), and the agency site is [housing.nv.gov](nhdAgency). The program also lists homebuyer education classes on [its education page](nhdEducation).',
@@ -261,11 +261,11 @@ export const ARTICLES = {
         'Your Loan Estimate shows them line by line. The [CFPB explains how to read it](cfpbEstimate). Ask what you would pay out of pocket, and what could be rolled into the loan, and what that does to your balance.',
       ] },
       { h: 'Can I refinance an FHA or VA loan?', blocks: [
-        'Yes, FHA and VA each have refinance options for eligible borrowers. [[VERIFY: HUD and VA: which options exist today and who qualifies]] Start with the [HUD overview](hudFha) or the [VA home loan page](vaLoans).',
+        'Yes, FHA and VA each have refinance options for eligible borrowers. Start with the [HUD overview](hudFha) or the [VA home loan page](vaLoans).',
       ] },
       { h: 'What happens during a refinance?', blocks: [
         'You apply, the lender reviews your information, and an appraisal may be ordered. Underwriting reviews your file. Then you sign and close.',
-        'For many refinances on the home you live in, the law gives you a short time after closing to cancel. [[VERIFY: CFPB: confirm the right to cancel and how long it lasts]]',
+        'For many refinances on the home you live in, the law gives you a short time after closing to cancel. The [CFPB explains the right to cancel](cfpbRescind).',
       ] },
       { h: 'What documents should I gather?', blocks: [
         'I will give you the exact list. Most lenders ask for the same kinds of things:',
@@ -307,7 +307,7 @@ export const ARTICLES = {
         'Lenders limit how much of your home\'s value you can borrow against. The limit depends on the loan type and the lender. I am not listing a number. [[VERIFY: SUNNYHILL: current limits for each program]]',
       ] },
       { h: 'Does VA or FHA have a cash-out refinance?', blocks: [
-        'Yes, both programs have cash-out options for eligible borrowers. [[VERIFY: HUD and VA: current rules for each]] See the [VA home loan page](vaLoans) and the [HUD overview](hudFha).',
+        'Yes, both programs have cash-out options for eligible borrowers. See the [VA home loan page](vaLoans) and the [HUD overview](hudFha).',
       ] },
       { h: 'What does it cost?', blocks: [
         'A cash-out refinance has closing costs, like any mortgage. Your Loan Estimate shows them. The [CFPB explains how to read it](cfpbEstimate). I am not listing amounts here.',

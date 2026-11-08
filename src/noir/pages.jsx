@@ -93,8 +93,8 @@ const FIT_LOANS = {
       'A private lender makes the loan, with no government guarantee or insurance. Many follow rules set by Fannie Mae and Freddie Mac. [[VERIFY: SUNNYHILL: confirm Fannie Mae and Freddie Mac wording and add their official links]]',
     ]],
     ['How you pay', [
-      'Every FHA loan has mortgage insurance. Part is paid up front, and part is paid each month as part of your payment. [[VERIFY: HUD: how the upfront and monthly premiums work today]]',
-      'There can be a one-time VA funding fee. Some borrowers do not pay it. There are also closing costs, like with any home loan. [[VERIFY: VA: current funding fee rules and exemptions]]',
+      'Every FHA loan has mortgage insurance. Part is paid up front, and part is paid each month as part of your payment.',
+      'There can be a one-time VA funding fee. Some borrowers do not pay it. There are also closing costs, like with any home loan.',
       'Often, if you put down a smaller amount, private mortgage insurance applies. With a larger down payment it may not. [[VERIFY: SUNNYHILL: current PMI rules and when it can be removed]]',
     ]],
   ],
