@@ -39,16 +39,16 @@ const CustomTooltip = ({ active, payload, label }) => {
   if (!active || !payload || !payload.length) return null;
   return (
     <div style={{
-      background: '#1B1511',
-      border: '1px solid #E2663A',
-      borderRadius: 2,
+      background: '#2E2E2E',
+      border: '1px solid #73C13F',
+      borderRadius: 8,
       padding: '12px 16px',
       fontFamily: 'Public Sans, system-ui, sans-serif',
       fontSize: 14,
       color: '#fff',
       minWidth: 200,
     }}>
-      <p style={{ color: '#E2663A', fontWeight: 700, marginBottom: 6 }}>{label}</p>
+      <p style={{ color: '#73C13F', fontWeight: 700, marginBottom: 6 }}>{label}</p>
       {payload.map((p) => (
         <div key={p.name} style={{ display: 'flex', justifyContent: 'space-between', gap: 16, marginBottom: 2 }}>
           <span style={{ color: p.color || '#fff' }}>{p.name}</span>
@@ -231,11 +231,11 @@ export default function MortgageCalculator() {
   const inputStyle = {
     fontFamily: 'Public Sans, system-ui, sans-serif',
     background: '#fff',
-    border: '1.5px solid #E2663A',
-    borderRadius: 2,
+    border: '1.5px solid #1E771E',
+    borderRadius: 8,
     padding: '10px 14px',
     fontSize: 15,
-    color: '#1B1511',
+    color: '#2E2E2E',
     width: '100%',
     outline: 'none',
   };
@@ -249,7 +249,7 @@ export default function MortgageCalculator() {
   const prefix = {
     position: 'absolute',
     left: 12,
-    color: '#E2663A',
+    color: '#1E771E',
     fontFamily: 'Public Sans, system-ui, sans-serif',
     fontWeight: 700,
     fontSize: 15,
@@ -262,9 +262,9 @@ export default function MortgageCalculator() {
         @keyframes ripple-burst {
           to { transform: translate(-50%,-50%) scale(30); opacity: 0; }
         }
-        .calc-input:focus { border-color: #1B1511 !important; outline: 2px solid #A8421C; outline-offset: 2px; }
-        .calc-tab-active { background: #E2663A !important; color: #1B1511 !important; }
-        .calc-row-even { background: #F9F8F5; }
+        .calc-input:focus { border-color: #2E2E2E !important; outline: 2px solid #1E771E; outline-offset: 2px; }
+        .calc-tab-active { background: #1E771E !important; color: #FFFFFF !important; }
+        .calc-row-even { background: #FAFAFA; }
         .calc-row-odd { background: #fff; }
         .amort-expand { overflow: hidden; }
         .recharts-responsive-container { max-width: 100%; }
@@ -273,14 +273,14 @@ export default function MortgageCalculator() {
         }
       `}</style>
 
-      <section style={{ background: '#F9F8F5', padding: 'clamp(40px, 8vw, 80px) 16px', fontFamily: 'Public Sans, system-ui, sans-serif' }}>
+      <section style={{ background: '#FAFAFA', padding: 'clamp(40px, 8vw, 80px) 16px', fontFamily: 'Public Sans, system-ui, sans-serif' }}>
         <div style={{ maxWidth: 1100, margin: '0 auto' }}>
 
           {/* Headline */}
-          <h2 style={{ fontFamily: 'Bitter, Georgia, serif', fontSize: 'clamp(28px,4vw,48px)', color: '#1B1511', fontWeight: 600, marginBottom: 8 }}>
+          <h2 style={{ fontFamily: 'Schibsted Grotesk, Public Sans, sans-serif', fontSize: 'clamp(28px,4vw,48px)', color: '#2E2E2E', fontWeight: 600, marginBottom: 8 }}>
             Estimate a Monthly Payment
           </h2>
-          <p style={{ color: '#5C534B', maxWidth: 640, fontFamily: 'Public Sans, system-ui, sans-serif', marginBottom: 48, fontSize: 16 }}>
+          <p style={{ color: '#5F5F5F', maxWidth: 640, fontFamily: 'Public Sans, system-ui, sans-serif', marginBottom: 48, fontSize: 16 }}>
             Educational estimate only. Enter your own assumptions. Not a rate quote.
           </p>
 
@@ -293,14 +293,14 @@ export default function MortgageCalculator() {
                 className={loanType === t ? 'calc-tab-active' : ''}
                 style={{
                   padding: '0 32px', minHeight: 44,
-                  border: '2px solid #E2663A',
-                  background: loanType === t ? '#E2663A' : 'transparent',
-                  color: loanType === t ? '#1B1511' : '#1B1511',
+                  border: '2px solid #1E771E',
+                  background: loanType === t ? '#1E771E' : 'transparent',
+                  color: loanType === t ? '#FFFFFF' : '#2E2E2E',
                   fontFamily: 'Public Sans, system-ui, sans-serif',
                   fontWeight: 700,
                   fontSize: 15,
                   cursor: 'pointer',
-                  borderRadius: t === 'purchase' ? '2px 0 0 2px' : '0 2px 2px 0',
+                  borderRadius: t === 'purchase' ? '8px 0 0 8px' : '0 8px 8px 0',
                   transition: 'background 0.2s, color 0.2s',
                 }}
               >
@@ -314,7 +314,7 @@ export default function MortgageCalculator() {
 
             {/* Purchase Price */}
             <div>
-              <label htmlFor="calc-price" style={{ display: 'block', marginBottom: 6, fontSize: 14, fontWeight: 700, color: '#1B1511' }}>
+              <label htmlFor="calc-price" style={{ display: 'block', marginBottom: 6, fontSize: 14, fontWeight: 700, color: '#2E2E2E' }}>
                 {loanType === 'refinance' ? 'Home Value' : 'Purchase Price'}
               </label>
               <div style={prefixWrapper}>
@@ -331,9 +331,9 @@ export default function MortgageCalculator() {
 
             {/* Down Payment */}
             <div>
-              <label htmlFor="calc-down" style={{ display: 'block', marginBottom: 6, fontSize: 14, fontWeight: 700, color: '#1B1511' }}>
+              <label htmlFor="calc-down" style={{ display: 'block', marginBottom: 6, fontSize: 14, fontWeight: 700, color: '#2E2E2E' }}>
                 {loanType === 'refinance' ? 'Current Balance' : 'Down Payment'}
-                <span style={{ marginLeft: 8, fontWeight: 400, color: '#A8421C', fontSize: 14, textTransform: 'none' }}>({downPct}%)</span>
+                <span style={{ marginLeft: 8, fontWeight: 400, color: '#1E771E', fontSize: 14, textTransform: 'none' }}>({downPct}%)</span>
               </label>
               <div style={prefixWrapper}>
                 <span style={prefix}>$</span>
@@ -349,7 +349,7 @@ export default function MortgageCalculator() {
 
             {/* Loan Term */}
             <div>
-              <label htmlFor="calc-term" style={{ display: 'block', marginBottom: 6, fontSize: 14, fontWeight: 700, color: '#1B1511' }}>Loan Term</label>
+              <label htmlFor="calc-term" style={{ display: 'block', marginBottom: 6, fontSize: 14, fontWeight: 700, color: '#2E2E2E' }}>Loan Term</label>
               <select id="calc-term"
                 className="calc-input"
                 value={termYears}
@@ -364,7 +364,7 @@ export default function MortgageCalculator() {
 
             {/* Interest Rate */}
             <div>
-              <label htmlFor="calc-rate" style={{ display: 'block', marginBottom: 6, fontSize: 14, fontWeight: 700, color: '#1B1511' }}>Interest Rate (your assumption)</label>
+              <label htmlFor="calc-rate" style={{ display: 'block', marginBottom: 6, fontSize: 14, fontWeight: 700, color: '#2E2E2E' }}>Interest Rate (your assumption)</label>
               <div style={prefixWrapper}>
                 <input id="calc-rate"
                   type="number"
@@ -380,7 +380,7 @@ export default function MortgageCalculator() {
 
             {/* Property Tax */}
             <div>
-              <label htmlFor="calc-tax" style={{ display: 'block', marginBottom: 6, fontSize: 14, fontWeight: 700, color: '#1B1511' }}>Property Tax / yr</label>
+              <label htmlFor="calc-tax" style={{ display: 'block', marginBottom: 6, fontSize: 14, fontWeight: 700, color: '#2E2E2E' }}>Property Tax / yr</label>
               <div style={prefixWrapper}>
                 <span style={prefix}>$</span>
                 <input id="calc-tax"
@@ -395,7 +395,7 @@ export default function MortgageCalculator() {
 
             {/* PMI */}
             <div>
-              <label htmlFor="calc-pmi" style={{ display: 'block', marginBottom: 6, fontSize: 14, fontWeight: 700, color: '#1B1511' }}>PMI Rate</label>
+              <label htmlFor="calc-pmi" style={{ display: 'block', marginBottom: 6, fontSize: 14, fontWeight: 700, color: '#2E2E2E' }}>PMI Rate</label>
               <div style={prefixWrapper}>
                 <input id="calc-pmi"
                   type="number"
@@ -411,7 +411,7 @@ export default function MortgageCalculator() {
 
             {/* Property Insurance */}
             <div>
-              <label htmlFor="calc-insurance" style={{ display: 'block', marginBottom: 6, fontSize: 14, fontWeight: 700, color: '#1B1511' }}>Property Insurance / yr</label>
+              <label htmlFor="calc-insurance" style={{ display: 'block', marginBottom: 6, fontSize: 14, fontWeight: 700, color: '#2E2E2E' }}>Property Insurance / yr</label>
               <div style={prefixWrapper}>
                 <span style={prefix}>$</span>
                 <input id="calc-insurance"
@@ -426,7 +426,7 @@ export default function MortgageCalculator() {
 
             {/* Start Date */}
             <div>
-              <label htmlFor="calc-start-month" style={{ display: 'block', marginBottom: 6, fontSize: 14, fontWeight: 700, color: '#1B1511' }}>Start Date</label>
+              <label htmlFor="calc-start-month" style={{ display: 'block', marginBottom: 6, fontSize: 14, fontWeight: 700, color: '#2E2E2E' }}>Start Date</label>
               <div style={{ display: 'flex', gap: 8 }}>
                 <select id="calc-start-month"
                   className="calc-input"
@@ -454,10 +454,10 @@ export default function MortgageCalculator() {
             <RippleButton
               onClick={() => setCalculated(true)}
               style={{
-                background: '#E2663A',
-                color: '#1B1511',
+                background: '#1E771E',
+                color: '#FFFFFF',
                 border: 'none',
-                borderRadius: 2,
+                borderRadius: 8,
                 padding: '14px 56px',
                 fontFamily: 'Public Sans, system-ui, sans-serif',
                 fontWeight: 800,
@@ -471,7 +471,7 @@ export default function MortgageCalculator() {
           </div>
 
           {!ready && (
-            <p style={{ color: '#5C534B', maxWidth: 640, fontSize: 16, marginBottom: 32 }}>
+            <p style={{ color: '#5F5F5F', maxWidth: 640, fontSize: 16, marginBottom: 32 }}>
               Enter a price, a down payment, and an interest rate of your own to see an estimate.
             </p>
           )}
@@ -487,16 +487,16 @@ export default function MortgageCalculator() {
               >
                 {/* Main Payment Card */}
                 <div style={{
-                  background: '#1B1511',
-                  borderRadius: 2,
+                  background: '#2E2E2E',
+                  borderRadius: 8,
                   padding: '40px 32px',
                   textAlign: 'center',
                   marginBottom: 32,
                 }}>
-                  <p style={{ fontFamily: 'Public Sans, system-ui, sans-serif', color: '#E2663A', fontSize: 14, marginBottom: 8, fontWeight: 700 }}>
+                  <p style={{ fontFamily: 'Public Sans, system-ui, sans-serif', color: '#73C13F', fontSize: 14, marginBottom: 8, fontWeight: 700 }}>
                     Estimated Monthly Payment
                   </p>
-                  <p style={{ fontFamily: 'Bitter, Georgia, serif', fontSize: 'clamp(48px,7vw,80px)', color: '#E2663A', fontWeight: 600, lineHeight: 1, margin: '0 0 8px' }}>
+                  <p style={{ fontFamily: 'Schibsted Grotesk, Public Sans, sans-serif', fontSize: 'clamp(48px,7vw,80px)', color: '#73C13F', fontWeight: 600, lineHeight: 1, margin: '0 0 8px' }}>
                     {fmtFull(totalMonthly)}
                   </p>
                   {pmiDropDate && (
@@ -504,9 +504,9 @@ export default function MortgageCalculator() {
                       initial={{ opacity: 0 }}
                       animate={{ opacity: 1 }}
                       transition={{ delay: 0.3 }}
-                      style={{ fontFamily: 'Public Sans, system-ui, sans-serif', color: '#F9F8F5', fontSize: 14, marginTop: 12, opacity: 0.85 }}
+                      style={{ fontFamily: 'Public Sans, system-ui, sans-serif', color: '#FAFAFA', fontSize: 14, marginTop: 12, opacity: 0.85 }}
                     >
-                      PMI drops off approximately <strong style={{ color: '#E2663A' }}>{pmiDropDate}</strong> — saving you {fmtFull(monthlyPMI)}/mo
+                      PMI drops off approximately <strong style={{ color: '#73C13F' }}>{pmiDropDate}</strong> — saving you {fmtFull(monthlyPMI)}/mo
                     </motion.p>
                   )}
                 </div>
@@ -526,43 +526,43 @@ export default function MortgageCalculator() {
                       transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
                       style={{
                         background: '#fff',
-                        borderRadius: 2,
+                        borderRadius: 8,
                         padding: '24px 20px',
                         textAlign: 'center',
-                        border: '1.5px solid rgba(226,102,58,0.25)',
+                        border: '1.5px solid rgba(30,119,30,0.25)',
                       }}
                     >
-                      <p style={{ fontFamily: 'Public Sans, system-ui, sans-serif', fontSize: 14, color: '#1B1511', marginBottom: 8, fontWeight: 700, opacity: 0.75 }}>{stat.label}</p>
-                      <p style={{ fontFamily: 'Bitter, Georgia, serif', fontSize: 28, color: '#1B1511', fontWeight: 600, lineHeight: 1 }}>{stat.value}</p>
+                      <p style={{ fontFamily: 'Public Sans, system-ui, sans-serif', fontSize: 14, color: '#2E2E2E', marginBottom: 8, fontWeight: 700, opacity: 0.75 }}>{stat.label}</p>
+                      <p style={{ fontFamily: 'Schibsted Grotesk, Public Sans, sans-serif', fontSize: 28, color: '#2E2E2E', fontWeight: 600, lineHeight: 1 }}>{stat.value}</p>
                     </motion.div>
                   ))}
                 </div>
 
                 {/* Chart */}
-                <div style={{ background: '#1B1511', borderRadius: 2, padding: '32px 16px 16px', marginBottom: 40 }}>
-                  <h3 style={{ fontFamily: 'Bitter, Georgia, serif', color: '#E2663A', fontSize: 24, fontWeight: 600, marginBottom: 24 }}>
+                <div style={{ background: '#2E2E2E', borderRadius: 8, padding: '32px 16px 16px', marginBottom: 40 }}>
+                  <h3 style={{ fontFamily: 'Schibsted Grotesk, Public Sans, sans-serif', color: '#73C13F', fontSize: 24, fontWeight: 600, marginBottom: 24 }}>
                     Amortization Overview
                   </h3>
                   <ResponsiveContainer width="100%" height={400}>
                     <ComposedChart data={chartData} margin={{ top: 8, right: 8, left: -10, bottom: 8 }}>
                       <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.08)" />
-                      <XAxis dataKey="name" tick={{ fill: '#F9F8F5', fontFamily: 'Public Sans, system-ui, sans-serif', fontSize: 14 }} axisLine={{ stroke: 'rgba(255,255,255,0.2)' }} tickLine={false} />
-                      <YAxis yAxisId="left" tickFormatter={(v) => `$${(v / 1000).toFixed(0)}k`} tick={{ fill: '#F9F8F5', fontFamily: 'Public Sans, system-ui, sans-serif', fontSize: 14 }} axisLine={false} tickLine={false} />
-                      <YAxis yAxisId="right" orientation="right" tickFormatter={(v) => `$${(v / 1000).toFixed(0)}k`} tick={{ fill: '#E2663A', fontFamily: 'Public Sans, system-ui, sans-serif', fontSize: 14 }} axisLine={false} tickLine={false} />
+                      <XAxis dataKey="name" tick={{ fill: '#FAFAFA', fontFamily: 'Public Sans, system-ui, sans-serif', fontSize: 14 }} axisLine={{ stroke: 'rgba(255,255,255,0.2)' }} tickLine={false} />
+                      <YAxis yAxisId="left" tickFormatter={(v) => `$${(v / 1000).toFixed(0)}k`} tick={{ fill: '#FAFAFA', fontFamily: 'Public Sans, system-ui, sans-serif', fontSize: 14 }} axisLine={false} tickLine={false} />
+                      <YAxis yAxisId="right" orientation="right" tickFormatter={(v) => `$${(v / 1000).toFixed(0)}k`} tick={{ fill: '#73C13F', fontFamily: 'Public Sans, system-ui, sans-serif', fontSize: 14 }} axisLine={false} tickLine={false} />
                       <Tooltip content={<CustomTooltip />} />
-                      <Legend wrapperStyle={{ fontFamily: 'Public Sans, system-ui, sans-serif', color: '#F9F8F5', fontSize: 14, paddingTop: 16 }} />
-                      <Bar yAxisId="left" dataKey="Principal" stackId="a" fill="#E2663A" radius={[0, 0, 0, 0]} />
-                      <Bar yAxisId="left" dataKey="Interest" stackId="a" fill="#1B1511" stroke="#5C534B" strokeWidth={1} />
-                      <Bar yAxisId="left" dataKey="Tax+Ins+PMI" stackId="a" fill="#D9D5CC" radius={[0, 0, 0, 0]} />
-                      <Line yAxisId="right" type="monotone" dataKey="Balance" stroke="#fff" strokeWidth={2.5} dot={{ fill: '#E2663A', strokeWidth: 2, r: 4 }} />
+                      <Legend wrapperStyle={{ fontFamily: 'Public Sans, system-ui, sans-serif', color: '#FAFAFA', fontSize: 14, paddingTop: 16 }} />
+                      <Bar yAxisId="left" dataKey="Principal" stackId="a" fill="#73C13F" radius={[0, 0, 0, 0]} />
+                      <Bar yAxisId="left" dataKey="Interest" stackId="a" fill="#2E2E2E" stroke="#5F5F5F" strokeWidth={1} />
+                      <Bar yAxisId="left" dataKey="Tax+Ins+PMI" stackId="a" fill="#CCCCCC" radius={[0, 0, 0, 0]} />
+                      <Line yAxisId="right" type="monotone" dataKey="Balance" stroke="#fff" strokeWidth={2.5} dot={{ fill: '#73C13F', strokeWidth: 2, r: 4 }} />
                     </ComposedChart>
                   </ResponsiveContainer>
                 </div>
 
                 {/* Amortization Table */}
-                <div style={{ background: '#fff', borderRadius: 2, overflow: 'hidden', border: '1.5px solid rgba(226,102,58,0.2)' }}>
-                  <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '20px 24px', background: '#F9F8F5', flexWrap: 'wrap', gap: 12 }}>
-                    <h3 style={{ fontFamily: 'Bitter, Georgia, serif', color: '#1B1511', fontSize: 22, fontWeight: 600, margin: 0 }}>Amortization Schedule</h3>
+                <div style={{ background: '#fff', borderRadius: 8, overflow: 'hidden', border: '1.5px solid rgba(30,119,30,0.2)' }}>
+                  <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '20px 24px', background: '#FAFAFA', flexWrap: 'wrap', gap: 12 }}>
+                    <h3 style={{ fontFamily: 'Schibsted Grotesk, Public Sans, sans-serif', color: '#2E2E2E', fontSize: 22, fontWeight: 600, margin: 0 }}>Amortization Schedule</h3>
                     <div style={{ display: 'flex', gap: 0 }}>
                       {['yearly', 'monthly'].map((v) => (
                         <button
@@ -570,14 +570,14 @@ export default function MortgageCalculator() {
                           onClick={() => { setTableView(v); setShowAllRows(false); }}
                           style={{
                             padding: '0 22px', minHeight: 44,
-                            border: '2px solid #E2663A',
-                            background: tableView === v ? '#E2663A' : 'transparent',
-                            color: tableView === v ? '#1B1511' : '#1B1511',
+                            border: '2px solid #1E771E',
+                            background: tableView === v ? '#1E771E' : 'transparent',
+                            color: tableView === v ? '#FFFFFF' : '#2E2E2E',
                             fontFamily: 'Public Sans, system-ui, sans-serif',
                             fontWeight: 700,
                             fontSize: 14,
                             cursor: 'pointer',
-                            borderRadius: v === 'yearly' ? '2px 0 0 2px' : '0 2px 2px 0',
+                            borderRadius: v === 'yearly' ? '8px 0 0 8px' : '0 8px 8px 0',
                             transition: 'background 0.2s, color 0.2s',
                           }}
                         >
@@ -590,9 +590,9 @@ export default function MortgageCalculator() {
                   <div style={{ overflowX: 'auto' }}>
                     <table style={{ width: '100%', borderCollapse: 'collapse', fontFamily: 'Public Sans, system-ui, sans-serif', fontSize: 14 }}>
                       <thead>
-                        <tr style={{ background: '#1B1511' }}>
+                        <tr style={{ background: '#2E2E2E' }}>
                           {[tableView === 'yearly' ? 'Year' : 'Month', 'Principal', 'Interest', 'Tax+Ins+PMI', 'Total Paid', 'Balance'].map((h) => (
-                            <th key={h} style={{ padding: '12px 16px', textAlign: 'right', color: '#E2663A', fontWeight: 700, fontSize: 14, whiteSpace: 'nowrap' }}>
+                            <th key={h} style={{ padding: '12px 16px', textAlign: 'right', color: '#73C13F', fontWeight: 700, fontSize: 14, whiteSpace: 'nowrap' }}>
                               {h}
                             </th>
                           ))}
@@ -607,16 +607,16 @@ export default function MortgageCalculator() {
                               animate={{ opacity: 1 }}
                               exit={{ opacity: 0 }}
                               transition={{ duration: 0.25 }}
-                              style={{ background: i % 2 === 0 ? '#fff' : '#F9F8F5' }}
+                              style={{ background: i % 2 === 0 ? '#fff' : '#FAFAFA' }}
                             >
-                              <td style={{ padding: '10px 16px', textAlign: 'right', color: '#1B1511', fontWeight: 700 }}>
+                              <td style={{ padding: '10px 16px', textAlign: 'right', color: '#2E2E2E', fontWeight: 700 }}>
                                 {tableView === 'yearly' ? `Year ${row.year}` : row.mLabel}
                               </td>
                               <td style={{ padding: '10px 16px', textAlign: 'right', color: '#2A5A2A' }}>{fmt(row.principal)}</td>
                               <td style={{ padding: '10px 16px', textAlign: 'right', color: '#8B2A2A' }}>{fmt(row.interest)}</td>
-                              <td style={{ padding: '10px 16px', textAlign: 'right', color: '#5C534B' }}>{fmt(tableView === 'yearly' ? (row.taxInsPmi || 0) : ((row.taxIns || 0) + (row.pmi || 0)))}</td>
-                              <td style={{ padding: '10px 16px', textAlign: 'right', color: '#1B1511' }}>{fmt(tableView === 'yearly' ? ((row.principal || 0) + (row.interest || 0) + (row.taxInsPmi || 0)) : (row.total || 0))}</td>
-                              <td style={{ padding: '10px 16px', textAlign: 'right', color: '#1B1511', fontWeight: 600 }}>{fmt(row.balance)}</td>
+                              <td style={{ padding: '10px 16px', textAlign: 'right', color: '#5F5F5F' }}>{fmt(tableView === 'yearly' ? (row.taxInsPmi || 0) : ((row.taxIns || 0) + (row.pmi || 0)))}</td>
+                              <td style={{ padding: '10px 16px', textAlign: 'right', color: '#2E2E2E' }}>{fmt(tableView === 'yearly' ? ((row.principal || 0) + (row.interest || 0) + (row.taxInsPmi || 0)) : (row.total || 0))}</td>
+                              <td style={{ padding: '10px 16px', textAlign: 'right', color: '#2E2E2E', fontWeight: 600 }}>{fmt(row.balance)}</td>
                             </motion.tr>
                           ))}
                         </AnimatePresence>
@@ -624,13 +624,13 @@ export default function MortgageCalculator() {
 
                       {/* Totals Row */}
                       <tfoot>
-                        <tr style={{ background: '#1B1511' }}>
-                          <td style={{ padding: '12px 16px', textAlign: 'right', color: '#E2663A', fontWeight: 800, fontFamily: 'Bitter, Georgia, serif', fontSize: 16 }}>Total</td>
-                          <td style={{ padding: '12px 16px', textAlign: 'right', color: '#E2663A', fontWeight: 700 }}>{fmt(schedule.reduce((s, r) => s + r.principal, 0))}</td>
-                          <td style={{ padding: '12px 16px', textAlign: 'right', color: '#E2663A', fontWeight: 700 }}>{fmt(totalInterest)}</td>
-                          <td style={{ padding: '12px 16px', textAlign: 'right', color: '#E2663A', fontWeight: 700 }}>{fmt(schedule.reduce((s, r) => s + r.taxIns + r.pmi, 0))}</td>
-                          <td style={{ padding: '12px 16px', textAlign: 'right', color: '#E2663A', fontWeight: 700 }}>{fmt(totalPaid)}</td>
-                          <td style={{ padding: '12px 16px', textAlign: 'right', color: '#E2663A', fontWeight: 700 }}>—</td>
+                        <tr style={{ background: '#2E2E2E' }}>
+                          <td style={{ padding: '12px 16px', textAlign: 'right', color: '#73C13F', fontWeight: 800, fontFamily: 'Schibsted Grotesk, Public Sans, sans-serif', fontSize: 16 }}>Total</td>
+                          <td style={{ padding: '12px 16px', textAlign: 'right', color: '#73C13F', fontWeight: 700 }}>{fmt(schedule.reduce((s, r) => s + r.principal, 0))}</td>
+                          <td style={{ padding: '12px 16px', textAlign: 'right', color: '#73C13F', fontWeight: 700 }}>{fmt(totalInterest)}</td>
+                          <td style={{ padding: '12px 16px', textAlign: 'right', color: '#73C13F', fontWeight: 700 }}>{fmt(schedule.reduce((s, r) => s + r.taxIns + r.pmi, 0))}</td>
+                          <td style={{ padding: '12px 16px', textAlign: 'right', color: '#73C13F', fontWeight: 700 }}>{fmt(totalPaid)}</td>
+                          <td style={{ padding: '12px 16px', textAlign: 'right', color: '#73C13F', fontWeight: 700 }}>—</td>
                         </tr>
                       </tfoot>
                     </table>
@@ -638,14 +638,14 @@ export default function MortgageCalculator() {
 
                   {/* Show All / Collapse */}
                   {tableRows.length > 20 && (
-                    <div style={{ padding: '16px', background: '#F9F8F5' }}>
+                    <div style={{ padding: '16px', background: '#FAFAFA' }}>
                       <button
                         onClick={() => setShowAllRows((v) => !v)}
                         style={{
                           background: 'transparent',
-                          border: '2px solid #E2663A',
-                          color: '#1B1511',
-                          borderRadius: 2,
+                          border: '2px solid #1E771E',
+                          color: '#2E2E2E',
+                          borderRadius: 8,
                           padding: '8px 28px',
                           fontFamily: 'Public Sans, system-ui, sans-serif',
                           fontWeight: 700,
@@ -665,7 +665,7 @@ export default function MortgageCalculator() {
           </AnimatePresence>
 
           {/* Disclaimer */}
-          <p style={{ fontFamily: 'Public Sans, system-ui, sans-serif', fontSize: 14, color: '#5C534B', lineHeight: 1.7, maxWidth: 560, margin: '32px 0 0' }}>
+          <p style={{ fontFamily: 'Public Sans, system-ui, sans-serif', fontSize: 14, color: '#5F5F5F', lineHeight: 1.7, maxWidth: 560, margin: '32px 0 0' }}>
             *This calculator is an educational estimate only. It is not a rate quote, an offer, or a commitment to lend. Results use the assumptions you enter, including an example interest rate that is not a current or available rate. Actual loan terms, rates, and payments depend on the loan program, your finances, the property, and underwriting approval. Contact a licensed mortgage professional for personalized information.
           </p>
         </div>

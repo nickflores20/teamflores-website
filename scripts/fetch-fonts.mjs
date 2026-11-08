@@ -4,7 +4,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 
 const FAMILIES = [
-  'family=Bitter:wght@500..700',
+  'family=Schibsted+Grotesk:wght@600..800',
   'family=Public+Sans:wght@400..600',
 ];
 const UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/146.0.0.0 Safari/537.36';
