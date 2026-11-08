@@ -1,7 +1,7 @@
 // Playwright UI checks on the built site: mega menus (mouse, keyboard, touch), mobile menu, tabs, the Get started flow, the map,
 // and "every page is within 3 clicks". Usage: node scripts/check-ui.mjs [baseUrl]
 import { chromium } from 'playwright-core';
-import fs from 'node:fs';
+import { allPaths } from './lib-routes.mjs';
 
 const base = process.argv[2] || 'http://localhost:3200';
 const browser = await chromium.launch();
@@ -146,7 +146,7 @@ const vis = (p, sel) => p.locator(sel).isVisible();
 
 // ── every page within 3 clicks ──
 {
-  const sitemap = [...fs.readFileSync('dist/sitemap.xml', 'utf8').matchAll(/<loc>([^<]*)<\/loc>/g)].map((m) => new URL(m[1]).pathname);
+  const sitemap = allPaths();
   const ctx = await browser.newContext({ viewport: { width: 1280, height: 800 } });
   const p = await ctx.newPage();
   await p.goto(base + '/', { waitUntil: 'networkidle' });

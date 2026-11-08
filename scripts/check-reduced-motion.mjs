@@ -1,10 +1,10 @@
 // Playwright check: with reducedMotion "reduce" every page shows its final state and nothing moves. Also a keyboard pass on Home.
 // Usage: node scripts/check-reduced-motion.mjs [baseUrl]
 import { chromium } from 'playwright-core';
-import fs from 'node:fs';
+import { indexablePaths } from './lib-routes.mjs';
 
 const base = process.argv[2] || 'http://localhost:3200';
-const routes = [...fs.readFileSync('dist/sitemap.xml', 'utf8').matchAll(/<loc>([^<]*)<\/loc>/g)].map((m) => new URL(m[1]).pathname);
+const routes = indexablePaths();
 const browser = await chromium.launch();
 let bad = 0;
 const ctx = await browser.newContext({ viewport: { width: 1280, height: 800 }, reducedMotion: 'reduce' });

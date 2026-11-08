@@ -3,15 +3,14 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import puppeteer from 'puppeteer';
+import { allPaths } from './lib-routes.mjs';
 
 const label = process.argv[2] || 'run';
 const base = process.argv[3] || 'http://localhost:3000';
 const out = path.join('screenshots', process.env.SHOTS_DIR || 'design-v2', label);
 fs.mkdirSync(out, { recursive: true });
 
-const sitemap = fs.existsSync('dist/sitemap.xml')
-  ? [...fs.readFileSync('dist/sitemap.xml', 'utf8').matchAll(/<loc>([^<]*)<\/loc>/g)].map((m) => new URL(m[1]).pathname)
-  : [];
+const sitemap = allPaths();
 const routes = [...new Set(['/', '/fha-loans', '/va-loans', '/first-time-buyer', '/nevada-down-payment-assistance', '/refinance', '/cash-out-refinance', '/conventional-loans', '/jumbo-loans', '/henderson-mortgage-loan-officer', '/las-vegas-mortgage-loan-officer', '/summerlin-mortgage-loan-officer', '/southern-highlands-mortgage-loan-officer', '/reviews', '/where-we-lend', '/mortgage-calculator', '/about', '/contact', '/privacy-disclosures', '/this-page-does-not-exist', ...sitemap])];
 
 const b = await puppeteer.launch({ args: ['--no-sandbox'] });

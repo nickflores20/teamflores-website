@@ -78,6 +78,11 @@ export const CONSENT_TEXT =
 // Booking link. Empty until Nick gives a real one: set VITE_CALENDLY_URL. [[VERIFY]] is shown next to it in the pages that use it.
 export const CALENDLY_URL = env.VITE_CALENDLY_URL || '';
 
+// Public profiles used as schema sameAs. LinkedIn is added only when a real URL is given (VITE_LINKEDIN_URL).
+export const LINKEDIN_URL = env.VITE_LINKEDIN_URL || '';
+export const NMLS_PERSON_URL = 'https://www.nmlsconsumeraccess.org/EntityDetails.aspx/INDIVIDUAL/422150';
+export const NMLS_COMPANY_URL = 'https://www.nmlsconsumeraccess.org/EntityDetails.aspx/COMPANY/1708856';
+
 export const UTM = { source: 'website', medium: 'cta', campaign: 'nv-lead-gen' };
 
 export const CTAS = {

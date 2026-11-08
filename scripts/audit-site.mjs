@@ -3,10 +3,11 @@
 // Usage: node scripts/audit-site.mjs <path to axe.min.js> [baseUrl]
 import fs from 'node:fs';
 import puppeteer from 'puppeteer';
+import { allPaths } from './lib-routes.mjs';
 
 const axeSource = fs.readFileSync(process.argv[2], 'utf8');
 const base = process.argv[3] || 'http://localhost:3100';
-const sitemapPaths = [...fs.readFileSync('dist/sitemap.xml', 'utf8').matchAll(/<loc>([^<]*)<\/loc>/g)].map((m) => new URL(m[1]).pathname);
+const sitemapPaths = allPaths();
 const extra = ['/get-started', '/terms', '/accessibility', '/disclosures-and-licenses', '/summerlin-mortgage-loan-officer', '/southern-highlands-mortgage-loan-officer', '/non-qm-loans', '/dscr-investor-loans', '/reno-mortgage-loan-officer', '/sparks-mortgage-loan-officer'];
 const routes = [...new Set([...sitemapPaths, ...extra])];
 

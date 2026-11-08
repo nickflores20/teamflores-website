@@ -1,5 +1,5 @@
 import {
-  ALLOW_INDEXING, SITE_URL, BRAND_NAME, OFFICER, COMPANY, SERVICE_CITIES,
+  ALLOW_INDEXING, SITE_URL, BRAND_NAME, OFFICER, COMPANY, SERVICE_CITIES, ZILLOW_PROFILE, LINKEDIN_URL, NMLS_PERSON_URL, NMLS_COMPANY_URL,
 } from '../config/site';
 import { ARTICLES } from '../content/articles';
 
@@ -65,6 +65,7 @@ export function buildSchema(route) {
         email: OFFICER.email,
         identifier: { '@type': 'PropertyValue', propertyID: 'NMLS', value: COMPANY.nmls },
         legalName: COMPANY.legalName,
+        sameAs: [NMLS_COMPANY_URL],
         description:
           'Mortgage loan officer services for home buyers and homeowners in Las Vegas and Henderson, Nevada.',
         areaServed: areaServed(),
@@ -80,6 +81,7 @@ export function buildSchema(route) {
         url: `${SITE_URL}/about`,
         image: `${SITE_URL}${OFFICER.photo}`,
         identifier: { '@type': 'PropertyValue', propertyID: 'NMLS', value: OFFICER.nmls },
+        sameAs: [ZILLOW_PROFILE, NMLS_PERSON_URL, ...(LINKEDIN_URL ? [LINKEDIN_URL] : [])],
         worksFor: { '@type': 'Organization', name: COMPANY.name },
         affiliation: { '@id': orgId },
         areaServed: areaServed(),
@@ -104,15 +106,18 @@ const esc = (s) =>
 
 const FONT_PRELOADS = ['/fonts/schibsted-grotesk-normal-700.woff2', '/fonts/public-sans-normal-400-600.woff2'];
 
-function preloadTags() {
-  return FONT_PRELOADS.map((h) => '<link rel="preload" href="' + h + '" as="font" type="font/woff2" crossorigin />');
+function preloadTags(route) {
+  const tags = FONT_PRELOADS.map((h) => '<link rel="preload" href="' + h + '" as="font" type="font/woff2" crossorigin />');
+  // The home page's largest image is the headshot. Preload the same file the browser will choose (matches the srcset and sizes in pages.jsx).
+  if (route.path === '/') tags.push('<link rel="preload" as="image" type="image/avif" imagesrcset="/brand_assets/nick-224.avif 224w, /brand_assets/nick-336.avif 336w" imagesizes="(min-width: 1024px) 336px, 224px" fetchpriority="high" />');
+  return tags;
 }
 
 export function buildHeadTags(route) {
   const canonical = canonicalFor(route.path);
   const ld = JSON.stringify(buildSchema(route)).replace(/</g, '\u003c');
   return [
-    ...preloadTags(),
+    ...preloadTags(route),
     `<title>${esc(route.title)}</title>`,
     `<meta name="description" content="${esc(route.description)}" />`,
     `<meta name="robots" content="${robotsContent(route)}" />`,
