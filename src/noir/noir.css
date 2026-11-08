@@ -282,7 +282,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 .n-house path { stroke: var(--ink); stroke-width: 1.5; }
 .n-house .n-house__door { stroke: var(--clay-deep); }
 .n-map { display: block; height: 340px; width: auto; max-width: 100%; overflow: visible; }
-.n-map__outline { stroke: var(--ink); stroke-width: 2; fill: none; }
+.n-map__outline { stroke: var(--ink); stroke-width: 4; fill: none; }
 .n-map.is-verified .n-map__outline { fill: var(--line); }
 .n-map__dot { fill: var(--clay-deep); }
 .n-mapfig figcaption { margin-top: 12px; font-size: 15px; color: var(--muted); max-width: 22em; }
@@ -292,7 +292,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 .n-steps { counter-reset: step; max-width: 40rem; margin-top: 16px; }
 .n-steps li { counter-increment: step; position: relative; padding: 0 0 28px 52px; }
 .n-steps li::before { content: counter(step); position: absolute; left: 0; top: 0; width: 28px; text-align: center; font: 600 1.25rem/1.5 var(--serif); color: var(--clay-deep); }
-.n-stepline { position: absolute; left: 13px; top: 36px; bottom: 6px; width: 2px; height: auto; overflow: visible; }
+.n-stepline { position: absolute; left: 13px; top: 38px; width: 2px; height: calc(100% - 44px); overflow: visible; }
 .n-stepline path { stroke: var(--clay-deep); stroke-width: 1; }
 
 /* drawing: hidden first only when motion is allowed, then drawn */

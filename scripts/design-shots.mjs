@@ -19,8 +19,8 @@ for (const r of routes) {
   const slug = r === '/' ? 'home' : r.slice(1).replace(/\//g, '-');
   for (const w of [1280, 375]) {
     const p = await b.newPage();
-    await p.setViewport({ width: w, height: w === 1280 ? 900 : 812 });
     await p.emulateMediaFeatures([{ name: 'prefers-reduced-motion', value: 'no-preference' }]);
+    await p.setViewport({ width: w, height: w === 1280 ? 900 : 812 });
     await p.goto(base + r, { waitUntil: 'networkidle0', timeout: 45000 });
     await p.evaluate(async () => { for (let y = 0; y < document.body.scrollHeight; y += 500) { window.scrollTo(0, y); await new Promise((x) => setTimeout(x, 60)); } window.scrollTo(0, 0); });
     await new Promise((x) => setTimeout(x, 500));

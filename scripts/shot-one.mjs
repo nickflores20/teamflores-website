@@ -6,7 +6,7 @@ const p = await b.newPage();
 const errs = [];
 p.on('console', (m) => { if (m.type() === 'error') errs.push(m.text()); });
 p.on('pageerror', (e) => errs.push(String(e)));
-if (reduce === '1') await p.emulateMediaFeatures([{ name: 'prefers-reduced-motion', value: 'reduce' }]);
+await p.emulateMediaFeatures([{ name: 'prefers-reduced-motion', value: reduce === '1' ? 'reduce' : 'no-preference' }]);
 await p.setViewport({ width: Number(w), height: 900 });
 await p.goto(url, { waitUntil: 'networkidle0' });
 await new Promise((r) => setTimeout(r, Number(wait)));

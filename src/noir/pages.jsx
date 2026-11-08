@@ -313,7 +313,7 @@ export function WhereWeLend() {
             page does not list any state yet.
           </p>
           <p>
-            You can look Nick up yourself. Search NMLS ID {OFFICER.nmls} on NMLS Consumer Access. You can look up {COMPANY.legalName}
+            You can look Nick up yourself. Search NMLS ID {OFFICER.nmls} on NMLS Consumer Access. You can look up {COMPANY.legalName}{' '}
             by NMLS ID {COMPANY.nmls} the same way.
           </p>
           <p>

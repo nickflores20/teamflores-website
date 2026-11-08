@@ -36,7 +36,7 @@ export function NevadaMap() {
   return (
     <svg className={`n-map${verified ? ' is-verified' : ''}`} viewBox="-6 -6 482 712" role="img" aria-label="Outline of Nevada with a dot for Henderson in the south" data-draw>
       <path className="n-io-draw n-map__outline" pathLength="1" d="M0 0 H469.6 V581 L414.5 598 L428 683 L423 700 L0 300 Z" />
-      <circle className="n-map__dot" cx="391" cy="596" r="9" />
+      <circle className="n-map__dot" cx="391" cy="596" r="15" />
     </svg>
   );
 }
