@@ -299,7 +299,7 @@ export function Reviews() {
         <div className="n-wrap n-article" style={{ display: 'block' }}>
           <h2 id="h-about-reviews">What should I know about these reviews?</h2>
           <ul className="n-list">
-            <li>Not every review is shown. Zillow lists {ZILLOW.count} for Nick. I could read {list.filter((r) => r.source === 'Zillow').length} in full on {formatDate(READ_ON)}. <Pending>NICK: add the rest from Zillow</Pending></li>
+            <li>Not every review is shown. Zillow lists {ZILLOW.count} for Nick. I could read {ZILLOW.readInFull} in full on {formatDate(READ_ON)}. <Pending>NICK: add the rest from Zillow</Pending></li>
             <li>Bankrate lists 17 reviews for SunnyHill Financial, the company. Only a review that names Nick is shown here. See the <Ext href={BANKRATE_PAGE}>Bankrate page</Ext>.</li>
             <li>Reviews that are about other loan officers are not used.</li>
             <li>Review text is copied exactly as the source shows it. Nothing is shortened or reworded.</li>
