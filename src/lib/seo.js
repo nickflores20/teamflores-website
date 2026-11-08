@@ -105,8 +105,8 @@ const FONT_PRELOADS = ['/fonts/schibsted-grotesk-normal-700.woff2', '/fonts/publ
 
 function preloadTags(route) {
   const tags = FONT_PRELOADS.map((h) => '<link rel="preload" href="' + h + '" as="font" type="font/woff2" crossorigin />');
-  // The home page's largest image is the headshot. Preload the same file the browser will choose (matches the srcset and sizes in pages.jsx).
-  if (route.path === '/') tags.push('<link rel="preload" as="image" type="image/avif" imagesrcset="/brand_assets/nick-224.avif 224w, /brand_assets/nick-336.avif 336w" imagesizes="(min-width: 1024px) 336px, 224px" fetchpriority="high" />');
+  // The home page's largest image is the hero photo. Preload the same file the browser will choose (matches the srcset and sizes in stock.jsx).
+  if (route.path === '/') tags.push('<link rel="preload" as="image" type="image/avif" imagesrcset="/stock/hero-hero-800.avif 800w, /stock/hero-hero-1200.avif 1200w, /stock/hero-hero-1600.avif 1600w" imagesizes="(min-width: 1024px) 50vw, 100vw" fetchpriority="high" />');
   return tags;
 }
 

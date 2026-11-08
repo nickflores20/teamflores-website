@@ -4,7 +4,7 @@ import { Fragment, lazy, Suspense, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import Page, {
   useMounted,
-  Pending, Ext, rich, PageHero, CtaActions, ContactBlock, PhotoSlot, ReviewAggregate, ReviewQuote, ReviewList, LoanReviews, Band,
+  Pending, Ext, rich, PageHero, ContactBlock, PhotoSlot, ReviewAggregate, ReviewQuote, ReviewList, LoanReviews, Band,
   visibleReviews, heroReview, ZILLOW, READ_ON, formatDate,
 } from './Noir';
 import LeadForm from '../components/LeadForm';
@@ -12,6 +12,7 @@ import { OFFICER, COMPANY, NMLS_CONSUMER_ACCESS, ZILLOW_PROFILE, FOOTER_DISCLOSU
 import { StepList } from './visuals';
 import UsMap from './UsMap';
 import Tabs from './Tabs';
+import Hero from './Hero';
 import { Stock, PAGE_STOCK } from './stock';
 import { useReveal } from './useReveal';
 import { Icon, PAGE_ICON } from './icons';
@@ -204,17 +205,9 @@ export function Home() {
   const three = visibleReviews().slice(0, 3);
   return (
     <Page>
-      <header className={`n-hero${SHOW_HEADSHOT ? ' n-hero--photo' : ''}`}>
-        <div className="n-wrap n-hero__grid">
-          <div className="n-hero__text">
-            <h1>Home loans in the states where Nick is licensed.</h1>
-            <p className="n-hero__lead">I help people buy or refinance a home, and I explain each step in plain words.</p>
-            <CtaActions slug="home" />
-          </div>
-          {SHOW_HEADSHOT && <Photo />}
-          <div className="n-voice"><ReviewQuote review={heroReview()} /></div>
-        </div>
-      </header>
+      <Hero>
+        <div className="n-voice"><ReviewQuote review={heroReview()} /></div>
+      </Hero>
 
       <section className="n-quick" aria-label="Where do you want to start?">
         <div className="n-wrap">

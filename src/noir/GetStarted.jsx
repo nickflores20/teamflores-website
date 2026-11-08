@@ -21,16 +21,19 @@ const BEST = ['Morning', 'Afternoon', 'Evening', 'Any time'];
 const SSN_LIKE = /\b\d{3}[- ]?\d{2}[- ]?\d{4}\b/;
 
 const TOTAL = 4;
-// A state page sends people here with ?state=NV so the state is already chosen. They can still change it.
-const preState = () => {
-  if (typeof window === 'undefined') return '';
-  const q = (new URLSearchParams(window.location.search).get('state') || '').toUpperCase();
-  return MAP_STATES.some((s) => s.code === q) ? q : '';
+// A state page or the home hero card sends people here with ?state=NV and ?goal=buy|refinance|equity, so those answers are already chosen.
+// They can still go back and change them.
+const GOAL_FROM_QUERY = { buy: 'Buy a home', refinance: 'Refinance my home', equity: 'Access my equity' };
+const preset = () => {
+  if (typeof window === 'undefined') return { goal: '', state: '' };
+  const p = new URLSearchParams(window.location.search);
+  const q = (p.get('state') || '').toUpperCase();
+  return { goal: GOAL_FROM_QUERY[p.get('goal')] || '', state: MAP_STATES.some((s) => s.code === q) ? q : '' };
 };
 
 export default function GetStarted() {
   const [step, setStep] = useState(1);
-  const [a, setA] = useState(() => ({ goal: '', state: preState(), timing: '', name: '', phone: '', email: '', best: 'Any time', consent: false }));
+  const [a, setA] = useState(() => ({ goal: '', state: '', timing: '', name: '', phone: '', email: '', best: 'Any time', consent: false }));
   const [errors, setErrors] = useState({});
   const [status, setStatus] = useState('idle'); // idle | sending | done | error
   const [message, setMessage] = useState('');
@@ -41,6 +44,17 @@ export default function GetStarted() {
   const others = companyOnlyStateCodes();
   const stateName = (MAP_STATES.find((s) => s.code === a.state) || {}).name || '';
   const notLicensed = a.state && !nick.includes(a.state);
+
+  // Apply ?goal and ?state after the first render (the static page has no query, so hydration must match it).
+  // With a goal chosen the first question is already answered; with a state too, the second is.
+  useEffect(() => {
+    const pre = preset();
+    if (!pre.goal && !pre.state) return;
+    /* eslint-disable react-hooks/set-state-in-effect -- the query is only known on the client, after hydration */
+    setA((p) => ({ ...p, goal: pre.goal || p.goal, state: pre.state || p.state }));
+    if (pre.goal) setStep(pre.state ? 3 : 2);
+    /* eslint-enable react-hooks/set-state-in-effect */
+  }, []);
 
   // Move focus to the new question when the screen changes, so keyboard and screen reader users land on it.
   useEffect(() => {
