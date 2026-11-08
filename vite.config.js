@@ -51,7 +51,7 @@ export default defineConfig(({ mode, isSsrBuild }) => {
   return {
     plugins: [react(), leadApi(env)],
     // Do not watch big folders that are not source (screenshots, build output, skills, the old prototype). Keeps the dev server light.
-    server: { port: 3000, open: false, watch: { ignored: ['**/screenshots/**', '**/temporary screenshots/**', '**/dist/**', '**/dist-server/**', '**/.claude/**', '**/.agents/**', '**/warm-noir/**', '**/assets/ai-inbox/**'] } },
+    server: { port: 3000, open: false, watch: { ignored: ['**/node_modules/**', '**/.git/**', '**/screenshots/**', '**/temporary screenshots/**', '**/dist/**', '**/dist-server/**', '**/.claude/**', '**/.agents/**', '**/warm-noir/**', '**/assets/ai-inbox/**'] } },
     preview: { port: 3000 },
     build: {
       outDir: 'dist',
