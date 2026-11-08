@@ -11,7 +11,9 @@
     "demo": "node scripts/demo.mjs",
     "lint": "eslint .",
     "verify:list": "node scripts/list-verify.mjs",
-    "reviews:live": "node scripts/refresh-zillow.mjs"
+    "reviews:live": "node scripts/refresh-zillow.mjs",
+    "check:ui": "node scripts/check-ui.mjs",
+    "check:lead": "node scripts/check-lead.mjs"
   },
   "dependencies": {
     "framer-motion": "^11.12.0",

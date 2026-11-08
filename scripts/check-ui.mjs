@@ -1,7 +1,7 @@
 // Playwright UI checks on the built site: mega menus (mouse, keyboard, touch), mobile menu, tabs, the Get started flow, the map,
 // and "every page is within 3 clicks". Usage: node scripts/check-ui.mjs [baseUrl]
 import { chromium } from 'playwright-core';
-import { allPaths } from './lib-routes.mjs';
+import { readRoutes } from './lib-routes.mjs';
 
 const base = process.argv[2] || 'http://localhost:3200';
 const browser = await chromium.launch();
@@ -60,12 +60,13 @@ const vis = (p, sel) => p.locator(sel).isVisible();
   await p.keyboard.press('End');
   ok('keyboard: End jumps to the last tab', await p.evaluate(() => document.activeElement.id === 'quick-tab-equity'));
   await p.locator('.n-usmap').scrollIntoViewIfNeeded();
-  await p.waitForSelector('.n-usmap path');
-  await p.focus('.n-usmap path');
+  await p.waitForSelector('.n-usmap__s');
+  await p.focus('.n-usmap__s');
   const first = await p.locator('.n-usmap__info').innerText();
   await p.keyboard.press('ArrowRight');
   const second = await p.locator('.n-usmap__info').innerText();
-  ok('keyboard: map arrow moves and announces a state', first !== second && /not verified as licensed/.test(second), `${first} | ${second}`);
+  ok('keyboard: map arrow moves and announces a state', first !== second && /licensed/.test(second), `${first} | ${second}`);
+  ok('keyboard: map says which group a state is in', /SunnyHill Financial is licensed here|neither/i.test(second) || /Nick Flores is licensed here/.test(second), second);
   await ctx.close();
 }
 
@@ -119,12 +120,16 @@ const vis = (p, sel) => p.locator(sel).isVisible();
   ok('flow: starts at step 1 with three choices', (await p.locator('.n-choice').count()) === 3 && /Step 1 of 4/.test(await p.locator('.n-progress').innerText()));
   await p.tap('.n-choice >> text=Refinancing');
   ok('flow: step 2 asks for a state', await vis(p, '#gs-state'));
-  await p.selectOption('#gs-state', 'TX');
-  ok('flow: unverified state shows the licensing notice', /may not be licensed/.test(await p.locator('.n-notice').innerText()));
+  const groups = await p.locator('#gs-state optgroup').evaluateAll((els) => els.map((e) => e.label));
+  ok('flow: states are ordered Nick first, then other SunnyHill states, then the rest', /Nick Flores is licensed in/.test(groups[0]) && /also licensed in/.test(groups[1]) && /All other states/.test(groups[2]), groups.join(' | '));
+  await p.selectOption('#gs-state', 'NV');
+  ok('flow: a Nick state shows no licensing notice', (await p.locator('.n-notice').count()) === 0);
+  await p.selectOption('#gs-state', 'AL');
+  ok('flow: a state outside the Nick list shows the right-person notice', /Nick is not licensed in that state\. Call us and we will point you to the right person/.test(await p.locator('.n-notice').innerText()));
   await p.tap('button:has-text("Continue")');
   ok('flow: continue is not blocked', await p.locator('.n-choice').first().isVisible());
   await p.tap('button:has-text("Back")');
-  ok('flow: back works and keeps the answer', (await p.inputValue('#gs-state')) === 'TX');
+  ok('flow: back works and keeps the answer', (await p.inputValue('#gs-state')) === 'AL');
   await p.tap('button:has-text("Continue")');
   await p.tap('.n-choice >> text=As soon as possible');
   const labels = (await p.locator('label').allInnerTexts()).join(' | ');
@@ -139,24 +144,49 @@ const vis = (p, sel) => p.locator(sel).isVisible();
   await p.waitForSelector('text=Nick will be in touch');
   const doneText = (await p.locator('.n-flow').innerText()).replace(/pre-approval[^.]*\./gi, '');
   ok('flow: done screen has no approval or qualified language', !/approved|qualif/i.test(doneText), doneText);
-  ok('flow: payload goes to the lead handler with the state as location', posted && posted.goal === 'Refinance my home' && posted.location === 'Texas' && posted.consent === true && posted.page === 'get-started', JSON.stringify(posted));
+  ok('flow: payload carries the state, timeline, contact time and the consent version', posted && posted.goal === 'Refinance my home' && posted.state === 'Alabama' && posted.timeline === 'As soon as possible' && posted.preferredContactTime === 'Any time' && posted.consentVersion && posted.consentText && posted.consent === true && posted.page === 'get-started', JSON.stringify(posted));
   ok('flow: payload has no sensitive fields', posted && !Object.keys(posted).some((k) => /ssn|dob|birth|income|credit|account/i.test(k)));
   await ctx.close();
 }
 
 // ── every page within 3 clicks ──
 {
-  const sitemap = allPaths();
+  const published = readRoutes().filter((r) => r.kind !== 'draft').map((r) => r.path);
+  const ctx = await browser.newContext({ viewport: { width: 1280, height: 800 } });
+  const p = await ctx.newPage();
+  const links = async (path) => {
+    await p.goto(base + path, { waitUntil: 'networkidle' });
+    return p.evaluate(() => [...document.querySelectorAll('a[href^="/"]')].map((a) => a.getAttribute('href').split('#')[0].split('?')[0]));
+  };
+  const one = new Set(await links('/'));
+  one.add('/');
+  const two = new Set(one);
+  for (const hop of ['/where-we-lend']) for (const l of await links(hop)) two.add(l);
+  const far = published.filter((x) => !two.has(x));
+  ok('3 clicks: every published page is within 2 clicks of any page (header and footer, then the map or list)', far.length === 0, far.join(', '));
+  const inHeaderFooter = published.filter((x) => !one.has(x));
+  console.log('     (reached by header or footer in one click: ' + (published.length - inHeaderFooter.length) + ' of ' + published.length + '; the rest through where we lend)');
+  await ctx.close();
+}
+
+// ── mock mode on (the default): notes hidden, banner text, reveal with ?showTags=1 ──
+{
   const ctx = await browser.newContext({ viewport: { width: 1280, height: 800 } });
   const p = await ctx.newPage();
   await p.goto(base + '/', { waitUntil: 'networkidle' });
-  const headerFooter = await p.evaluate(() => [...document.querySelectorAll('header a[href^="/"], footer a[href^="/"]')].map((a) => a.getAttribute('href').split('#')[0]));
-  const set = new Set(headerFooter);
-  const pages = [...new Set([...sitemap, '/get-started', '/disclosures-and-licenses', '/terms', '/accessibility', '/where-we-lend'])];
-  const missing = pages.filter((x) => x !== '/' && !set.has(x));
-  ok('3 clicks: every published page is one click from any page (header or footer)', missing.length === 0, missing.join(', '));
+  ok('mock: banner reads "Draft mockup, not approved."', (await p.locator('.n-banner').innerText()).trim() === 'Draft mockup, not approved.');
+  ok('mock: no [[VERIFY]] note is visible', (await p.locator('.n-pending:visible').count()) === 0);
+  ok('mock: the notes are still in the page source', (await p.locator('.n-pending').count()) > 0);
+  await p.goto(base + '/?showTags=1', { waitUntil: 'networkidle' });
+  await p.waitForTimeout(300);
+  ok('mock: ?showTags=1 reveals the notes', (await p.locator('.n-pending:visible').count()) > 0);
+  await p.goto(base + '/about?showTags=0', { waitUntil: 'networkidle' });
+  ok('mock: ?showTags=0 hides them again', (await p.locator('.n-pending:visible').count()) === 0);
+  ok('mock: the map is lit for owner-confirmed states', await (async () => { await p.goto(base + '/where-we-lend', { waitUntil: 'networkidle' }); await p.locator('.n-usmap').scrollIntoViewIfNeeded(); await p.waitForSelector('.n-usmap__over'); return (await p.locator('.n-usmap__over.is-nick').count()) === 10; })());
+  ok('mock: the Equal Housing logo is in the footer', (await p.locator('footer img[alt="Equal Housing Opportunity logo"]').count()) === 1);
   await ctx.close();
 }
+
 await browser.close();
 console.log(fails ? `${fails} checks failed` : 'all UI checks passed');
 process.exit(fails ? 1 : 0);
