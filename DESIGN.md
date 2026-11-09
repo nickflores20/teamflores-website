@@ -9,7 +9,11 @@ colors:
   white: "#FFFFFF"
   line: "#DAD7D0"
   green: "#1E771E"
-  green-deep: "#0F3A14"
+  green-deep: "#103714"
+  sun: "#FAC03B"
+  sun-deep: "#8A6200"
+  star-empty: "#E4E1DA"
+  star-empty-line: "#8F8B83"
   green-bright: "#73C13F"
   error: "#B3261E"
   error-on-dark: "#FFC2B3"
@@ -153,11 +157,12 @@ Scene: someone on a phone in the evening, comparing a few lenders. Light page, l
 Taken from sunnyhillfinancial.com and checked for contrast.
 
 - **Green** `#1E771E`: buttons, links, small marks. White on it is 5.66:1.
-- **Deep green** `#0F3A14`: the one dark section (the states map band) and its text. It is a darker shade of the same green, not a new hue. White on it is 12:1.
+- **Forest green** `#103714`: the dark bands (the states map band, video posters) and their text. Its hue (126 degrees) is taken from the green hill in the logo (`#46864C`, 128 degrees); it is a darker shade of the same green, not a new hue. White on it is 13.3:1, sun yellow on it is 8.3:1.
 - **Bright green** `#73C13F`: only on deep green and ink, never as text on light surfaces.
 - **Ink** `#2E2E2E`, **muted** `#5F5F5F`: text (12.8:1 and 6.0:1 on the page).
 - **Paper** `#FAFAFA` and **warm light gray** `#F1EFEB`: alternate section bands. **White**: cards, fields. **Line** `#DAD7D0`: hairlines and borders.
-- The logo's yellow sun appears only inside the logo file.
+- **Sun yellow** `#FAC03B`, the exact most common yellow in the logo file: the only accent. It is used for review stars and tiny highlights (the active step marker), never for text and never on a button. It is 1.6:1 on white, so a star always has a darker outline (`sun-deep` `#8A6200`, 5.5:1 on white and 4.8:1 on the warm band), an empty star has a gray outline (`#8F8B83`, 3.4:1), and the rating is also in words for screen readers and in the text next to it.
+- Sampled from the logo and not used: its dark teal text color `#1F3942`. The site keeps ink `#2E2E2E` so there is no extra hue.
 
 Rules: one filled green button per area. No gradient text, no glows, no gradients behind text. Photos are never tinted beyond the shared light grade.
 

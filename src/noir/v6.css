@@ -2,7 +2,11 @@
    Loaded after noir.css, so it overrides the earlier flat rules. Motion rules are unchanged: ease-out, transform and opacity only, off under reduced motion. */
 :root {
   --warm: #F1EFEB;
-  --green-deep: #0F3A14;
+  --green-deep: #103714;
+  --sun: #FAC03B;
+  --sun-deep: #8A6200;
+  --star-empty: #E4E1DA;
+  --star-empty-line: #8F8B83;
   --line: #DAD7D0;
   --r-card: 24px;
   --r-img: 28px;
