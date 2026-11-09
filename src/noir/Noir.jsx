@@ -149,7 +149,7 @@ export const NAV_LINKS = [...MENUS.flatMap((m) => [...m.popular, ...(m.states ? 
 
 // The company logo, as supplied by SunnyHill. Used at its natural size. Needs company brand approval (see the footer note).
 const Logo = ({ width = 160, className = '' }) => (
-  <img className={className} src="/brand_assets/sunnyhill-logo-current.webp" alt="SunnyHill Financial" width={width} height={Math.round((width * 70) / 224)} />
+  <img className={className} src="/brand_assets/sunnyhill-logo-290.webp" alt="SunnyHill Financial" width={width} height={Math.round((width * 91) / 290)} />
 );
 
 function DesktopNav() {

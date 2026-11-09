@@ -230,9 +230,9 @@ main > .n-section.n-deep { background: var(--green-deep); color: #fff; }
 
 /* Meet Nick: a framed profile, the headshot at its own size */
 .n-meet { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: clamp(28px, 5vw, 72px); align-items: center; background: var(--warm); border-radius: var(--r-img); padding: clamp(24px, 4vw, 56px); }
-.n-meet__photo { width: min(280px, 100%); height: auto; aspect-ratio: 336 / 424; object-fit: cover; border-radius: var(--r-card); display: block; }
+.n-meet__photo { width: min(200px, 100%); height: auto; aspect-ratio: 336 / 424; object-fit: cover; border-radius: var(--r-card); display: block; }
 .n-meet .n-statement p { max-width: 34em; }
-@media (max-width: 767px) { .n-meet { grid-template-columns: minmax(0, 1fr); } .n-meet__photo { width: 224px; } }
+@media (max-width: 767px) { .n-meet { grid-template-columns: minmax(0, 1fr); } .n-meet__photo { width: 200px; } }
 
 /* closing band */
 main > .n-section.n-cta { background: var(--green); color: #fff; }

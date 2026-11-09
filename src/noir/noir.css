@@ -91,8 +91,8 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 .n-menu-btn:active { transform: scale(0.97); }
 
 /* home hero: plain text on the page. A photo slot is an optional second column, off by default. */
-.n-photo { max-width: 336px; }
-.n-photo img { width: 100%; max-width: 336px; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 8%; background: var(--line); }
+.n-photo { max-width: 200px; }
+.n-photo img { width: 100%; max-width: 200px; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 8%; background: var(--line); }
 .n-photo figcaption { font-size: 14px; color: var(--green); margin-top: 8px; }
 
 /* one review, set large */

@@ -54,8 +54,8 @@ const Blocks = ({ blocks, steps = false }) => blocks.map((b, i) => {
 const Photo = ({ lazy: isLazy }) => (
   <figure className="n-photo">
     <picture>
-      <source type="image/avif" srcSet="/brand_assets/nick-224.avif 224w, /brand_assets/nick-336.avif 336w" sizes="(min-width: 1024px) 336px, 224px" />
-      <source type="image/webp" srcSet="/brand_assets/nick-224.webp 224w, /brand_assets/nick-336.webp 336w" sizes="(min-width: 1024px) 336px, 224px" />
+      <source type="image/avif" srcSet="/brand_assets/nick-224.avif 224w, /brand_assets/nick-336.avif 336w" sizes="200px" />
+      <source type="image/webp" srcSet="/brand_assets/nick-224.webp 224w, /brand_assets/nick-336.webp 336w" sizes="200px" />
       <img src="/brand_assets/nick.jpg" alt={`${OFFICER.name}, ${OFFICER.title} at ${COMPANY.name}, in a dark suit and tie`} width="336" height="424" {...(isLazy ? { loading: 'lazy', decoding: 'async' } : { fetchpriority: 'high' })} />
     </picture>
     <figcaption><Pending>NICK: NEW HEADSHOT: the file is 336 x 424, so it is shown at that size or smaller. Send a larger one and it will be sharper</Pending></figcaption>
@@ -304,8 +304,8 @@ function FitTable({ data }) {
 
 const MeetPhoto = () => (
   <picture>
-    <source type="image/avif" srcSet="/brand_assets/nick-224.avif 224w, /brand_assets/nick-336.avif 336w" sizes="(min-width: 768px) 280px, 224px" />
-    <source type="image/webp" srcSet="/brand_assets/nick-224.webp 224w, /brand_assets/nick-336.webp 336w" sizes="(min-width: 768px) 280px, 224px" />
+    <source type="image/avif" srcSet="/brand_assets/nick-224.avif 224w, /brand_assets/nick-336.avif 336w" sizes="200px" />
+    <source type="image/webp" srcSet="/brand_assets/nick-224.webp 224w, /brand_assets/nick-336.webp 336w" sizes="200px" />
     <img className="n-meet__photo" src="/brand_assets/nick-336.webp" alt={`${OFFICER.name}, ${OFFICER.title} at ${COMPANY.name}`} width="336" height="424" loading="lazy" decoding="async" />
   </picture>
 );

@@ -119,7 +119,7 @@ export function TrustRow() {
         </li>
       )}
       <li className="n-trust__logo">
-        <img src="/brand_assets/sunnyhill-logo-current.webp" alt={COMPANY.name} width="160" height="50" loading="lazy" decoding="async" />
+        <img src="/brand_assets/sunnyhill-logo-290.webp" alt={COMPANY.name} width="130" height="41" loading="lazy" decoding="async" />
         <span>{COMPANY.legalName}, NMLS #{COMPANY.nmls}</span>
       </li>
     </ul>

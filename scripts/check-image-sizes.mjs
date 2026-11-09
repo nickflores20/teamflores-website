@@ -17,6 +17,8 @@ const nativeWidth = async (src) => {
   if (m && sources[m[1]]) {
     const f = `assets/stock-inbox/${sources[m[1]].file}`;
     if (fs.existsSync(f)) w = (await sharp(f).metadata()).width || 0;
+  } else if (/^\/brand_assets\/nick-\d+\./.test(src)) {
+    w = 336; // every nick-*.avif/webp is made from the one 336 x 424 headshot, so 336 is its native width
   } else if (src.startsWith('/brand_assets/') || src.startsWith('/assets/')) {
     const f = `public${src}`;
     if (fs.existsSync(f)) w = (await sharp(f).metadata()).width || 0;
