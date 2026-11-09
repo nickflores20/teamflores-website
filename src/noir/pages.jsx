@@ -13,6 +13,8 @@ import { StepList } from './visuals';
 import UsMap from './UsMap';
 import Tabs from './Tabs';
 import Hero from './Hero';
+import { VideoCard } from './Learn';
+import { VIDEOS, HOME_VIDEO_IDS } from '../content/videos';
 import StateOptions from './StateOptions';
 import { GuessLine, NickNotice } from './GuessNote';
 import { useGeoState } from '../lib/useGeoState';
@@ -308,6 +310,22 @@ export function Home() {
 
       <section className="n-section n-bg-white" aria-labelledby="h-how">
         <HowSection />
+      </section>
+
+      <section className="n-section n-bg-warm" aria-labelledby="h-learn">
+        <div className="n-wrap">
+          <div className="n-head2">
+            <h2 id="h-learn">Learn first</h2>
+            <p className="n-note">Short videos from SunnyHill Financial, each with a plain summary. <Link className="n-link" to="/learn">See all the videos</Link>.</p>
+          </div>
+          <div className="n-vgrid n-vgrid--3">
+            {HOME_VIDEO_IDS.map((id) => VIDEOS.find((v) => v.id === id)).filter(Boolean).map((v) => <VideoCard key={v.id} video={v} level="h3" />)}
+          </div>
+          <p className="n-note" style={{ marginTop: 20 }}>
+            Posted in 2018, so they may not match today&apos;s programs. Not a rate, an offer or a commitment to lend.{' '}
+            <Pending>COMPLIANCE: VIDEOS: confirm these three can be shown on the home page</Pending>
+          </p>
+        </div>
       </section>
 
       <section className="n-section n-deep n-dark" aria-labelledby="h-where">

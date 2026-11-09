@@ -122,8 +122,23 @@ export const MENUS = [
       ['/conventional-loans', 'Fixed and adjustable rate'],
     ],
   },
+  {
+    key: 'tools', label: 'Calculators',
+    popular: [
+      ['/mortgage-calculator', 'Mortgage calculator'],
+      ['/tools/document-checklist', 'Document checklist'],
+      ['/tools/which-loan', 'Which loan to read about'],
+    ],
+  },
+  {
+    key: 'about', label: 'About',
+    popular: [
+      ['/about', 'About Nick'],
+      ['/learn', 'Learn: videos'],
+    ],
+  },
 ];
-export const PLAIN_LINKS = [['/mortgage-calculator', 'Calculators'], ['/reviews', 'Reviews'], ['/about', 'About']];
+export const PLAIN_LINKS = [['/reviews', 'Reviews']];
 // Kept for tests and the footer: every page the header can reach.
 export const NAV_LINKS = [...MENUS.flatMap((m) => [...m.popular, ...(m.states ? nickStateLinks() : [])]), ...PLAIN_LINKS, ['/contact', 'Talk to Nick'], ['/get-started', 'Get started']];
 
@@ -470,7 +485,7 @@ export function Band({ slug, heading = 'Talk with Nick', text = 'Send a short me
 const FOOT = [
   ['Loan options', [['/fha-loans', 'FHA loans'], ['/va-loans', 'VA loans'], ['/conventional-loans', 'Conventional loans'], ['/jumbo-loans', 'Jumbo loans'], ['/cash-out-refinance', 'Cash-out refinance']]],
   ['Buy and refinance', [['/buy-a-home', 'Buy a home'], ['/first-time-buyer', 'First-time buyer'], ['/down-payment-help', 'Down payment help'], ['/refinance', 'Refinance'], ['/rate-and-term-refinance', 'Rate-and-term refinance'], ['/va-refinance', 'VA refinance']]],
-  ['SunnyHill and Nick', [['/about', 'About Nick'], ['/reviews', 'Reviews'], ['/mortgage-calculator', 'Calculators'], ['/where-we-lend', 'Where we lend']]],
+  ['SunnyHill and Nick', [['/about', 'About Nick'], ['/learn', 'Learn'], ['/reviews', 'Reviews'], ['/mortgage-calculator', 'Calculators'], ['/tools/document-checklist', 'Document checklist'], ['/tools/which-loan', 'Which loan to read about'], ['/where-we-lend', 'Where we lend']]],
   ['Legal and support', [['/disclosures-and-licenses', 'Disclosures and licenses'], ['/privacy-disclosures', 'Privacy policy'], ['/terms', 'Terms'], ['/accessibility', 'Accessibility'], ['/contact', 'Talk to us']]],
 ];
 export const FOOTER_LINKS = FOOT.flatMap(([, items]) => items);

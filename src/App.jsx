@@ -2,6 +2,8 @@ import { useEffect } from 'react';
 import { Routes, Route, Navigate, useLocation } from 'react-router-dom';
 import { Home, ArticlePage, About, Contact, Reviews, WhereWeLend, StatePage, Legal, Disclosures, Terms, Accessibility, CalculatorPage, NotFound } from './noir/pages';
 import GetStarted from './noir/GetStarted';
+import { LearnPage } from './noir/Learn';
+import { DocumentChecklistPage, WhichLoanPage } from './noir/Tools';
 import { ROUTES, REDIRECTS, findRoute } from './config/routes';
 import { buildSchema, canonicalFor, robotsContent } from './lib/seo';
 
@@ -37,6 +39,9 @@ const elementFor = (r) => {
     case 'about': return <About />;
     case 'contact': return <Contact />;
     case 'getstarted': return <GetStarted />;
+    case 'learn': return <LearnPage />;
+    case 'tool-documents': return <DocumentChecklistPage />;
+    case 'tool-which-loan': return <WhichLoanPage />;
     case 'legal': return <Legal />;
     case 'disclosures': return <Disclosures />;
     case 'terms': return <Terms />;

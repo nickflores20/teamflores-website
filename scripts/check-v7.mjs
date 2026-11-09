@@ -218,6 +218,80 @@ const newPage = async (opts = {}) => {
   await ctx.close();
 }
 
+// ── /learn: click-to-load videos ──
+{
+  const { ctx, page, errs } = await newPage();
+  const reqs = [];
+  page.on('request', (r) => reqs.push(r.url()));
+  await page.goto(base + '/learn', { waitUntil: 'networkidle' });
+  ok('learn: five videos are listed', (await page.locator('.n-vcard').count()) === 5);
+  ok('learn: no request goes to YouTube or Google before a click', !reqs.some((u) => /youtube|ytimg|googlevideo|google\.com/.test(u)), reqs.filter((u) => /youtube|ytimg/.test(u)).join(','));
+  ok('learn: there is no iframe and no player before a click', (await page.locator('iframe').count()) === 0);
+  ok('learn: each video has a plain summary and the YouTube link', (await page.locator('.n-vcard a[href^="https://www.youtube.com/watch?v="]').count()) === 5);
+  await page.locator('.n-video--poster').first().click();
+  await page.waitForSelector('iframe');
+  ok('learn: pressing play loads the privacy-enhanced player', /^https:\/\/www\.youtube-nocookie\.com\/embed\//.test(await page.locator('iframe').getAttribute('src')));
+  const ld = await page.evaluate(() => [...document.querySelectorAll('script[type="application/ld+json"]')].map((e) => e.textContent).join(''));
+  ok('learn: VideoObject schema is there for every video, with real dates', (ld.match(/"@type":"VideoObject"/g) || []).length === 5 && /"uploadDate":"2018-09-18"/.test(ld));
+  ok('learn: no rate or claim is quoted in the page text', !/low rate|no more docs|\d\.\d+\s?%/i.test(await page.locator('main').innerText()));
+  ok('learn: the about menu and the footer both link to it', (await page.locator('.n-footer a[href="/learn"]').count()) >= 1 && (await page.locator('#menu-about a[href="/learn"]').count()) === 1);
+  await page.goto(base + '/', { waitUntil: 'networkidle' });
+  ok('learn: Home has a Learn first row of three', (await page.locator('#h-learn').count()) === 1 && (await page.locator('.n-vgrid--3 .n-vcard').count()) === 3);
+  ok('learn: no console errors', errs.length === 0, JSON.stringify(errs));
+  await ctx.close();
+}
+
+// ── tools ──
+{
+  const { ctx, page, errs } = await newPage();
+  await page.goto(base + '/tools/document-checklist', { waitUntil: 'networkidle' });
+  ok('checklist: the top line is there', /This is a general list\. Your loan may need more or less\. This is not a loan decision\./.test(await page.locator('main').innerText()));
+  await page.waitForSelector('.n-tool');
+  await page.locator('label:has-text("Buy a home")').click();
+  await page.locator('label:has-text("I am self-employed")').click();
+  await page.locator('label:has-text("Yes")').first().click();
+  const txt = await page.locator('.n-tool__out').innerText();
+  ok('checklist: a buyer who is self-employed and served gets all four groups', /purchase contract/.test(txt) && /tax returns/i.test(txt) && /Certificate of Eligibility/.test(txt) && /photo ID/.test(txt));
+  ok('checklist: every item has a source or a VERIFY tag', await page.locator('.n-checklist li').evaluateAll((els) => els.every((e) => e.querySelector('.n-tool__src a, .n-tool__src .n-pending'))));
+  ok('checklist: it never says the person qualifies or is approved', !/qualif|eligible for|approved|you will get/i.test(txt.replace(/Certificate of Eligibility/g, '')));
+  await page.locator('label:has-text("Refinance my home")').click();
+  ok('checklist: switching to a refinance swaps the buyer items for the current-home items', !/purchase contract/.test(await page.locator('.n-tool__out').innerText()) && /mortgage statement/.test(await page.locator('.n-tool__out').innerText()));
+  await page.focus('input[name="goal"][value="buy"]');
+  await page.keyboard.press('ArrowRight');
+  ok('checklist: keyboard arrow keys move between answers', await page.locator('input[name="goal"][value="refinance"]').isChecked());
+  ok('checklist: there is a print button and no email button', (await page.locator('button:has-text("Print")').count()) === 1 && (await page.locator('button:has-text("mail")').count()) === 0);
+  ok('checklist: no console errors', errs.length === 0, JSON.stringify(errs));
+  await ctx.close();
+}
+{
+  const { ctx, page, errs } = await newPage({ hasTouch: true, viewport: { width: 390, height: 844 } });
+  await page.goto(base + '/tools/which-loan', { waitUntil: 'networkidle' });
+  await page.waitForSelector('.n-tool');
+  ok('which-loan: the disclaimer is shown', /General education\. Not a loan decision or a commitment to lend\./.test(await page.locator('.n-tool__out').innerText()));
+  ok('which-loan: four questions', (await page.locator('.n-tool__q').count()) === 4);
+  await page.locator('label:has-text("Buy a home")').tap();
+  await page.locator('fieldset:has-text("served") label:has-text("Yes")').tap();
+  await page.locator('label:has-text("I have not bought a home before")').tap();
+  await page.locator('label:has-text("A larger loan")').tap();
+  const links = await page.locator('.n-tool__out a[href^="/"]').evaluateAll((a) => a.map((x) => x.getAttribute('href')));
+  ok('which-loan: it links to the matching education pages', ['/buy-a-home', '/first-time-buyer', '/down-payment-help', '/va-loans', '/jumbo-loans'].every((h) => links.includes(h)), links.join(','));
+  const out = await page.locator('.n-tool__out').innerText();
+  ok('which-loan: it never says qualify, eligible or approved', !/qualif|eligib|approved/i.test(out), out);
+  ok('which-loan: no numbers are asked for or shown', !/\$|\d\s?%|\d{3}/.test(out.replace(/\(\d{3}\)/g, '')));
+  ok('which-loan: no console errors', errs.length === 0, JSON.stringify(errs));
+  await ctx.close();
+  // the tool code is its own chunk: Home does not load it
+  const c2 = await browser.newContext();
+  const q = await c2.newPage();
+  const loaded = [];
+  q.on('request', (r) => loaded.push(r.url()));
+  await q.goto(base + '/', { waitUntil: 'networkidle' });
+  ok('tools: Home does not load the tool code', !loaded.some((u) => /WhichLoan|DocumentChecklist/.test(u)));
+  await q.goto(base + '/tools/which-loan', { waitUntil: 'networkidle' });
+  ok('tools: the tool page loads its own chunk', loaded.some((u) => /WhichLoan/.test(u)));
+  await c2.close();
+}
+
 await browser.close();
 console.log(fails ? `${fails} checks failed` : 'all v7 checks passed');
 process.exit(fails ? 1 : 0);

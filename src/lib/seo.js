@@ -1,3 +1,4 @@
+import { VIDEOS, watchUrl } from '../content/videos';
 import {
   ALLOW_INDEXING, SITE_URL, BRAND_NAME, OFFICER, COMPANY, ZILLOW_PROFILE, LINKEDIN_URL, NMLS_PERSON_URL, NMLS_COMPANY_URL,
 } from '../config/site';
@@ -29,6 +30,21 @@ function extraNodes(route, orgId, personId) {
         { '@type': 'ListItem', position: 2, name: last, item: canonicalFor(route.path) },
       ],
     });
+  }
+  if (route.kind === 'learn') {
+    // One VideoObject per video, from its real title, upload date and length. The thumbnail is the site image, never a frame from a video.
+    VIDEOS.forEach((v) => nodes.push({
+      '@type': 'VideoObject',
+      '@id': `${canonicalFor(route.path)}#video-${v.id}`,
+      name: v.title,
+      description: v.summary,
+      thumbnailUrl: OG_IMAGE,
+      uploadDate: v.uploaded,
+      duration: v.iso,
+      embedUrl: `https://www.youtube.com/embed/${v.id}`,
+      contentUrl: watchUrl(v),
+      publisher: { '@id': orgId },
+    }));
   }
   if (art && !route.noindexAlways) {
     nodes.push({

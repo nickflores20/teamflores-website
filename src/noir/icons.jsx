@@ -42,7 +42,7 @@ export const PAGE_ICON = {
   '/states/nevada/las-vegas': 'pin', '/states/nevada/summerlin': 'pin', '/states/nevada/southern-highlands': 'pin',
   '/refinance': 'refresh', '/rate-and-term-refinance': 'sliders', '/va-refinance': 'shield', '/cash-out-refinance': 'wallet',
   '/fha-loans': 'building', '/va-loans': 'shield', '/conventional-loans': 'file', '/jumbo-loans': 'landmark',
-  '/mortgage-calculator': 'calculator', '/reviews': 'quote', '/about': 'user', '/contact': 'phone', '/get-started': 'list',
+  '/mortgage-calculator': 'calculator', '/reviews': 'quote', '/about': 'user', '/contact': 'phone', '/get-started': 'list', '/learn': 'book', '/tools/document-checklist': 'list', '/tools/which-loan': 'target',
   '/where-we-lend': 'pin', '/disclosures-and-licenses': 'file', '/privacy-disclosures': 'file', '/terms': 'file', '/accessibility': 'users',
   '/jumbo': 'landmark',
 };
