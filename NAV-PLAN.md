@@ -55,3 +55,16 @@ Never copied or used: the reference brand's logo, red, photos, illustrations, wo
 - `/va-refinance` and `/rate-and-term-refinance` are real pages now and are linked from the Refinance menu and the footer.
 - `/states/<state>` pages exist for the states Nick is licensed in. They are reached from the map, the list under it and the home page list, not from the main nav.
 - `/get-started?state=NV` opens the flow with the state already chosen. State pages use it.
+
+## Home v6 (state-first, premium lender structure)
+
+1. Hero: warm full-width band. Headline and a floating Get started card (segmented goal, state dropdown ordered Nick's states, other SunnyHill states, all others) on the left; the house photo bleeding off the right edge with a Your loan officer card on it. Below: a trust row (live Zillow rating, NMLS number, "Licensed in n states" computed from states.js, logo) and one selected review with its label. The card sends `?goal=buy|refinance|equity&state=XX` to /get-started, which opens at the first unanswered question.
+2. Three photo tiles (Buying, Refinancing, Access my equity), one tall and two stacked.
+3. Comparison tables in tabs (warm band).
+4. Sticky how it works: heading and photo stay, the four steps light as they scroll in.
+5. Deep green band: the license map.
+6. Calculators: the picture left, the words right. No numbers.
+7. Selected reviews (no photos near them).
+8. Meet Nick in a warm frame, headshot at its own size.
+9. Closing green band: Start with your state.
+Inner pages: header with text left and a 4:3 photo right, then the article, then the green Talk with Nick band with a white form card.

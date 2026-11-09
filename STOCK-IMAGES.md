@@ -55,3 +55,19 @@ Pick 6 to 10. One per slot (the file name decides where it goes). Search ideas i
 4. Run `npm run build` and look at the pages.
 
 Every image gets a width, a height and a `srcset`, loads lazily below the fold, and has plain alt text.
+
+## Where each photo is used (v6)
+
+| Slot | Where |
+| --- | --- |
+| hero (7710011) | Home hero (bleeds right); Buy a home header |
+| front-door | Home tile "Buying"; Down payment help, VA loans, rate-and-term header |
+| kitchen | Home tile "Refinancing"; Conventional, VA refinance header |
+| living-room | Home tile "Access my equity"; Jumbo, cash-out header |
+| keys | Home how-it-works; Get started done screen |
+| countryside | FHA, Refinance header; every state page outside the Southwest |
+| aerial-pools | State pages for NV, AZ, CA, TX, FL |
+| aerial-golden | Where we lend header |
+| boxes | First-time buyer header |
+| 35174505 (dusk) | not used: it does not work on the deep green band |
+Photos are never captioned as a real place, never next to reviews, never called clients. Empty slots: none of the nine; the closing-photo and office slots stay hidden unless VITE_PHOTO_SLOTS=on.
