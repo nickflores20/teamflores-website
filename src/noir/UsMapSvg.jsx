@@ -63,11 +63,13 @@ export default function UsMapSvg({ groups, onInfo, onPick }) {
         </pattern>
       </defs>
       <g aria-hidden="true">{MAP_STATES.map((s) => <path key={`b-${s.code}`} className={`n-usmap__base${lift === s.code ? ' is-lift' : ''}`} d={s.d} />)}</g>
-      {MAP_STATES.map((s) => {
-        const g = groups[s.code];
-        if (g === 'none') return null;
-        return <path key={`o-${s.code}`} className={`n-usmap__over is-${g}${lift === s.code ? ' is-lift' : ''}`} d={s.d} style={{ '--d': `${delayOf(s.code, g)}ms` }} aria-hidden="true" />;
-      })}
+      {['company', 'nick'].map((grp) => (
+        <g key={grp} className={grp === 'nick' ? 'n-usmap__nickg' : undefined}>
+          {MAP_STATES.filter((s) => groups[s.code] === grp).map((s) => (
+            <path key={`o-${s.code}`} className={`n-usmap__over is-${grp}${lift === s.code ? ' is-lift' : ''}`} d={s.d} style={{ '--d': `${delayOf(s.code, grp)}ms` }} aria-hidden="true" />
+          ))}
+        </g>
+      ))}
       {MAP_STATES.map((s, i) => {
         const g = groups[s.code];
         const label = `${s.name}, ${g === 'nick' ? 'Nick Flores is licensed' : g === 'company' ? 'only SunnyHill Financial is licensed' : 'not licensed'}. Press Enter for details.`;

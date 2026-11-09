@@ -4,14 +4,14 @@
 import { createElement } from 'react';
 import {
   Phone, Mail, MapPin, Clock, House, RefreshCw, Wallet, Calculator, ShieldCheck, Building2, FileText, Landmark, SlidersHorizontal,
-  Target, Settings2, Receipt, MessageSquareText, User, CalendarClock, Users, ClipboardList, HandCoins, BookOpen, Key,
+  Target, Settings2, Receipt, MessageSquareText, User, CalendarClock, Users, ClipboardList, HandCoins, BookOpen, Key, Pause, Play,
 } from 'lucide';
 
 const NODES = {
   phone: Phone, mail: Mail, pin: MapPin, clock: Clock, house: House, refresh: RefreshCw, wallet: Wallet, calculator: Calculator,
   shield: ShieldCheck, building: Building2, file: FileText, landmark: Landmark, sliders: SlidersHorizontal, target: Target, gear: Settings2,
   receipt: Receipt, quote: MessageSquareText, user: User, calendar: CalendarClock, users: Users, list: ClipboardList, coins: HandCoins,
-  book: BookOpen, key: Key,
+  book: BookOpen, key: Key, pause: Pause, play: Play,
 };
 
 export function IconSprite() {

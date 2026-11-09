@@ -4,7 +4,7 @@ import { Fragment, lazy, Suspense, useEffect, useRef, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import Page, {
   useMounted,
-  Pending, Ext, rich, PageHero, ContactBlock, PhotoSlot, ReviewAggregate, ReviewQuote, ReviewList, LoanReviews, Band,
+  Pending, Ext, rich, PageHero, ContactBlock, PhotoSlot, ReviewAggregate, ReviewQuote, ReviewList, ReviewMarquee, LoanReviews, Band,
   visibleReviews, heroReview, ZILLOW, READ_ON, formatDate,
 } from './Noir';
 import LeadForm from '../components/LeadForm';
@@ -20,6 +20,7 @@ import { GuessLine, NickNotice } from './GuessNote';
 import { useGeoState } from '../lib/useGeoState';
 import { Stock, PAGE_STOCK } from './stock';
 import { useReveal } from './useReveal';
+import { registerAmbient } from '../lib/ambient';
 import { Icon, PAGE_ICON } from './icons';
 import { ctaUrl } from '../lib/cta';
 import { ARTICLES, DRAFT_PAGES } from '../content/articles';
@@ -122,56 +123,94 @@ const HOW = [
   { t: 'Find your home', d: 'You work with your real estate agent. Nick stays in touch with both of you.' },
   { t: 'Close', d: 'Underwriting reviews your file. Then you sign and close.' },
 ];
-// The card beside the steps is drawn in code and changes with the step that is in view: a chat bubble, a list of papers, a house outline, a key.
-// It holds no numbers, dates or amounts. Decorative, so it is hidden from screen readers (the four steps carry the meaning).
+// How it works: an autoplay loop. The four steps light up in turn (4 seconds each), the line between them fills, and the card beside them crossfades
+// through four scenes drawn in code: a chat with typing dots, a list of papers with checkmarks, a house outline drawing itself, a key sliding in.
+// No numbers, no dates, no day counts. It loops forever, but only while the ambient manager lets it (on screen, not paused, no reduced motion);
+// it holds still on hover and focus; a click selects a step and holds for 12 seconds; the arrow keys work. Under reduced motion it shows step 1 and
+// the steps as plain text (a click still selects one). Nothing here scrolls or sticks.
+const HOLD_MS = 12000;
+const HOUSE = [[12, 52, 60, 12], [60, 12, 108, 52], [24, 46, 24, 88], [96, 46, 96, 88], [24, 88, 96, 88], [50, 88, 50, 62], [50, 62, 70, 62], [70, 62, 70, 88]];
+
 function HowCard({ step }) {
   return (
-    <div className="n-hcard" aria-hidden="true" data-step={step}>
-      <div className={`n-hcard__s${step === 0 ? ' is-on' : ''}`}>
-        <span className="b b--l"><i /><i style={{ width: '60%' }} /></span>
-        <span className="b b--r"><i style={{ width: '80%' }} /></span>
-        <span className="b b--l"><i style={{ width: '45%' }} /></span>
+    <div className="n-hcard" aria-hidden="true">
+      <div className={`n-hcard__s n-hcard__s--chat${step === 0 ? ' is-on' : ''}`}>
+        <span className="b b--l"><i /><i style={{ width: '62%' }} /></span>
+        <span className="b b--r"><i style={{ width: '82%' }} /></span>
+        <span className="b b--l b--typing"><u /><u /><u /></span>
       </div>
-      <div className={`n-hcard__s${step === 1 ? ' is-on' : ''}`}>
-        {[0, 1, 2].map((k) => <span className="r" key={k}><b /><i style={{ width: `${88 - k * 14}%` }} /></span>)}
+      <div className={`n-hcard__s n-hcard__s--docs${step === 1 ? ' is-on' : ''}`}>
+        {[0, 1, 2].map((k) => (
+          <span className="r" key={k}>
+            <b><svg viewBox="0 0 24 24" focusable="false"><path d="M5 12.5 10 17.5 19 7.5" /></svg></b>
+            <i style={{ width: `${86 - k * 14}%` }} />
+          </span>
+        ))}
       </div>
-      <div className={`n-hcard__s${step === 2 ? ' is-on' : ''}`}>
-        <svg viewBox="0 0 120 100" focusable="false"><path d="M12 52 60 12l48 40M24 46v42h72V46M50 88V62h20v26" /></svg>
+      <div className={`n-hcard__s n-hcard__s--house${step === 2 ? ' is-on' : ''}`}>
+        <svg viewBox="0 0 120 100" focusable="false">
+          {HOUSE.map(([x1, y1, x2, y2], k) => (
+            <line key={k} className="ln" x1={x1} y1={y1} x2={x2} y2={y2} style={{ transformOrigin: `${x1}px ${y1}px`, animationDelay: `${k * 260}ms` }} />
+          ))}
+        </svg>
       </div>
-      <div className={`n-hcard__s${step === 3 ? ' is-on' : ''}`}>
-        <svg viewBox="0 0 120 100" focusable="false"><circle cx="36" cy="50" r="18" /><path d="M54 50h54M92 50v14M104 50v10" /></svg>
+      <div className={`n-hcard__s n-hcard__s--key${step === 3 ? ' is-on' : ''}`}>
+        <svg viewBox="0 0 120 100" focusable="false">
+          <rect className="lock" x="64" y="22" width="40" height="56" rx="10" />
+          <circle className="hole" cx="84" cy="46" r="5" />
+          <path className="hole" d="M84 50v12" />
+          <g className="key"><circle cx="22" cy="46" r="11" /><path d="M33 46h40M60 46v8M68 46v6" /></g>
+        </svg>
       </div>
-      <div className="n-hcard__dots">{[0, 1, 2, 3].map((k) => <span key={k} className={k <= step ? 'is-on' : ''} />)}</div>
     </div>
   );
 }
 
 function HowSection() {
-  const ref = useRef(null);
+  const root = useRef(null);
+  const list = useRef(null);
+  const timer = useRef(0);
   const [step, setStep] = useState(0);
-  useReveal(ref, { each: true, threshold: 0.6 });
-  // The step nearest the middle of the screen is the active one. Reduced motion still swaps the card, just without any movement.
-  useEffect(() => {
-    const root = ref.current;
-    if (!root || !('IntersectionObserver' in window)) return undefined;
-    const io = new IntersectionObserver((entries) => {
-      entries.forEach((e) => { if (e.isIntersecting) setStep([...root.children].indexOf(e.target)); });
-    }, { rootMargin: '-40% 0px -45% 0px' });
-    [...root.children].forEach((el) => io.observe(el));
-    return () => io.disconnect();
-  }, []);
+  const [live, setLive] = useState(false);
+  const [hold, setHold] = useState(false);
+  const [still, setStill] = useState(false);
+  useEffect(() => (root.current ? registerAmbient(root.current, { id: 'how-it-works', priority: 3, mobile: true, cb: setLive }) : undefined), []);
+  useEffect(() => () => clearTimeout(timer.current), []);
+  const running = live && !hold && !still;
+  const pick = (k) => {
+    const next = (k + HOW.length) % HOW.length;
+    setStep(next);
+    setHold(true);
+    clearTimeout(timer.current);
+    timer.current = setTimeout(() => setHold(false), HOLD_MS);
+    const btn = list.current && list.current.querySelectorAll('button')[next];
+    if (btn) btn.focus();
+  };
+  const onKey = (e) => {
+    const keys = { ArrowDown: step + 1, ArrowRight: step + 1, ArrowUp: step - 1, ArrowLeft: step - 1, Home: 0, End: HOW.length - 1 };
+    if (e.key in keys) { e.preventDefault(); pick(keys[e.key]); }
+  };
   return (
-    <div className="n-wrap n-sticky">
-      <div className="n-sticky__side">
+    <div
+      className="n-wrap n-how6"
+      ref={root}
+      data-running={running ? '1' : '0'}
+      onMouseEnter={() => setStill(true)}
+      onMouseLeave={() => setStill(false)}
+      onFocus={() => setStill(true)}
+      onBlur={() => setStill(false)}
+    >
+      <div className="n-how6__side">
         <h2 id="h-how">How does it work?</h2>
         <p>Four steps, in order. Nick tells you what he needs before he needs it.</p>
         <HowCard step={step} />
       </div>
-      <ol className="n-how n-how--col" ref={ref}>
-        {HOW.map((h) => (
-          <li key={h.t}>
-            <h3>{h.t}</h3>
+      <ol className="n-how6__steps" ref={list}>
+        {HOW.map((h, k) => (
+          <li key={h.t} className={k === step ? 'is-on' : k < step ? 'is-done' : ''}>
+            <h3><button type="button" className="n-how6__btn" aria-current={k === step ? 'step' : undefined} onClick={() => pick(k)} onKeyDown={onKey}><span className="n-how6__n" aria-hidden="true">{k + 1}</span>{h.t}</button></h3>
             <p>{h.d}</p>
+            <span className="n-how6__bar" aria-hidden="true" onAnimationEnd={() => { if (k === step && running) setStep((n) => (n + 1) % HOW.length); }} />
           </li>
         ))}
       </ol>
@@ -271,7 +310,6 @@ const MeetPhoto = () => (
 );
 
 export function Home() {
-  const three = visibleReviews().slice(0, 3);
   return (
     <Page>
       <Hero>
@@ -350,7 +388,7 @@ export function Home() {
         <div className="n-wrap">
           <h2 id="h-rev">What do clients say?</h2>
           <div style={{ marginTop: 16 }}><ReviewAggregate /></div>
-          <ReviewList reviews={three} row />
+          <ReviewMarquee reviews={visibleReviews().slice(0, 6)} />
           <p className="n-note" style={{ marginTop: 20 }}><Link className="n-link" to="/reviews">See more selected reviews</Link>.</p>
         </div>
       </section>
@@ -643,7 +681,7 @@ export function WhereWeLend() {
   const nick = nickStateCodes();
   return (
     <Page>
-      <PageHero crumbs={[{ label: 'Home', to: '/' }, { label: 'Where we lend' }]} h1="Where do you lend?" lead="A loan officer must be licensed in the state where the home is. Here is where Nick Flores and SunnyHill Financial are licensed." slug="where-we-lend" photo="aerial-golden" />
+      <PageHero crumbs={[{ label: 'Home', to: '/' }, { label: 'Where we lend' }]} h1="Where do you lend?" lead="A loan officer must be licensed in the state where the home is. Here is where Nick Flores and SunnyHill Financial are licensed." slug="where-we-lend" photo="aerial-golden" video="aerial-sunset" />
       <section className="n-section n-section--rule">
         <div className="n-wrap n-article" style={{ display: 'block' }}>
           <h2>Which states can Nick lend in?</h2>
@@ -698,6 +736,7 @@ export function StatePage({ code }) {
         slug={`state-${code.toLowerCase()}`}
         startTo={`/get-started?state=${code}`}
         photo={SUNBELT.includes(code) ? 'aerial-pools' : 'countryside'}
+        video="aerial-hills"
       />
       <section className="n-section n-section--rule">
         <div className="n-wrap n-article" style={{ display: 'block' }}>

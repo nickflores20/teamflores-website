@@ -2,8 +2,10 @@
 // people photos overlapping its lower edge, and the "Your loan officer" card). Then a trust row and one selected review.
 // The goal and state chosen in the card carry into /get-started (query string); the form is a plain GET form, so it works without script too.
 // The H1 is one static sentence. The state name in it cycles for sighted visitors only (aria-hidden): after load, not under reduced motion,
-// two loops, paused on hover and focus. No photo is ever captioned as a real place or put next to reviews or in Meet Nick.
+// continuously, paused on hover, on focus, with the Pause motion button, and whenever the headline is off screen or the ambient manager (src/lib/ambient.js) has
+// given its two moving slots to something else. The chip under the card for the state being shown gets a soft ring. No photo is ever captioned as a real place or put next to reviews or in Meet Nick.
 import { useEffect, useRef, useState } from 'react';
+import { registerAmbient } from '../lib/ambient';
 import { Link, useNavigate } from 'react-router-dom';
 import { OFFICER, COMPANY, SHOW_HEADSHOT, ZILLOW_PROFILE } from '../config/site';
 import { HERO_PHOTOS } from '../config/hero-photos';
@@ -24,31 +26,13 @@ export const HERO_GOALS = [
 ];
 
 const TICK = 2500;
-const LOOPS = 2;
 
-// The word in the headline. Static text "your state" is always in the page; the cycling word sits on top of it and is aria-hidden.
-function CycleWord({ paused }) {
-  const names = nickStateCodes().map(nameOf).filter(Boolean);
-  const [i, setI] = useState(-1);
-  const pausedRef = useRef(paused);
-  useEffect(() => { pausedRef.current = paused; }, [paused]);
-  useEffect(() => {
-    if (!names.length || !window.matchMedia || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined;
-    let ticks = 0;
-    const id = setInterval(() => {
-      if (pausedRef.current) return;
-      ticks += 1;
-      if (ticks > names.length * LOOPS) { clearInterval(id); setI(-1); return; }
-      setI((ticks - 1) % names.length);
-    }, TICK);
-    return () => clearInterval(id);
-    // eslint-disable-next-line react-hooks/exhaustive-deps -- names come from a constant list
-  }, []);
-  const cycling = i >= 0;
+// The word in the headline. The static text "your state" is always in the page; the cycling word sits in its place and is aria-hidden.
+function CycleWord({ name }) {
   return (
     <span className="n-cycle">
-      <span className={cycling ? 'n-sr' : undefined}>your state</span>
-      {cycling && <span className="n-cycle__word" aria-hidden="true" key={i}>{names[i]}</span>}
+      <span className={name ? 'n-sr' : undefined}>your state</span>
+      {name && <span className="n-cycle__word" aria-hidden="true" key={name}>{name}</span>}
     </span>
   );
 }
@@ -94,9 +78,9 @@ function GetStartedCard() {
   );
 }
 
-const Chips = () => (
+const Chips = ({ active }) => (
   <ul className="n-chips" aria-label="States where Nick Flores is licensed">
-    {nickStateCodes().map((c) => (stateLink(c) ? <li key={c}><Link className="n-chip" to={stateLink(c)}>{nameOf(c)}</Link></li> : null))}
+    {nickStateCodes().map((c) => (stateLink(c) ? <li key={c}><Link className={`n-chip${active === c ? ' is-ring' : ''}`} to={stateLink(c)}>{nameOf(c)}</Link></li> : null))}
   </ul>
 );
 
@@ -144,30 +128,49 @@ export function TrustRow() {
 }
 
 export default function Hero({ children }) {
-  const [paused, setPaused] = useState(false);
   const photo = hasStock(HERO_PHOTOS.main, 'hero');
-  const smalls = HERO_PHOTOS.small.filter((s) => hasStock(s, 'square'));
+  const smalls = HERO_PHOTOS.small.filter((x) => hasStock(x, 'square'));
+  const codes = nickStateCodes();
+  const textRef = useRef(null);
+  const sceneRef = useRef(null);
+  const [i, setI] = useState(-1);
+  const hold = useRef(false); // hovering or focus inside the text column
+  const live = useRef(false); // the ambient manager says the headline may move
+  useEffect(() => {
+    const el = textRef.current;
+    if (!el || !codes.length) return undefined;
+    const off = registerAmbient(el, { id: 'headline-cycle', priority: 1, mobile: true, cb: (on) => { live.current = on; } });
+    const id = setInterval(() => { if (live.current && !hold.current) setI((n) => (n + 1) % codes.length); }, TICK);
+    return () => { clearInterval(id); off(); };
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- the list of states is a constant
+  }, []);
+  useEffect(() => {
+    const el = sceneRef.current;
+    return el ? registerAmbient(el, { id: 'hero-scene', priority: 2 }) : undefined;
+  }, []);
+  const code = i >= 0 ? codes[i] : '';
   return (
     <header className={`n-home${photo ? ' n-home--photo' : ''}`}>
       <div className="n-wrap n-home__grid">
         <div
           className="n-home__text"
-          onMouseEnter={() => setPaused(true)}
-          onMouseLeave={() => setPaused(false)}
-          onFocus={() => setPaused(true)}
-          onBlur={() => setPaused(false)}
+          ref={textRef}
+          onMouseEnter={() => { hold.current = true; }}
+          onMouseLeave={() => { hold.current = false; }}
+          onFocus={() => { hold.current = true; }}
+          onBlur={() => { hold.current = false; }}
         >
           <h1>
             <span className="n-h1__l">Home loans in</span>{' '}
-            <span className="n-h1__l"><CycleWord paused={paused} />,</span>{' '}
+            <span className="n-h1__l"><CycleWord name={code ? nameOf(code) : ''} />,</span>{' '}
             <span className="n-h1__l">explained plainly.</span>
           </h1>
           <p className="n-home__lead">Pick your state and a goal. Nick Flores takes it from there.</p>
           <GetStartedCard />
-          <Chips />
+          <Chips active={code} />
         </div>
         {(photo || SHOW_HEADSHOT) && (
-          <div className="n-home__media">
+          <div className="n-home__media" ref={sceneRef}>
             {photo && <Stock slot={HERO_PHOTOS.main} kind="hero" eager fetchHigh className="n-home__main" sizes="(min-width: 1024px) 50vw, 100vw" />}
             {smalls.map((slot, k) => <Stock key={slot} slot={slot} kind="square" className={`n-home__small n-home__small--${k}`} sizes="220px" />)}
             {SHOW_HEADSHOT && <Officer />}

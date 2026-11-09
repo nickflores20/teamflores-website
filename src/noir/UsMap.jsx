@@ -7,6 +7,7 @@ import { Link } from 'react-router-dom';
 import { US_STATES } from '../content/us-state-names.generated';
 import { nickStateCodes, companyOnlyStateCodes, stateName } from '../content/states';
 import { STATE_INFO, STATE_ORDER, stateLink } from '../content/state-info';
+import { registerAmbient } from '../lib/ambient';
 import { NMLS_CONSUMER_ACCESS, OFFICER, COMPANY } from '../config/site';
 
 const UsMapSvg = lazy(() => import('./UsMapSvg'));
@@ -34,6 +35,8 @@ export default function UsMap({ compact = false }) {
   const panel = useRef(null);
   const [near, setNear] = useState(() => typeof window !== 'undefined' && !('IntersectionObserver' in window));
   const box = useRef(null);
+  // The map ripples and breathes only while the ambient manager lets it (on screen, not paused, not reduced motion, not a phone).
+  useEffect(() => (box.current ? registerAmbient(box.current, { id: 'map', priority: 5 }) : undefined), []);
   useEffect(() => {
     const el = box.current;
     if (!el) return undefined;

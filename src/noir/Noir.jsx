@@ -7,6 +7,9 @@ import './noir.css';
 import './v6.css';
 import { Stock, headerKind } from './stock';
 import Stars from './Stars';
+import HeaderVideo from './HeaderVideo';
+import videoManifest from '../content/video.json';
+import { registerAmbient, setMotionPaused, useMotionPaused, useReducedMotionFlag } from '../lib/ambient';
 import { ratingFor } from '../content/ratings';
 import {
   OFFICER, COMPANY, OFFICE, DRAFT_BANNER, DRAFT_BANNER_TEXT, MOCK_APPROVED, PHOTO_SLOTS, FOOTER_DISCLOSURE, EHO_STATEMENT, NMLS_CONSUMER_ACCESS, ZILLOW_PROFILE,
@@ -267,8 +270,22 @@ function MobileMenu({ onClose }) {
       <p className="n-sheet__actions">
         <a className="n-btn n-btn--primary" href={ctaUrl('startApplication', 'menu')} rel="noopener">Apply now</a>
         <a className="n-link" href={OFFICER.phoneHref}>{OFFICER.phoneDisplay}</a>
+        <MotionToggle className="n-motion--sheet" />
       </p>
     </div>
+  );
+}
+
+// "Pause motion": stops every loop and the header video, and remembers the choice for the session. Under reduced motion nothing moves, so it is not shown.
+export function MotionToggle({ className = '' }) {
+  const paused = useMotionPaused();
+  const reduced = useReducedMotionFlag();
+  const mounted = useMounted();
+  if (!mounted || reduced) return null;
+  return (
+    <button type="button" className={`n-motion${className ? ` ${className}` : ''}`} aria-pressed={paused} onClick={() => setMotionPaused(!paused)}>
+      <Icon name={paused ? 'play' : 'pause'} size="sm" />{paused ? 'Play motion' : 'Pause motion'}
+    </button>
   );
 }
 
@@ -292,6 +309,7 @@ export function Header() {
         <div className="n-topbar">
           <div className="n-wrap n-topbar__in">
             <p className="n-topbar__id">{OFFICER.contactName}, {OFFICER.title}, NMLS #{OFFICER.nmls}</p>
+            <MotionToggle className="n-motion--top" />
             <a className="n-topbar__phone" href={OFFICER.phoneHref}><Icon name="phone" size="sm" />{OFFICER.phoneDisplay}</a>
             <a className="n-btn n-btn--primary n-btn--sm" href={ctaUrl('startApplication', 'header')} rel="noopener">Apply now</a>
           </div>
@@ -320,11 +338,12 @@ export function CtaActions({ slug, label = 'Get started', startTo = '/get-starte
 }
 
 // Inner page hero: plain text on the page.
-export function PageHero({ crumbs, h1, lead, slug, startTo, photo }) {
-  const kind = photo && headerKind(photo);
+export function PageHero({ crumbs, h1, lead, slug, startTo, photo, video }) {
+  const vid = video && videoManifest[video] ? video : '';
+  const kind = !vid && photo && headerKind(photo);
   return (
-    <header className={`n-pagehero${kind ? ' n-pagehero--photo' : ''}`}>
-      <div className={kind ? 'n-wrap n-pagehero__grid' : 'n-wrap'}>
+    <header className={`n-pagehero${kind || vid ? ' n-pagehero--photo' : ''}`}>
+      <div className={kind || vid ? 'n-wrap n-pagehero__grid' : 'n-wrap'}>
         <div className="n-pagehero__text">
           {crumbs && (
             <nav className="n-crumbs" aria-label="Breadcrumb">
@@ -337,6 +356,7 @@ export function PageHero({ crumbs, h1, lead, slug, startTo, photo }) {
           {lead && <p className="n-pagehero__lead">{lead}</p>}
           {slug && <CtaActions slug={slug} startTo={startTo} />}
         </div>
+        {vid && <HeaderVideo slot={vid} />}
         {kind && <Stock slot={photo} kind={kind} eager fetchHigh sizes="(min-width: 1024px) 560px, 100vw" />}
       </div>
     </header>
@@ -419,39 +439,86 @@ export function ReviewQuote({ review }) {
 }
 
 // A block of reviews: the label first, then each review in full with name, date, source and link, newest first.
-export function ReviewList({ reviews, row = false }) {
-  const strip = useRef(null);
-  // Row mode: the visitor scrolls sideways (touch, trackpad, arrow keys, or the two buttons). Nothing moves by itself.
-  const by = (dir) => {
-    const el = strip.current;
-    if (!el) return;
-    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    el.scrollBy({ left: dir * Math.round(el.clientWidth * 0.85), behavior: reduce ? 'auto' : 'smooth' });
-  };
-  const cards = reviews.map((r) => (
-    <article className="n-review" key={r.id}>
-      <ReviewScore review={r} />
-      <p>{r.text}</p>
-      <p className="n-review__by">
-        {byline(r)}, {formatDate(r.date)}. <span className="n-src"><Icon name="quote" size="sm" />{r.source}</span>{r.loanType ? `, ${r.loanType.toLowerCase()}` : ''}.{' '}
-        <a href={r.link} target="_blank" rel="noopener noreferrer">Read on {r.source}</a>
-      </p>
-    </article>
-  ));
-  if (!row) {
-    return (
-      <div>
-        <SelectedLabel />
-        <div className="n-reviews">{cards}</div>
-      </div>
-    );
-  }
+// A block of reviews: the label first, then each review in full with its stars, name, date, source and link, newest first.
+export function ReviewList({ reviews }) {
   return (
     <div>
       <SelectedLabel />
-      <div className="n-rowwrap">
+      <div className="n-reviews">
+        {reviews.map((r) => (
+          <article className="n-review" key={r.id} id={`r-${r.id}`}>
+            <ReviewScore review={r} />
+            <p>{r.text}</p>
+            <p className="n-review__by">
+              {byline(r)}, {formatDate(r.date)}. <span className="n-src"><Icon name="quote" size="sm" />{r.source}</span>{r.loanType ? `, ${r.loanType.toLowerCase()}` : ''}.{' '}
+              <a href={r.link} target="_blank" rel="noopener noreferrer">Read on {r.source}</a>
+            </p>
+          </article>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+// The Home reviews: one slow row that keeps moving (a marquee) while the ambient manager lets it, and holds still on hover, focus and touch, and with
+// the Pause motion button. The second copy that makes the loop seamless is aria-hidden and inert. A long review shows its start and a link to the
+// full text on /reviews; a short one is shown whole. The row is also a keyboard-scrollable region, and it has two buttons.
+const START_AT = 300;
+const startOf = (text) => {
+  if (text.length <= START_AT) return null;
+  const cut = text.slice(0, START_AT);
+  return `${cut.slice(0, cut.lastIndexOf(' ')).replace(/[\s,;:.-]+$/, '')}…`;
+};
+
+function MarqueeCard({ r }) {
+  const start = startOf(r.text);
+  return (
+    <article className="n-review">
+      <ReviewScore review={r} />
+      <p>{start || r.text}</p>
+      {start && <p className="n-review__more"><Link className="n-link" to={`/reviews#r-${r.id}`}>Read the full review</Link></p>}
+      <p className="n-review__by">
+        {byline(r)}, {formatDate(r.date)}. <span className="n-src"><Icon name="quote" size="sm" />{r.source}</span>.{' '}
+        <a href={r.link} target="_blank" rel="noopener noreferrer">Read on {r.source}</a>
+      </p>
+    </article>
+  );
+}
+
+export function ReviewMarquee({ reviews }) {
+  const box = useRef(null);
+  const view = useRef(null);
+  useEffect(() => (box.current ? registerAmbient(box.current, { id: 'reviews-marquee', priority: 4, mobile: true }) : undefined), []);
+  useEffect(() => {
+    const el = view.current;
+    const wrap = box.current;
+    if (!el || !wrap) return undefined;
+    let t = 0;
+    const down = () => { clearTimeout(t); wrap.setAttribute('data-touch', '1'); };
+    const up = () => { clearTimeout(t); t = setTimeout(() => wrap.removeAttribute('data-touch'), 3500); };
+    el.addEventListener('touchstart', down, { passive: true });
+    el.addEventListener('touchend', up, { passive: true });
+    return () => { clearTimeout(t); el.removeEventListener('touchstart', down); el.removeEventListener('touchend', up); };
+  }, []);
+  const by = (dir) => {
+    const el = view.current;
+    if (!el) return;
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    el.scrollBy({ left: dir * Math.round(el.clientWidth * 0.8), behavior: reduce ? 'auto' : 'smooth' });
+  };
+  return (
+    <div>
+      <SelectedLabel />
+      <div className="n-marq" ref={box}>
         {/* eslint-disable-next-line jsx-a11y/no-noninteractive-tabindex -- a sideways-scrolling region must be reachable by keyboard */}
-        <div className="n-reviews n-reviews--row" ref={strip} role="region" aria-label="Selected reviews. Scroll sideways to read more." tabIndex={0}>{cards}</div>
+        <div className="n-marq__view" ref={view} role="region" aria-label="Selected reviews. Use the left and right arrow keys to scroll." tabIndex={0}>
+          <div className="n-marq__track">
+            <div className="n-marq__set">{reviews.map((r) => <MarqueeCard key={r.id} r={r} />)}</div>
+            <div className="n-marq__set n-marq__set--copy" aria-hidden="true" ref={(el) => { if (el) el.setAttribute('inert', ''); }}>
+              {reviews.map((r) => <MarqueeCard key={r.id} r={r} />)}
+            </div>
+          </div>
+        </div>
         <div className="n-rowbtns">
           <button type="button" className="n-rowbtn" aria-label="Previous reviews" onClick={() => by(-1)}><span aria-hidden="true">&larr;</span></button>
           <button type="button" className="n-rowbtn" aria-label="Next reviews" onClick={() => by(1)}><span aria-hidden="true">&rarr;</span></button>
@@ -540,6 +607,7 @@ export function Footer() {
           </p>
         )}
         <div className="n-footer__legal">
+          <MotionToggle className="n-motion--foot" />
           <p>
             {COMPANY.legalName}, NMLS #{COMPANY.nmls}. {OFFICER.name}, {OFFICER.title}, NMLS #{OFFICER.nmls}.{' '}
             <strong>{FOOTER_DISCLOSURE}</strong> Look up licenses on{' '}
