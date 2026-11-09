@@ -14,11 +14,11 @@ The build refuses to go live (SITE_LIVE=true) while any tag is left, and while m
 - confirm this list, and say whether vacation homes and reverse mortgages should be added  
   Pages: /about
 - confirm the office address, suite and office number, and hours  
-  Pages: /about, /accessibility, /buy-a-home and 37 more
+  Pages: /about, /accessibility, /buy-a-home and 40 more
 - office hours  
-  Pages: /about, /accessibility, /buy-a-home and 37 more
+  Pages: /about, /accessibility, /buy-a-home and 40 more
 - VERIFY NAME: the first version of the site used &quot;Nick Flores Sr.&quot; and this site uses &quot;Nick Flores&quot;. Confirm which name to show  
-  Pages: /about, /accessibility, /buy-a-home and 37 more
+  Pages: /about, /accessibility, /buy-a-home and 40 more
 - reviewed by (name and role) and the date this page was last reviewed. Leave both off until a person has reviewed it  
   Pages: /buy-a-home, /cash-out-refinance, /conventional-loans and 16 more
 - say who will contact the visitor and how soon, in your own words. No time is promised on this page until you give a real one  
@@ -75,7 +75,7 @@ The build refuses to go live (SITE_LIVE=true) while any tag is left, and while m
 ## SunnyHill Financial must answer (42)
 
 - brand approval for the SunnyHill logo and the green palette taken from sunnyhillfinancial.com  
-  Pages: /about, /accessibility, /buy-a-home and 37 more
+  Pages: /about, /accessibility, /buy-a-home and 40 more
 - which programs offer cash-out today  
   Pages: /cash-out-refinance
 - current limits for each program  
@@ -159,18 +159,18 @@ The build refuses to go live (SITE_LIVE=true) while any tag is left, and while m
 - which VA refinance loans are offered today  
   Pages: /va-refinance
 
-## Compliance must answer (37)
+## Compliance must answer (41)
 
 - LOGO: confirm the size and placement of the HUD Equal Housing Opportunity logo (source in ASSETS.md)  
-  Pages: /about, /accessibility, /buy-a-home and 37 more
+  Pages: /about, /accessibility, /buy-a-home and 40 more
 - the Apply page this site links to was flagged for showing rate content, confirm it is approved to link  
-  Pages: /about, /accessibility, /buy-a-home and 37 more
+  Pages: /about, /accessibility, /buy-a-home and 40 more
 - state license numbers and state disclosures, shown only after each state is checked on NMLS Consumer Access  
-  Pages: /about, /accessibility, /buy-a-home and 37 more
+  Pages: /about, /accessibility, /buy-a-home and 40 more
 - Texas complaint notice (7 TAC 80.200(b)), paste the approved text if Texas is named  
-  Pages: /about, /accessibility, /buy-a-home and 37 more
+  Pages: /about, /accessibility, /buy-a-home and 40 more
 - rate and APR disclaimer area  
-  Pages: /about, /accessibility, /buy-a-home and 37 more
+  Pages: /about, /accessibility, /buy-a-home and 40 more
 - the accessibility statement is a draft and needs review by SunnyHill Financial legal before launch  
   Pages: /accessibility
 - VERIFY COMPLIANCE: approve the selected-reviews wording  
@@ -183,6 +183,14 @@ The build refuses to go live (SITE_LIVE=true) while any tag is left, and while m
   Pages: /disclosures-and-licenses
 - rate and APR disclaimer wording  
   Pages: /disclosures-and-licenses
+- VIDEOS: confirm these three can be shown on the home page  
+  Pages: /
+- VIDEOS: have compliance watch all five videos, confirm each can be shown, and say if any should come down because the program is not offered or the wording is out of date (the Doc Less and High Balance videos in particular)  
+  Pages: /learn
+- VIDEOS: confirm the line about YouTube loading only on play, and add it to the privacy page if wanted  
+  Pages: /learn
+- confirm this wording for the approximate-location suggestion (the host reports a region from the visitor&#x27;s network address and this site only reads it, nothing is saved)  
+  Pages: /privacy-disclosures
 - update this if analytics or tracking tools are added  
   Pages: /privacy-disclosures
 - link to the SunnyHill Financial privacy policy  

@@ -453,3 +453,4 @@ html[data-read] .n-readbar { display: block; position: absolute; left: 0; right:
 .n-tool__out .n-links2 { margin-top: 8px; }
 @media (max-width: 899px) { .n-tool { grid-template-columns: minmax(0, 1fr); } .n-tool__out { position: static; } }
 @media print { .n-tool__qs, .n-tool__actions, .n-pagehero, .n-band { display: none !important; } .n-tool { display: block; } .n-tool__out { background: #fff; padding: 0; position: static; } }
+@media (max-width: 899px) { .n-chip { min-height: 44px; padding: 0 16px; } }

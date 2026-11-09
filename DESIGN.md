@@ -199,13 +199,18 @@ Small and short. Ease-out only (`cubic-bezier(0.23, 1, 0.32, 1)`), each piece un
 No animation library, no smooth-scroll library. Under reduced motion every drawing and every line is shown finished and nothing plays.
 
 - **Page change:** a 180ms opacity fade on the main area. **Section fade:** 240ms with a 12px rise, once. **Tabs:** a 160ms fade. **Mega menu:** a 140ms fade. **Buttons:** press scale 0.97 at 160ms.
-- **Home hero:** the headline rises in once (420ms), then the support line (300ms) and the buttons fade in. The headline is never hidden, so the largest paint is not delayed.
-- **Map (signature):** when it scrolls into view the states fill in: Nick's states one by one (45ms apart), then the states only SunnyHill is licensed in (12ms apart). Finishes in under a second.
+- **Home hero:** the house photo settles from 1.05 to 1 (900ms), the two people photos rise 20px 80ms apart, the card rises 12px. The headline is never delayed, so the largest paint is not. The state word in the headline cycles through Nick's states (2.5s each, a 240ms slide and fade, two loops, paused on hover and focus, aria-hidden; the H1 in the HTML is one plain sentence; nothing cycles under reduced motion).
+- **Map (signature):** when it scrolls into view the states fill outward from Nevada (Nick's states by distance, 70ms apart), then the states only SunnyHill is licensed in (14ms apart). About a second. A hovered or focused state lifts 4px. Clicking, or Enter, opens a small panel (who is licensed, the state page, the housing agency); Escape closes it.
 - **Calculator picture:** the two knobs slide and the three bars grow when it scrolls into view. The picture has no numbers, no dollar signs and no percentages.
-- **How it works:** four steps and a line that draws from each to the next as it enters view. No day counts.
+- **How it works:** four steps and a line that draws from each to the next as it enters view, beside a card drawn in code that changes with the step in view (a chat bubble, a list of papers, a house outline, a key). No numbers, no day counts.
+- **Headings and photos:** a section heading reveals through a mask once (640ms); the Meet Nick photo reveals from its left edge once (900ms).
+- **Path tiles:** the photo zooms to 1.05, the tile lifts 4px and its shadow deepens, on hover and on keyboard focus.
+- **Get started:** each question slides and fades in (260ms); Back slides the other way; the progress bar eases forward.
+- **Loan pages:** a 3px green line under the header fills as the page is read (CSS scroll-driven animation, with a small passive scroll listener where that is not supported).
+- **Reviews on Home:** a sideways row with snap and soft edge fades, moved by the visitor (touch, trackpad, keys or two buttons). Nothing auto-advances.
 - **Never:** counters, anything that moves a rate, a payment or a loan number; parallax, looping motion, glows, particles, floating shapes.
 - **How it is built:** the finished state is what the HTML shows. After load, anything below the fold is "armed" and `is-in` plays it once (`src/noir/useReveal.js`, about 0.4 KB). With reduced motion nothing is armed.
-- **Performance gate:** mobile Lighthouse performance stays at or above 75, layout shift at 0.
+- **Performance gate:** Home mobile Lighthouse performance stays at or above 90 (median of 6), LCP under 2.5s, layout shift at 0. The motion CSS is about 2.4 KB gzipped; there is no animation library (GSAP was not needed).
 
 ## Icons
 
