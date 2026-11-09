@@ -1,13 +1,17 @@
-// Home hero: a full-width warm band. Headline and the floating "Get started" card on the left, a house photo bleeding off the right edge
-// with a "Your loan officer" card on it, then a trust row. The goal and state chosen in the card carry into /get-started (query string),
-// and the form is a plain GET form, so it works without script too. No photo is ever captioned as a real place or put next to reviews.
-import { useState } from 'react';
+// Home hero: text, the floating "Get started" card and state chips on the left; a photo composition on the right (the house, two smaller
+// people photos overlapping its lower edge, and the "Your loan officer" card). Then a trust row and one selected review.
+// The goal and state chosen in the card carry into /get-started (query string); the form is a plain GET form, so it works without script too.
+// The H1 is one static sentence. The state name in it cycles for sighted visitors only (aria-hidden): after load, not under reduced motion,
+// two loops, paused on hover and focus. No photo is ever captioned as a real place or put next to reviews or in Meet Nick.
+import { useEffect, useRef, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { OFFICER, COMPANY, SHOW_HEADSHOT, ZILLOW_PROFILE } from '../config/site';
+import { HERO_PHOTOS } from '../config/hero-photos';
 import { nickStateCodes } from '../content/states';
+import { stateLink } from '../content/state-info';
 import { ZILLOW, READ_ON, formatDate } from '../content/reviews';
 import { Stock, hasStock } from './stock';
-import StateOptions from './StateOptions';
+import StateOptions, { nameOf } from './StateOptions';
 import { Icon } from './icons';
 
 export const HERO_GOALS = [
@@ -15,6 +19,36 @@ export const HERO_GOALS = [
   { v: 'refinance', label: 'Refinancing' },
   { v: 'equity', label: 'Equity' },
 ];
+
+const TICK = 2500;
+const LOOPS = 2;
+
+// The word in the headline. Static text "your state" is always in the page; the cycling word sits on top of it and is aria-hidden.
+function CycleWord({ paused }) {
+  const names = nickStateCodes().map(nameOf).filter(Boolean);
+  const [i, setI] = useState(-1);
+  const pausedRef = useRef(paused);
+  useEffect(() => { pausedRef.current = paused; }, [paused]);
+  useEffect(() => {
+    if (!names.length || !window.matchMedia || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined;
+    let ticks = 0;
+    const id = setInterval(() => {
+      if (pausedRef.current) return;
+      ticks += 1;
+      if (ticks > names.length * LOOPS) { clearInterval(id); setI(-1); return; }
+      setI((ticks - 1) % names.length);
+    }, TICK);
+    return () => clearInterval(id);
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- names come from a constant list
+  }, []);
+  const cycling = i >= 0;
+  return (
+    <span className="n-cycle">
+      <span className={cycling ? 'n-sr' : undefined}>your state</span>
+      {cycling && <span className="n-cycle__word" aria-hidden="true" key={i}>{names[i]}</span>}
+    </span>
+  );
+}
 
 function GetStartedCard() {
   const nav = useNavigate();
@@ -38,15 +72,25 @@ function GetStartedCard() {
           </label>
         ))}
       </fieldset>
-      <label className="n-label" htmlFor="gs-card-state">Which state is the home in?</label>
-      <select id="gs-card-state" name="state" className="n-field" value={state} onChange={(e) => setState(e.target.value)}>
-        <StateOptions />
-      </select>
-      <button type="submit" className="n-btn n-btn--primary">Get started</button>
+      <div className="n-gs__row">
+        <div>
+          <label className="n-label" htmlFor="gs-card-state">Which state is the home in?</label>
+          <select id="gs-card-state" name="state" className="n-field" value={state} onChange={(e) => setState(e.target.value)}>
+            <StateOptions />
+          </select>
+        </div>
+        <button type="submit" className="n-btn n-btn--primary">Get started</button>
+      </div>
       <p className="n-gs__fine">A few short questions. No Social Security number. Not a commitment to lend.</p>
     </form>
   );
 }
+
+const Chips = () => (
+  <ul className="n-chips" aria-label="States where Nick Flores is licensed">
+    {nickStateCodes().map((c) => (stateLink(c) ? <li key={c}><Link className="n-chip" to={stateLink(c)}>{nameOf(c)}</Link></li> : null))}
+  </ul>
+);
 
 const Officer = () => (
   <aside className="n-officer" aria-label="Your loan officer">
@@ -91,22 +135,37 @@ export function TrustRow() {
 }
 
 export default function Hero({ children }) {
-  const photo = hasStock('hero', 'hero');
+  const [paused, setPaused] = useState(false);
+  const photo = hasStock(HERO_PHOTOS.main, 'hero');
+  const smalls = HERO_PHOTOS.small.filter((s) => hasStock(s, 'square'));
   return (
     <header className={`n-home${photo ? ' n-home--photo' : ''}`}>
-      <div className="n-home__text">
-        <h1>Home loans in your state, explained plainly.</h1>
-        <p className="n-home__lead">Nick Flores helps people buy or refinance a home. Pick your state and a goal, and he will take it from there.</p>
-        <GetStartedCard />
-      </div>
-      {photo && (
-        <div className="n-home__media">
-          <Stock slot="hero" kind="hero" eager fetchHigh />
-          {SHOW_HEADSHOT && <Officer />}
+      <div className="n-wrap n-home__grid">
+        <div
+          className="n-home__text"
+          onMouseEnter={() => setPaused(true)}
+          onMouseLeave={() => setPaused(false)}
+          onFocus={() => setPaused(true)}
+          onBlur={() => setPaused(false)}
+        >
+          <h1>
+            <span className="n-h1__l">Home loans in</span>
+            <span className="n-h1__l"><CycleWord paused={paused} />,</span>
+            <span className="n-h1__l">explained plainly.</span>
+          </h1>
+          <p className="n-home__lead">Pick your state and a goal. Nick Flores takes it from there.</p>
+          <GetStartedCard />
+          <Chips />
         </div>
-      )}
-      {!photo && SHOW_HEADSHOT && <div className="n-home__media n-home__media--bare"><Officer /></div>}
-      <div className="n-home__foot">
+        {(photo || SHOW_HEADSHOT) && (
+          <div className="n-home__media">
+            {photo && <Stock slot={HERO_PHOTOS.main} kind="hero" eager fetchHigh className="n-home__main" sizes="(min-width: 1024px) 50vw, 100vw" />}
+            {smalls.map((slot, k) => <Stock key={slot} slot={slot} kind="square" className={`n-home__small n-home__small--${k}`} sizes="220px" />)}
+            {SHOW_HEADSHOT && <Officer />}
+          </div>
+        )}
+      </div>
+      <div className="n-wrap n-home__foot">
         <TrustRow />
         {children}
       </div>
