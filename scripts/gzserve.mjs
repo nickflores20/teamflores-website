@@ -9,6 +9,8 @@ const types = { '.html': 'text/html;charset=utf-8', '.js': 'text/javascript', '.
 
 http.createServer((q, r) => {
   const p = decodeURIComponent(q.url.split('?')[0]);
+  // On the real host /api/geo answers with the visitor's region; here there is no region header, so it answers with an empty object like the function does.
+  if (p === '/api/geo') { r.writeHead(200, { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' }); return r.end('{}'); }
   let f = path.join(root, p);
   if (!f.startsWith(root)) { r.writeHead(403); return r.end(); }
   if (fs.existsSync(f) && fs.statSync(f).isDirectory()) f = path.join(f, 'index.html');

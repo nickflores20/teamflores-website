@@ -15,7 +15,7 @@ const vis = (p, sel) => p.locator(sel).isVisible();
   const p = await ctx.newPage();
   const errs = [];
   p.on('pageerror', (e) => errs.push(String(e)));
-  p.on('console', (m) => { if (m.type() === 'error') errs.push(m.text()); });
+  p.on('console', (m) => { if (m.type() === 'error' && !/\/api\/geo/.test(m.location().url || '')) errs.push(m.text()); });
   await p.goto(base + '/', { waitUntil: 'networkidle' });
   await p.hover('button[data-menu="buy"]');
   await p.waitForTimeout(250);
