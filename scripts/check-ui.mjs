@@ -127,10 +127,14 @@ const vis = (p, sel) => p.locator(sel).isVisible();
   ok('flow: a state outside the Nick list shows the right-person notice', /Nick is not licensed in that state\. Call us and we will point you to the right person/.test(await p.locator('.n-notice').innerText()));
   await p.tap('button:has-text("Continue")');
   ok('flow: continue is not blocked', await p.locator('.n-choice').first().isVisible());
+  await p.waitForTimeout(350); // the step slides in for 260ms
+  await p.evaluate(() => window.scrollTo(0, document.body.scrollHeight)); // the fixed Call / Apply bar covers the bottom of a short screen
   await p.tap('button:has-text("Back")');
   ok('flow: back works and keeps the answer', (await p.inputValue('#gs-state')) === 'AL');
   await p.tap('button:has-text("Continue")');
+  await p.waitForTimeout(350);
   await p.tap('.n-choice >> text=As soon as possible');
+  await p.waitForTimeout(350);
   const labels = (await p.locator('label').allInnerTexts()).join(' | ');
   ok('flow: step 4 asks only name, phone, email and best time', /Full name/.test(labels) && /Phone/.test(labels) && /Email/.test(labels) && /Best time/.test(labels) && !/social|birth|income|credit|account/i.test(labels), labels);
   await p.tap('button:has-text("Send to Nick")');

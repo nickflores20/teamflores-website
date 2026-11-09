@@ -30,6 +30,8 @@ function Key({ kind, children }) {
 
 export default function UsMap({ compact = false }) {
   const [active, setActive] = useState(null);
+  const [picked, setPicked] = useState(null);
+  const panel = useRef(null);
   const [near, setNear] = useState(() => typeof window !== 'undefined' && !('IntersectionObserver' in window));
   const box = useRef(null);
   useEffect(() => {
@@ -44,7 +46,6 @@ export default function UsMap({ compact = false }) {
   const nick = nickStateCodes();
   const coOnly = companyOnlyStateCodes();
   const groups = Object.fromEntries(US_STATES.map((s) => [s.code, nick.includes(s.code) ? 'nick' : coOnly.includes(s.code) ? 'company' : 'none']));
-  const links = Object.fromEntries(nick.map((c) => [c, stateLink(c)]).filter(([, l]) => l));
   const ordered = [...STATE_ORDER.filter((c) => nick.includes(c)), ...nick.filter((c) => !STATE_ORDER.includes(c))];
   const info = active
     ? groups[active.code] === 'nick'
@@ -53,6 +54,42 @@ export default function UsMap({ compact = false }) {
         ? `${active.name}: ${COMPANY.name} is licensed here. Nick Flores is not. Call us and we will point you to the right person.`
         : `${active.name}: neither Nick Flores nor ${COMPANY.name} is shown as licensed here.`
     : null;
+
+  useEffect(() => {
+    if (!picked) return undefined;
+    if (panel.current) panel.current.focus();
+    const esc = (e) => { if (e.key === 'Escape') { setPicked(null); const el = box.current && box.current.querySelector(`[data-code="${picked.code}"]`); if (el) el.focus(); } };
+    document.addEventListener('keydown', esc);
+    return () => document.removeEventListener('keydown', esc);
+  }, [picked]);
+  const close = () => {
+    const code = picked && picked.code;
+    setPicked(null);
+    const el = code && box.current && box.current.querySelector(`[data-code="${code}"]`);
+    if (el) el.focus();
+  };
+  const pickedGroup = picked ? groups[picked.code] : null;
+  const pickedInfo = picked ? STATE_INFO[picked.code] : null;
+  const detail = !picked ? null : (
+    <div className="n-usmap__panel" ref={panel} tabIndex={-1} role="region" aria-label={`${picked.name} details`}>
+      <div className="n-usmap__panelhead">
+        <h3>{picked.name}</h3>
+        <button type="button" className="n-usmap__close" onClick={close}>Close</button>
+      </div>
+      <p>
+        {pickedGroup === 'nick'
+          ? `Nick Flores is licensed in ${picked.name}. ${COMPANY.name} is licensed here too.`
+          : pickedGroup === 'company'
+            ? `${COMPANY.name} is licensed in ${picked.name}. Nick Flores is not. Call us and we will point you to the right person.`
+            : `Neither Nick Flores nor ${COMPANY.name} is shown as licensed in ${picked.name}.`}
+      </p>
+      <p className="n-usmap__panellinks">
+        {pickedGroup === 'nick' && stateLink(picked.code) && <Link className="n-link" to={stateLink(picked.code)}>Home loans in {picked.name}</Link>}
+        {pickedInfo && pickedInfo.agency && <a className="n-link" href={pickedInfo.agency.url} target="_blank" rel="noopener noreferrer">{pickedInfo.agency.name}</a>}
+        {pickedGroup !== 'nick' && <a className="n-link" href={OFFICER.phoneHref}>{OFFICER.phoneDisplay}</a>}
+      </p>
+    </div>
+  );
 
   const lists = (
     <div className="n-usmap__list">
@@ -87,9 +124,10 @@ export default function UsMap({ compact = false }) {
         <Key kind="company">{COMPANY.name} is licensed</Key>
       </ul>
       <div className="n-usmap__map" ref={box}>
-        {near && <Suspense fallback={null}><UsMapSvg groups={groups} links={links} onInfo={setActive} /></Suspense>}
+        {near && <Suspense fallback={null}><UsMapSvg groups={groups} onInfo={setActive} onPick={setPicked} /></Suspense>}
       </div>
-      <p className="n-usmap__info" aria-live="polite">{info || 'Hover over or move to a state to see its status.'}</p>
+      <p className="n-usmap__info" aria-live="polite">{info || 'Hover over or move to a state to see its status. Click or press Enter for details.'}</p>
+      {detail}
       {compact ? (
         <details className="n-usmap__details">
           <summary>See the lists of states</summary>

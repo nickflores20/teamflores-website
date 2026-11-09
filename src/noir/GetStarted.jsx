@@ -32,7 +32,10 @@ const preset = () => {
 };
 
 export default function GetStarted() {
-  const [step, setStep] = useState(1);
+  // The step and the slide direction travel together: forward when the number goes up, back when it goes down.
+  const [nav, setNav] = useState({ step: 1, dir: 'fwd' });
+  const { step, dir } = nav;
+  const setStep = (v) => setNav((n) => { const next = typeof v === 'function' ? v(n.step) : v; return { step: next, dir: next >= n.step ? 'fwd' : 'back' }; });
   const [a, setA] = useState(() => ({ goal: '', state: '', timing: '', name: '', phone: '', email: '', best: 'Any time', consent: false }));
   const [errors, setErrors] = useState({});
   const [status, setStatus] = useState('idle'); // idle | sending | done | error
@@ -110,11 +113,12 @@ export default function GetStarted() {
           <h1 id="gs-h1" className="n-flow__h1">Get started</h1>
           {!done && (
             <div className="n-progress" role="progressbar" aria-label="Progress" aria-valuemin={1} aria-valuemax={TOTAL} aria-valuenow={step} aria-valuetext={`Step ${step} of ${TOTAL}`}>
-              <div className="n-progress__track"><span style={{ width: `${(step / TOTAL) * 100}%` }} /></div>
+              <div className="n-progress__track"><span style={{ transform: `scaleX(${step / TOTAL})` }} /></div>
               <p>Step {step} of {TOTAL}</p>
             </div>
           )}
 
+          <div key={step} className={`n-step n-step--${dir}`}>
           {step === 1 && (
             <div>
               {q(<>What do you want to do?</>)}
@@ -229,7 +233,7 @@ export default function GetStarted() {
               {CALENDLY_URL ? <p><a className="n-link" href={CALENDLY_URL} target="_blank" rel="noopener noreferrer">Book a time to talk</a></p> : null}
               <p><Pending>NICK: Calendly link: set VITE_CALENDLY_URL to your real booking link and it shows here and on the contact page</Pending></p>
               {notLicensed && <p className="n-notice" role="status">Nick is not licensed in {stateName}. Call us and we will point you to the right person.</p>}
-              <Stock slot="keys" kind="tile" className="n-stock--inline" />
+              <Stock slot="people-handoff" kind="tile" className="n-stock--inline" />
               <h3 className="n-flow__h3">What happens next</h3>
               <ol className="n-steps">
                 <li><strong>A short call.</strong> You tell Nick what you want. He listens.</li>
@@ -239,6 +243,7 @@ export default function GetStarted() {
               <p style={{ marginTop: 24 }}><Link className="n-link" to="/">Back to the home page</Link></p>
             </div>
           )}
+          </div>
           {!done && <p className="n-flow__call">Prefer to talk? Call <a className="n-link" href={OFFICER.phoneHref}>{OFFICER.phoneDisplay}</a>. Not a commitment to lend.</p>}
         </div>
       </section>

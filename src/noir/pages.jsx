@@ -1,6 +1,6 @@
 // Page components. Every page is wrapped in <Page> (banner, top bar, footer with the contact block, sticky bar).
 // Structure differs section to section on purpose (DESIGN.md): statement, link list, numbered prose, one large review.
-import { Fragment, lazy, Suspense, useRef } from 'react';
+import { Fragment, lazy, Suspense, useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import Page, {
   useMounted,
@@ -14,7 +14,7 @@ import UsMap from './UsMap';
 import Tabs from './Tabs';
 import Hero from './Hero';
 import { Stock, PAGE_STOCK } from './stock';
-import { useReveal, useSectionReveal } from './useReveal';
+import { useReveal } from './useReveal';
 import { Icon, PAGE_ICON } from './icons';
 import { ctaUrl } from '../lib/cta';
 import { ARTICLES, DRAFT_PAGES } from '../content/articles';
@@ -93,18 +93,60 @@ const HOW = [
   { t: 'Find your home', d: 'You work with your real estate agent. Nick stays in touch with both of you.' },
   { t: 'Close', d: 'Underwriting reviews your file. Then you sign and close.' },
 ];
-function HowItWorks() {
-  const ref = useRef(null);
-  useReveal(ref, { each: true, threshold: 0.6 });
+// The card beside the steps is drawn in code and changes with the step that is in view: a chat bubble, a list of papers, a house outline, a key.
+// It holds no numbers, dates or amounts. Decorative, so it is hidden from screen readers (the four steps carry the meaning).
+function HowCard({ step }) {
   return (
-    <ol className="n-how n-how--col" ref={ref}>
-      {HOW.map((h) => (
-        <li key={h.t}>
-          <h3>{h.t}</h3>
-          <p>{h.d}</p>
-        </li>
-      ))}
-    </ol>
+    <div className="n-hcard" aria-hidden="true" data-step={step}>
+      <div className={`n-hcard__s${step === 0 ? ' is-on' : ''}`}>
+        <span className="b b--l"><i /><i style={{ width: '60%' }} /></span>
+        <span className="b b--r"><i style={{ width: '80%' }} /></span>
+        <span className="b b--l"><i style={{ width: '45%' }} /></span>
+      </div>
+      <div className={`n-hcard__s${step === 1 ? ' is-on' : ''}`}>
+        {[0, 1, 2].map((k) => <span className="r" key={k}><b /><i style={{ width: `${88 - k * 14}%` }} /></span>)}
+      </div>
+      <div className={`n-hcard__s${step === 2 ? ' is-on' : ''}`}>
+        <svg viewBox="0 0 120 100" focusable="false"><path d="M12 52 60 12l48 40M24 46v42h72V46M50 88V62h20v26" /></svg>
+      </div>
+      <div className={`n-hcard__s${step === 3 ? ' is-on' : ''}`}>
+        <svg viewBox="0 0 120 100" focusable="false"><circle cx="36" cy="50" r="18" /><path d="M54 50h54M92 50v14M104 50v10" /></svg>
+      </div>
+      <div className="n-hcard__dots">{[0, 1, 2, 3].map((k) => <span key={k} className={k <= step ? 'is-on' : ''} />)}</div>
+    </div>
+  );
+}
+
+function HowSection() {
+  const ref = useRef(null);
+  const [step, setStep] = useState(0);
+  useReveal(ref, { each: true, threshold: 0.6 });
+  // The step nearest the middle of the screen is the active one. Reduced motion still swaps the card, just without any movement.
+  useEffect(() => {
+    const root = ref.current;
+    if (!root || !('IntersectionObserver' in window)) return undefined;
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((e) => { if (e.isIntersecting) setStep([...root.children].indexOf(e.target)); });
+    }, { rootMargin: '-40% 0px -45% 0px' });
+    [...root.children].forEach((el) => io.observe(el));
+    return () => io.disconnect();
+  }, []);
+  return (
+    <div className="n-wrap n-sticky">
+      <div className="n-sticky__side">
+        <h2 id="h-how">How does it work?</h2>
+        <p>Four steps, in order. Nick tells you what he needs before he needs it.</p>
+        <HowCard step={step} />
+      </div>
+      <ol className="n-how n-how--col" ref={ref}>
+        {HOW.map((h) => (
+          <li key={h.t}>
+            <h3>{h.t}</h3>
+            <p>{h.d}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
   );
 }
 
@@ -201,7 +243,6 @@ const MeetPhoto = () => (
 
 export function Home() {
   const three = visibleReviews().slice(0, 3);
-  useSectionReveal();
   return (
     <Page>
       <Hero>
@@ -239,14 +280,7 @@ export function Home() {
       </section>
 
       <section className="n-section n-bg-white" aria-labelledby="h-how">
-        <div className="n-wrap n-sticky">
-          <div className="n-sticky__side">
-            <h2 id="h-how">How does it work?</h2>
-            <p>Four steps, in order. Nick tells you what he needs before he needs it.</p>
-            <Stock slot="keys" kind="tile" />
-          </div>
-          <HowItWorks />
-        </div>
+        <HowSection />
       </section>
 
       <section className="n-section n-deep n-dark" aria-labelledby="h-where">
@@ -271,7 +305,7 @@ export function Home() {
         <div className="n-wrap">
           <h2 id="h-rev">What do clients say?</h2>
           <div style={{ marginTop: 16 }}><ReviewAggregate /></div>
-          <ReviewList reviews={three} />
+          <ReviewList reviews={three} row />
           <p className="n-note" style={{ marginTop: 20 }}><Link className="n-link" to="/reviews">See more selected reviews</Link>.</p>
         </div>
       </section>
@@ -331,7 +365,30 @@ const STEPS_REFI = [
 const REFI_SLUGS = ['refinance', 'cash-out-refinance'];
 const bold = (t) => t.split(/(\*\*[^*]+\*\*)/g).map((p, i) => (p.startsWith('**') ? <strong key={i}>{p.slice(2, -2)}</strong> : <Fragment key={i}>{p}</Fragment>));
 
+// A thin green line under the header that fills as a loan page is read. Browsers with scroll-driven animations do it in CSS; the rest get a
+// passive scroll listener. Reduced motion shows no line at all.
+function useReadBar() {
+  useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined;
+    const root = document.documentElement;
+    root.dataset.read = '1';
+    let off = () => {};
+    if (!(window.CSS && CSS.supports('animation-timeline: scroll()'))) {
+      const bar = document.querySelector('.n-readbar');
+      const on = () => {
+        const max = root.scrollHeight - window.innerHeight;
+        if (bar) bar.style.setProperty('--p', String(max > 0 ? Math.min(1, window.scrollY / max) : 0));
+      };
+      window.addEventListener('scroll', on, { passive: true });
+      on();
+      off = () => window.removeEventListener('scroll', on);
+    }
+    return () => { delete root.dataset.read; off(); };
+  }, []);
+}
+
 export function ArticlePage({ slug, draft = false }) {
+  useReadBar();
   const a = draft ? DRAFT_PAGES[slug] : ARTICLES[slug];
   const [intro, ...rest] = a.sections;
   const fit = rest.find((s) => /(good fit|right fit|who is)/i.test(s.h));

@@ -271,6 +271,7 @@ export function Header() {
   return (
     <>
       <header className="n-header" data-scrolled={scrolled}>
+        <div className="n-readbar" aria-hidden="true" />
         <div className="n-topbar">
           <div className="n-wrap n-topbar__in">
             <p className="n-topbar__id">{OFFICER.contactName}, {OFFICER.title}, NMLS #{OFFICER.nmls}</p>
@@ -387,20 +388,42 @@ export function ReviewQuote({ review }) {
 }
 
 // A block of reviews: the label first, then each review in full with name, date, source and link, newest first.
-export function ReviewList({ reviews }) {
+export function ReviewList({ reviews, row = false }) {
+  const strip = useRef(null);
+  // Row mode: the visitor scrolls sideways (touch, trackpad, arrow keys, or the two buttons). Nothing moves by itself.
+  const by = (dir) => {
+    const el = strip.current;
+    if (!el) return;
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    el.scrollBy({ left: dir * Math.round(el.clientWidth * 0.85), behavior: reduce ? 'auto' : 'smooth' });
+  };
+  const cards = reviews.map((r) => (
+    <article className="n-review" key={r.id}>
+      <p>{r.text}</p>
+      <p className="n-review__by">
+        {byline(r)}, {formatDate(r.date)}. <span className="n-src"><Icon name="quote" size="sm" />{r.source}</span>{r.loanType ? `, ${r.loanType.toLowerCase()}` : ''}.{' '}
+        <a href={r.link} target="_blank" rel="noopener noreferrer">Read on {r.source}</a>
+      </p>
+    </article>
+  ));
+  if (!row) {
+    return (
+      <div>
+        <SelectedLabel />
+        <div className="n-reviews">{cards}</div>
+      </div>
+    );
+  }
   return (
     <div>
       <SelectedLabel />
-      <div className="n-reviews">
-        {reviews.map((r) => (
-          <article className="n-review" key={r.id}>
-            <p>{r.text}</p>
-            <p className="n-review__by">
-              {byline(r)}, {formatDate(r.date)}. <span className="n-src"><Icon name="quote" size="sm" />{r.source}</span>{r.loanType ? `, ${r.loanType.toLowerCase()}` : ''}.{' '}
-              <a href={r.link} target="_blank" rel="noopener noreferrer">Read on {r.source}</a>
-            </p>
-          </article>
-        ))}
+      <div className="n-rowwrap">
+        {/* eslint-disable-next-line jsx-a11y/no-noninteractive-tabindex -- a sideways-scrolling region must be reachable by keyboard */}
+        <div className="n-reviews n-reviews--row" ref={strip} role="region" aria-label="Selected reviews. Scroll sideways to read more." tabIndex={0}>{cards}</div>
+        <div className="n-rowbtns">
+          <button type="button" className="n-rowbtn" aria-label="Previous reviews" onClick={() => by(-1)}><span aria-hidden="true">&larr;</span></button>
+          <button type="button" className="n-rowbtn" aria-label="Next reviews" onClick={() => by(1)}><span aria-hidden="true">&rarr;</span></button>
+        </div>
       </div>
     </div>
   );
@@ -541,9 +564,23 @@ export default function Page({ children }) {
     els.forEach((el) => el.setAttribute('data-reveal', ''));
     const io = new IntersectionObserver((entries) => entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('n-in'); io.unobserve(e.target); } }), { threshold: 0, rootMargin: '0px 0px -8% 0px' });
     els.forEach((el) => io.observe(el));
+    // Section headings reveal through a mask once, and split-section photos reveal from an edge once. Only those that start below the fold,
+    // so nothing flashes on load and nothing above the fold waits on script.
+    const below = (el) => el.getBoundingClientRect().top > window.innerHeight * 0.9;
+    const marks = [
+      ...[...root.querySelectorAll('main h2')].filter(below).map((el) => [el, 'n-mask']),
+      ...[...root.querySelectorAll('.n-meet__photo, .n-photo img')].filter(below).map((el) => [el, 'n-clip']),
+    ];
+    marks.forEach(([el, c]) => el.classList.add(c, 'is-armed'));
+    // The clipped element itself can report no area, so its parent is the one that is watched.
+    // The armed clip keeps a 1px sliver, so the element still reports an area and the observer can see it.
+    const io2 = new IntersectionObserver((entries) => entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('is-in'); io2.unobserve(e.target); } }), { threshold: 0, rootMargin: '0px 0px -12% 0px' });
+    marks.forEach(([el]) => io2.observe(el));
     return () => {
       io.disconnect();
+      io2.disconnect();
       els.forEach((el) => { el.removeAttribute('data-reveal'); el.classList.remove('n-in'); });
+      marks.forEach(([el, c]) => el.classList.remove(c, 'is-armed', 'is-in'));
     };
   }, []);
   return (
