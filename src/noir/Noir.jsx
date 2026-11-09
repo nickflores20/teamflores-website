@@ -6,6 +6,8 @@ import { Link, useLocation } from 'react-router-dom';
 import './noir.css';
 import './v6.css';
 import { Stock, headerKind } from './stock';
+import Stars from './Stars';
+import { ratingFor } from '../content/ratings';
 import {
   OFFICER, COMPANY, OFFICE, DRAFT_BANNER, DRAFT_BANNER_TEXT, MOCK_APPROVED, PHOTO_SLOTS, FOOTER_DISCLOSURE, EHO_STATEMENT, NMLS_CONSUMER_ACCESS, ZILLOW_PROFILE,
 } from '../config/site';
@@ -379,9 +381,22 @@ export function SelectedLabel() {
 export function ReviewAggregate() {
   return (
     <p className="n-rating">
-      Zillow rating: <strong>{ZILLOW.rating}</strong> out of 5, from all {ZILLOW.count} reviews on Zillow (read {formatDate(READ_ON)}).{' '}
+      <Stars value={ZILLOW.rating} source="Zillow" />{' '}
+      <span>Zillow rating: <strong>{ZILLOW.rating}</strong> out of 5, from all {ZILLOW.count} reviews on Zillow (read {formatDate(READ_ON)}).</span>{' '}
       <a className="n-link" href={ZILLOW_PROFILE} target="_blank" rel="noopener noreferrer">See Nick&apos;s Zillow profile</a>
     </p>
+  );
+}
+
+// The stars a review has on its own source. No entry means no stars (and a tag): a rating is never guessed.
+export function ReviewScore({ review }) {
+  const r = ratingFor(review);
+  if (!r) return <span className="n-review__score"><Pending>NICK: add the star rating this review has on {review.source}. It could not be read automatically (the {review.source} reviews panel would not load), so no stars are shown for it</Pending></span>;
+  return (
+    <span className="n-review__score">
+      <Stars value={r.value} scale={r.scale} source={r.source} />
+      <span>{r.value} {r.scale === 5 ? 'out of 5' : `/ ${r.scale}`} on {r.source}</span>
+    </span>
   );
 }
 
@@ -392,6 +407,7 @@ export function ReviewQuote({ review }) {
   if (!review) return null;
   return (
     <figure className="n-quote">
+      <ReviewScore review={review} />
       <blockquote>{review.text}</blockquote>
       <figcaption>
         {byline(review)}, {formatDate(review.date)}. <span className="n-src"><Icon name="quote" size="sm" />{review.source}</span>.{' '}
@@ -414,6 +430,7 @@ export function ReviewList({ reviews, row = false }) {
   };
   const cards = reviews.map((r) => (
     <article className="n-review" key={r.id}>
+      <ReviewScore review={r} />
       <p>{r.text}</p>
       <p className="n-review__by">
         {byline(r)}, {formatDate(r.date)}. <span className="n-src"><Icon name="quote" size="sm" />{r.source}</span>{r.loanType ? `, ${r.loanType.toLowerCase()}` : ''}.{' '}

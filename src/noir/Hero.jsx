@@ -13,6 +13,7 @@ import { ZILLOW, READ_ON, formatDate } from '../content/reviews';
 import { Stock, hasStock } from './stock';
 import StateOptions, { nameOf } from './StateOptions';
 import { Icon } from './icons';
+import Stars from './Stars';
 import { GuessLine, NickNotice } from './GuessNote';
 import { useGeoState } from '../lib/useGeoState';
 
@@ -120,6 +121,7 @@ export function TrustRow() {
   return (
     <ul className="n-trust" aria-label="Credentials">
       <li>
+        <Stars value={ZILLOW.rating} source="Zillow" />
         <strong>{ZILLOW.rating} out of 5</strong>
         <span>on Zillow, all {ZILLOW.count} reviews, read {formatDate(READ_ON)}. <a className="n-link" href={ZILLOW_PROFILE} target="_blank" rel="noopener noreferrer">Zillow profile</a></span>
       </li>

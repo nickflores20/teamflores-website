@@ -1,0 +1,14 @@
+{
+  "readOn": "2026-11-09",
+  "ratings": {
+    "bankrate-2026-10-19-annap": {
+      "value": 10,
+      "scale": 10,
+      "source": "Bankrate",
+      "readOn": "2026-11-09"
+    }
+  },
+  "notes": [
+    "Zillow: the reviews panel did not load (\"Connection error\"), so no per-review stars were read. Nothing was written for Zillow."
+  ]
+}

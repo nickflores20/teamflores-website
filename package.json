@@ -12,6 +12,7 @@
     "lint": "eslint .",
     "verify:list": "node scripts/list-verify.mjs",
     "reviews:live": "node scripts/refresh-zillow.mjs",
+    "reviews:ratings": "node scripts/refresh-ratings.mjs",
     "check:ui": "node scripts/check-ui.mjs",
     "check:lead": "node scripts/check-lead.mjs"
   },
