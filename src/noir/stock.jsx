@@ -6,12 +6,12 @@ import manifest from '../content/stock.json';
 // Loan page headers rotate through rooms and exteriors. The two aerials go on the state pages and Where we lend only, so a photo is never taken for a particular town.
 export const PAGE_STOCK = {
   'buy-a-home': 'hero',
-  'first-time-buyer': 'boxes',
+  'first-time-buyer': 'key-hand',
   'down-payment-help': 'front-door',
   'fha-loans': 'countryside',
   'va-loans': 'front-door',
-  'conventional-loans': 'kitchen',
-  'jumbo-loans': 'living-room',
+  'conventional-loans': 'kitchen-white',
+  'jumbo-loans': 'living-room-blue',
   refinance: 'countryside',
   'rate-and-term-refinance': 'front-door',
   'va-refinance': 'kitchen',

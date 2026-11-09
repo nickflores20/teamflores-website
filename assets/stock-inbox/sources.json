@@ -264,7 +264,8 @@
       "hero",
       "tile",
       "wide",
-      "portrait"
+      "portrait",
+      "square"
     ],
     "position": "centre"
   },

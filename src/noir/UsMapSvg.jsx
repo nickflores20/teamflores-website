@@ -5,13 +5,14 @@
 import { useEffect, useRef, useState } from 'react';
 import { MAP_STATES, MAP_VIEWBOX } from '../content/us-map.generated';
 
-export default function UsMapSvg({ groups, onInfo, onPick }) {
+// decorative: a small, still picture with one state highlighted (the state pages). No hit layer, no fill-in, no motion, one image label.
+export default function UsMapSvg({ groups, onInfo = () => {}, onPick = () => {}, decorative = false, label = '' }) {
   const refs = useRef({});
   const [lift, setLift] = useState(null);
   const [order, setOrder] = useState(null);
   const svg = useRef(null);
   // Reduced motion (or no IntersectionObserver) shows the finished map right away. This chunk only loads in the browser.
-  const [seen, setSeen] = useState(() => window.matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window));
+  const [seen, setSeen] = useState(() => decorative || window.matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window));
   useEffect(() => {
     const el = svg.current;
     if (!el || seen) return undefined;
@@ -55,7 +56,7 @@ export default function UsMapSvg({ groups, onInfo, onPick }) {
   };
 
   return (
-    <svg ref={svg} className={seen ? 'is-seen' : ''} viewBox={MAP_VIEWBOX} role="group" aria-label="Map of the United States. Dark green states are where Nick Flores is licensed. Hatched states are where only SunnyHill Financial is licensed. Gray states are neither. Use the arrow keys to move between states." onMouseLeave={() => onInfo(null)}>
+    <svg ref={svg} className={seen ? 'is-seen' : ''} viewBox={MAP_VIEWBOX} role={decorative ? 'img' : 'group'} aria-label={decorative ? label : 'Map of the United States. Dark green states are where Nick Flores is licensed. Hatched states are where only SunnyHill Financial is licensed. Gray states are neither. Use the arrow keys to move between states.'} onMouseLeave={() => onInfo(null)}>
       <defs>
         <pattern id="n-hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
           <rect width="7" height="7" fill="#E3F1D9" />
@@ -70,7 +71,7 @@ export default function UsMapSvg({ groups, onInfo, onPick }) {
           ))}
         </g>
       ))}
-      {MAP_STATES.map((s, i) => {
+      {!decorative && MAP_STATES.map((s, i) => {
         const g = groups[s.code];
         const label = `${s.name}, ${g === 'nick' ? 'Nick Flores is licensed' : g === 'company' ? 'only SunnyHill Financial is licensed' : 'not licensed'}. Press Enter for details.`;
         const on = () => { onInfo(s); setLift(s.code); };

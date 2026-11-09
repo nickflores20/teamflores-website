@@ -4,5 +4,5 @@
 // People photos are lifestyle only: never next to reviews, never in Meet Nick, never captioned as clients.
 export const HERO_PHOTOS = {
   main: 'hero',
-  small: ['people-keys', 'people-seniors'],
+  small: ['family', 'living-room-blue'],
 };

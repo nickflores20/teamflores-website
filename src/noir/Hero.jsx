@@ -105,8 +105,7 @@ export function TrustRow() {
   return (
     <ul className="n-trust" aria-label="Credentials">
       <li>
-        <Stars value={ZILLOW.rating} source="Zillow" />
-        <strong>{ZILLOW.rating} out of 5</strong>
+        <div className="n-trust__r"><Stars value={ZILLOW.rating} source="Zillow" /><strong>{ZILLOW.rating} out of 5</strong></div>
         <span>on Zillow, all {ZILLOW.count} reviews, read {formatDate(READ_ON)}. <a className="n-link" href={ZILLOW_PROFILE} target="_blank" rel="noopener noreferrer">Zillow profile</a></span>
       </li>
       <li>
@@ -172,7 +171,7 @@ export default function Hero({ children }) {
         {(photo || SHOW_HEADSHOT) && (
           <div className="n-home__media" ref={sceneRef}>
             {photo && <Stock slot={HERO_PHOTOS.main} kind="hero" eager fetchHigh className="n-home__main" sizes="(min-width: 1024px) 50vw, 100vw" />}
-            {smalls.map((slot, k) => <Stock key={slot} slot={slot} kind="square" className={`n-home__small n-home__small--${k}`} sizes="220px" />)}
+            {smalls.map((slot, k) => <Stock key={slot} slot={slot} kind="square" className={`n-home__small n-home__small--${k}`} sizes="(min-width: 900px) 264px, 128px" />)}
             {SHOW_HEADSHOT && <Officer />}
           </div>
         )}

@@ -13,6 +13,7 @@ import { StepList } from './visuals';
 import UsMap from './UsMap';
 import Tabs from './Tabs';
 import Hero from './Hero';
+import MiniMap from './MiniMap';
 import { VideoCard } from './Learn';
 import { VIDEOS, HOME_VIDEO_IDS } from '../content/videos';
 import StateOptions from './StateOptions';
@@ -739,7 +740,8 @@ export function StatePage({ code }) {
         video="aerial-hills"
       />
       <section className="n-section n-section--rule">
-        <div className="n-wrap n-article" style={{ display: 'block' }}>
+        <div className="n-wrap n-statelayout">
+        <div className="n-article" style={{ display: 'block' }}>
           <h2>Who can help me in {name}?</h2>
           <p>
             {OFFICER.name}, {OFFICER.title} at {COMPANY.name} (NMLS #{OFFICER.nmls}), {nickLit ? `is licensed in ${name}` : `may be able to help in ${name}`}.{' '}
@@ -781,6 +783,25 @@ export function StatePage({ code }) {
           <h2>What disclosures apply in {name}?</h2>
           <p><Pending>COMPLIANCE: required {name} disclosures, copied from the regulator{code === 'TX' ? '. Texas needs the complaint notice (7 TAC 80.200(b))' : ''}</Pending></p>
           <p>{FOOTER_DISCLOSURE} See also <Link className="n-link" to="/disclosures-and-licenses">disclosures and licenses</Link>.</p>
+        </div>
+        <aside className="n-statecard" aria-label={`Nick Flores in ${name}`}>
+          <MiniMap code={code} />
+          <p className="n-statecard__h">{nickLit ? `Nick is licensed in ${name}` : `Nick's ${name} license is being checked`}</p>
+          <div className="n-statecard__who">
+            <picture>
+              <source type="image/avif" srcSet="/brand_assets/nick-224.avif 224w, /brand_assets/nick-336.avif 336w" sizes="150px" />
+              <source type="image/webp" srcSet="/brand_assets/nick-224.webp 224w, /brand_assets/nick-336.webp 336w" sizes="150px" />
+              <img src="/brand_assets/nick-336.webp" alt={`${OFFICER.name}, ${OFFICER.title} at ${COMPANY.name}`} width="150" height="189" loading="lazy" decoding="async" />
+            </picture>
+            <div>
+              <p className="n-statecard__n">{OFFICER.name}</p>
+              <p className="n-statecard__m">{OFFICER.title}<br />NMLS #{OFFICER.nmls}</p>
+              <a className="n-link" href={OFFICER.phoneHref}><Icon name="phone" size="sm" />{OFFICER.phoneDisplay}</a>
+            </div>
+          </div>
+          <Link className="n-btn n-btn--primary" to={`/get-started?state=${code}`} data-from={`state-card-${code.toLowerCase()}`}>Get started in {name}</Link>
+          <p className="n-statecard__fine">Not a commitment to lend.</p>
+        </aside>
         </div>
       </section>
       {matching.length > 0 && (

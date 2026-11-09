@@ -154,7 +154,7 @@ textarea.n-field { min-height: 120px; }
 .n-home__media { position: relative; min-height: 460px; }
 .n-home__main { position: absolute; inset: 0 0 72px 0; display: block; }
 .n-home__main img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 40%; border-radius: var(--r-img); background: var(--line); }
-.n-home__small { position: absolute; bottom: 0; width: clamp(130px, 14vw, 200px); aspect-ratio: 1; display: block; border-radius: var(--r-card); overflow: hidden; border: 4px solid var(--warm); background: var(--line); }
+.n-home__small { position: absolute; bottom: 0; width: clamp(150px, 17vw, 264px); aspect-ratio: 1; display: block; border-radius: var(--r-card); overflow: hidden; border: 4px solid var(--warm); background: var(--line); }
 .n-home__small img { width: 100%; height: 100%; object-fit: cover; }
 .n-home__small--0 { left: 8%; }
 .n-home__small--1 { right: 6%; }
@@ -441,7 +441,8 @@ html[data-read] .n-readbar { display: block; position: absolute; left: 0; right:
 .n-review__score { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; font-size: 0.875rem; color: var(--muted); margin-bottom: 10px; }
 .n-quote .n-review__score { margin-bottom: 8px; }
 .n-rating { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 10px; }
-.n-trust li > .n-stars { display: block; margin-bottom: 6px; }
+.n-trust__r { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.n-trust__r .n-stars { --s: 1.125rem; }
 @media print { .n-stars__on path { fill: #888; } }
 
 /* ---- Pause motion: icon and label, in the header top bar (and in the phone menu and the footer, where there is no top bar) ---- */
@@ -558,3 +559,22 @@ html[data-read] .n-readbar { display: block; position: absolute; left: 0; right:
 .n-vid.is-playing video { opacity: 1; }
 @media (max-width: 899px) { .n-vid { aspect-ratio: 16 / 10; } }
 @media (prefers-reduced-motion: reduce) { .n-vid video { display: none; } }
+
+/* ---- state pages: the article on the left, a sticky card on the right (a mini map with the state highlighted, and Nick's contact card) ---- */
+.n-statelayout { display: grid; grid-template-columns: minmax(0, 1fr) 380px; gap: clamp(32px, 5vw, 88px); align-items: start; }
+.n-statecard { position: sticky; top: 140px; display: grid; gap: 16px; background: var(--white); border-radius: var(--r-img); padding: 24px; box-shadow: var(--shadow-float); }
+.n-minimap { aspect-ratio: 975 / 610; background: var(--warm); border-radius: var(--r-card); overflow: hidden; }
+.n-minimap svg { display: block; width: 100%; height: auto; }
+.n-minimap .n-usmap__base { fill: #E4E4E4; stroke: var(--white); }
+.n-minimap .n-usmap__over { opacity: 1; transition: none; stroke: var(--white); }
+.n-minimap .n-usmap__over.is-nick { fill: var(--green); }
+.n-statecard__h { font: 700 1.25rem/1.25 var(--display); letter-spacing: -0.02em; }
+.n-statecard__who { display: flex; gap: 16px; align-items: flex-start; }
+.n-statecard__who img { flex: none; width: 150px; height: auto; aspect-ratio: 336 / 424; object-fit: cover; border-radius: var(--r-card); display: block; background: var(--line); }
+.n-statecard__who > div { min-width: 0; }
+.n-statecard__n { font: 700 1.25rem/1.25 var(--display); letter-spacing: -0.02em; }
+.n-statecard__m { font-size: 0.875rem; color: var(--muted); margin: 4px 0 8px; line-height: 1.45; }
+.n-statecard .n-link { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; }
+.n-statecard .n-btn { width: 100%; }
+.n-statecard__fine { font-size: 0.875rem; color: var(--muted); text-align: center; }
+@media (max-width: 1023px) { .n-statelayout { grid-template-columns: minmax(0, 1fr); } .n-statecard { position: static; order: -1; } }

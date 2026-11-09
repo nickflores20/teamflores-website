@@ -27,17 +27,19 @@ const KINDS = {
 };
 const inbox = 'assets/stock-inbox';
 const out = 'public/stock';
-fs.rmSync(out, { recursive: true, force: true });
+// One slot only: node scripts/make-stock.mjs <slot>  (keeps every other file and manifest entry). No argument rebuilds everything.
+const only = process.argv[2];
+if (!only) fs.rmSync(out, { recursive: true, force: true });
 fs.mkdirSync(out, { recursive: true });
 const sources = fs.existsSync(`${inbox}/sources.json`) ? JSON.parse(fs.readFileSync(`${inbox}/sources.json`, 'utf8')) : {};
-const manifest = {};
+const manifest = only && fs.existsSync('src/content/stock.json') ? JSON.parse(fs.readFileSync('src/content/stock.json', 'utf8')) : {};
 const problems = [];
 
 // The shared grade: slightly softer color, a touch warmer. The same numbers for every image.
 const grade = (img, extraSat = 1) => img.modulate({ saturation: 0.92 * extraSat }).recomb([[1.02, 0, 0], [0, 1, 0], [0, 0, 0.96]]);
 
 for (const [slot, src] of Object.entries(sources)) {
-  if (src.unused) continue;
+  if (src.unused || (only && only !== slot)) continue;
   const input = path.join(inbox, src.file || '');
   if (!src.file || !fs.existsSync(input)) { problems.push(`${slot}: file ${src.file} is missing from ${inbox}`); continue; }
   if (!src.alt || !src.url || !src.photographer || !src.license || !Array.isArray(src.kinds)) { problems.push(`${slot}: needs alt, url, photographer, license and kinds`); continue; }
