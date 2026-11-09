@@ -187,8 +187,8 @@ function HowSection() {
     const btn = list.current && list.current.querySelectorAll('button')[next];
     if (btn) btn.focus();
   };
-  const onKey = (e) => {
-    const keys = { ArrowDown: step + 1, ArrowRight: step + 1, ArrowUp: step - 1, ArrowLeft: step - 1, Home: 0, End: HOW.length - 1 };
+  const onKey = (k) => (e) => {
+    const keys = { ArrowDown: k + 1, ArrowRight: k + 1, ArrowUp: k - 1, ArrowLeft: k - 1, Home: 0, End: HOW.length - 1 };
     if (e.key in keys) { e.preventDefault(); pick(keys[e.key]); }
   };
   return (
@@ -209,7 +209,7 @@ function HowSection() {
       <ol className="n-how6__steps" ref={list}>
         {HOW.map((h, k) => (
           <li key={h.t} className={k === step ? 'is-on' : k < step ? 'is-done' : ''}>
-            <h3><button type="button" className="n-how6__btn" aria-current={k === step ? 'step' : undefined} onClick={() => pick(k)} onKeyDown={onKey}><span className="n-how6__n" aria-hidden="true">{k + 1}</span>{h.t}</button></h3>
+            <h3><button type="button" className="n-how6__btn" aria-current={k === step ? 'step' : undefined} onClick={() => pick(k)} onKeyDown={onKey(k)}><span className="n-how6__n" aria-hidden="true">{k + 1}</span>{h.t}</button></h3>
             <p>{h.d}</p>
             <span className="n-how6__bar" aria-hidden="true" onAnimationEnd={() => { if (k === step && running) setStep((n) => (n + 1) % HOW.length); }} />
           </li>

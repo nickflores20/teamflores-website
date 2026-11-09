@@ -72,7 +72,7 @@ const newPage = async (opts = {}) => {
   await ctx.close();
 }
 
-// ── cycling headline ──
+// ── cycling headline (the full set of loop checks is in check-v8.mjs) ──
 {
   const { ctx, page } = await newPage();
   await page.clock.install();
@@ -82,16 +82,6 @@ const newPage = async (opts = {}) => {
   await page.clock.runFor(2600);
   ok('headline: after 2.5 seconds a state name shows, aria-hidden', (await page.locator('.n-cycle__word[aria-hidden="true"]').count()) === 1);
   ok('headline: the plain words "your state" stay in the page for screen readers', /your state/.test(await h1.evaluate((e) => e.textContent)));
-  const first = await page.locator('.n-cycle__word').innerText();
-  await page.clock.runFor(2500);
-  ok('headline: it moves to the next state', (await page.locator('.n-cycle__word').innerText()) !== first);
-  await page.hover('.n-home__text');
-  const held = await page.locator('.n-cycle__word').innerText();
-  await page.clock.runFor(6000);
-  ok('headline: it stops on hover', (await page.locator('.n-cycle__word').innerText()) === held);
-  await page.mouse.move(5, 5);
-  await page.clock.runFor(2500 * 25);
-  ok('headline: after two loops it stops on the plain sentence', (await page.locator('.n-cycle__word').count()) === 0 && (await page.locator('.n-cycle .n-sr').count()) === 0);
   await ctx.close();
 }
 {
@@ -136,15 +126,9 @@ const newPage = async (opts = {}) => {
   const { ctx, page, errs } = await newPage();
   await page.goto(base + '/', { waitUntil: 'networkidle' });
   ok('motion: hero photos have entrance animations', await page.evaluate(() => [...document.querySelectorAll('.n-home__small, .n-gs, .n-officer')].every((e) => getComputedStyle(e).animationName !== 'none')));
-  ok('motion: the house photo settles', await page.evaluate(() => getComputedStyle(document.querySelector('.n-home__main img')).animationName === 'n-settle'));
-  const mid = (i) => page.evaluate((k) => { const li = document.querySelectorAll('.n-how li')[k]; const r = li.getBoundingClientRect(); window.scrollBy(0, r.top + r.height / 2 - window.innerHeight * 0.5); }, i);
-  await mid(0);
-  await page.waitForTimeout(800);
-  const s0 = await page.locator('.n-hcard').getAttribute('data-step');
-  await mid(3);
-  await page.waitForTimeout(800);
-  const s1 = await page.locator('.n-hcard').getAttribute('data-step');
-  ok('motion: the how-it-works card changes as the steps pass', s0 !== s1, `${s0} -> ${s1}`);
+  ok('motion: the house photo settles', await page.evaluate(() => getComputedStyle(document.querySelector('.n-home__main img')).animationName.startsWith('n-settle')));
+  await page.evaluate(async () => { for (let y = 0; y < document.body.scrollHeight; y += 400) { window.scrollTo(0, y); await new Promise((r) => setTimeout(r, 60)); } });
+  await page.waitForTimeout(500);
   ok('motion: a section heading reveals through a mask, once', await page.evaluate(() => document.querySelectorAll('main h2.n-mask.is-in').length > 0));
   await page.locator('.n-tiles').scrollIntoViewIfNeeded();
   const before = await page.locator('.n-tile--1').evaluate((e) => getComputedStyle(e).transform);
@@ -153,16 +137,6 @@ const newPage = async (opts = {}) => {
   const after = await page.locator('.n-tile--1').evaluate((e) => getComputedStyle(e).transform);
   ok('motion: a tile lifts on hover', before !== after && /matrix/.test(after), `${before} -> ${after}`);
   ok('motion: a tile lifts on keyboard focus too', await (async () => { await page.mouse.move(2, 2); await page.focus('.n-tile--2'); await page.waitForTimeout(400); return /matrix/.test(await page.locator('.n-tile--2').evaluate((e) => getComputedStyle(e).transform)); })());
-  // reviews row
-  await page.locator('.n-reviews--row').scrollIntoViewIfNeeded();
-  const row = await page.locator('.n-reviews--row').evaluate((e) => ({ snap: getComputedStyle(e).scrollSnapType, ox: getComputedStyle(e).overflowX, more: e.scrollWidth > e.clientWidth }));
-  ok('motion: reviews are a horizontal snap row', /x/.test(row.snap) && row.ox === 'auto' && row.more, JSON.stringify(row));
-  await page.click('.n-rowbtn[aria-label="Next reviews"]');
-  await page.waitForTimeout(700);
-  ok('motion: the Next button scrolls the row', (await page.locator('.n-reviews--row').evaluate((e) => e.scrollLeft)) > 100);
-  const sl = await page.locator('.n-reviews--row').evaluate((e) => e.scrollLeft);
-  await page.waitForTimeout(2500);
-  ok('motion: the row never moves by itself', (await page.locator('.n-reviews--row').evaluate((e) => e.scrollLeft)) === sl);
   // header blur
   await page.evaluate(() => window.scrollTo(0, 500));
   await page.waitForTimeout(300);

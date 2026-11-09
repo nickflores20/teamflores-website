@@ -1,0 +1,53 @@
+// Rule: never display an image wider than 60 percent of its native (original) width, and use no photo twice on one page.
+// Opens each page at 1280 and 375 wide, reads every raster image's rendered width, finds the native width of the original file (the stock photos'
+// originals are in assets/stock-inbox, the headshot and logos are their own files), and fails on any image shown above 60 percent.
+// Usage: node scripts/check-image-sizes.mjs [baseUrl]
+import { chromium } from 'playwright-core';
+import sharp from 'sharp';
+import fs from 'node:fs';
+
+const base = process.argv[2] || 'http://localhost:3200';
+const PAGES = ['/', '/fha-loans', '/va-loans', '/first-time-buyer', '/where-we-lend', '/states/nevada', '/states/washington', '/about', '/contact', '/reviews', '/get-started', '/learn', '/refinance', '/jumbo-loans', '/conventional-loans'];
+const sources = JSON.parse(fs.readFileSync('assets/stock-inbox/sources.json', 'utf8'));
+const native = new Map();
+const nativeWidth = async (src) => {
+  if (native.has(src)) return native.get(src);
+  let w = 0;
+  const m = src.match(/\/stock\/(.+?)-(?:hero|wide|tile|portrait|bg|square)-\d+\.(?:avif|webp)$/);
+  if (m && sources[m[1]]) {
+    const f = `assets/stock-inbox/${sources[m[1]].file}`;
+    if (fs.existsSync(f)) w = (await sharp(f).metadata()).width || 0;
+  } else if (src.startsWith('/brand_assets/') || src.startsWith('/assets/')) {
+    const f = `public${src}`;
+    if (fs.existsSync(f)) w = (await sharp(f).metadata()).width || 0;
+  }
+  native.set(src, w);
+  return w;
+};
+
+const browser = await chromium.launch();
+let fails = 0;
+const bad = [];
+for (const width of [1280, 375]) {
+  const ctx = await browser.newContext({ viewport: { width, height: 900 } });
+  const page = await ctx.newPage();
+  for (const path of PAGES) {
+    await page.goto(base + path, { waitUntil: 'networkidle' });
+    await page.evaluate(async () => { for (let y = 0; y < document.body.scrollHeight; y += 600) { window.scrollTo(0, y); await new Promise((r) => setTimeout(r, 40)); } window.scrollTo(0, 0); });
+    await page.waitForTimeout(400);
+    const imgs = await page.evaluate(() => [...document.querySelectorAll('img')].filter((i) => i.complete && i.naturalWidth > 0 && i.getBoundingClientRect().width > 0 && !/\.svg/.test(i.currentSrc)).map((i) => ({ src: new URL(i.currentSrc).pathname, w: i.getBoundingClientRect().width, alt: i.alt })));
+    const photos = new Map();
+    for (const i of imgs) {
+      const nw = await nativeWidth(i.src);
+      if (nw && i.w > nw * 0.6 + 0.5) bad.push(`${path} @${width}: ${i.src.split('/').pop()} shown ${Math.round(i.w)}px of native ${nw}px (${Math.round((i.w / nw) * 100)}%)`);
+      const slot = (i.src.match(/\/stock\/(.+?)-(?:hero|wide|tile|portrait|bg|square)-\d+/) || [])[1];
+      if (slot) photos.set(slot, (photos.get(slot) || 0) + 1);
+    }
+    for (const [slot, n] of photos) if (n > 1) bad.push(`${path} @${width}: photo "${slot}" is used ${n} times on one page`);
+  }
+  await ctx.close();
+}
+await browser.close();
+[...new Set(bad)].forEach((b) => { fails += 1; console.log('FAIL', b); });
+console.log(fails ? `${fails} image problems` : 'all images are within 60 percent of native width and no photo repeats on a page');
+process.exit(fails ? 1 : 0);

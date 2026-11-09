@@ -542,7 +542,7 @@ html[data-read] .n-readbar { display: block; position: absolute; left: 0; right:
 .n-marq__view { overflow-x: auto; scrollbar-width: none; padding: 4px 0 20px; -webkit-mask-image: linear-gradient(90deg, transparent 0, var(--ink) 48px, var(--ink) calc(100% - 48px), transparent 100%); mask-image: linear-gradient(90deg, transparent 0, var(--ink) 48px, var(--ink) calc(100% - 48px), transparent 100%); }
 .n-marq__view::-webkit-scrollbar { display: none; }
 .n-marq__view:focus-visible { outline: 3px solid var(--green); outline-offset: 2px; }
-.n-marq__track { display: flex; width: max-content; animation: n-marq 80s linear infinite; animation-play-state: paused; }
+.n-marq__track { display: flex; width: max-content; animation: n-marq 110s linear infinite; animation-play-state: paused; }
 .n-marq__set { display: flex; gap: 20px; padding-right: 20px; }
 .n-marq .n-review { flex: 0 0 min(420px, 82vw); background: var(--white); border-radius: var(--r-card); border: 0; padding: 28px; margin: 0; }
 .n-marq .n-review p:first-of-type { font-size: 1.125rem; line-height: 1.6; }
@@ -555,7 +555,7 @@ html[data-read] .n-readbar { display: block; position: absolute; left: 0; right:
 /* ---- header video: the poster is the picture that loads first; the video fades in over it once it is playing ---- */
 .n-vid { position: relative; aspect-ratio: 4 / 3; border-radius: var(--r-img); overflow: hidden; background: var(--line); }
 .n-vid picture, .n-vid img, .n-vid video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
-.n-vid video { opacity: 0; transition: opacity 600ms var(--ease-out); }
+.n-vid video { opacity: 0; transition: opacity 800ms var(--ease-out); }
 .n-vid.is-playing video { opacity: 1; }
 @media (max-width: 899px) { .n-vid { aspect-ratio: 16 / 10; } }
 @media (prefers-reduced-motion: reduce) { .n-vid video { display: none; } }
