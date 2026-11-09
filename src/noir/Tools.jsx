@@ -23,7 +23,7 @@ export function DocumentChecklistPage() {
       <section className="n-section n-bg-white" aria-labelledby="h-checklist">
         <div className="n-wrap">
           <h2 id="h-checklist">Your list</h2>
-          <p className="n-note" style={{ margin: '12px 0 32px', maxWidth: '40em' }}>
+          <p className="n-note" style={{ margin: '12px 0 32px', maxWidth: '36em' }}>
             Nothing you choose here is sent anywhere. The list is a general guide to what lenders commonly ask for. Your own loan may need more or less, and Nick will tell you what he needs before he needs it.
           </p>
           <ClientOnly fallback={<Loading what="checklist" />}>
@@ -48,7 +48,7 @@ export function WhichLoanPage() {
       <section className="n-section n-bg-white" aria-labelledby="h-which">
         <div className="n-wrap">
           <h2 id="h-which">Four questions</h2>
-          <p className="n-note" style={{ margin: '12px 0 32px', maxWidth: '40em' }}>
+          <p className="n-note" style={{ margin: '12px 0 32px', maxWidth: '36em' }}>
             Nothing you choose here is sent anywhere, and no numbers are asked for. Only a lender can look at your real situation.
           </p>
           <ClientOnly fallback={<Loading what="questions" />}>

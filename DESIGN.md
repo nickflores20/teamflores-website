@@ -12,6 +12,20 @@ colors:
   green-deep: "#0F3A14"
   green-bright: "#73C13F"
   error: "#B3261E"
+  error-on-dark: "#FFC2B3"
+  error-border-on-dark: "#FF9D85"
+  green-tint: "#F3F8F3"
+  hatch-tint: "#E3F1D9"
+  map-gray: "#E4E4E4"
+  map-deep: "#2C5B31"
+  hairline: "rgba(0, 0, 0, 0.08)"
+  chip-scrim: "rgba(0, 0, 0, 0.35)"
+  tile-scrim: "rgba(24, 28, 24, 0.9)"
+  state-hover: "rgba(30, 30, 30, 0.14)"
+  shadow-tint-soft: "rgba(15, 40, 18, 0.06)"
+  shadow-tint: "rgba(15, 40, 18, 0.08)"
+  shadow-tint-wide: "rgba(15, 40, 18, 0.07)"
+  shadow-tint-deep: "rgba(15, 40, 18, 0.18)"
 typography:
   display:
     fontFamily: "Schibsted Grotesk, Public Sans, sans-serif"
@@ -40,7 +54,57 @@ typography:
     fontSize: "0.875rem"
     fontWeight: 500
     lineHeight: 1.5
+  caption:
+    fontFamily: "Public Sans, sans-serif"
+    fontSize: "0.875rem"
+    fontWeight: 500
+    lineHeight: 1.5
+  small:
+    fontFamily: "Public Sans, sans-serif"
+    fontSize: "1rem"
+    fontWeight: 400
+    lineHeight: 1.6
+  lead:
+    fontFamily: "Public Sans, sans-serif"
+    fontSize: "1.25rem"
+    fontWeight: 400
+    lineHeight: 1.55
+  subhead:
+    fontFamily: "Schibsted Grotesk, Public Sans, sans-serif"
+    fontSize: "2rem"
+    fontWeight: 700
+    lineHeight: 1.15
+    letterSpacing: "-0.03em"
+  section-small:
+    fontFamily: "Schibsted Grotesk, Public Sans, sans-serif"
+    fontSize: "2.5rem"
+    fontWeight: 700
+    lineHeight: 1.1
+    letterSpacing: "-0.03em"
+  display-small:
+    fontFamily: "Schibsted Grotesk, Public Sans, sans-serif"
+    fontSize: "3.5rem"
+    fontWeight: 700
+    lineHeight: 1.05
+    letterSpacing: "-0.035em"
+  display-medium:
+    fontFamily: "Schibsted Grotesk, Public Sans, sans-serif"
+    fontSize: "4.5rem"
+    fontWeight: 700
+    lineHeight: 1.02
+    letterSpacing: "-0.035em"
+  fallback-body:
+    fontFamily: "Public Sans Fallback"
+    fontSize: "1.125rem"
+    fontWeight: 400
+    lineHeight: 1.65
+  fallback-display:
+    fontFamily: "Schibsted Grotesk Fallback"
+    fontSize: "1.5rem"
+    fontWeight: 700
+    lineHeight: 1.2
 rounded:
+  small: "8px"
   card: "24px"
   image: "28px"
   field: "14px"
@@ -99,7 +163,8 @@ Rules: one filled green button per area. No gradient text, no glows, no gradient
 
 ## Typography
 
-- **Headlines: Schibsted Grotesk Bold**, tracking -0.03em to -0.035em. Hero 64 to 80px on desktop. Section titles 40 to 48px. Card titles 24px.
+- **Headlines: Schibsted Grotesk Bold**, tracking -0.03em to -0.035em. Hero 64 to 72px on desktop. Section titles 40 to 48px. Card titles 24px.
+- **The ramp is closed:** 14, 16, 18, 20, 24, 32, 40, 48, 56, 72 and 76px (0.875, 1, 1.125, 1.25, 1.5, 2, 2.5, 3, 3.5, 4.5 and 4.75rem). Fluid sizes use two of those as their ends. Nothing is set between them.
 - **Body: Public Sans**, 18 to 20px, line height 1.65, measure about 65 to 72 characters. Both fonts self-hosted, with size-matched fallbacks so nothing reflows.
 - Nothing set smaller than 14px. No italics for display, no all-caps labels.
 
@@ -116,7 +181,7 @@ One soft layered shadow (`--shadow-float`) on floating cards only: the hero card
 
 ## Shapes
 
-Cards 24px. Photos and image bands 28px (left corners only on the full-bleed hero photo). Fields 14px. Buttons, tabs and the segmented control are pills.
+Cards 24px. Photos and image bands 28px. Fields 14px. Small marks (the checklist boxes, a pending note) 8px. Buttons, tabs and the segmented control are pills.
 
 ## Components
 

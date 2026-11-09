@@ -269,7 +269,7 @@ export default function MortgageCalculator() {
         .amort-expand { overflow: hidden; }
         .recharts-responsive-container { max-width: 100%; }
         @media (max-width: 640px) {
-          .recharts-cartesian-axis-tick text { font-size: 12px !important; }
+          .recharts-cartesian-axis-tick text { font-size: 0.875rem !important; }
         }
       `}</style>
 
@@ -277,7 +277,7 @@ export default function MortgageCalculator() {
         <div style={{ maxWidth: 1100, margin: '0 auto' }}>
 
           {/* Headline */}
-          <h2 style={{ fontFamily: 'Schibsted Grotesk, Public Sans, sans-serif', fontSize: 'clamp(28px,4vw,48px)', color: '#2E2E2E', fontWeight: 600, marginBottom: 8 }}>
+          <h2 style={{ fontFamily: 'Schibsted Grotesk, Public Sans, sans-serif', fontSize: 'clamp(2rem,4vw,3rem)', color: '#2E2E2E', fontWeight: 600, marginBottom: 8 }}>
             Estimate a Monthly Payment
           </h2>
           <p style={{ color: '#5F5F5F', maxWidth: 640, fontFamily: 'Public Sans, system-ui, sans-serif', marginBottom: 48, fontSize: 16 }}>
@@ -496,7 +496,7 @@ export default function MortgageCalculator() {
                   <p style={{ fontFamily: 'Public Sans, system-ui, sans-serif', color: '#73C13F', fontSize: 14, marginBottom: 8, fontWeight: 700 }}>
                     Estimated Monthly Payment
                   </p>
-                  <p style={{ fontFamily: 'Schibsted Grotesk, Public Sans, sans-serif', fontSize: 'clamp(48px,7vw,80px)', color: '#73C13F', fontWeight: 600, lineHeight: 1, margin: '0 0 8px' }}>
+                  <p style={{ fontFamily: 'Schibsted Grotesk, Public Sans, sans-serif', fontSize: 'clamp(3rem,7vw,4.5rem)', color: '#73C13F', fontWeight: 600, lineHeight: 1, margin: '0 0 8px' }}>
                     {fmtFull(totalMonthly)}
                   </p>
                   {pmiDropDate && (
@@ -553,7 +553,7 @@ export default function MortgageCalculator() {
                       <Legend wrapperStyle={{ fontFamily: 'Public Sans, system-ui, sans-serif', color: '#FAFAFA', fontSize: 14, paddingTop: 16 }} />
                       <Bar yAxisId="left" dataKey="Principal" stackId="a" fill="#73C13F" radius={[0, 0, 0, 0]} />
                       <Bar yAxisId="left" dataKey="Interest" stackId="a" fill="#2E2E2E" stroke="#5F5F5F" strokeWidth={1} />
-                      <Bar yAxisId="left" dataKey="Tax+Ins+PMI" stackId="a" fill="#CCCCCC" radius={[0, 0, 0, 0]} />
+                      <Bar yAxisId="left" dataKey="Tax+Ins+PMI" stackId="a" fill="#DAD7D0" radius={[0, 0, 0, 0]} />
                       <Line yAxisId="right" type="monotone" dataKey="Balance" stroke="#fff" strokeWidth={2.5} dot={{ fill: '#73C13F', strokeWidth: 2, r: 4 }} />
                     </ComposedChart>
                   </ResponsiveContainer>
@@ -612,8 +612,8 @@ export default function MortgageCalculator() {
                               <td style={{ padding: '10px 16px', textAlign: 'right', color: '#2E2E2E', fontWeight: 700 }}>
                                 {tableView === 'yearly' ? `Year ${row.year}` : row.mLabel}
                               </td>
-                              <td style={{ padding: '10px 16px', textAlign: 'right', color: '#2A5A2A' }}>{fmt(row.principal)}</td>
-                              <td style={{ padding: '10px 16px', textAlign: 'right', color: '#8B2A2A' }}>{fmt(row.interest)}</td>
+                              <td style={{ padding: '10px 16px', textAlign: 'right', color: '#1E771E' }}>{fmt(row.principal)}</td>
+                              <td style={{ padding: '10px 16px', textAlign: 'right', color: '#B3261E' }}>{fmt(row.interest)}</td>
                               <td style={{ padding: '10px 16px', textAlign: 'right', color: '#5F5F5F' }}>{fmt(tableView === 'yearly' ? (row.taxInsPmi || 0) : ((row.taxIns || 0) + (row.pmi || 0)))}</td>
                               <td style={{ padding: '10px 16px', textAlign: 'right', color: '#2E2E2E' }}>{fmt(tableView === 'yearly' ? ((row.principal || 0) + (row.interest || 0) + (row.taxInsPmi || 0)) : (row.total || 0))}</td>
                               <td style={{ padding: '10px 16px', textAlign: 'right', color: '#2E2E2E', fontWeight: 600 }}>{fmt(row.balance)}</td>

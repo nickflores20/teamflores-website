@@ -52,7 +52,7 @@ export function LearnPage() {
       <section className="n-section n-bg-white" aria-labelledby="h-videos">
         <div className="n-wrap">
           <h2 id="h-videos">Videos from SunnyHill Financial</h2>
-          <p className="n-note" style={{ marginTop: 12, maxWidth: '42em' }}>
+          <p className="n-note" style={{ marginTop: 12, maxWidth: '36em' }}>
             These are from the company&apos;s own YouTube channel, which is where its{' '}
             <a className="n-link" href={VIDEO_SOURCE_PAGE} target="_blank" rel="noopener noreferrer">learning center</a> keeps them. They were posted in 2018, so they may not
             match today&apos;s programs. Nothing in a video is a rate, an offer or a commitment to lend.{' '}
