@@ -1,0 +1,46 @@
+{
+  "aerial-sunset": {
+    "file": "13757204_1920_1080_30fps.mp4",
+    "alt": "An aerial view of a quiet suburban neighborhood at sunset, curved streets and tiled roofs with the sun on the horizon",
+    "url": "https://www.pexels.com/video/aerial-view-of-suburban-sunset-neighborhood-32258385/",
+    "photographer": "Vitaliy Haiduk",
+    "site": "Pexels",
+    "license": "Pexels License",
+    "date": "2026-11-09",
+    "start": 0,
+    "length": 8.5,
+    "slow": 1.25,
+    "fade": 1.2,
+    "poster": 3
+  },
+  "aerial-hills": {
+    "file": "18275473-hd_1920_1080_25fps.mp4",
+    "alt": "An aerial view of homes among trees on a hillside at golden hour, with the sun low behind the ridge",
+    "url": "https://www.pexels.com/video/nothern-surburbs-18275473/",
+    "photographer": "Gel Shawn Kamp",
+    "site": "Pexels",
+    "license": "Pexels License",
+    "date": "2026-11-09",
+    "start": 3,
+    "length": 9.5,
+    "slow": 1.1,
+    "fade": 1.2,
+    "poster": 3,
+    "eq": "eq=saturation=1.15:contrast=1.12:brightness=-0.03:gamma=0.95"
+  },
+  "rejected-midtrack": {
+    "file": "2764128-hd_1920_1080_30fps.mp4",
+    "unused": true,
+    "reason": "Flat-roof concrete houses that read as non-U.S.; dull, low-saturation light; lens flare dots."
+  },
+  "rejected-yue-zhou": {
+    "file": "5340369-hd_1920_1080_24fps.mp4",
+    "unused": true,
+    "reason": "Dense rooftops, gets dark and flare-heavy by the end; no clean 8 to 12 second window."
+  },
+  "rejected-apartment-door": {
+    "file": "14861582_1920_1080_50fps.mp4",
+    "unused": true,
+    "reason": "Very dark room with a blown-out doorway; does not grade to a warm, bright look."
+  }
+}

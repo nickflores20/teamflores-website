@@ -251,5 +251,78 @@
     ],
     "position": "attention",
     "people": true
+  },
+  "living-room-blue": {
+    "file": "pexels-curtis-adams-1694007-36777534.jpg",
+    "alt": "A bright living room with a blue sofa, yellow pillows, two wooden armchairs and a wall of shuttered windows",
+    "url": "https://www.pexels.com/photo/modern-living-room-with-blue-sofa-and-abstract-art-36777534/",
+    "photographer": "Curtis Adams",
+    "site": "Pexels",
+    "license": "Pexels License",
+    "date": "2026-11-09",
+    "kinds": [
+      "hero",
+      "tile",
+      "wide",
+      "portrait"
+    ],
+    "position": "centre"
+  },
+  "family": {
+    "file": "pexels-a-darmel-7642040.jpg",
+    "alt": "A family of four hugging with their backs to the camera, in front of a tall bright window",
+    "url": "https://www.pexels.com/photo/a-family-hugging-each-other-7642040/",
+    "photographer": "Alena Darmel",
+    "site": "Pexels",
+    "license": "Pexels License",
+    "date": "2026-11-09",
+    "kinds": [
+      "hero",
+      "tile",
+      "portrait",
+      "square",
+      "wide"
+    ],
+    "position": "centre",
+    "people": true
+  },
+  "key-hand": {
+    "file": "pexels-kindelmedia-7578975.jpg",
+    "alt": "A hand holding up a house key on a key ring, against a soft green and white background",
+    "url": "https://www.pexels.com/photo/person-holding-silver-key-with-clear-gemstone-7578975/",
+    "photographer": "Kindel Media",
+    "site": "Pexels",
+    "license": "Pexels License",
+    "date": "2026-11-09",
+    "kinds": [
+      "tile",
+      "wide"
+    ],
+    "position": "centre",
+    "people": true
+  },
+  "kitchen-white": {
+    "file": "pexels-curtis-adams-1694007-7601136.jpg",
+    "alt": "A white kitchen with a large island, four wooden stools, pendant lights and a white door with a green wreath",
+    "url": "https://www.pexels.com/photo/modern-white-kitchen-interior-design-7601136/",
+    "photographer": "Curtis Adams",
+    "site": "Pexels",
+    "license": "Pexels License",
+    "date": "2026-11-09",
+    "kinds": [
+      "tile",
+      "wide"
+    ],
+    "position": "centre"
+  },
+  "rejected-farmhouse": {
+    "file": "pexels-lesia-burlachenko-2162527652-40356535.jpg",
+    "unused": true,
+    "reason": "Reads as Scandinavian (dark tile roof, white picket fence, autumn larches); out of place for U.S. buyers and too busy to work as a quiet background."
+  },
+  "rejected-road": {
+    "file": "pexels-introspectivedsgn-12551268.jpg",
+    "unused": true,
+    "reason": "Dark, heavy moody grade, power lines and street signs in frame; not warm or bright."
   }
 }

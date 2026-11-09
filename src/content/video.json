@@ -1,0 +1,34 @@
+{
+  "aerial-sunset": {
+    "alt": "An aerial view of a quiet suburban neighborhood at sunset, curved streets and tiled roofs with the sun on the horizon",
+    "w": 1280,
+    "h": 720,
+    "seconds": 9.4,
+    "mp4": 626479,
+    "webm": 575605,
+    "source": {
+      "url": "https://www.pexels.com/video/aerial-view-of-suburban-sunset-neighborhood-32258385/",
+      "photographer": "Vitaliy Haiduk",
+      "site": "Pexels",
+      "license": "Pexels License",
+      "date": "2026-11-09",
+      "file": "13757204_1920_1080_30fps.mp4"
+    }
+  },
+  "aerial-hills": {
+    "alt": "An aerial view of homes among trees on a hillside at golden hour, with the sun low behind the ridge",
+    "w": 1280,
+    "h": 720,
+    "seconds": 9.3,
+    "mp4": 932853,
+    "webm": 1099054,
+    "source": {
+      "url": "https://www.pexels.com/video/nothern-surburbs-18275473/",
+      "photographer": "Gel Shawn Kamp",
+      "site": "Pexels",
+      "license": "Pexels License",
+      "date": "2026-11-09",
+      "file": "18275473-hd_1920_1080_25fps.mp4"
+    }
+  }
+}

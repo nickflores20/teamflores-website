@@ -71,3 +71,13 @@ Every image gets a width, a height and a `srcset`, loads lazily below the fold, 
 | boxes | First-time buyer header |
 | 35174505 (dusk) | not used: it does not work on the deep green band |
 Photos are never captioned as a real place, never next to reviews, never called clients. Empty slots: none of the nine; the closing-photo and office slots stay hidden unless VITE_PHOTO_SLOTS=on.
+
+## Round 3 (2026-11-09): new photos and videos
+
+Kept: living-room-blue (Curtis Adams 36777534), family (Alena Darmel 7642040, stock people, faces not shown), key-hand (Kindel Media 7578975, stock people; the key is stamped "KW1 USA", so it is only shown small, never above 800 px wide), kitchen-white (Curtis Adams 7601136; a small decor word "eat" on a shelf is too small to read at any size shown).
+
+Rejected photos: Lesia Burlachenko 40356535, the farmhouse (reads Scandinavian, dark tile roof, white picket fence; out of place for U.S. buyers and not quiet enough as a background). Erik Mclean 12551268, the tree-lined road (dark, heavy moody grade, power lines and street signs).
+
+Videos kept (two, on different pages): aerial-sunset (Vitaliy Haiduk 32258385) for the Where we lend header, aerial-hills (Gel Shawn Kamp 18275473) for the state page headers. Rejected: Midtrack 2764128 (flat-roof concrete houses that read non-U.S., dull light), Yue Zhou 5340369 (gets dark and flare-heavy, no clean 8 to 12 second window), Florian Delee apartment door (very dark, blown-out doorway, does not grade warm and bright). The two files for Vitaliy Haiduk and Florian Delee carry a different number in the file name than the page ID in the credits (13757204 and 14861582); they were matched by length (8.6 s and 17.5 s), not by name.
+
+Files in Downloads for videos have no "pexels-" prefix (they are named by ID), so they were matched by ID or length and copied from the credits list only.

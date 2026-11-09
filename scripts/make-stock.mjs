@@ -16,12 +16,14 @@ import path from 'node:path';
 import sharp from 'sharp';
 
 const KINDS = {
-  hero: { ratio: 5 / 4, widths: [800, 1200, 1600] },
-  wide: { ratio: 21 / 9, widths: [640, 1000, 1400] },
-  tile: { ratio: 4 / 3, widths: [480, 800] },
-  portrait: { ratio: 4 / 5, widths: [560, 900] },
-  bg: { ratio: 16 / 9, widths: [800, 1400] },
-  square: { ratio: 1, widths: [320, 480, 640] },
+  // Widths include 2x sizes for the CSS sizes the pages use. A file is never exported wider than the original, and no page shows an image
+  // wider than 60 percent of the original's width (scripts/check-image-sizes.mjs).
+  hero: { ratio: 5 / 4, widths: [800, 1200, 1600, 2000] },
+  wide: { ratio: 21 / 9, widths: [640, 1000, 1400, 2000] },
+  tile: { ratio: 4 / 3, widths: [480, 800, 1200] },
+  portrait: { ratio: 4 / 5, widths: [560, 900, 1200] },
+  bg: { ratio: 16 / 9, widths: [800, 1400, 2000] },
+  square: { ratio: 1, widths: [320, 480, 640, 960] },
 };
 const inbox = 'assets/stock-inbox';
 const out = 'public/stock';

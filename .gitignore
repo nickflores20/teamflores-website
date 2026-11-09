@@ -17,3 +17,5 @@ assets/stock-inbox/*.jpg
 assets/stock-inbox/*.jpeg
 assets/stock-inbox/*.png
 assets/stock-inbox/*.webp
+assets/stock-inbox/video/*.mp4
+assets/stock-inbox/video/*.mov

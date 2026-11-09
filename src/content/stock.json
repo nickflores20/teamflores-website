@@ -4,29 +4,32 @@
     "people": false,
     "kinds": {
       "hero": {
-        "w": 1600,
-        "h": 1280,
+        "w": 2000,
+        "h": 1600,
         "widths": [
           800,
           1200,
-          1600
+          1600,
+          2000
         ]
       },
       "wide": {
-        "w": 1400,
-        "h": 600,
+        "w": 2000,
+        "h": 857,
         "widths": [
           640,
           1000,
-          1400
+          1400,
+          2000
         ]
       },
       "tile": {
-        "w": 800,
-        "h": 600,
+        "w": 1200,
+        "h": 900,
         "widths": [
           480,
-          800
+          800,
+          1200
         ]
       }
     },
@@ -44,28 +47,31 @@
     "people": false,
     "kinds": {
       "tile": {
-        "w": 800,
-        "h": 600,
+        "w": 1200,
+        "h": 900,
         "widths": [
           480,
-          800
+          800,
+          1200
         ]
       },
       "wide": {
-        "w": 1400,
-        "h": 600,
+        "w": 2000,
+        "h": 857,
         "widths": [
           640,
           1000,
-          1400
+          1400,
+          2000
         ]
       },
       "portrait": {
-        "w": 900,
-        "h": 1125,
+        "w": 1200,
+        "h": 1500,
         "widths": [
           560,
-          900
+          900,
+          1200
         ]
       }
     },
@@ -83,20 +89,22 @@
     "people": false,
     "kinds": {
       "tile": {
-        "w": 800,
-        "h": 600,
+        "w": 1200,
+        "h": 900,
         "widths": [
           480,
-          800
+          800,
+          1200
         ]
       },
       "wide": {
-        "w": 1400,
-        "h": 600,
+        "w": 2000,
+        "h": 857,
         "widths": [
           640,
           1000,
-          1400
+          1400,
+          2000
         ]
       }
     },
@@ -114,28 +122,31 @@
     "people": false,
     "kinds": {
       "tile": {
-        "w": 800,
-        "h": 600,
+        "w": 1200,
+        "h": 900,
         "widths": [
           480,
-          800
+          800,
+          1200
         ]
       },
       "wide": {
-        "w": 1400,
-        "h": 600,
+        "w": 2000,
+        "h": 857,
         "widths": [
           640,
           1000,
-          1400
+          1400,
+          2000
         ]
       },
       "portrait": {
-        "w": 900,
-        "h": 1125,
+        "w": 1200,
+        "h": 1500,
         "widths": [
           560,
-          900
+          900,
+          1200
         ]
       }
     },
@@ -153,20 +164,22 @@
     "people": false,
     "kinds": {
       "tile": {
-        "w": 800,
-        "h": 600,
+        "w": 1200,
+        "h": 900,
         "widths": [
           480,
-          800
+          800,
+          1200
         ]
       },
       "wide": {
-        "w": 1400,
-        "h": 600,
+        "w": 2000,
+        "h": 857,
         "widths": [
           640,
           1000,
-          1400
+          1400,
+          2000
         ]
       }
     },
@@ -184,28 +197,31 @@
     "people": false,
     "kinds": {
       "portrait": {
-        "w": 900,
-        "h": 1125,
+        "w": 1200,
+        "h": 1500,
         "widths": [
           560,
-          900
+          900,
+          1200
         ]
       },
       "wide": {
-        "w": 1400,
-        "h": 600,
+        "w": 2000,
+        "h": 857,
         "widths": [
           640,
           1000,
-          1400
+          1400,
+          2000
         ]
       },
       "tile": {
-        "w": 800,
-        "h": 600,
+        "w": 1200,
+        "h": 900,
         "widths": [
           480,
-          800
+          800,
+          1200
         ]
       }
     },
@@ -223,20 +239,22 @@
     "people": false,
     "kinds": {
       "bg": {
-        "w": 1400,
-        "h": 788,
+        "w": 2000,
+        "h": 1125,
         "widths": [
           800,
-          1400
+          1400,
+          2000
         ]
       },
       "wide": {
-        "w": 1400,
-        "h": 600,
+        "w": 2000,
+        "h": 857,
         "widths": [
           640,
           1000,
-          1400
+          1400,
+          2000
         ]
       }
     },
@@ -254,20 +272,22 @@
     "people": false,
     "kinds": {
       "bg": {
-        "w": 1400,
-        "h": 788,
+        "w": 2000,
+        "h": 1125,
         "widths": [
           800,
-          1400
+          1400,
+          2000
         ]
       },
       "wide": {
-        "w": 1400,
-        "h": 600,
+        "w": 2000,
+        "h": 857,
         "widths": [
           640,
           1000,
-          1400
+          1400,
+          2000
         ]
       }
     },
@@ -285,20 +305,22 @@
     "people": false,
     "kinds": {
       "wide": {
-        "w": 1400,
-        "h": 600,
+        "w": 2000,
+        "h": 857,
         "widths": [
           640,
           1000,
-          1400
+          1400,
+          2000
         ]
       },
       "tile": {
-        "w": 800,
-        "h": 600,
+        "w": 1200,
+        "h": 900,
         "widths": [
           480,
-          800
+          800,
+          1200
         ]
       }
     },
@@ -316,29 +338,32 @@
     "people": true,
     "kinds": {
       "square": {
-        "w": 640,
-        "h": 640,
+        "w": 960,
+        "h": 960,
         "widths": [
           320,
           480,
-          640
+          640,
+          960
         ]
       },
       "tile": {
-        "w": 800,
-        "h": 600,
+        "w": 1200,
+        "h": 900,
         "widths": [
           480,
-          800
+          800,
+          1200
         ]
       },
       "wide": {
-        "w": 1400,
-        "h": 600,
+        "w": 2000,
+        "h": 857,
         "widths": [
           640,
           1000,
-          1400
+          1400,
+          2000
         ]
       }
     },
@@ -356,29 +381,32 @@
     "people": true,
     "kinds": {
       "square": {
-        "w": 640,
-        "h": 640,
+        "w": 960,
+        "h": 960,
         "widths": [
           320,
           480,
-          640
+          640,
+          960
         ]
       },
       "tile": {
-        "w": 800,
-        "h": 600,
+        "w": 1200,
+        "h": 900,
         "widths": [
           480,
-          800
+          800,
+          1200
         ]
       },
       "wide": {
-        "w": 1400,
-        "h": 600,
+        "w": 2000,
+        "h": 857,
         "widths": [
           640,
           1000,
-          1400
+          1400,
+          2000
         ]
       }
     },
@@ -396,28 +424,31 @@
     "people": true,
     "kinds": {
       "tile": {
-        "w": 800,
-        "h": 600,
+        "w": 1200,
+        "h": 900,
         "widths": [
           480,
-          800
+          800,
+          1200
         ]
       },
       "wide": {
-        "w": 1400,
-        "h": 600,
+        "w": 2000,
+        "h": 857,
         "widths": [
           640,
           1000,
-          1400
+          1400,
+          2000
         ]
       },
       "portrait": {
-        "w": 900,
-        "h": 1125,
+        "w": 1200,
+        "h": 1500,
         "widths": [
           560,
-          900
+          900,
+          1200
         ]
       }
     },
@@ -435,20 +466,22 @@
     "people": true,
     "kinds": {
       "tile": {
-        "w": 800,
-        "h": 600,
+        "w": 1200,
+        "h": 900,
         "widths": [
           480,
-          800
+          800,
+          1200
         ]
       },
       "wide": {
-        "w": 1400,
-        "h": 600,
+        "w": 2000,
+        "h": 857,
         "widths": [
           640,
           1000,
-          1400
+          1400,
+          2000
         ]
       }
     },
@@ -466,20 +499,22 @@
     "people": true,
     "kinds": {
       "tile": {
-        "w": 800,
-        "h": 600,
+        "w": 1200,
+        "h": 900,
         "widths": [
           480,
-          800
+          800,
+          1200
         ]
       },
       "wide": {
-        "w": 1400,
-        "h": 600,
+        "w": 2000,
+        "h": 857,
         "widths": [
           640,
           1000,
-          1400
+          1400,
+          2000
         ]
       }
     },
@@ -497,20 +532,22 @@
     "people": true,
     "kinds": {
       "tile": {
-        "w": 800,
-        "h": 600,
+        "w": 1200,
+        "h": 900,
         "widths": [
           480,
-          800
+          800,
+          1200
         ]
       },
       "wide": {
-        "w": 1400,
-        "h": 600,
+        "w": 2000,
+        "h": 857,
         "widths": [
           640,
           1000,
-          1400
+          1400,
+          2000
         ]
       }
     },
@@ -528,29 +565,32 @@
     "people": true,
     "kinds": {
       "square": {
-        "w": 640,
-        "h": 640,
+        "w": 960,
+        "h": 960,
         "widths": [
           320,
           480,
-          640
+          640,
+          960
         ]
       },
       "tile": {
-        "w": 800,
-        "h": 600,
+        "w": 1200,
+        "h": 900,
         "widths": [
           480,
-          800
+          800,
+          1200
         ]
       },
       "wide": {
-        "w": 1400,
-        "h": 600,
+        "w": 2000,
+        "h": 857,
         "widths": [
           640,
           1000,
-          1400
+          1400,
+          2000
         ]
       }
     },
@@ -568,20 +608,22 @@
     "people": true,
     "kinds": {
       "tile": {
-        "w": 800,
-        "h": 600,
+        "w": 1200,
+        "h": 900,
         "widths": [
           480,
-          800
+          800,
+          1200
         ]
       },
       "wide": {
-        "w": 1400,
-        "h": 600,
+        "w": 2000,
+        "h": 857,
         "widths": [
           640,
           1000,
-          1400
+          1400,
+          2000
         ]
       }
     },
@@ -592,6 +634,186 @@
       "license": "Pexels License",
       "date": "2026-11-09",
       "file": "pexels-shvetsa-12673631.jpg"
+    }
+  },
+  "living-room-blue": {
+    "alt": "A bright living room with a blue sofa, yellow pillows, two wooden armchairs and a wall of shuttered windows",
+    "people": false,
+    "kinds": {
+      "hero": {
+        "w": 2000,
+        "h": 1600,
+        "widths": [
+          800,
+          1200,
+          1600,
+          2000
+        ]
+      },
+      "tile": {
+        "w": 1200,
+        "h": 900,
+        "widths": [
+          480,
+          800,
+          1200
+        ]
+      },
+      "wide": {
+        "w": 2000,
+        "h": 857,
+        "widths": [
+          640,
+          1000,
+          1400,
+          2000
+        ]
+      },
+      "portrait": {
+        "w": 1200,
+        "h": 1500,
+        "widths": [
+          560,
+          900,
+          1200
+        ]
+      }
+    },
+    "source": {
+      "url": "https://www.pexels.com/photo/modern-living-room-with-blue-sofa-and-abstract-art-36777534/",
+      "photographer": "Curtis Adams",
+      "site": "Pexels",
+      "license": "Pexels License",
+      "date": "2026-11-09",
+      "file": "pexels-curtis-adams-1694007-36777534.jpg"
+    }
+  },
+  "family": {
+    "alt": "A family of four hugging with their backs to the camera, in front of a tall bright window",
+    "people": true,
+    "kinds": {
+      "hero": {
+        "w": 2000,
+        "h": 1600,
+        "widths": [
+          800,
+          1200,
+          1600,
+          2000
+        ]
+      },
+      "tile": {
+        "w": 1200,
+        "h": 900,
+        "widths": [
+          480,
+          800,
+          1200
+        ]
+      },
+      "portrait": {
+        "w": 1200,
+        "h": 1500,
+        "widths": [
+          560,
+          900,
+          1200
+        ]
+      },
+      "square": {
+        "w": 960,
+        "h": 960,
+        "widths": [
+          320,
+          480,
+          640,
+          960
+        ]
+      },
+      "wide": {
+        "w": 2000,
+        "h": 857,
+        "widths": [
+          640,
+          1000,
+          1400,
+          2000
+        ]
+      }
+    },
+    "source": {
+      "url": "https://www.pexels.com/photo/a-family-hugging-each-other-7642040/",
+      "photographer": "Alena Darmel",
+      "site": "Pexels",
+      "license": "Pexels License",
+      "date": "2026-11-09",
+      "file": "pexels-a-darmel-7642040.jpg"
+    }
+  },
+  "key-hand": {
+    "alt": "A hand holding up a house key on a key ring, against a soft green and white background",
+    "people": true,
+    "kinds": {
+      "tile": {
+        "w": 1200,
+        "h": 900,
+        "widths": [
+          480,
+          800,
+          1200
+        ]
+      },
+      "wide": {
+        "w": 2000,
+        "h": 857,
+        "widths": [
+          640,
+          1000,
+          1400,
+          2000
+        ]
+      }
+    },
+    "source": {
+      "url": "https://www.pexels.com/photo/person-holding-silver-key-with-clear-gemstone-7578975/",
+      "photographer": "Kindel Media",
+      "site": "Pexels",
+      "license": "Pexels License",
+      "date": "2026-11-09",
+      "file": "pexels-kindelmedia-7578975.jpg"
+    }
+  },
+  "kitchen-white": {
+    "alt": "A white kitchen with a large island, four wooden stools, pendant lights and a white door with a green wreath",
+    "people": false,
+    "kinds": {
+      "tile": {
+        "w": 1200,
+        "h": 900,
+        "widths": [
+          480,
+          800,
+          1200
+        ]
+      },
+      "wide": {
+        "w": 2000,
+        "h": 857,
+        "widths": [
+          640,
+          1000,
+          1400,
+          2000
+        ]
+      }
+    },
+    "source": {
+      "url": "https://www.pexels.com/photo/modern-white-kitchen-interior-design-7601136/",
+      "photographer": "Curtis Adams",
+      "site": "Pexels",
+      "license": "Pexels License",
+      "date": "2026-11-09",
+      "file": "pexels-curtis-adams-1694007-7601136.jpg"
     }
   }
 }

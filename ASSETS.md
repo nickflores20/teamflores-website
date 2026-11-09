@@ -38,4 +38,19 @@ Free-license photos, color-graded together (one light grade, no retouching) by `
 | public/stock/people-papers-*.avif and .webp (tile, wide) | STOCK PEOPLE: A man and a woman at a kitchen table reading a printed page together | https://www.pexels.com/photo/9869384/ | Ron Lach | Pexels | Pexels License | 2026-11-09 |
 | public/stock/people-seniors-*.avif and .webp (square, tile, wide) | STOCK PEOPLE: An older couple sitting close together at a table with papers in front of them | https://www.pexels.com/photo/8441857/ | Kampus Production | Pexels | Pexels License | 2026-11-09 |
 | public/stock/people-kitchen-*.avif and .webp (tile, wide) | STOCK PEOPLE: Two people cooking together in a bright kitchen while looking at a tablet | https://www.pexels.com/photo/12673631/ | SHVETS production | Pexels | Pexels License | 2026-11-09 |
+| public/stock/living-room-blue-*.avif and .webp (hero, tile, wide, portrait) | A bright living room with a blue sofa, yellow pillows, two wooden armchairs and a wall of shuttered windows | https://www.pexels.com/photo/modern-living-room-with-blue-sofa-and-abstract-art-36777534/ | Curtis Adams | Pexels | Pexels License | 2026-11-09 |
+| public/stock/family-*.avif and .webp (hero, tile, portrait, square, wide) | STOCK PEOPLE: A family of four hugging with their backs to the camera, in front of a tall bright window | https://www.pexels.com/photo/a-family-hugging-each-other-7642040/ | Alena Darmel | Pexels | Pexels License | 2026-11-09 |
+| public/stock/key-hand-*.avif and .webp (tile, wide) | STOCK PEOPLE: A hand holding up a house key on a key ring, against a soft green and white background | https://www.pexels.com/photo/person-holding-silver-key-with-clear-gemstone-7578975/ | Kindel Media | Pexels | Pexels License | 2026-11-09 |
+| public/stock/kitchen-white-*.avif and .webp (tile, wide) | A white kitchen with a large island, four wooden stools, pendant lights and a white door with a green wreath | https://www.pexels.com/photo/modern-white-kitchen-interior-design-7601136/ | Curtis Adams | Pexels | Pexels License | 2026-11-09 |
 <!-- stock:end -->
+
+<!-- video:start -->
+## Stock video
+
+Free-license aerial clips from Pexels, trimmed, slowed a little, graded together (softer color, highlights pulled down) and looped with a crossfade by `scripts/make-video.mjs`. No audio. No readable signs, logos or house numbers. No people close up.
+
+| File | What it shows | Source URL | Photographer | Site | License | Date |
+| --- | --- | --- | --- | --- | --- | --- |
+| public/video/aerial-sunset.mp4, .webm, -poster.avif, -poster.jpg | An aerial view of a quiet suburban neighborhood at sunset, curved streets and tiled roofs with the sun on the horizon. Silent loop, 9.4 s, 1280 wide | https://www.pexels.com/video/aerial-view-of-suburban-sunset-neighborhood-32258385/ | Vitaliy Haiduk | Pexels | Pexels License | 2026-11-09 |
+| public/video/aerial-hills.mp4, .webm, -poster.avif, -poster.jpg | An aerial view of homes among trees on a hillside at golden hour, with the sun low behind the ridge. Silent loop, 9.3 s, 1280 wide | https://www.pexels.com/video/nothern-surburbs-18275473/ | Gel Shawn Kamp | Pexels | Pexels License | 2026-11-09 |
+<!-- video:end -->
