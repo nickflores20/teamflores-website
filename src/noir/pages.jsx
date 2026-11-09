@@ -1,7 +1,7 @@
 // Page components. Every page is wrapped in <Page> (banner, top bar, footer with the contact block, sticky bar).
 // Structure differs section to section on purpose (DESIGN.md): statement, link list, numbered prose, one large review.
 import { Fragment, lazy, Suspense, useEffect, useRef, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import Page, {
   useMounted,
   Pending, Ext, rich, PageHero, ContactBlock, PhotoSlot, ReviewAggregate, ReviewQuote, ReviewList, LoanReviews, Band,
@@ -13,6 +13,9 @@ import { StepList } from './visuals';
 import UsMap from './UsMap';
 import Tabs from './Tabs';
 import Hero from './Hero';
+import StateOptions from './StateOptions';
+import { GuessLine, NickNotice } from './GuessNote';
+import { useGeoState } from '../lib/useGeoState';
 import { Stock, PAGE_STOCK } from './stock';
 import { useReveal } from './useReveal';
 import { Icon, PAGE_ICON } from './icons';
@@ -54,6 +57,30 @@ const Photo = ({ lazy: isLazy }) => (
     <figcaption><Pending>NICK: NEW HEADSHOT: the file is 336 x 424, so it is shown at that size or smaller. Send a larger one and it will be sharper</Pending></figcaption>
   </figure>
 );
+
+// The closing band's form: a state dropdown (suggested from the visitor's approximate region after load) and Get started.
+function CtaStart() {
+  const nav = useNavigate();
+  const [state, setState] = useState('');
+  const { guess, pick } = useGeoState(state, setState);
+  const go = (e) => { e.preventDefault(); nav(state ? `/get-started?state=${state}` : '/get-started'); };
+  return (
+    <form className="n-ctaform" action="/get-started" method="get" onSubmit={go}>
+      <div className="n-gs__lab">
+        <label className="n-label" htmlFor="cta-state">Which state is the home in?</label>
+        <GuessLine guess={guess} selectId="cta-state" />
+      </div>
+      <div className="n-ctaform__row">
+        <select id="cta-state" name="state" className="n-field" value={state} onChange={(e) => { pick(); setState(e.target.value); }}>
+          <StateOptions />
+        </select>
+        <button type="submit" className="n-btn n-btn--primary">Get started</button>
+      </div>
+      <NickNotice value={state} />
+      <p className="n-ctaform__call">Prefer to talk? <a className="n-link" href={OFFICER.phoneHref}>{OFFICER.phoneDisplay}</a></p>
+    </form>
+  );
+}
 
 // ───────────────────────── Home ─────────────────────────
 // Order: hero, path chooser, "which loan fits" tables, calculators, reviews, meet Nick. Then the footer (in <Page>).
@@ -337,10 +364,7 @@ export function Home() {
         <div className="n-wrap n-cta__in">
           <h2 id="h-cta">Start with your state.</h2>
           <p>A few short questions, and Nick follows up. Not a commitment to lend.</p>
-          <p className="n-actions">
-            <Link className="n-btn n-btn--primary" to="/get-started" data-from="home-close">Get started</Link>
-            <a className="n-link" href={OFFICER.phoneHref}>{OFFICER.phoneDisplay}</a>
-          </p>
+          <CtaStart />
         </div>
       </section>
     </Page>
@@ -736,6 +760,10 @@ export function Legal() {
           <p>
             If you check the consent box, you agree to be contacted by phone, text, or email about your inquiry. Consent is not a
             condition of any purchase or loan, and you can ask to stop at any time. Message and data rates may apply.
+          </p>
+          <p>
+            We may use your approximate location to suggest a state. We do not store it.{' '}
+            <Pending>COMPLIANCE: confirm this wording for the approximate-location suggestion (the host reports a region from the visitor&apos;s network address and this site only reads it, nothing is saved)</Pending>
           </p>
           <p>This website does not currently use advertising cookies. <Pending>COMPLIANCE: update this if analytics or tracking tools are added</Pending></p>
           <p>Links to other sites, including the application page, are governed by those sites&apos; own privacy policies. <Pending>COMPLIANCE: link to the SunnyHill Financial privacy policy</Pending></p>

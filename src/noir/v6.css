@@ -390,3 +390,22 @@ html[data-read] .n-readbar { display: block; position: absolute; left: 0; right:
   .n-tile:hover, .n-tile:focus-visible, .n-tile:hover .n-stock img, .n-tile:focus-visible .n-stock img { transform: none; }
   .n-reviews--row { scroll-behavior: auto; }
 }
+
+/* ---- location suggestion: "We guessed Nevada. Change." and the closing band's form ---- */
+.n-gs__lab { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.n-gs__lab .n-label { margin-bottom: 6px; }
+.n-guess { font-size: 14px; color: var(--muted); }
+.n-guess__change { background: none; border: 0; padding: 0 2px; min-height: 24px; font: inherit; color: var(--green); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.n-guess__change:focus-visible { outline: 2px solid var(--green); outline-offset: 2px; }
+.n-gs .n-notice { margin: 0; font-size: 14px; padding: 10px 14px; }
+.n-ctaform { margin-top: 16px; width: min(100%, 560px); display: grid; gap: 10px; }
+.n-ctaform .n-label { color: #fff; font-weight: 600; font-size: 15px; }
+.n-ctaform .n-guess { color: #fff; }
+.n-ctaform .n-guess__change { color: #fff; }
+.n-ctaform__row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 12px; }
+.n-ctaform .n-field { min-height: 56px; }
+.n-ctaform .n-btn--primary { background: #fff; color: var(--ink); }
+.n-ctaform .n-notice { background: #fff; color: var(--ink); margin: 0; }
+.n-ctaform .n-notice .n-link { color: var(--green); text-decoration-color: var(--green); }
+.n-ctaform__call { color: #fff; font-size: 1rem; }
+@media (max-width: 479px) { .n-ctaform__row { grid-template-columns: minmax(0, 1fr); } }

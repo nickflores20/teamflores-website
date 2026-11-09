@@ -7,6 +7,8 @@ import { Link } from 'react-router-dom';
 import Page, { Pending } from './Noir';
 import { Icon } from './icons';
 import { Stock } from './stock';
+import { GuessLine } from './GuessNote';
+import { useGeoState } from '../lib/useGeoState';
 import { OFFICER, COMPANY, CONSENT_TEXT, CONSENT_VERSION, CALENDLY_URL } from '../config/site';
 import { nickStateCodes, companyOnlyStateCodes } from '../content/states';
 import { US_STATES as MAP_STATES } from '../content/us-state-names.generated';
@@ -66,6 +68,7 @@ export default function GetStarted() {
   }, [step]);
 
   const set = (k, v) => setA((p) => ({ ...p, [k]: v }));
+  const { guess, pick } = useGeoState(a.state, (code) => set('state', code));
   const choose = (k, v) => { set(k, v); setStep((s) => s + 1); };
 
   const submit = async (e) => {
@@ -136,7 +139,8 @@ export default function GetStarted() {
             <form onSubmit={(e) => { e.preventDefault(); if (a.state) setStep(3); }}>
               {q(<>Which state is the home in?</>)}
               <label className="n-label" htmlFor="gs-state"><Icon name="pin" size="sm" /> State</label>
-              <select id="gs-state" className="n-field n-field--big" value={a.state} onChange={(e) => set('state', e.target.value)} required>
+              <GuessLine guess={guess} selectId="gs-state" />
+              <select id="gs-state" className="n-field n-field--big" value={a.state} onChange={(e) => { pick(); set('state', e.target.value); }} required>
                 <option value="">Choose a state</option>
                 {nick.length > 0 && (
                   <optgroup label="Nick Flores is licensed in">

@@ -13,6 +13,8 @@ import { ZILLOW, READ_ON, formatDate } from '../content/reviews';
 import { Stock, hasStock } from './stock';
 import StateOptions, { nameOf } from './StateOptions';
 import { Icon } from './icons';
+import { GuessLine, NickNotice } from './GuessNote';
+import { useGeoState } from '../lib/useGeoState';
 
 export const HERO_GOALS = [
   { v: 'buy', label: 'Buying' },
@@ -54,6 +56,7 @@ function GetStartedCard() {
   const nav = useNavigate();
   const [goal, setGoal] = useState('buy');
   const [state, setState] = useState('');
+  const { guess, pick } = useGeoState(state, setState);
   const go = (e) => {
     e.preventDefault();
     const q = new URLSearchParams({ goal });
@@ -74,13 +77,17 @@ function GetStartedCard() {
       </fieldset>
       <div className="n-gs__row">
         <div>
-          <label className="n-label" htmlFor="gs-card-state">Which state is the home in?</label>
-          <select id="gs-card-state" name="state" className="n-field" value={state} onChange={(e) => setState(e.target.value)}>
+          <div className="n-gs__lab">
+            <label className="n-label" htmlFor="gs-card-state">Which state is the home in?</label>
+            <GuessLine guess={guess} selectId="gs-card-state" />
+          </div>
+          <select id="gs-card-state" name="state" className="n-field" value={state} onChange={(e) => { pick(); setState(e.target.value); }}>
             <StateOptions />
           </select>
         </div>
         <button type="submit" className="n-btn n-btn--primary">Get started</button>
       </div>
+      <NickNotice value={state} />
       <p className="n-gs__fine">A few short questions. No Social Security number. Not a commitment to lend.</p>
     </form>
   );
@@ -149,8 +156,8 @@ export default function Hero({ children }) {
           onBlur={() => setPaused(false)}
         >
           <h1>
-            <span className="n-h1__l">Home loans in</span>
-            <span className="n-h1__l"><CycleWord paused={paused} />,</span>
+            <span className="n-h1__l">Home loans in</span>{' '}
+            <span className="n-h1__l"><CycleWord paused={paused} />,</span>{' '}
             <span className="n-h1__l">explained plainly.</span>
           </h1>
           <p className="n-home__lead">Pick your state and a goal. Nick Flores takes it from there.</p>
