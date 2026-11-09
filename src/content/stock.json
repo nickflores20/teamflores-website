@@ -1,6 +1,7 @@
 {
   "hero": {
     "alt": "A two-story home with blue shingle gables, a stone front and a white garage door on a sunny day",
+    "people": false,
     "kinds": {
       "hero": {
         "w": 1600,
@@ -40,6 +41,7 @@
   },
   "front-door": {
     "alt": "A covered porch with a white double front door, a wooden bench and a brick walkway",
+    "people": false,
     "kinds": {
       "tile": {
         "w": 800,
@@ -78,6 +80,7 @@
   },
   "keys": {
     "alt": "One hand handing a house key on a small house-shaped keychain to another open hand",
+    "people": false,
     "kinds": {
       "tile": {
         "w": 800,
@@ -108,6 +111,7 @@
   },
   "kitchen": {
     "alt": "A bright white kitchen with a long island, three black stools and glass pendant lights",
+    "people": false,
     "kinds": {
       "tile": {
         "w": 800,
@@ -146,6 +150,7 @@
   },
   "living-room": {
     "alt": "A cream sofa with pillows beside tall windows, a table lamp and built-in white shelves",
+    "people": false,
     "kinds": {
       "tile": {
         "w": 800,
@@ -176,6 +181,7 @@
   },
   "countryside": {
     "alt": "A single-story house with a dark green roof behind a garden, under a blue sky with white clouds",
+    "people": false,
     "kinds": {
       "portrait": {
         "w": 900,
@@ -214,6 +220,7 @@
   },
   "aerial-pools": {
     "alt": "An overhead view of a street of homes with orange tile roofs, backyards and swimming pools",
+    "people": false,
     "kinds": {
       "bg": {
         "w": 1400,
@@ -244,6 +251,7 @@
   },
   "aerial-golden": {
     "alt": "A neighborhood of low homes among palm trees at golden hour, with brown mountains behind",
+    "people": false,
     "kinds": {
       "bg": {
         "w": 1400,
@@ -274,6 +282,7 @@
   },
   "boxes": {
     "alt": "Cardboard moving boxes stacked in a bright room beside a yellow sofa and a floor lamp",
+    "people": false,
     "kinds": {
       "wide": {
         "w": 1400,
@@ -300,6 +309,289 @@
       "license": "Pexels License",
       "date": "2026-11-08",
       "file": "pexels-ivan-s-8962864.jpg"
+    }
+  },
+  "people-keys": {
+    "alt": "A couple smiling close together, one holding up a house key",
+    "people": true,
+    "kinds": {
+      "square": {
+        "w": 640,
+        "h": 640,
+        "widths": [
+          320,
+          480,
+          640
+        ]
+      },
+      "tile": {
+        "w": 800,
+        "h": 600,
+        "widths": [
+          480,
+          800
+        ]
+      },
+      "wide": {
+        "w": 1400,
+        "h": 600,
+        "widths": [
+          640,
+          1000,
+          1400
+        ]
+      }
+    },
+    "source": {
+      "url": "https://www.pexels.com/photo/7579207/",
+      "photographer": "KoolShooters / Kindel Media",
+      "site": "Pexels",
+      "license": "Pexels License",
+      "date": "2026-11-09",
+      "file": "pexels-kindelmedia-7579207.jpg"
+    }
+  },
+  "people-handoff": {
+    "alt": "Two people smiling as a hand passes them a set of keys",
+    "people": true,
+    "kinds": {
+      "square": {
+        "w": 640,
+        "h": 640,
+        "widths": [
+          320,
+          480,
+          640
+        ]
+      },
+      "tile": {
+        "w": 800,
+        "h": 600,
+        "widths": [
+          480,
+          800
+        ]
+      },
+      "wide": {
+        "w": 1400,
+        "h": 600,
+        "widths": [
+          640,
+          1000,
+          1400
+        ]
+      }
+    },
+    "source": {
+      "url": "https://www.pexels.com/photo/8730048/",
+      "photographer": "Kampus Production",
+      "site": "Pexels",
+      "license": "Pexels License",
+      "date": "2026-11-09",
+      "file": "pexels-kampus-8730048.jpg"
+    }
+  },
+  "people-walkthrough": {
+    "alt": "A couple and a man holding a clipboard talking in an empty bright room with large windows",
+    "people": true,
+    "kinds": {
+      "tile": {
+        "w": 800,
+        "h": 600,
+        "widths": [
+          480,
+          800
+        ]
+      },
+      "wide": {
+        "w": 1400,
+        "h": 600,
+        "widths": [
+          640,
+          1000,
+          1400
+        ]
+      },
+      "portrait": {
+        "w": 900,
+        "h": 1125,
+        "widths": [
+          560,
+          900
+        ]
+      }
+    },
+    "source": {
+      "url": "https://www.pexels.com/photo/7489099/",
+      "photographer": "Gustavo Fring",
+      "site": "Pexels",
+      "license": "Pexels License",
+      "date": "2026-11-09",
+      "file": "pexels-gustavo-fring-7489099.jpg"
+    }
+  },
+  "people-boxes": {
+    "alt": "A man and a woman unpacking cardboard boxes in a room, she is looking through a book",
+    "people": true,
+    "kinds": {
+      "tile": {
+        "w": 800,
+        "h": 600,
+        "widths": [
+          480,
+          800
+        ]
+      },
+      "wide": {
+        "w": 1400,
+        "h": 600,
+        "widths": [
+          640,
+          1000,
+          1400
+        ]
+      }
+    },
+    "source": {
+      "url": "https://www.pexels.com/photo/4554377/",
+      "photographer": "cottonbro studio",
+      "site": "Pexels",
+      "license": "Pexels License",
+      "date": "2026-11-09",
+      "file": "pexels-cottonbro-4554377.jpg"
+    }
+  },
+  "people-handshake": {
+    "alt": "A bearded man in glasses shaking hands across a wooden table",
+    "people": true,
+    "kinds": {
+      "tile": {
+        "w": 800,
+        "h": 600,
+        "widths": [
+          480,
+          800
+        ]
+      },
+      "wide": {
+        "w": 1400,
+        "h": 600,
+        "widths": [
+          640,
+          1000,
+          1400
+        ]
+      }
+    },
+    "source": {
+      "url": "https://www.pexels.com/photo/4344906/",
+      "photographer": "Edmond Dantès",
+      "site": "Pexels",
+      "license": "Pexels License",
+      "date": "2026-11-09",
+      "file": "pexels-edmond-dantes-4344906.jpg"
+    }
+  },
+  "people-papers": {
+    "alt": "A man and a woman at a kitchen table reading a printed page together",
+    "people": true,
+    "kinds": {
+      "tile": {
+        "w": 800,
+        "h": 600,
+        "widths": [
+          480,
+          800
+        ]
+      },
+      "wide": {
+        "w": 1400,
+        "h": 600,
+        "widths": [
+          640,
+          1000,
+          1400
+        ]
+      }
+    },
+    "source": {
+      "url": "https://www.pexels.com/photo/9869384/",
+      "photographer": "Ron Lach",
+      "site": "Pexels",
+      "license": "Pexels License",
+      "date": "2026-11-09",
+      "file": "pexels-ron-lach-9869384.jpg"
+    }
+  },
+  "people-seniors": {
+    "alt": "An older couple sitting close together at a table with papers in front of them",
+    "people": true,
+    "kinds": {
+      "square": {
+        "w": 640,
+        "h": 640,
+        "widths": [
+          320,
+          480,
+          640
+        ]
+      },
+      "tile": {
+        "w": 800,
+        "h": 600,
+        "widths": [
+          480,
+          800
+        ]
+      },
+      "wide": {
+        "w": 1400,
+        "h": 600,
+        "widths": [
+          640,
+          1000,
+          1400
+        ]
+      }
+    },
+    "source": {
+      "url": "https://www.pexels.com/photo/8441857/",
+      "photographer": "Kampus Production",
+      "site": "Pexels",
+      "license": "Pexels License",
+      "date": "2026-11-09",
+      "file": "pexels-kampus-8441857.jpg"
+    }
+  },
+  "people-kitchen": {
+    "alt": "Two people cooking together in a bright kitchen while looking at a tablet",
+    "people": true,
+    "kinds": {
+      "tile": {
+        "w": 800,
+        "h": 600,
+        "widths": [
+          480,
+          800
+        ]
+      },
+      "wide": {
+        "w": 1400,
+        "h": 600,
+        "widths": [
+          640,
+          1000,
+          1400
+        ]
+      }
+    },
+    "source": {
+      "url": "https://www.pexels.com/photo/12673631/",
+      "photographer": "SHVETS production",
+      "site": "Pexels",
+      "license": "Pexels License",
+      "date": "2026-11-09",
+      "file": "pexels-shvetsa-12673631.jpg"
     }
   }
 }

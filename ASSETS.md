@@ -17,7 +17,7 @@ None yet. When files arrive in `assets/ai-inbox/`, each is listed here with its 
 <!-- stock:start -->
 ## Stock images
 
-Free-license photos, color-graded together (one light grade, no retouching) by `scripts/make-stock.mjs`. No recognizable faces, no readable signs, logos or house numbers. No footer credit is required.
+Free-license photos, color-graded together (one light grade, no retouching) by `scripts/make-stock.mjs`. No readable signs, logos or house numbers. No footer credit is required. Rows marked STOCK PEOPLE show people: the Pexels license gives no model releases, so those photos are lifestyle use only (hero, path tiles, split sections, loan page headers, Get started done screen), never next to reviews or quotes, never in Meet Nick, never captioned as clients, never given a name or a story.
 
 | File | What it shows | Source URL | Photographer | Site | License | Date |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -30,4 +30,12 @@ Free-license photos, color-graded together (one light grade, no retouching) by `
 | public/stock/aerial-pools-*.avif and .webp (bg, wide) | An overhead view of a street of homes with orange tile roofs, backyards and swimming pools | https://www.pexels.com/photo/houses-with-swimming-pools-14869680/ | jd garrett | Pexels | Pexels License | 2026-11-08 |
 | public/stock/aerial-golden-*.avif and .webp (bg, wide) | A neighborhood of low homes among palm trees at golden hour, with brown mountains behind | https://www.pexels.com/photo/drone-photography-of-a-residential-area-surrounded-with-palm-trees-6794794/ | Zachary Vessels | Pexels | Pexels License | 2026-11-08 |
 | public/stock/boxes-*.avif and .webp (wide, tile) | Cardboard moving boxes stacked in a bright room beside a yellow sofa and a floor lamp | https://www.pexels.com/photo/black-backpack-on-yellow-couch-beside-boxes-8962864/ | Ivan S. | Pexels | Pexels License | 2026-11-08 |
+| public/stock/people-keys-*.avif and .webp (square, tile, wide) | STOCK PEOPLE: A couple smiling close together, one holding up a house key | https://www.pexels.com/photo/7579207/ | KoolShooters / Kindel Media | Pexels | Pexels License | 2026-11-09 |
+| public/stock/people-handoff-*.avif and .webp (square, tile, wide) | STOCK PEOPLE: Two people smiling as a hand passes them a set of keys | https://www.pexels.com/photo/8730048/ | Kampus Production | Pexels | Pexels License | 2026-11-09 |
+| public/stock/people-walkthrough-*.avif and .webp (tile, wide, portrait) | STOCK PEOPLE: A couple and a man holding a clipboard talking in an empty bright room with large windows | https://www.pexels.com/photo/7489099/ | Gustavo Fring | Pexels | Pexels License | 2026-11-09 |
+| public/stock/people-boxes-*.avif and .webp (tile, wide) | STOCK PEOPLE: A man and a woman unpacking cardboard boxes in a room, she is looking through a book | https://www.pexels.com/photo/4554377/ | cottonbro studio | Pexels | Pexels License | 2026-11-09 |
+| public/stock/people-handshake-*.avif and .webp (tile, wide) | STOCK PEOPLE: A bearded man in glasses shaking hands across a wooden table | https://www.pexels.com/photo/4344906/ | Edmond Dantès | Pexels | Pexels License | 2026-11-09 |
+| public/stock/people-papers-*.avif and .webp (tile, wide) | STOCK PEOPLE: A man and a woman at a kitchen table reading a printed page together | https://www.pexels.com/photo/9869384/ | Ron Lach | Pexels | Pexels License | 2026-11-09 |
+| public/stock/people-seniors-*.avif and .webp (square, tile, wide) | STOCK PEOPLE: An older couple sitting close together at a table with papers in front of them | https://www.pexels.com/photo/8441857/ | Kampus Production | Pexels | Pexels License | 2026-11-09 |
+| public/stock/people-kitchen-*.avif and .webp (tile, wide) | STOCK PEOPLE: Two people cooking together in a bright kitchen while looking at a tablet | https://www.pexels.com/photo/12673631/ | SHVETS production | Pexels | Pexels License | 2026-11-09 |
 <!-- stock:end -->

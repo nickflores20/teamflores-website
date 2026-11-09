@@ -3,7 +3,8 @@
 // Originals live in assets/stock-inbox/ (not committed: they are large). assets/stock-inbox/sources.json says what each one is:
 //   "<slot>": { "file": "pexels-...-ID.jpg", "alt": "...", "url": "...", "photographer": "...", "site": "Pexels", "license": "Pexels License",
 //               "date": "2026-11-08", "kinds": ["tile", "wide"], "crop": { "bottom": 0.2 }, "saturation": 0.88, "position": "centre" }
-//   kinds: which shapes to export. hero 5:4, wide 21:9, tile 4:3, portrait 4:5, bg 16:9.
+//   kinds: which shapes to export. hero 5:4, wide 21:9, tile 4:3, portrait 4:5, bg 16:9, square 1:1.
+//   people: true marks a stock photo with people in it (ASSETS.md says so; they are lifestyle only, never next to reviews, never clients).
 //   crop: fractions to cut from each side BEFORE resizing (used to remove a stray sign: it is cut out, never blurred or painted over).
 //   saturation: an extra multiplier for one photo that is too vivid, on top of the shared grade.
 //
@@ -20,6 +21,7 @@ const KINDS = {
   tile: { ratio: 4 / 3, widths: [480, 800] },
   portrait: { ratio: 4 / 5, widths: [560, 900] },
   bg: { ratio: 16 / 9, widths: [800, 1400] },
+  square: { ratio: 1, widths: [320, 480, 640] },
 };
 const inbox = 'assets/stock-inbox';
 const out = 'public/stock';
@@ -43,7 +45,7 @@ for (const [slot, src] of Object.entries(sources)) {
     left: Math.round(meta.width * c.left), top: Math.round(meta.height * c.top),
     width: Math.round(meta.width * (1 - c.left - c.right)), height: Math.round(meta.height * (1 - c.top - c.bottom)),
   };
-  const entry = { alt: src.alt, kinds: {} };
+  const entry = { alt: src.alt, people: Boolean(src.people), kinds: {} };
   for (const kind of src.kinds) {
     const spec = KINDS[kind];
     if (!spec) { problems.push(`${slot}: unknown kind ${kind}`); continue; }
@@ -67,8 +69,8 @@ for (const [slot, src] of Object.entries(sources)) {
 fs.writeFileSync('src/content/stock.json', JSON.stringify(manifest, null, 2) + '\n');
 
 // ASSETS.md: replace everything between the two markers
-const rows = Object.entries(manifest).map(([slot, m]) => `| public/stock/${slot}-*.avif and .webp (${Object.keys(m.kinds).join(', ')}) | ${m.alt} | ${m.source.url} | ${m.source.photographer} | ${m.source.site} | ${m.source.license} | ${m.source.date} |`);
-const section = `<!-- stock:start -->\n## Stock images\n\nFree-license photos, color-graded together (one light grade, no retouching) by \`scripts/make-stock.mjs\`. No recognizable faces, no readable signs, logos or house numbers. No footer credit is required.\n\n| File | What it shows | Source URL | Photographer | Site | License | Date |\n| --- | --- | --- | --- | --- | --- | --- |\n${rows.length ? rows.join('\n') : '| none yet | | | | | | |'}\n<!-- stock:end -->`;
+const rows = Object.entries(manifest).map(([slot, m]) => `| public/stock/${slot}-*.avif and .webp (${Object.keys(m.kinds).join(', ')}) | ${m.people ? 'STOCK PEOPLE: ' : ''}${m.alt} | ${m.source.url} | ${m.source.photographer} | ${m.source.site} | ${m.source.license} | ${m.source.date} |`);
+const section = `<!-- stock:start -->\n## Stock images\n\nFree-license photos, color-graded together (one light grade, no retouching) by \`scripts/make-stock.mjs\`. No readable signs, logos or house numbers. No footer credit is required. Rows marked STOCK PEOPLE show people: the Pexels license gives no model releases, so those photos are lifestyle use only (hero, path tiles, split sections, loan page headers, Get started done screen), never next to reviews or quotes, never in Meet Nick, never captioned as clients, never given a name or a story.\n\n| File | What it shows | Source URL | Photographer | Site | License | Date |\n| --- | --- | --- | --- | --- | --- | --- |\n${rows.length ? rows.join('\n') : '| none yet | | | | | | |'}\n<!-- stock:end -->`;
 let assets = fs.readFileSync('ASSETS.md', 'utf8');
 assets = /<!-- stock:start -->[\s\S]*<!-- stock:end -->/.test(assets) ? assets.replace(/<!-- stock:start -->[\s\S]*<!-- stock:end -->/, section) : `${assets.trimEnd()}\n\n${section}\n`;
 fs.writeFileSync('ASSETS.md', assets);

@@ -1,6 +1,6 @@
 # Photo shot list
 
-Ten photos anyone can take on a phone. Real people and real places only. Nothing here is on the site yet: every slot stays
+Ten photos of Nick Flores and the Henderson office that anyone can take on a phone. Real people and real places only. Nothing here is on the site yet: every slot stays
 off (`VITE_PHOTO_SLOTS` unset) until a real file arrives. Save originals at full size; the site build resizes them.
 
 General rules for all ten:
@@ -27,3 +27,9 @@ General rules for all ten:
 Priority if only a few get shot: 10 (a sharper headshot replaces the 336 px one), then 3, then 1.
 
 For a "sold" sign: only if the sign belongs to a real listing partner, the home is a real closing, and both the partner and the homeowner agree in writing. Otherwise skip it.
+
+## How these replace the stock photos
+
+The stock photos on the site (see ASSETS.md, rows marked STOCK PEOPLE for the ones with people) are stand-ins. The Pexels license gives no model releases, so the people in them are shown as lifestyle images only: never next to a review, never in Meet Nick, never called clients, never given a name or a story. When a real photo from this list arrives, it goes in its slot and the stock photo comes out. The swap list is `src/config/hero-photos.js` (hero) and `src/noir/stock.jsx` (page headers).
+
+Order to shoot them, for the most visible gain: 10 (headshot, replaces the 336 px one), 1, 3, 2, 9, 4, 7. Items 5, 6 and 8 need written permission from a client, so leave them until a real closing offers one.
