@@ -5,7 +5,7 @@ import path from 'node:path';
 import puppeteer from 'puppeteer';
 import sharp from 'sharp';
 
-const PAGES = ['/', '/fha-loans', '/where-we-lend', '/states/nevada', '/first-time-buyer', '/about', '/contact', '/reviews', '/get-started', '/mortgage-calculator', '/learn', '/tools/document-checklist', '/tools/which-loan', '/privacy-disclosures', '/states/washington'];
+const PAGES = ['/', '/fha-loans', '/where-we-lend', '/states/nevada', '/first-time-buyer', '/about', '/contact', '/reviews', '/get-started', '/mortgage-calculator', '/learn', '/tools/document-checklist', '/tools/which-loan', '/privacy', '/states/washington'];
 const [mode, a, b] = process.argv.slice(2);
 
 if (mode === 'shoot') {

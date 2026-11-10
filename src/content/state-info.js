@@ -23,10 +23,10 @@ export const STATE_INFO = {
       { h: 'Who runs down payment programs in Nevada?', blocks: [
         'The Nevada Housing Division runs a homebuyer program called Home Is Possible. Its site talks about down payment help for first-time buyers, a version for buyers who are not first-time, and one for teachers. The program site is [homeispossiblenv.org](nhd), and the agency site is [housing.nv.gov](nhdAgency). The program also lists homebuyer education classes on [its education page](nhdEducation).',
         'Other help may exist through local governments, employers, or nonprofits. Ask your lender and your agent what they know of. [[VERIFY: NHD: whether any other Nevada programs should be listed]]',
-        'Who qualifies, whether help must be repaid, and which loans a program works with are set by the program. I am not stating amounts or terms. [[VERIFY: NHD: current eligibility rules, how each program works including repayment, and which programs work with which loans]]',
+        'Who qualifies, whether help must be repaid, and which loans a program works with are set by the program. This page does not state amounts or terms. [[VERIFY: NHD: current eligibility rules, how each program works including repayment, and which programs work with which loans]]',
       ] },
       { h: 'Does SunnyHill Financial take part?', blocks: [
-        '[[VERIFY: SUNNYHILL: confirm whether SunnyHill is an approved lender for Nevada Housing Division programs]] If I cannot help with a program, I will tell you. The program keeps its own [list of lenders](nhdLenders).',
+        '[[VERIFY: SUNNYHILL: confirm whether SunnyHill is an approved lender for Nevada Housing Division programs]] If Nick cannot help with a program, he will tell you. The program keeps its own [list of lenders](nhdLenders).',
       ] },
     ],
   },

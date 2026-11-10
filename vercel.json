@@ -98,6 +98,11 @@
       "permanent": true
     },
     {
+      "source": "/privacy-disclosures",
+      "destination": "/privacy",
+      "permanent": true
+    },
+    {
       "source": "/summerlin-mortgage-loan-officer",
       "destination": "/states/nevada/summerlin",
       "permanent": true

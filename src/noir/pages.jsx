@@ -5,7 +5,7 @@ import { Link, useNavigate } from 'react-router-dom';
 import Page, {
   useMounted,
   Pending, Ext, rich, PageHero, ContactBlock, PhotoSlot, ReviewAggregate, ReviewQuote, ReviewList, ReviewMarquee, LoanReviews, Band,
-  visibleReviews, heroReview, ZILLOW, READ_ON, formatDate,
+  visibleReviews, heroReview, ZILLOW, READ_ON, formatDate, nickStateLinks,
 } from './Noir';
 import LeadForm from '../components/LeadForm';
 import { OFFICER, COMPANY, NMLS_CONSUMER_ACCESS, ZILLOW_PROFILE, FOOTER_DISCLOSURE, EHO_STATEMENT, SHOW_HEADSHOT, CALENDLY_URL } from '../config/site';
@@ -23,7 +23,6 @@ import { Stock, PAGE_STOCK } from './stock';
 import { useReveal } from './useReveal';
 import { registerAmbient } from '../lib/ambient';
 import { Icon, PAGE_ICON } from './icons';
-import { ctaUrl } from '../lib/cta';
 import { ARTICLES, DRAFT_PAGES } from '../content/articles';
 import { BANKRATE_PAGE, BANKRATE } from '../content/reviews';
 import { stateName, nickStateCodes, companyOnlyStateCodes } from '../content/states';
@@ -86,11 +85,30 @@ function CtaStart() {
   );
 }
 
+// About: the states come from states.js (the same list as the map, Where we lend and the footer), never typed here.
+function AboutLicenses() {
+  const codes = nickStateLinks();
+  const n = codes.length;
+  if (!n) {
+    return <p>No state is listed yet. Look Nick up by NMLS ID {OFFICER.nmls} on <Ext href={NMLS_CONSUMER_ACCESS}>NMLS Consumer Access</Ext>.</p>;
+  }
+  return (
+    <>
+      <p>
+        Nick is licensed in {n === 1 ? 'one state' : `${n} states`}:{' '}
+        {codes.map(([to, label], i) => <Fragment key={to}>{i > 0 && (i === n - 1 ? ', and ' : ', ')}<Link className="n-link" to={to}>{label}</Link></Fragment>)}.{' '}
+        A loan officer can only help with a home in a state where they are licensed. See <Link className="n-link" to="/where-we-lend">where Nick lends</Link> for the map.
+      </p>
+      <p>You can verify every license yourself on <Ext href={NMLS_CONSUMER_ACCESS}>NMLS Consumer Access</Ext> by searching NMLS ID {OFFICER.nmls}.</p>
+    </>
+  );
+}
+
 // ───────────────────────── Home ─────────────────────────
 // Order: hero, path chooser, "which loan fits" tables, calculators, reviews, meet Nick. Then the footer (in <Page>).
 const QUICK = [
-  { id: 'buying', slot: 'front-door', icon: 'house', label: 'Buying', line1: 'The steps in order, and the questions worth asking early.', line2: 'You work with your real estate agent. I stay in touch with both of you.', to: '/first-time-buyer', cta: 'Buying a home' },
-  { id: 'refinancing', slot: 'kitchen', icon: 'refresh', label: 'Refinancing', line1: 'A new loan to replace your current one. When it makes sense and when it does not.', line2: 'A refinance does not always lower your payment. I will not promise that it will.', to: '/refinance', cta: 'Refinancing' },
+  { id: 'buying', slot: 'front-door', icon: 'house', label: 'Buying', line1: 'The steps in order, and the questions worth asking early.', line2: 'You work with your real estate agent. Nick stays in touch with both of you.', to: '/first-time-buyer', cta: 'Buying a home' },
+  { id: 'refinancing', slot: 'kitchen', icon: 'refresh', label: 'Refinancing', line1: 'A new loan to replace your current one. When it makes sense and when it does not.', line2: 'A refinance does not always lower your payment. Nick will not promise that it will.', to: '/refinance', cta: 'Refinancing' },
   { id: 'equity', slot: 'living-room', icon: 'wallet', label: 'Access my equity', line1: 'Borrowing against your home. The risks come first.', line2: 'Your home secures the loan, so the reason you borrow matters.', to: '/cash-out-refinance', cta: 'Cash-out refinance' },
 ];
 const ALSO = [
@@ -432,13 +450,13 @@ export function Home() {
 // One template: plain H1, one-line summary, Get started and phone, short sections, a "what you need" list,
 // next steps, reviews that match the topic, related pages.
 const STEPS_BUY = [
-  '**Talk.** A short call or a message. You tell me what you want. I listen.',
+  '**Talk.** A short call or a message. You tell Nick what you want. He listens.',
   "**Get pre-approved.** A pre-approval is a lender's review of your information. It is not a commitment to lend.",
-  '**Shop and make an offer.** You work with your real estate agent. I stay in touch with both of you.',
-  '**Underwriting and closing.** Your file goes through underwriting. I tell you what I need before I need it.',
+  '**Shop and make an offer.** You work with your real estate agent. Nick stays in touch with both of you.',
+  '**Underwriting and closing.** Your file goes through underwriting. Nick tells you what he needs before he needs it.',
 ];
 const STEPS_REFI = [
-  '**Talk.** A short call or a message. You tell me what you want. I listen.',
+  '**Talk.** A short call or a message. You tell Nick what you want. He listens.',
   '**Plan.** We look at your numbers together and go over your options.',
   '**Apply.** The lender reviews your information and may order an appraisal.',
   '**Underwriting and closing.** Underwriting reviews your file. Then you sign and close.',
@@ -583,11 +601,7 @@ export function About() {
             <p><Pending>NICK: confirm this list, and say whether vacation homes and reverse mortgages should be added</Pending></p>
 
             <h2>Where is Nick licensed?</h2>
-            <p>
-              Nick&apos;s license list is being checked against NMLS Consumer Access. Until that is done, this site does not list his
-              states. See <Link className="n-link" to="/where-we-lend">where we lend</Link>, or look him up yourself by NMLS ID{' '}
-              {OFFICER.nmls} on <Ext href={NMLS_CONSUMER_ACCESS}>NMLS Consumer Access</Ext>.
-            </p>
+            <AboutLicenses />
 
             <h2>What do clients say?</h2>
             <p>
@@ -621,10 +635,9 @@ export function Contact() {
               Please do not send your Social Security number, bank numbers, or other sensitive details by email or through the form.
               Nick will tell you how to share documents safely.
             </p>
-            <p>
-              Ready to start? <a className="n-link" href={ctaUrl('getPreApproved', 'contact-body')} rel="noopener">Get Pre-Approved</a>,{' '}
-              <a className="n-link" href={ctaUrl('startApplication', 'contact-body')} rel="noopener">Start Application</a>, or{' '}
-              <a className="n-link" href={ctaUrl('checkPricing', 'contact-body')} rel="noopener">Check Pricing</a>.
+            <p className="n-actions">
+              <Link className="n-btn n-btn--primary" to="/get-started" data-from="contact-body">Get started</Link>
+              <a className="n-btn n-btn--outline" href={OFFICER.phoneHref}>Call Nick</a>
             </p>
           </div>
         </div>
@@ -682,7 +695,7 @@ export function WhereWeLend() {
   const nick = nickStateCodes();
   return (
     <Page>
-      <PageHero crumbs={[{ label: 'Home', to: '/' }, { label: 'Where we lend' }]} h1="Where do you lend?" lead="A loan officer must be licensed in the state where the home is. Here is where Nick Flores and SunnyHill Financial are licensed." slug="where-we-lend" photo="aerial-golden" video="aerial-sunset" />
+      <PageHero crumbs={[{ label: 'Home', to: '/' }, { label: 'Where we lend' }]} h1="Where does Nick lend?" lead="A loan officer must be licensed in the state where the home is. Here is where Nick Flores and SunnyHill Financial are licensed." slug="where-we-lend" photo="aerial-golden" video="aerial-sunset" />
       <section className="n-section n-section--rule">
         <div className="n-wrap n-article" style={{ display: 'block' }}>
           <h2>Which states can Nick lend in?</h2>
@@ -828,7 +841,7 @@ export function Legal() {
           <h2>What information does this site collect?</h2>
           <p>
             When you send the contact form, we collect your name, phone number, email address, ZIP code or city, your goal, and any
-            optional note you choose to write. We use it to respond to your inquiry. It is sent to {OFFICER.name} and {COMPANY.name}
+            optional note you choose to write. We use it to respond to your inquiry. It is sent to {OFFICER.name} and {COMPANY.name}{' '}
             through a customer relationship management (CRM) service, and you get a confirmation email.
           </p>
           <p>
@@ -947,7 +960,7 @@ export function Terms() {
             terms and privacy practices, and we do not control them.
           </p>
           <h2>How do you use what I send?</h2>
-          <p>See the <Link className="n-link" to="/privacy-disclosures">privacy policy</Link>. Please do not send a Social Security number, bank numbers or other sensitive details through this site.</p>
+          <p>See the <Link className="n-link" to="/privacy">privacy policy</Link>. Please do not send a Social Security number, bank numbers or other sensitive details through this site.</p>
           <h2>Can these terms change?</h2>
           <p>Yes. The current version is the one on this page. Questions: call <a className="n-link" href={OFFICER.phoneHref}>{OFFICER.phoneDisplay}</a>.</p>
           <p>See also <Link className="n-link" to="/disclosures-and-licenses">disclosures and licenses</Link>.</p>
@@ -1026,15 +1039,20 @@ export function CalculatorPage() {
 export function NotFound() {
   return (
     <Page>
-      <PageHero h1="Page not found" lead="That page may have moved. Try one of these." />
-      <section className="n-section n-section--rule">
+      <PageHero h1="We could not find that page" lead="It may have moved, or the address may have a typo. These pages are a good place to start." />
+      <section className="n-section n-bg-white" aria-labelledby="h-404">
         <div className="n-wrap">
+          <h2 id="h-404" className="n-sr">Places to start</h2>
+          <p className="n-actions" style={{ marginBottom: 40 }}>
+            <Link className="n-btn n-btn--primary" to="/">Go to the home page</Link>
+            <Link className="n-link" to="/where-we-lend">See where Nick lends</Link>
+          </p>
           <Links items={[
             { to: '/', title: 'Home', text: 'Start here.' },
-            { to: '/fha-loans', title: 'FHA loans', text: 'How FHA loans work.' },
-            { to: '/va-loans', title: 'VA loans', text: 'How VA loans work.' },
-            { to: '/first-time-buyer', title: 'First-time buyers', text: 'The steps from first call to closing.' },
-            { to: '/mortgage-calculator', title: 'Calculators', text: 'An educational estimate.' },
+            { to: '/where-we-lend', title: 'Where Nick lends', text: 'The states where Nick is licensed, on a map.' },
+            { to: '/buy-a-home', title: 'Buy a home', text: 'The steps from the first call to closing.' },
+            { to: '/refinance', title: 'Refinance', text: 'When a refinance makes sense and when it does not.' },
+            { to: '/get-started', title: 'Get started', text: 'A few short questions, then Nick follows up.' },
             { to: '/contact', title: 'Contact', text: 'Call, email, or send a message.' },
           ]} />
         </div>

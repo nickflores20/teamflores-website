@@ -46,7 +46,7 @@ export const ROUTES = [
   { path: '/tools/which-loan', kind: 'tool-which-loan', title: T('Which Loan Should I Read About?'), description: 'Four plain questions that point you to the loan pages worth reading first. General education, not a loan decision or a commitment to lend.' },
   { path: '/about', kind: 'about', title: 'About Nick Flores | SunnyHill Financial', description: 'Meet Nick Flores, Division Director at SunnyHill Financial, NMLS #422150, who helps home buyers and homeowners in the states where he is licensed.' },
   { path: '/contact', kind: 'contact', title: 'Contact Nick Flores | SunnyHill Financial', description: 'Call Nick Flores at (702) 497-6370 or send a short message to talk about your home loan goals. His office is in Henderson, Nevada.' },
-  { path: '/privacy-disclosures', kind: 'legal', title: T('Privacy Policy'), description: 'How the website of Nick Flores, SunnyHill Financial, NMLS #422150, handles your information when you send a message.' },
+  { path: '/privacy', kind: 'legal', title: T('Privacy Policy'), description: 'How the website of Nick Flores, SunnyHill Financial, NMLS #422150, handles your information when you send a message.' },
   { path: '/disclosures-and-licenses', kind: 'disclosures', title: T('Disclosures and Licenses'), description: 'Licenses, NMLS numbers and loan disclosures for Nick Flores and SunnyHill Financial. Only states checked on NMLS Consumer Access are listed.' },
   { path: '/terms', kind: 'terms', title: T('Terms of Use'), description: 'The plain terms for using the website of Nick Flores, SunnyHill Financial, NMLS #422150. Education only, not an offer or a commitment to lend.' },
   { path: '/accessibility', kind: 'accessibility', title: T('Accessibility'), description: 'How the website of Nick Flores, SunnyHill Financial, is built for keyboards, screen readers and zoom, and how to get help if anything is hard to use.' },
@@ -84,6 +84,7 @@ export const REDIRECTS = [
   // the Nevada places and the Nevada down payment page moved (the site is state-first now)
   { from: '/henderson-mortgage-loan-officer', to: '/states/nevada/henderson' },
   { from: '/las-vegas-mortgage-loan-officer', to: '/states/nevada/las-vegas' },
+  { from: '/privacy-disclosures', to: '/privacy' },
   { from: '/summerlin-mortgage-loan-officer', to: '/states/nevada/summerlin' },
   { from: '/southern-highlands-mortgage-loan-officer', to: '/states/nevada/southern-highlands' },
   { from: '/nevada-down-payment-assistance', to: '/down-payment-help' },

@@ -543,7 +543,7 @@ export function LoanReviews({ loanType, chip, city, name }) {
         {list.length ? <ReviewList reviews={list} /> : (
           <>
             <SelectedLabel />
-            <p className="n-note">None of the reviews I could read match {city ? 'this place' : 'this loan type'}.</p>
+            <p className="n-note">None of the reviews on file match {city ? 'this place' : 'this loan type'}.</p>
           </>
         )}
         <p className="n-note" style={{ marginTop: 16 }}>See <Link className="n-link" to="/reviews">the reviews page</Link>.</p>
@@ -553,7 +553,7 @@ export function LoanReviews({ loanType, chip, city, name }) {
 }
 
 // Closing block: plain words and the contact block beside the form.
-export function Band({ slug, heading = 'Talk with Nick', text = 'Send a short message. Bring your questions. I will bring a plan.' }) {
+export function Band({ slug, heading = 'Talk with Nick', text = 'Send a short message. Bring your questions. Nick will bring a plan.' }) {
   return (
     <section className="n-band n-dark" id="book" aria-labelledby="n-band-h">
       <div className="n-wrap n-band__grid">
@@ -573,7 +573,7 @@ const FOOT = [
   ['Loan options', [['/fha-loans', 'FHA loans'], ['/va-loans', 'VA loans'], ['/conventional-loans', 'Conventional loans'], ['/jumbo-loans', 'Jumbo loans'], ['/cash-out-refinance', 'Cash-out refinance']]],
   ['Buy and refinance', [['/buy-a-home', 'Buy a home'], ['/first-time-buyer', 'First-time buyer'], ['/down-payment-help', 'Down payment help'], ['/refinance', 'Refinance'], ['/rate-and-term-refinance', 'Rate-and-term refinance'], ['/va-refinance', 'VA refinance']]],
   ['SunnyHill and Nick', [['/about', 'About Nick'], ['/learn', 'Learn'], ['/reviews', 'Reviews'], ['/mortgage-calculator', 'Calculators'], ['/tools/document-checklist', 'Document checklist'], ['/tools/which-loan', 'Which loan to read about'], ['/where-we-lend', 'Where we lend']]],
-  ['Legal and support', [['/disclosures-and-licenses', 'Disclosures and licenses'], ['/privacy-disclosures', 'Privacy policy'], ['/terms', 'Terms'], ['/accessibility', 'Accessibility'], ['/contact', 'Talk to us']]],
+  ['Legal and support', [['/disclosures-and-licenses', 'Disclosures and licenses'], ['/privacy', 'Privacy policy'], ['/terms', 'Terms'], ['/accessibility', 'Accessibility'], ['/contact', 'Talk to us']]],
 ];
 export const FOOTER_LINKS = FOOT.flatMap(([, items]) => items);
 

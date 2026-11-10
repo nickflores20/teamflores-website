@@ -11,7 +11,7 @@ const DOCS = [
   'Information about your debts.',
   'Business records, if you are self-employed.',
 ];
-const NO_SENSITIVE = 'Please do not send documents or sensitive numbers through this website\'s form. I will tell you how to share them safely.';
+const NO_SENSITIVE = 'Please do not send documents or sensitive numbers through this website\'s form. Nick will tell you how to share them safely.';
 
 export const ARTICLES = {
   // ───────────────────────────── LOAN PAGES ─────────────────────────────
@@ -30,24 +30,24 @@ export const ARTICLES = {
       { h: 'What is an FHA loan?', blocks: [
         'An FHA loan is a mortgage that is insured by the Federal Housing Administration, which is part of the U.S. Department of Housing and Urban Development (HUD). The government does not lend you the money. A bank or mortgage company does. The insurance protects that lender if a loan goes bad.',
         'HUD says FHA loans have been helping people become homeowners since 1934. First-time buyers use FHA loans. So do people who have owned before. You can read HUD\'s own overview on [hud.gov](hudFha).',
-        'SunnyHill Financial offers FHA loans. FHA and VA loans are the two programs I help with most.',
+        'SunnyHill Financial offers FHA loans. FHA and VA loans are the two programs Nick helps with most.',
       ] },
       { h: 'Who is an FHA loan a good fit for?', blocks: [
         'An FHA loan can fit a buyer who wants to compare a smaller down payment, or who is still building a credit history. It is not the right fit for everyone.',
-        'The honest answer depends on your numbers. A conventional loan costs less over time for some buyers. An FHA loan costs less for others. I will show you both side by side if you want to see them.',
+        'The honest answer depends on your numbers. A conventional loan costs less over time for some buyers. An FHA loan costs less for others. Nick will show you both side by side if you want to see them.',
         'An FHA loan is for a home you will live in. It is not meant for investment properties. [HUD defines an owner occupant](hudOwnerOcc).',
       ] },
       { h: 'How much do I need for a down payment?', blocks: [
         'HUD says your down payment can be as low as 3.5 percent of the purchase price. Check the rule on [HUD\'s site](hudFha) before you plan around it.',
-        'Most buyers need cash for more than the down payment. Closing costs, prepaid items, and moving costs add up. Ask me for an estimate early, so the total does not surprise you.',
+        'Most buyers need cash for more than the down payment. Closing costs, prepaid items, and moving costs add up. Ask Nick for an estimate early, so the total does not surprise you.',
       ] },
       { h: 'Do FHA loans require mortgage insurance?', blocks: [
         'Yes. Every FHA loan has mortgage insurance. You pay part of it up front, and you pay part of it each month as part of your payment. [HUD explains how the premiums are calculated](hudMip).',
-        'I am not quoting amounts on this page. They change, and they depend on your loan. You will see the exact figures on your Loan Estimate. The [CFPB explains each line of that form](cfpbEstimate).',
-        'One question matters a lot: how long does the monthly insurance last, and can you ever remove it? Ask me. [[VERIFY: HUD: current rules for how long it lasts and when it can end]]',
+        'This page does not quote amounts. They change, and they depend on your loan. You will see the exact figures on your Loan Estimate. The [CFPB explains each line of that form](cfpbEstimate).',
+        'One question matters a lot: how long does the monthly insurance last, and can you ever remove it? Ask Nick. [[VERIFY: HUD: current rules for how long it lasts and when it can end]]',
       ] },
       { h: 'What are the FHA loan limits?', blocks: [
-        'HUD sets a maximum FHA loan amount for each county, and the limits change. I am not listing a number here. You can look up Clark County on [HUD\'s limit lookup](hudLimits).',
+        'HUD sets a maximum FHA loan amount for each county, and the limits change. This page does not list a number here. You can look up Clark County on [HUD\'s limit lookup](hudLimits).',
         'If the loan you need is above the limit, a different loan type may fit better. A [jumbo loan](/jumbo-loans) is one example.',
       ] },
       { h: 'Does the home have to meet FHA standards?', blocks: [
@@ -55,22 +55,22 @@ export const ARTICLES = {
         'If the appraiser finds a problem, such as a safety issue, the lender may ask for repairs before closing. This matters most on older homes and homes that need work. Tell your agent early that you plan to use an FHA loan. They can help you choose homes that are more likely to pass.',
       ] },
       { h: 'Can I get help with the down payment?', blocks: [
-        'Maybe. Many states have a housing finance agency that runs homebuyer programs, and some include down payment help. I explain what I can, and what I cannot, on my [down payment help page](/down-payment-help). I am not stating amounts or terms, because they change.',
-        'Start with your state\'s agency, linked on its page under [where we lend](/where-we-lend). Then ask me how a program fits with the loan you are considering.',
+        'Maybe. Many states have a housing finance agency that runs homebuyer programs, and some include down payment help. The [down payment help page](/down-payment-help) explains what is known, and what is not. This page does not state amounts or terms, because they change.',
+        'Start with your state\'s agency, linked on its page under [where we lend](/where-we-lend). Then ask Nick how a program fits with the loan you are considering.',
       ] },
       { h: 'What documents should I gather?', blocks: [
-        'I will give you the exact list for your situation. Most lenders ask for the same kinds of things:',
+        'Nick will give you the exact list for your situation. Most lenders ask for the same kinds of things:',
         { list: DOCS },
         '[[VERIFY: SUNNYHILL: standard document checklist]]',
         NO_SENSITIVE,
       ] },
       { h: 'What happens between pre-approval and closing?', blocks: [
         'A pre-approval is a lender\'s review of your information. It is not a commitment to lend, and it can change. Final approval comes from underwriting.',
-        'After pre-approval you shop with your agent and make an offer. When an offer is accepted, the lender orders an appraisal and underwriting reviews your file. Then you close. I keep you updated at each step, and I tell you what I need from you before I need it. [[VERIFY: NICK: confirm this describes how you work]]',
+        'After pre-approval you shop with your agent and make an offer. When an offer is accepted, the lender orders an appraisal and underwriting reviews your file. Then you close. Nick keeps you updated at each step, and he tells you what he needs from you before he needs it. [[VERIFY: NICK: confirm this describes how you work]]',
       ] },
       { h: 'How do I compare an FHA loan with another loan?', blocks: [
         'Ask for the same numbers on each loan: the Loan Estimate, the monthly payment, the cash you need at closing, and the total cost over the time you expect to keep the loan.',
-        'The [CFPB\'s home buying guide](cfpbBuying) is a good place to learn what to look for. You can also use the Check Pricing tool to see options. I do not post rates on this site. A housing counselor from [HUD\'s network](hudCounselors) can look at your numbers too.',
+        'The [CFPB\'s home buying guide](cfpbBuying) is a good place to learn what to look for. This site does not post rates. A housing counselor from [HUD\'s network](hudCounselors) can look at your numbers too.',
       ] },
       { h: 'What are the current FHA numbers and rules?', blocks: [
         'These change, so they are not stated here until they are confirmed against the official source.',
@@ -93,7 +93,7 @@ export const ARTICLES = {
     sections: [
       { h: 'What is a VA loan?', blocks: [
         'A VA loan is a home loan backed by the U.S. Department of Veterans Affairs. With the VA-backed kind, a bank or mortgage company makes the loan, and VA backs it. It is a benefit you earned through your service.',
-        'You can read VA\'s own explanation on [va.gov](vaLoans). SunnyHill Financial offers VA loans, and VA loans are one of my specialties. Thank you for your service.',
+        'You can read VA\'s own explanation on [va.gov](vaLoans). SunnyHill Financial offers VA loans, and VA loans are one of Nick\'s specialties. Thank you for your service.',
       ] },
       { h: 'Who is eligible for a VA loan?', blocks: [
         'VA loans are for eligible veterans, active-duty service members, and certain surviving spouses. VA decides who qualifies, based on your service history.',
@@ -101,15 +101,15 @@ export const ARTICLES = {
       ] },
       { h: 'What is a Certificate of Eligibility?', blocks: [
         'A Certificate of Eligibility, or COE, is the document that shows a lender you are eligible for the VA home loan benefit. You can request one from VA, and a lender can often help you get it.',
-        'You do not need a COE to start a conversation with me. I can walk you through how to request it. VA explains the steps on [its COE page](vaCoe). [[VERIFY: VA: which documents VA asks for]]',
+        'You do not need a COE to start a conversation with Nick. Nick can walk you through how to request it. VA explains the steps on [its COE page](vaCoe). [[VERIFY: VA: which documents VA asks for]]',
       ] },
       { h: 'What is entitlement?', blocks: [
         'Entitlement is the part of a loan that VA backs. Your COE shows what you have. It affects how much a lender can lend you under the program. [VA explains entitlement](vaLimits).',
-        'If you have used your benefit before, tell me. Some people can use it more than once. How that works depends on your history, and VA has the final word. [[VERIFY: VA: current entitlement rules]]',
+        'If you have used your benefit before, tell Nick. Some people can use it more than once. How that works depends on your history, and VA has the final word. [[VERIFY: VA: current entitlement rules]]',
       ] },
       { h: 'What does a VA loan cost?', blocks: [
         'VA loans have their own cost rules. There can be a one-time VA funding fee. Some borrowers do not pay it, and VA explains who. There are also closing costs, like with any home loan.',
-        'I am not listing percentages here. VA sets them, and they depend on things like the type of service, the size of your down payment, and whether you have used the benefit before. VA lays it out on its [funding fee page](vaFee). [[VERIFY: VA: current funding fee rules and exemptions]]',
+        'This page does not list percentages. VA sets them, and they depend on things like the type of service, the size of your down payment, and whether you have used the benefit before. VA lays it out on its [funding fee page](vaFee). [[VERIFY: VA: current funding fee rules and exemptions]]',
         'On your Loan Estimate, you will see the exact numbers for your loan. The [CFPB explains how to read it](cfpbEstimate).',
       ] },
       { h: 'Does the home have to meet VA standards?', blocks: [
@@ -118,17 +118,17 @@ export const ARTICLES = {
       ] },
       { h: 'Can I use a VA loan to refinance?', blocks: [
         'Yes, VA has refinance options for eligible borrowers. Which one fits depends on your current loan and your goals. [VA lists its refinance options](vaLoans).',
-        'A refinance has costs, and a lower payment is not guaranteed. See my [refinance page](/refinance) and my [cash-out refinance page](/cash-out-refinance) for the questions to ask first.',
+        'A refinance has costs, and a lower payment is not guaranteed. See the [refinance page](/refinance) and the [cash-out refinance page](/cash-out-refinance) for the questions to ask first.',
       ] },
       { h: 'What documents should I gather?', blocks: [
-        'I will give you the exact list. For a VA loan, expect the usual items, plus proof of your service:',
+        'Nick will give you the exact list. For a VA loan, expect the usual items, plus proof of your service:',
         { list: ['Your Certificate of Eligibility, or the service records VA asks for to get one.', 'A photo ID.', 'Proof of income, such as pay stubs, a leave and earnings statement, W-2s, or tax returns.', 'Bank and other account statements.', 'Information about your debts.'] },
         '[[VERIFY: SUNNYHILL: standard VA document checklist]]',
         NO_SENSITIVE,
       ] },
       { h: 'How do I compare a VA loan with an FHA loan?', blocks: [
         'If you qualify for both, compare them on the same numbers: the Loan Estimate, the monthly payment, the cash you need at closing, and the total cost over the time you expect to keep the loan.',
-        'My [FHA page](/fha-loans) explains the other program. Use the Check Pricing tool to see your options. I do not post rates on this site.',
+        'The [FHA page](/fha-loans) explains the other program. This site does not post rates.',
       ] },
       { h: 'What are the current VA numbers and rules?', blocks: [
         'These change, so they are not stated here until they are confirmed against the official source.',
@@ -151,7 +151,7 @@ export const ARTICLES = {
       { h: 'What are the steps to buying my first home?', blocks: [
         'Most first-time buyers go through the same six steps:',
         { list: ['Talk with a loan officer about your goals and your budget.', 'Get pre-approved.', 'Shop for a home with a real estate agent.', 'Make an offer.', 'Go through the appraisal and underwriting.', 'Close.'] },
-        'Each step has its own paperwork. I walk you through them in order, so you only have to think about one at a time.',
+        'Each step has its own paperwork. Nick walks you through them in order, so you only have to think about one at a time.',
       ] },
       { h: 'What is the difference between pre-qualified and pre-approved?', blocks: [
         'The words mean different things at different lenders, so ask what a lender means. In general, a pre-approval involves a closer look at your documents than a quick estimate does.',
@@ -159,23 +159,23 @@ export const ARTICLES = {
       ] },
       { h: 'Which loans can a first-time buyer use?', blocks: [
         'First-time buyers use many kinds of loans. SunnyHill Financial offers FHA loans, VA loans, fixed-rate loans, adjustable-rate loans, and jumbo loans. [[VERIFY: SUNNYHILL: current list of loan products]]',
-        'Many first-time buyers compare an [FHA loan](/fha-loans) with a [conventional loan](/conventional-loans). If you or your spouse served, look at a [VA loan](/va-loans) too. I will show them side by side with your numbers.',
+        'Many first-time buyers compare an [FHA loan](/fha-loans) with a [conventional loan](/conventional-loans). If you or your spouse served, look at a [VA loan](/va-loans) too. Nick will show them side by side with your numbers.',
       ] },
       { h: 'How much money do I need to buy a home?', blocks: [
-        'You need more than the down payment. How much depends on the loan, the price of the home, and the closing costs. I am not listing numbers here, because they are different for every buyer.',
-        'Ask me for an estimate early. Your Loan Estimate will show the cash needed to close. The [CFPB explains how to read it](cfpbEstimate).',
+        'You need more than the down payment. How much depends on the loan, the price of the home, and the closing costs. This page does not list numbers, because they are different for every buyer.',
+        'Ask Nick for an estimate early. Your Loan Estimate will show the cash needed to close. The [CFPB explains how to read it](cfpbEstimate).',
       ] },
       { h: 'Is there help with the down payment?', blocks: [
-        'Maybe. State housing agencies run programs for some buyers. Read my [down payment help page](/down-payment-help) first, then check your state\'s agency, linked on its page under [where we lend](/where-we-lend). I do not state amounts or terms, because they change.',
+        'Maybe. State housing agencies run programs for some buyers. Read the [down payment help page](/down-payment-help) first, then check your state\'s agency, linked on its page under [where we lend](/where-we-lend). This site does not state amounts or terms, because they change.',
       ] },
       { h: 'What documents should I gather?', blocks: [
-        'I will give you the exact list. Most lenders ask for the same kinds of things:',
+        'Nick will give you the exact list. Most lenders ask for the same kinds of things:',
         { list: DOCS },
         '[[VERIFY: SUNNYHILL: standard document checklist]]',
         NO_SENSITIVE,
       ] },
       { h: 'What should I avoid before I close?', blocks: [
-        'Do not make big changes to your money until after you close. New debt, a new job, or large deposits you cannot explain can change what a lender can approve. Tell me before you do any of them. [[VERIFY: SUNNYHILL: confirm this advice matches your guidelines]]',
+        'Do not make big changes to your money until after you close. New debt, a new job, or large deposits you cannot explain can change what a lender can approve. Tell Nick before you do any of them. [[VERIFY: SUNNYHILL: confirm this advice matches your guidelines]]',
         'If you are not sure, ask first. A short call can save a lot of trouble.',
       ] },
       { h: 'What other costs come with buying a home?', blocks: [
@@ -190,7 +190,7 @@ export const ARTICLES = {
 
   'down-payment-help': {
     h1: 'Down payment help',
-    lead: 'Some buyers can get help with the cash for a down payment or closing costs. Here is where it comes from, what I can tell you, and where to read the official rules.',
+    lead: 'Some buyers can get help with the cash for a down payment or closing costs. Here is where it comes from, what Nick can tell you, and where to read the official rules.',
     crumbs: [{ label: 'Home', to: '/' }, { label: 'Buy' }, { label: 'Down payment help' }],
     reviews: null,
     thin: 'Thin on purpose. Program details are not in FACTS.md and sources disagree, so no amounts or terms are stated.',
@@ -209,17 +209,17 @@ export const ARTICLES = {
         'A housing counselor from [HUD\'s network](hudCounselors) can go over your budget with you. The [CFPB home buying page](cfpbBuying) explains the steps and warns about mortgage closing scams.',
       ] },
       { h: 'Who are these programs for?', blocks: [
-        'They are for eligible home buyers. Each program sets its own rules for who qualifies, what kind of home you can buy, and which lenders can take part. I am not listing those rules here, because they change.',
+        'They are for eligible home buyers. Each program sets its own rules for who qualifies, what kind of home you can buy, and which lenders can take part. This page does not list those rules, because they change.',
       ] },
       { h: 'How does the help work?', blocks: [
         'It depends on the program. Whether the help must be repaid, and what happens if you sell or refinance, is set by each program. Do not assume. Read the rules for the program you are looking at.',
-        'I am not stating any amounts or percentages on this page. Sources do not always agree, and I would rather tell you that than guess.',
+        'This page does not state any amounts or percentages. Sources do not always agree, and it is better to say so than to guess.',
       ] },
       { h: 'Can I use it with an FHA or VA loan?', blocks: [
-        'That depends on the program and the lender. Ask me before you apply, so you do not pick a program that does not fit your loan. [[VERIFY: SUNNYHILL: which programs work with which loans, state by state]]',
+        'That depends on the program and the lender. Ask Nick before you apply, so you do not pick a program that does not fit your loan. [[VERIFY: SUNNYHILL: which programs work with which loans, state by state]]',
       ] },
       { h: 'Does SunnyHill Financial take part in these programs?', blocks: [
-        '[[VERIFY: SUNNYHILL: confirm in which states SunnyHill is an approved lender for state housing agency programs]] If I cannot help with a program, I will tell you.',
+        '[[VERIFY: SUNNYHILL: confirm in which states SunnyHill is an approved lender for state housing agency programs]] If Nick cannot help with a program, he will tell you.',
       ] },
       { h: 'What documents should I gather?', blocks: [
         { list: DOCS },
@@ -242,17 +242,17 @@ export const ARTICLES = {
     ],
     sections: [
       { h: 'What are the steps to buying a home?', blocks: [
-        'Most buyers go through the same steps: talk with a loan officer, get pre-approved, shop with a real estate agent, make an offer, and go through underwriting and closing. I tell you what I need before I need it.',
+        'Most buyers go through the same steps: talk with a loan officer, get pre-approved, shop with a real estate agent, make an offer, and go through underwriting and closing. Nick tells you what he needs before he needs it.',
         { list: ['Talk with a loan officer about your goals and your budget.', 'Get pre-approved. A pre-approval is a lender\'s review of your information. It is not a commitment to lend.', 'Shop for a home with a real estate agent and make an offer.', 'Go through the appraisal and underwriting.', 'Close.'] },
       ] },
       { h: 'Which loan should I look at?', blocks: [
-        'Compare an [FHA loan](/fha-loans) with a [conventional loan](/conventional-loans). If you or your spouse served, look at a [VA loan](/va-loans). If the loan is large, see [jumbo loans](/jumbo-loans). I will show them side by side.',
+        'Compare an [FHA loan](/fha-loans) with a [conventional loan](/conventional-loans). If you or your spouse served, look at a [VA loan](/va-loans). If the loan is large, see [jumbo loans](/jumbo-loans). Nick will show them side by side.',
       ] },
       { h: 'Is this your first home?', blocks: [
         'Then start with the [first-time buyer page](/first-time-buyer). It covers the paperwork and the questions worth asking early.',
       ] },
       { h: 'Can I get help with the down payment?', blocks: [
-        'Maybe. See [down payment help](/down-payment-help). Programs differ by state, and I do not state amounts or terms because they change.',
+        'Maybe. See [down payment help](/down-payment-help). Programs differ by state, and This site does not state amounts or terms because they change.',
       ] },
       { h: 'What documents should I gather?', blocks: [
         { list: DOCS },
@@ -277,15 +277,15 @@ export const ARTICLES = {
         'SunnyHill Financial offers refinance loans. [[VERIFY: SUNNYHILL: which refinance programs are offered today]]',
       ] },
       { h: 'Why do people refinance?', blocks: [
-        'People refinance to change the interest rate, the term, or the type of loan. Some move from an adjustable loan to a fixed one. Some take cash out, which I cover on a [separate page](/cash-out-refinance). Some remove a person from the loan.',
-        'A refinance does not always lower your payment. I will not promise that it will.',
+        'People refinance to change the interest rate, the term, or the type of loan. Some move from an adjustable loan to a fixed one. Some take cash out, covered on a [separate page](/cash-out-refinance). Some remove a person from the loan.',
+        'A refinance does not always lower your payment. Nick will not promise that it will.',
       ] },
       { h: 'How do I know if a refinance makes sense?', blocks: [
         'Start with the break-even point. Add up the closing costs. Then work out how much you would save each month. Divide the costs by the monthly savings. That is how many months it takes to get your costs back.',
-        'If you plan to sell or move before then, a refinance may not pay off. Also check the term. A new 30-year loan restarts the clock, and you can pay more interest over time even if the monthly payment drops. I will walk through it with your numbers. You can also try the [calculator](/mortgage-calculator), which is an educational estimate only.',
+        'If you plan to sell or move before then, a refinance may not pay off. Also check the term. A new 30-year loan restarts the clock, and you can pay more interest over time even if the monthly payment drops. Nick will walk through it with your numbers. You can also try the [calculator](/mortgage-calculator), which is an educational estimate only.',
       ] },
       { h: 'What does a refinance cost?', blocks: [
-        'A refinance has closing costs, like any mortgage. The amounts depend on the loan and the lender. I am not listing numbers here.',
+        'A refinance has closing costs, like any mortgage. The amounts depend on the loan and the lender. This page does not list numbers.',
         'Your Loan Estimate shows them line by line. The [CFPB explains how to read it](cfpbEstimate). Ask what you would pay out of pocket, and what could be rolled into the loan, and what that does to your balance.',
       ] },
       { h: 'Can I refinance an FHA or VA loan?', blocks: [
@@ -296,14 +296,14 @@ export const ARTICLES = {
         'For many refinances on the home you live in, the law gives you a short time after closing to cancel. The [CFPB explains the right to cancel](cfpbRescind).',
       ] },
       { h: 'What documents should I gather?', blocks: [
-        'I will give you the exact list. Most lenders ask for the same kinds of things:',
+        'Nick will give you the exact list. Most lenders ask for the same kinds of things:',
         { list: ['A photo ID.', 'Proof of income, such as pay stubs, W-2s, or tax returns.', 'Bank and other account statements.', 'Your current mortgage statement.', 'Your homeowners insurance information.'] },
         '[[VERIFY: SUNNYHILL: standard refinance checklist]]',
         NO_SENSITIVE,
       ] },
       { h: 'How do I compare refinance offers?', blocks: [
         'Ask each lender for the same numbers: the Loan Estimate, the monthly payment, the cash needed at closing, and the total cost over the years you expect to keep the loan.',
-        'You can use the Check Pricing tool to see your options with me. I do not post rates on this site.',
+        ' This site does not post rates.',
       ] },
     ],
   },
@@ -322,7 +322,7 @@ export const ARTICLES = {
     sections: [
       { h: 'What is a cash-out refinance?', blocks: [
         'A cash-out refinance is a new, larger loan that pays off your current mortgage. You keep the difference in cash. Your balance goes up by that amount.',
-        'Cash-out refinance is one of the loan types listed in my bio. [[VERIFY: SUNNYHILL: which programs offer cash-out today]]',
+        'Cash-out refinance is one of the loan types listed in Nick\'s bio. [[VERIFY: SUNNYHILL: which programs offer cash-out today]]',
       ] },
       { h: 'Why do people do it?', blocks: [
         'People use the cash for home repairs, to pay off other debt, or for another large cost. The reason matters, because your home secures the loan.',
@@ -332,13 +332,13 @@ export const ARTICLES = {
         'If you use the cash to pay off other debt, you turn debt that is not secured by your home into debt that is. Think hard about that before you do it.',
       ] },
       { h: 'How much can I borrow?', blocks: [
-        'Lenders limit how much of your home\'s value you can borrow against. The limit depends on the loan type and the lender. I am not listing a number. [[VERIFY: SUNNYHILL: current limits for each program]]',
+        'Lenders limit how much of your home\'s value you can borrow against. The limit depends on the loan type and the lender. This page does not list a number. [[VERIFY: SUNNYHILL: current limits for each program]]',
       ] },
       { h: 'Does VA or FHA have a cash-out refinance?', blocks: [
         'Yes, both programs have cash-out options for eligible borrowers. See the [VA home loan page](vaLoans) and the [HUD overview](hudFha).',
       ] },
       { h: 'What does it cost?', blocks: [
-        'A cash-out refinance has closing costs, like any mortgage. Your Loan Estimate shows them. The [CFPB explains how to read it](cfpbEstimate). I am not listing amounts here.',
+        'A cash-out refinance has closing costs, like any mortgage. Your Loan Estimate shows them. The [CFPB explains how to read it](cfpbEstimate). This page does not list amounts.',
       ] },
       { h: 'What are the other choices?', blocks: [
         'Other ways to borrow against a home exist, such as a home equity loan or a line of credit. Ask whether they fit your goal. [[VERIFY: SUNNYHILL: whether you offer these]]',
@@ -368,22 +368,22 @@ export const ARTICLES = {
       { h: 'Should I choose a fixed or an adjustable rate?', blocks: [
         'A fixed-rate loan keeps the same interest rate for the whole loan. An adjustable-rate loan, or ARM, starts with a fixed period, and then it can change.',
         'SunnyHill Financial offers fixed-rate loans in several terms and adjustable-rate loans. An ARM named 7/6 means the rate is fixed for the first 7 years, then can adjust every 6 months. [[VERIFY: SUNNYHILL: current terms and ARM types offered]]',
-        'An ARM can cost more or less over time. Ask me to explain how the adjustments work, and what limits apply, before you choose one.',
+        'An ARM can cost more or less over time. Ask Nick to explain how the adjustments work, and what limits apply, before you choose one.',
       ] },
       { h: 'Do conventional loans require mortgage insurance?', blocks: [
         'Often, if you put down a smaller amount. It is called private mortgage insurance, or PMI. With a larger down payment, it may not apply. [[VERIFY: SUNNYHILL: current PMI rules and when it can be removed]]',
-        'I am not listing amounts. Your Loan Estimate shows them, and I can explain how different down payments change them.',
+        'This page does not list amounts. Your Loan Estimate shows them, and Nick can explain how different down payments change them.',
       ] },
       { h: 'Who is a conventional loan a good fit for?', blocks: [
         'It can fit a buyer with steady income and a credit history they are comfortable with, who can plan for the down payment and costs. It is not the right fit for everyone.',
-        'Compare it with an [FHA loan](/fha-loans), and with a [VA loan](/va-loans) if you are eligible. I will show them side by side.',
+        'Compare it with an [FHA loan](/fha-loans), and with a [VA loan](/va-loans) if you are eligible. Nick will show them side by side.',
       ] },
       { h: 'Can I use a conventional loan for a second home or an investment property?', blocks: [
         'The rules can differ for each kind of home. [[VERIFY: SUNNYHILL: which occupancy types you offer for conventional loans]]',
       ] },
       { h: 'What is the loan limit?', blocks: [
-        'A federal agency sets a limit each year for the loans Fannie Mae and Freddie Mac can buy, and it varies by county. I am not listing a number. [[VERIFY: SUNNYHILL: current Clark County limit and the official source]]',
-        'If your loan is above the limit, see my [jumbo loan page](/jumbo-loans).',
+        'A federal agency sets a limit each year for the loans Fannie Mae and Freddie Mac can buy, and it varies by county. This page does not list a number. [[VERIFY: SUNNYHILL: current Clark County limit and the official source]]',
+        'If your loan is above the limit, see the [jumbo loan page](/jumbo-loans).',
       ] },
       { h: 'What documents should I gather?', blocks: [
         { list: DOCS },
@@ -410,14 +410,14 @@ export const ARTICLES = {
         'SunnyHill Financial offers jumbo loans, fixed and adjustable. [[VERIFY: SUNNYHILL: current jumbo products]]',
       ] },
       { h: 'How do I know if I need a jumbo loan?', blocks: [
-        'Compare your loan amount with the limit for the county where the home is. If your loan is above it, you may need a jumbo loan. I am not listing the limit. [[VERIFY: SUNNYHILL: current Clark County limit and the official source]]',
-        'FHA and VA have their own limits, which are separate. See my [FHA page](/fha-loans).',
+        'Compare your loan amount with the limit for the county where the home is. If your loan is above it, you may need a jumbo loan. This page does not list the limit. [[VERIFY: SUNNYHILL: current Clark County limit and the official source]]',
+        'FHA and VA have their own limits, which are separate. See the [FHA page](/fha-loans).',
       ] },
       { h: 'Are jumbo loans harder to get?', blocks: [
-        'They can ask for more. Lenders often look more closely at income and savings. Each lender sets its own rules. Ask me early what SunnyHill needs. [[VERIFY: SUNNYHILL: what documents and reserves are required]]',
+        'They can ask for more. Lenders often look more closely at income and savings. Each lender sets its own rules. Ask Nick early what SunnyHill needs. [[VERIFY: SUNNYHILL: what documents and reserves are required]]',
       ] },
       { h: 'How should I prepare for a jumbo loan?', blocks: [
-        { list: ['Gather your income documents and account statements early.', 'Tell me about any other properties you own.', 'Ask for a Loan Estimate and read it line by line. The [CFPB explains how](cfpbEstimate).'] },
+        { list: ['Gather your income documents and account statements early.', 'Tell Nick about any other properties you own.', 'Ask for a Loan Estimate and read it line by line. The [CFPB explains how](cfpbEstimate).'] },
         NO_SENSITIVE,
       ] },
       { h: 'Can I use a jumbo loan for a second home?', blocks: [
@@ -436,7 +436,7 @@ export const ARTICLES = {
     related: [
       { to: '/fha-loans', title: 'FHA loans', text: 'A program many Henderson buyers compare.' },
       { to: '/va-loans', title: 'VA loans', text: 'For eligible veterans, service members, and certain surviving spouses.' },
-      { to: '/states/nevada/las-vegas', title: 'Las Vegas home loans', text: 'How I work with buyers across the valley.' },
+      { to: '/states/nevada/las-vegas', title: 'Las Vegas home loans', text: 'How Nick works with buyers across the valley.' },
     ],
     sections: [
       { h: 'Who is Nick Flores?', blocks: [
@@ -445,30 +445,30 @@ export const ARTICLES = {
       ] },
       { h: 'What home loans can I ask about in Henderson?', blocks: [
         'You can ask about FHA loans, VA loans, fixed-rate loans, adjustable-rate loans, and jumbo loans. These are the loan types SunnyHill Financial lists. [[VERIFY: SUNNYHILL: current loan products]]',
-        'FHA and VA loans are the two I help with most. If you are buying your first home, start with the [first-time buyer page](/first-time-buyer). If you are not sure which program fits, ask me.',
+        'FHA and VA loans are the two Nick helps with most. If you are buying your first home, start with the [first-time buyer page](/first-time-buyer). If you are not sure which program fits, ask Nick.',
         { list: ['[How FHA loans work](/fha-loans)', '[How VA loans work](/va-loans)', '[When a jumbo loan applies](/jumbo-loans)', '[Questions to ask before a refinance](/refinance)'] },
       ] },
       { h: 'Which Henderson areas do buyers ask about?', blocks: [
         'Buyers ask about areas like Green Valley, Anthem, Seven Hills, Inspirada, Lake Las Vegas, and Downtown Henderson. [[VERIFY: NICK: confirm the areas he lends in]]',
-        'I am not describing each area here. Local details should come from Nick, not from a template, and he has not confirmed any yet. [[VERIFY: NICK: local notes for each area, in his words]]',
+        'This page does not describe each area. Local details should come from Nick, not from a template, and he has not confirmed any yet. [[VERIFY: NICK: local notes for each area, in his words]]',
       ] },
       { h: 'Do HOAs affect a Henderson home loan?', blocks: [
         'They can. If a home is in a community with a homeowners association, the monthly dues count toward your housing costs when a lender reviews your loan. [[VERIFY: SUNNYHILL: how HOA dues are treated]]',
         'Ask your agent for the HOA details early. Some associations have rules that matter to a lender. [[VERIFY: NICK: Henderson-specific HOA and property tax notes]]',
       ] },
       { h: 'Is down payment help available?', blocks: [
-        'Maybe. The Nevada Housing Division runs a homebuyer program called Home Is Possible. Read the [Nevada page](/states/nevada), then check the official [Home Is Possible site](nhd). I do not state amounts or terms, because they change.',
+        'Maybe. The Nevada Housing Division runs a homebuyer program called Home Is Possible. Read the [Nevada page](/states/nevada), then check the official [Home Is Possible site](nhd). This site does not state amounts or terms, because they change.',
       ] },
-      { h: 'How do I work with my real estate agent and you?', blocks: [
-        'If you already have an agent, I will work with them so everyone is using the same timeline. [[VERIFY: NICK: how he works with agents and what he can offer]]',
-        'Agents who want to know how I work can see my realtor page when it is ready.',
+      { h: 'How do I work with my real estate agent and Nick?', blocks: [
+        'If you already have an agent, Nick will work with them so everyone is using the same timeline. [[VERIFY: NICK: how he works with agents and what he can offer]]',
+        ' Agents who want to know how Nick works can ask him directly.',
       ] },
       { h: 'How do I get started?', blocks: [
-        'Start with a short call or a message. Tell me what you want. I listen first, then we look at your numbers together.',
-        { list: ['Talk with me, or send the form on this page.', 'Use Check Pricing to see your options. I do not post rates on this site.', 'Get pre-approved. A pre-approval is not a commitment to lend.', 'Shop with your agent, make an offer, and go through underwriting to closing.'] },
+        'Start with a short call or a message. Tell Nick what you want. Nick listens first, then you look at your numbers together.',
+        { list: ['Talk with Nick, or send the form on this page.', ' This site does not post rates.', 'Get pre-approved. A pre-approval is not a commitment to lend.', 'Shop with your agent, make an offer, and go through underwriting to closing.'] },
       ] },
       { h: 'Do you help outside Henderson?', blocks: [
-        'I also help buyers across the Las Vegas valley. See my [Las Vegas page](/states/nevada/las-vegas).',
+        'Nick also helps buyers across the Las Vegas valley. See the [Las Vegas page](/states/nevada/las-vegas).',
       ] },
     ],
   },
@@ -494,17 +494,17 @@ export const ARTICLES = {
         { list: ['[How FHA loans work](/fha-loans)', '[How VA loans work](/va-loans)', '[Buying your first home](/first-time-buyer)', '[Refinancing](/refinance)'] },
       ] },
       { h: 'Which Las Vegas areas do buyers ask about?', blocks: [
-        'Buyers ask about areas like Southern Highlands, Summerlin, Centennial Hills, Mountain\'s Edge, Enterprise, and Downtown Las Vegas. [[VERIFY: NICK: confirm the areas he lends in]] I have pages started for [Summerlin](/states/nevada/summerlin) and [Southern Highlands](/states/nevada/southern-highlands), and they need Nick\'s local details.',
-        'I am not describing each area here. [[VERIFY: NICK: local notes for each area, in his words]]',
+        'Buyers ask about areas like Southern Highlands, Summerlin, Centennial Hills, Mountain\'s Edge, Enterprise, and Downtown Las Vegas. [[VERIFY: NICK: confirm the areas he lends in]]',
+        'This page does not describe each area. [[VERIFY: NICK: local notes for each area, in his words]]',
       ] },
       { h: 'Do I need to know about HOAs?', blocks: [
         'If a home is in a community with a homeowners association, the monthly dues count toward your housing costs when a lender reviews your loan. [[VERIFY: SUNNYHILL: how HOA dues are treated]] Ask your agent for the HOA details early.',
       ] },
       { h: 'Is down payment help available?', blocks: [
-        'Maybe. Read the [Nevada page](/states/nevada), then check the official [Home Is Possible site](nhd). I do not state amounts or terms, because they change.',
+        'Maybe. Read the [Nevada page](/states/nevada), then check the official [Home Is Possible site](nhd). This site does not state amounts or terms, because they change.',
       ] },
       { h: 'How do I get started?', blocks: [
-        { list: ['Talk with me, or send the form on this page.', 'Use Check Pricing to see your options. I do not post rates on this site.', 'Get pre-approved. A pre-approval is not a commitment to lend.', 'Shop with your agent, make an offer, and go through underwriting to closing.'] },
+        { list: ['Talk with Nick, or send the form on this page.', ' This site does not post rates.', 'Get pre-approved. A pre-approval is not a commitment to lend.', 'Shop with your agent, make an offer, and go through underwriting to closing.'] },
       ] },
     ],
   },
@@ -517,7 +517,7 @@ export const ARTICLES = {
     thin: 'Draft. FACTS.md has nothing about Summerlin, so this page is noindex, unlinked and out of the sitemap until Nick writes local notes.',
     noindex: true,
     related: [
-      { to: '/states/nevada/las-vegas', title: 'Las Vegas home loans', text: 'How I work with buyers across the valley.' },
+      { to: '/states/nevada/las-vegas', title: 'Las Vegas home loans', text: 'How Nick works with buyers across the valley.' },
       { to: '/fha-loans', title: 'FHA loans', text: 'A program many buyers compare.' },
       { to: '/va-loans', title: 'VA loans', text: 'For eligible veterans, service members, and certain surviving spouses.' },
     ],
@@ -529,10 +529,10 @@ export const ARTICLES = {
         'You can ask about FHA loans, VA loans, fixed-rate loans, adjustable-rate loans, and jumbo loans. [[VERIFY: SUNNYHILL: current loan products]] See the [FHA page](/fha-loans), the [VA page](/va-loans), and the [first-time buyer page](/first-time-buyer).',
       ] },
       { h: 'What should I know about buying in Summerlin?', blocks: [
-        'I do not have confirmed local details for Summerlin, and I will not make them up. [[VERIFY: NICK: what he knows about Summerlin, such as the kinds of homes, HOA habits, and how often he works there]]',
+        'There are no confirmed local details for Summerlin yet, and this page will not make them up. [[VERIFY: NICK: what he knows about Summerlin, such as the kinds of homes, HOA habits, and how often he works there]]',
       ] },
       { h: 'How do I get started?', blocks: [
-        'Call or send the form on this page. Tell me what you want. I listen first, then we look at your numbers together.',
+        'Call or send the form on this page. Tell Nick what you want. Nick listens first, then you look at your numbers together.',
       ] },
     ],
   },
@@ -545,7 +545,7 @@ export const ARTICLES = {
     thin: 'Draft. FACTS.md has nothing about Southern Highlands, so this page is noindex, unlinked and out of the sitemap until Nick writes local notes.',
     noindex: true,
     related: [
-      { to: '/states/nevada/las-vegas', title: 'Las Vegas home loans', text: 'How I work with buyers across the valley.' },
+      { to: '/states/nevada/las-vegas', title: 'Las Vegas home loans', text: 'How Nick works with buyers across the valley.' },
       { to: '/jumbo-loans', title: 'Jumbo loans', text: 'When the loan amount is above the usual limit.' },
       { to: '/fha-loans', title: 'FHA loans', text: 'A program many buyers compare.' },
     ],
@@ -557,10 +557,10 @@ export const ARTICLES = {
         'You can ask about FHA loans, VA loans, fixed-rate loans, adjustable-rate loans, and jumbo loans. [[VERIFY: SUNNYHILL: current loan products]] See the [FHA page](/fha-loans), the [jumbo page](/jumbo-loans), and the [first-time buyer page](/first-time-buyer).',
       ] },
       { h: 'What should I know about buying in Southern Highlands?', blocks: [
-        'I do not have confirmed local details for Southern Highlands, and I will not make them up. [[VERIFY: NICK: what he knows about Southern Highlands, such as the kinds of homes, HOA habits, and how often he works there]]',
+        'There are no confirmed local details for Southern Highlands yet, and this page will not make them up. [[VERIFY: NICK: what he knows about Southern Highlands, such as the kinds of homes, HOA habits, and how often he works there]]',
       ] },
       { h: 'How do I get started?', blocks: [
-        'Call or send the form on this page. Tell me what you want. I listen first, then we look at your numbers together.',
+        'Call or send the form on this page. Tell Nick what you want. Nick listens first, then you look at your numbers together.',
       ] },
     ],
   },
@@ -581,21 +581,21 @@ export const ARTICLES = {
       ] },
       { h: 'Is this right for you?', blocks: [
         'It can fit a homeowner who wants a different loan structure, such as moving from an adjustable loan to a fixed one, or changing how long the loan lasts. It is not the right fit if you need cash. See [cash-out refinance](/cash-out-refinance) for that.',
-        'A rate-and-term refinance does not always lower your payment. I will not promise that it will.',
+        'A rate-and-term refinance does not always lower your payment. Nick will not promise that it will.',
       ] },
       { h: 'How do I know if it pays off?', blocks: [
         'Add up the closing costs. Work out how much you would save each month. Divide the costs by the monthly savings. That is how many months it takes to get your costs back. If you plan to sell or move before then, it may not pay off.',
         'Also look at the term. A new, longer loan restarts the clock, and you can pay more interest over time even when the monthly payment drops. The [calculator](/mortgage-calculator) is an educational estimate you run with your own numbers.',
       ] },
       { h: 'What does it cost?', blocks: [
-        'A refinance has closing costs, like any mortgage. I am not listing amounts here. Your Loan Estimate shows each line, and the [CFPB explains how to read it](cfpbEstimate).',
+        'A refinance has closing costs, like any mortgage. This page does not list amounts. Your Loan Estimate shows each line, and the [CFPB explains how to read it](cfpbEstimate).',
         'Ask what you would pay out of pocket, what could be rolled into the loan, and what that does to your balance.',
       ] },
       { h: 'Can I do this with an FHA or VA loan?', blocks: [
         'FHA and VA each have refinance options for eligible borrowers. See [FHA loans](/fha-loans) and [VA refinance](/va-refinance).',
       ] },
       { h: 'What documents should I gather?', blocks: [
-        'I will give you the exact list. Most lenders ask for the same kinds of things:',
+        'Nick will give you the exact list. Most lenders ask for the same kinds of things:',
         { list: ['A photo ID.', 'Proof of income, such as pay stubs, W-2s, or tax returns.', 'Bank and other account statements.', 'Your current mortgage statement.', 'Your homeowners insurance information.'] },
         NO_SENSITIVE,
       ] },
@@ -625,14 +625,14 @@ export const ARTICLES = {
         'Eligibility alone does not mean approval. You still need to meet the lender\'s rules on income, credit, and the property.',
       ] },
       { h: 'What does it cost?', blocks: [
-        'There can be a one-time VA funding fee. Some borrowers do not pay it. There are also closing costs, like any home loan. I am not listing amounts. VA explains the fee on its [funding fee page](vaFee).',
+        'There can be a one-time VA funding fee. Some borrowers do not pay it. There are also closing costs, like any home loan. This page does not list amounts. VA explains the fee on its [funding fee page](vaFee).',
         'Your Loan Estimate shows the exact numbers for your loan. The [CFPB explains how to read it](cfpbEstimate).',
       ] },
       { h: 'Will it lower my payment?', blocks: [
-        'Not always, and I will not promise that it will. Add up the costs, work out the monthly savings, and see how many months it takes to get your costs back. If you plan to move before then, it may not pay off.',
+        'Not always, and Nick will not promise that it will. Add up the costs, work out the monthly savings, and see how many months it takes to get your costs back. If you plan to move before then, it may not pay off.',
       ] },
       { h: 'What documents should I gather?', blocks: [
-        { list: ['A photo ID.', 'Your Certificate of Eligibility, if you have it. I can help you request one.', 'Proof of income, such as pay stubs, W-2s, or tax returns.', 'Bank and other account statements.', 'Your current mortgage statement.'] },
+        { list: ['A photo ID.', 'Your Certificate of Eligibility, if you have it. Nick can help you request one.', 'Proof of income, such as pay stubs, W-2s, or tax returns.', 'Bank and other account statements.', 'Your current mortgage statement.'] },
         NO_SENSITIVE,
       ] },
     ],
