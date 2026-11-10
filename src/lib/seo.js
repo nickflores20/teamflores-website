@@ -5,6 +5,7 @@ import {
 import { ARTICLES } from '../content/articles';
 import { OFFICE } from '../config/office';
 import { nickStateCodes, stateName } from '../content/states';
+import { faqsFor, faqPlain } from '../content/faqs';
 
 const OG_IMAGE = `${SITE_URL}/assets/og-image.jpg`;
 
@@ -22,14 +23,29 @@ function extraNodes(route, orgId, personId) {
   const nodes = [];
   const art = route.kind === 'article' ? ARTICLES[route.slug] : null;
   if (route.path !== '/') {
-    const last = (art && art.crumbs && art.crumbs[art.crumbs.length - 1].label) || route.title.split(' | ')[0];
+    // The same trail the page shows: article crumbs, Home / Where we lend / {State} on state pages, or Home / this page.
+    // A middle crumb with no page of its own (such as "Buy") is left out of the schema.
+    const crumbs = ((art && art.crumbs)
+      || (route.kind === 'state' && [{ label: 'Home', to: '/' }, { label: 'Where we lend', to: '/where-we-lend' }, { label: stateName(route.code) }])
+      || [{ label: 'Home', to: '/' }, { label: route.title.split(' | ')[0] }]).filter((c, i, all) => c.to || i === all.length - 1);
     nodes.push({
       '@type': 'BreadcrumbList',
       '@id': `${canonicalFor(route.path)}#breadcrumb`,
-      itemListElement: [
-        { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE_URL}/` },
-        { '@type': 'ListItem', position: 2, name: last, item: canonicalFor(route.path) },
-      ],
+      itemListElement: crumbs.map((c, i) => ({
+        '@type': 'ListItem',
+        position: i + 1,
+        name: c.label,
+        item: i === crumbs.length - 1 || !c.to ? canonicalFor(route.path) : canonicalFor(c.to),
+      })),
+    });
+  }
+  // FAQPage only from the "Common questions" list the page shows (src/content/faqs.js).
+  const faqs = faqsFor(route);
+  if (faqs.length) {
+    nodes.push({
+      '@type': 'FAQPage',
+      '@id': `${canonicalFor(route.path)}#faq`,
+      mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: faqPlain(f.a) } })),
     });
   }
   if (route.kind === 'learn') {

@@ -3,9 +3,9 @@
 Each item says who does it: **[NICK]**, **[SUNNYHILL]** (company marketing, compliance or legal), **[COMPLIANCE]**, **[WEB]** (whoever maintains the site).
 Nothing here promises a ranking. These steps make the site and the business easy to find, check and trust.
 
-## Google Business Profile for the Henderson office
+## Google Business Profile for the Henderson office (on hold)
 
-**Do not create it until every prerequisite is true.** A profile for an address that does not qualify can be suspended.
+**On hold, with the map pack work and the review request flow, until the owner says go.** **Do not create it until every prerequisite is true.** A profile for an address that does not qualify can be suspended.
 
 - [ ] **[NICK]** The office is real and **staffed during the hours you will list**. Visitors can find someone there.
 - [ ] **[NICK]** A **direct phone number** answered at that office (the site uses (702) 497-6370).
@@ -26,14 +26,14 @@ Nothing here promises a ranking. These steps make the site and the business easy
 
 Search engines and people compare these. They must match the site exactly.
 
-- [ ] **[NICK]** **Zillow.** The live Zillow profile (read on 2026-11-08) shows **"Nicholas Flores" at 3773 Baker Lane Suite 9, Reno, NV 89509** and "Division Director in Reno, NV".
+- [ ] **[NICK]** **Zillow lists a Reno address. Fix this first.** The live Zillow profile (read on 2026-11-08) shows **"Nicholas Flores" at 3773 Baker Lane Suite 9, Reno, NV 89509** and "Division Director in Reno, NV".
   The site says Nick Flores Sr., Henderson. Fix the Zillow profile (name as Nick uses it, the Henderson address once confirmed) so they match.
 - [ ] **[NICK]** **Bankrate** (SunnyHill Financial's page): name, address, phone.
 - [ ] **[SUNNYHILL]** **NMLS Consumer Access:** the office address on record for Nick and for the company.
 - [ ] **[NICK]** **LinkedIn:** name, title (Division Director), company, Henderson. Give the URL so it can be added to the site's schema (`VITE_LINKEDIN_URL`).
 - [ ] **[SUNNYHILL]** The company website (sunnyhillfinancial.com) lists the same office details.
 
-## Reviews
+## Reviews (the request flow is on hold)
 
 - [ ] **[NICK]** **Send a review request to every closed client, never only the happy ones.** Use one message, send it the same way every time, and do not offer anything in return.
 - [ ] **[COMPLIANCE]** Approve the request wording and the "selected reviews" label (`REVIEWS-POLICY.md`).
@@ -48,7 +48,9 @@ Search engines and people compare these. They must match the site exactly.
 
 ## Content and facts
 
-- [ ] **[NICK]** Send local notes for Henderson, Las Vegas, Summerlin, Southern Highlands and each state page, so the thin pages can be indexed (`SEO-PLAN.md`).
+- [ ] **[NICK]** Send local notes for Henderson and Las Vegas (each page has a hidden "Local notes from Nick" slot, `localNotes` in `src/content/articles.js`), and for Summerlin, Southern Highlands and each state page other than Nevada, so the thin pages can be indexed (`SEO-PLAN.md`).
+- [ ] **[SUNNYHILL]** Say whether SunnyHill is a participating Home Is Possible lender. Until then the Nevada down payment page says it does not claim so.
+- [ ] **[WEB]** After each build, run `node scripts/check-seo.mjs` (titles, common questions, schema, word counts).
 - [ ] **[NICK]** Review each page, then fill in "reviewed by" and "last reviewed" (they stay hidden until a person has).
 - [ ] **[COMPLIANCE]** Review the TikTok and YouTube scripts before any becomes an article (`SEO-PLAN.md`).
 

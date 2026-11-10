@@ -27,6 +27,25 @@ import { ARTICLES, DRAFT_PAGES } from '../content/articles';
 import { BANKRATE_PAGE, BANKRATE } from '../content/reviews';
 import { stateName, nickStateCodes, companyOnlyStateCodes } from '../content/states';
 import { STATE_INFO } from '../content/state-info';
+import { FAQS, stateFaqs } from '../content/faqs';
+
+// Short sourced answers (src/content/faqs.js), always open. The FAQPage schema is built from the same list, so it only holds what is shown here.
+function QuickAnswers({ items }) {
+  if (!items || !items.length) return null;
+  return (
+    <section className="n-qa" aria-labelledby="h-qa">
+      <h2 id="h-qa">Common questions</h2>
+      <dl>
+        {items.map((f) => (
+          <div key={f.q} className="n-qa__item">
+            <dt>{f.q}</dt>
+            <dd>{rich(f.a)}</dd>
+          </div>
+        ))}
+      </dl>
+    </section>
+  );
+}
 
 // Two-column list of links: a title and one line each. No cards, no arrows.
 const Links = ({ items }) => (
@@ -507,7 +526,15 @@ export function ArticlePage({ slug, draft = false }) {
   const steps = REFI_SLUGS.includes(slug) ? STEPS_REFI : STEPS_BUY;
   return (
     <Page>
-      <PageHero crumbs={a.crumbs || [{ label: 'Home', to: '/' }, { label: 'Draft' }]} h1={a.h1} lead={a.lead} slug={slug} photo={PAGE_STOCK[slug]} />
+      <PageHero
+        crumbs={a.crumbs || [{ label: 'Home', to: '/' }, { label: 'Draft' }]}
+        h1={a.h1}
+        lead={a.lead}
+        slug={slug}
+        startTo={a.start}
+        photo={PAGE_STOCK[slug]}
+        media={slug.startsWith('nevada-') ? <StateArt code="NV" /> : undefined}
+      />
       <section className="n-section n-section--rule">
         <div className="n-wrap n-article">
           <article>
@@ -533,11 +560,15 @@ export function ArticlePage({ slug, draft = false }) {
                 <Blocks blocks={s.blocks} />
               </Fragment>
             ))}
+            {'localNotes' in a && (a.localNotes
+              ? <><h2>Local notes from Nick</h2><Blocks blocks={[a.localNotes]} /></>
+              : <p><Pending>NICK: local notes from Nick, in his own words (the section stays hidden until this is filled in)</Pending></p>)}
             <h2>Next steps</h2>
             <StepList items={steps} render={bold} />
+            <QuickAnswers items={FAQS[slug]} />
             {faq.length > 0 && (
               <>
-                <h2>Questions and answers</h2>
+                <h2>{FAQS[slug] ? 'More questions' : 'Questions and answers'}</h2>
                 <div className="n-faq">
                   {faq.map((s) => (
                     <details key={s.h} id={s.id}>
@@ -554,7 +585,7 @@ export function ArticlePage({ slug, draft = false }) {
             <h3>Talk with Nick</h3>
             <p>Call directly at <a className="n-link" href={OFFICER.phoneHref}>{OFFICER.phoneDisplay}</a>, or start online.</p>
             <div className="n-stack">
-              <Link className="n-link" to="/get-started">Get started</Link>
+              <Link className="n-link" to={a.start || '/get-started'}>Get started</Link>
             </div>
             <hr />
             <h3>About Nick</h3>
@@ -803,6 +834,13 @@ export function StatePage({ code }) {
           </ul>
           <p><Pending>SUNNYHILL: confirm which of these loan types are offered in {name}</Pending></p>
 
+          {info.guides && (
+            <>
+              <h2>Which {name} loan guides should I read?</h2>
+              <Links items={info.guides} />
+            </>
+          )}
+
           {info.places && (
             <>
               <h2>Which places in {name} does Nick work in?</h2>
@@ -826,6 +864,8 @@ export function StatePage({ code }) {
               <Blocks blocks={sec.blocks} />
             </Fragment>
           ))}
+
+          <QuickAnswers items={stateFaqs(code)} />
 
           <h2>What disclosures apply in {name}?</h2>
           <p><Pending>COMPLIANCE: required {name} disclosures, copied from the regulator{code === 'TX' ? '. Texas needs the complaint notice (7 TAC 80.200(b))' : ''}</Pending></p>

@@ -10,6 +10,16 @@ payments, loan limits, fee percentages, credit cutoffs or DTI numbers, and no "t
 - Short sourced FAQ: official sources (HUD, VA, CFPB, the state agency), each claim linked or tagged `[[VERIFY]]`.
 - Author line: "Written by Nick Flores, NMLS 422150". "Reviewed by" and "last reviewed" appear only after a person has reviewed the page.
 - Internal links with descriptive text. Breadcrumbs. Images with width and height, lazy below the fold.
+- **Titles:** loans "FHA Loans | Nick Flores, NMLS 422150 | SunnyHill Financial" (VA, conventional, jumbo the same; the tail drops to "SunnyHill" when the
+  title would reach 60). States "{State} Home Loans | Nick Flores | SunnyHill Financial". Cities "Mortgage Loan Officer in {City}, NV | Nick Flores"
+  (the full pattern with "SunnyHill Financial" is over 60). Patterns live in `src/config/routes.js`.
+- **Common questions:** 4 to 6 sourced answers on every loan, state and city page (`src/content/faqs.js`). The FAQPage schema is built from the same
+  list, so it holds only what a visitor can read. No `[[VERIFY]]` tag may sit in that list.
+- **Schema:** FinancialService, Person, WebPage, WebSite, BreadcrumbList (the page's own trail), Article on loan and local pages, FAQPage where the
+  page shows common questions. The address and hours join only when `confirmed` is true in `src/config/office.js`. No review, rating or Google
+  Business Profile schema.
+- **Thin pages:** a loan, state or city page under about 300 honest words is noindex and tagged. Never pad. `node scripts/check-seo.mjs` checks the
+  titles, the FAQs, the schema and the word counts after a build.
 
 ## 25 target topics
 
@@ -20,11 +30,13 @@ Order inside each group is the order to write them. "Page" is the URL that exist
 
 | # | Topic | Intent | Fit | Page | Needs |
 | --- | --- | --- | --- | --- | --- |
-| 1 | Mortgage loan officer in Henderson, NV | L | High | `/henderson-mortgage-loan-officer` (exists) | Nick's local notes, confirmed office, hours |
-| 2 | Mortgage loan officer in Las Vegas | L | High | `/las-vegas-mortgage-loan-officer` (exists) | Nick's local notes |
-| 3 | Mortgage help in Summerlin | L | Medium | `/summerlin-mortgage-loan-officer` (draft) | Nick's local detail before it can be indexed |
-| 4 | Mortgage help in Southern Highlands | L | Medium | `/southern-highlands-mortgage-loan-officer` (draft) | Nick's local detail |
-| 5 | Nevada down payment help: who to ask | I | High | `/nevada-down-payment-assistance` (exists) | Housing Division program details (tagged) |
+| 1 | Mortgage loan officer in Henderson, NV | L | High | `/states/nevada/henderson` (indexable) | Nick's local notes (hidden slot ready), confirmed office, hours |
+| 2 | Mortgage loan officer in Las Vegas | L | High | `/states/nevada/las-vegas` (indexable) | Nick's local notes (hidden slot ready) |
+| 3 | Mortgage help in Summerlin | L | Medium | `/states/nevada/summerlin` (noindex, unlinked) | Nick's local detail before it can be indexed |
+| 4 | Mortgage help in Southern Highlands | L | Medium | `/states/nevada/southern-highlands` (noindex, unlinked) | Nick's local detail |
+| 5 | Nevada down payment help: how Home Is Possible works | I | High | `/states/nevada/down-payment-help` (indexable) | Whether SunnyHill is a participating lender (tagged, never implied), repayment terms (tagged) |
+| 5a | FHA loans in Nevada | I, L | High | `/states/nevada/fha-loans` (indexable) | Which loans each Home Is Possible program works with (tagged) |
+| 5b | VA loans in Nevada | I, L | High | `/states/nevada/va-loans` (indexable) | none beyond the VA checks |
 
 ### Loan type
 
@@ -57,7 +69,7 @@ Build and deepen in this order. Each `/states/<state>` page is short and `noinde
 
 | # | Topic | Intent | Page | Needs |
 | --- | --- | --- | --- | --- |
-| 21 | Home loans in Nevada | L | `/states/nevada` | Nick's notes, Housing Division programs |
+| 21 | Home loans in Nevada | L | `/states/nevada` (indexable: programs, office, loan guides) | Nick's notes |
 | 22 | Home loans in Arizona | L | `/states/arizona` | Nick's notes, Arizona Department of Housing programs |
 | 23 | Home loans in Florida | L | `/states/florida` | Nick's notes, Florida Housing programs |
 | 24 | Home loans in Tennessee | L | `/states/tennessee` | Nick's notes, THDA programs |
@@ -65,9 +77,18 @@ Build and deepen in this order. Each `/states/<state>` page is short and `noinde
 
 **Second wave, same recipe:** California, Oregon, Texas (needs the complaint notice), Utah, Washington (needs Nick's confirmation of the license first).
 
+## Later, on hold (do not start without the owner's go-ahead)
+
+- **Map pack and Google Business Profile.** On hold until the Henderson office is confirmed (`OFFICE-VERIFY.md`) and every prerequisite in
+  `SEO-CHECKLIST.md` is true. No Google Business Profile schema until then.
+- **Review request flow.** On hold. When it starts, it goes to every closed client, with compliance-approved wording (`REVIEWS-POLICY.md`).
+- **Zillow lists a Reno address** (3773 Baker Lane, Suite 9, Reno). It must be changed to the confirmed Henderson office before any local SEO work,
+  so the name, address and phone match everywhere.
+
 ## Skip on purpose
 
 "Today's mortgage rates", "current rates in [city]", rate comparison tables, "lowest rate", "best lender" and any ranking or superlative. They need numbers or claims the site must not make.
+Also skipped: speed or days-to-close claims, review banners without a named source, cookie banners, huge menus and recruiting sections.
 
 ## Turning TikTok and YouTube education into articles
 

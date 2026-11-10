@@ -11,6 +11,14 @@ export const STATE_ORDER = ['NV', 'AZ', 'FL', 'TN', 'VA', 'CA', 'OR', 'TX', 'UT'
 export const STATE_INFO = {
   NV: {
     slug: 'nevada',
+    // Nevada has enough sourced content (programs, office, loan guides) to be indexed. Other states stay noindex until Nick adds local detail.
+    indexable: true,
+    // Nevada loan guides, linked from the Nevada page.
+    guides: [
+      { to: '/states/nevada/fha-loans', title: 'FHA loans in Nevada', text: 'County limits, the state program and who licenses loan officers.' },
+      { to: '/states/nevada/va-loans', title: 'VA loans in Nevada', text: 'Nevada help for veterans and where to check a license.' },
+      { to: '/states/nevada/down-payment-help', title: 'Down payment help in Nevada', text: 'How Home Is Possible works and how to apply.' },
+    ],
     agency: { name: 'Nevada Housing Division', url: 'https://housing.nv.gov/', programs: 'Its Home Is Possible programs are for first-time buyers, for buyers who are not first-time, and for teachers.', programsUrl: 'https://www.homeispossiblenv.org/' },
     regulator: { name: 'Nevada Division of Mortgage Lending', url: 'https://mld.nv.gov/' },
     local: 'Nick\'s office is in Henderson, so Nevada is where he is closest.',
@@ -21,7 +29,7 @@ export const STATE_INFO = {
     // Nevada-only sources and facts live here, not on the shared loan pages.
     programs: [
       { h: 'Who runs down payment programs in Nevada?', blocks: [
-        'The Nevada Housing Division runs a homebuyer program called Home Is Possible. Its site talks about down payment help for first-time buyers, a version for buyers who are not first-time, and one for teachers. The program site is [homeispossiblenv.org](nhd), and the agency site is [housing.nv.gov](nhdAgency). The program also lists homebuyer education classes on [its education page](nhdEducation).',
+        'The Nevada Housing Division runs a homebuyer program called Home Is Possible. Its site talks about down payment help for first-time buyers, a version for buyers who are not first-time, and one for teachers. The program site is [homeispossiblenv.org](nhd), and the agency site is [housing.nv.gov](nhdAgency). The program also lists homebuyer education classes on [its education page](nhdEducation). [How Home Is Possible works](/states/nevada/down-payment-help) has more.',
         'Other help may exist through local governments, employers, or nonprofits. Ask your lender and your agent what they know of. [[VERIFY: NHD: whether any other Nevada programs should be listed]]',
         'Who qualifies, whether help must be repaid, and which loans a program works with are set by the program. This page does not state amounts or terms. [[VERIFY: NHD: current eligibility rules, how each program works including repayment, and which programs work with which loans]]',
       ] },

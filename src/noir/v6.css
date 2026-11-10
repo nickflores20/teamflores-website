@@ -700,3 +700,9 @@ html[data-read] .n-readbar { display: block; position: absolute; left: 0; right:
 .n-tile::before { border-radius: 50% 50% var(--r-img) var(--r-img) / 22% 22% var(--r-img) var(--r-img); }
 @media (max-width: 899px) { .n-tile { border-radius: 50% 50% var(--r-img) var(--r-img) / 14% 14% var(--r-img) var(--r-img); } .n-tile .n-stock, .n-tile .n-stock img { border-radius: 50% 50% 0 0 / 18% 18% 0 0; } .n-arch { display: none; } }
 @media (prefers-reduced-motion: reduce) { .n-arch.n-riseonce, .n-hill__sun.n-riseonce { opacity: 1; transform: none; transition: none; } .n-arch { transform: translateX(-50%) !important; } }
+
+/* Step 6: "Common questions" on loan, state and city pages. Short sourced answers, always open, a rule between each. */
+.n-qa dl { margin: 8px 0 0; border-top: 1px solid var(--line); }
+.n-qa__item { padding: 18px 0; border-bottom: 1px solid var(--line); }
+.n-qa dt { font: 700 1.125rem/1.35 var(--display); letter-spacing: -0.01em; color: var(--ink); }
+.n-qa dd { margin: 8px 0 0; font-size: 1rem; line-height: 1.7; max-width: 65ch; }

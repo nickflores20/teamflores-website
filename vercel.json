@@ -114,7 +114,7 @@
     },
     {
       "source": "/nevada-down-payment-assistance",
-      "destination": "/down-payment-help",
+      "destination": "/states/nevada/down-payment-help",
       "permanent": true
     },
     {

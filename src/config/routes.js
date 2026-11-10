@@ -4,12 +4,19 @@ import { stateName } from '../content/states';
 // Route table: single source for the router, prerender, sitemap and SEO tags.
 // Titles stay under 60 characters and descriptions under 155 (the build checks this).
 const T = (t) => `${t} | Nick Flores`;
+// The first title under 60 characters wins, so a long name drops the tail instead of being cut off.
+const fit = (...titles) => titles.find((t) => t.length < 60) || titles[titles.length - 1];
+// Loan pages: "FHA Loans | Nick Flores, NMLS 422150 | SunnyHill Financial". States: "{State} Home Loans | Nick Flores | SunnyHill Financial".
+const loanT = (name) => fit(`${name} | Nick Flores, NMLS 422150 | SunnyHill Financial`, `${name} | Nick Flores, NMLS 422150 | SunnyHill`, `${name} | Nick Flores, NMLS 422150`);
+const placeT = (name) => fit(`${name} | Nick Flores | SunnyHill Financial`, `${name} | Nick Flores | SunnyHill`, `${name} | Nick Flores`);
+const cityT = (city) => fit(`Mortgage Loan Officer in ${city}, NV | Nick Flores | SunnyHill Financial`, `Mortgage Loan Officer in ${city}, NV | Nick Flores`);
 
 const article = (slug, title, description, extra = {}) => ({ path: `/${slug}`, kind: 'article', slug, title: T(title), description, ...extra });
+const loan = (slug, name, description) => ({ path: `/${slug}`, kind: 'article', slug, title: loanT(name), description });
 
 // The Nevada places live under /states/nevada/. Henderson and Las Vegas are linked from the Nevada page. Summerlin and Southern Highlands are kept
 // as noindex drafts, linked from nowhere and out of the sitemap, until Nick writes local notes (they are listed in VERIFY-LIST.md).
-const place = (slug, loc, title, description, extra = {}) => ({ path: `/states/nevada/${loc}`, kind: 'article', slug, title: T(title), description, ...extra });
+const place = (slug, loc, title, description, extra = {}) => ({ path: `/states/nevada/${loc}`, kind: 'article', slug, title, description, ...extra });
 
 export const ROUTES = [
   { path: '/', kind: 'home', title: 'Home Loans by State | Nick Flores, SunnyHill Financial', description: 'Nick Flores, Division Director at SunnyHill Financial, helps buyers and homeowners in the states where he is licensed with FHA, VA and other loans.' },
@@ -17,20 +24,24 @@ export const ROUTES = [
   article('buy-a-home', 'Buying a Home', 'The steps to buying a home, from the first call to closing, and which loan to look at. Plain answers from Nick Flores of SunnyHill Financial.'),
   article('first-time-buyer', 'First-Time Home Buyer', 'Buying your first home? See the steps, the paperwork and the down payment help to ask about. Talk with Nick Flores.'),
   article('down-payment-help', 'Down Payment Help', 'Where help with a down payment can come from, who to ask, and where to read the official rules. Plain answers from Nick Flores.'),
-  article('fha-loans', 'FHA Loans', 'Thinking about an FHA loan? See who they fit, how mortgage insurance works, and what to gather. Talk with Nick Flores of SunnyHill Financial.'),
-  article('va-loans', 'VA Loans', 'How do VA loans work? Learn who may qualify, what to ask, and how to get ready. Talk with Nick Flores of SunnyHill Financial.'),
+  loan('fha-loans', 'FHA Loans', 'Thinking about an FHA loan? See who they fit, how mortgage insurance works, and what to gather. Talk with Nick Flores of SunnyHill Financial.'),
+  loan('va-loans', 'VA Loans', 'How do VA loans work? Learn who may qualify, what to ask, and how to get ready. Talk with Nick Flores of SunnyHill Financial.'),
   article('refinance', 'Mortgage Refinance', 'Should you refinance? Learn how to weigh the costs, the break-even point and the new term. Plain answers from Nick Flores.'),
   article('rate-and-term-refinance', 'Rate-and-Term Refinance', 'What a rate-and-term refinance is, how to tell if it pays off, and what it costs. Plain answers from Nick Flores of SunnyHill Financial.'),
   article('va-refinance', 'VA Refinance', 'VA refinance options for eligible veterans, service members and surviving spouses: who they are for and what to ask. Talk with Nick Flores.'),
   article('cash-out-refinance', 'Cash-Out Refinance', 'What a cash-out refinance is, the risks, and what to ask before you borrow against your home. Plain answers from Nick Flores.'),
-  article('conventional-loans', 'Conventional Loans', 'Compare fixed and adjustable conventional loans, plus when mortgage insurance applies. Plain answers from Nick Flores of SunnyHill Financial.'),
-  article('jumbo-loans', 'Jumbo Loans', 'Do you need a jumbo loan? Learn how jumbo loans differ and how to prepare. Talk with Nick Flores of SunnyHill Financial.'),
+  loan('conventional-loans', 'Conventional Loans', 'Compare fixed and adjustable conventional loans, plus when mortgage insurance applies. Plain answers from Nick Flores of SunnyHill Financial.'),
+  loan('jumbo-loans', 'Jumbo Loans', 'Do you need a jumbo loan? Learn how jumbo loans differ and how to prepare. Talk with Nick Flores of SunnyHill Financial.'),
 
-  place('henderson-mortgage-loan-officer', 'henderson', 'Henderson Mortgage Loan Officer', 'Looking for a mortgage loan officer in Henderson, NV? Nick Flores explains FHA, VA, conventional and jumbo options for Henderson homes.'),
-  place('las-vegas-mortgage-loan-officer', 'las-vegas', 'Las Vegas Mortgage Loan Officer', 'Looking for a mortgage loan officer in Las Vegas? Nick Flores explains FHA, VA, conventional and jumbo options across the valley.'),
+  place('henderson-mortgage-loan-officer', 'henderson', cityT('Henderson'), 'Looking for a mortgage loan officer in Henderson, NV? Nick Flores explains FHA, VA, conventional and jumbo options for Henderson homes.'),
+  place('las-vegas-mortgage-loan-officer', 'las-vegas', cityT('Las Vegas'), 'Looking for a mortgage loan officer in Las Vegas? Nick Flores explains FHA, VA, conventional and jumbo options across the valley.'),
+  // Nevada loan pages, from HUD, VA and Nevada Housing Division sources (linked from the Nevada page and the national loan pages).
+  place('nevada-fha-loans', 'fha-loans', loanT('Nevada FHA Loans'), 'FHA loans in Nevada: how HUD county limits work, Home Is Possible, and who licenses loan officers. From Nick Flores, NMLS 422150, SunnyHill Financial.'),
+  place('nevada-va-loans', 'va-loans', loanT('Nevada VA Loans'), 'VA loans in Nevada: who is eligible, the COE, the funding fee, and Nevada help for veterans. From Nick Flores, NMLS 422150, SunnyHill Financial.'),
+  place('nevada-down-payment-help', 'down-payment-help', placeT('Nevada Down Payment Help'), "How Nevada's Home Is Possible down payment program works: who runs it, who it is for, the class it requires and how to apply."),
   // Thin until Nick adds local details: noindex and out of the sitemap.
-  place('summerlin-mortgage-loan-officer', 'summerlin', 'Summerlin Mortgage Loan Officer', 'Draft: mortgage help near Summerlin, Nevada, from Nick Flores of SunnyHill Financial. Not linked and not indexed until it has local notes.', { noindexAlways: true }),
-  place('southern-highlands-mortgage-loan-officer', 'southern-highlands', 'Southern Highlands Mortgage Loan Officer', 'Draft: mortgage help near Southern Highlands, Nevada, from Nick Flores of SunnyHill Financial. Not linked or indexed until it has local notes.', { noindexAlways: true }),
+  place('summerlin-mortgage-loan-officer', 'summerlin', T('Summerlin Mortgage Loan Officer'), 'Draft: mortgage help near Summerlin, Nevada, from Nick Flores of SunnyHill Financial. Not linked and not indexed until it has local notes.', { noindexAlways: true }),
+  place('southern-highlands-mortgage-loan-officer', 'southern-highlands', T('Southern Highlands Mortgage Loan Officer'), 'Draft: mortgage help near Southern Highlands, Nevada, from Nick Flores of SunnyHill Financial. Not linked or indexed until it has local notes.', { noindexAlways: true }),
 
   { path: '/get-started', kind: 'getstarted', title: T('Get Started'), description: 'Answer a few questions and Nick Flores will call you. This is not an application and not a commitment to lend.', noindexAlways: true },
   { path: '/reviews', kind: 'reviews', title: T('Reviews of Nick Flores'), description: 'Read what clients say about Nick Flores on Zillow and Bankrate, with dates and a link to each source. Newest first.' },
@@ -38,7 +49,7 @@ export const ROUTES = [
   // One page per state Nick is licensed in. Short on purpose: noindex until Nick adds local detail (about 300 honest words).
   ...STATE_ORDER.map((code) => {
     const name = stateName(code);
-    return { path: `/states/${STATE_INFO[code].slug}`, kind: 'state', code, title: T(`${name} Home Loans`), description: `Home loans in ${name} with Nick Flores of SunnyHill Financial: loan options, the state housing agency and regulator, and how to start.`, noindexAlways: true };
+    return { path: `/states/${STATE_INFO[code].slug}`, kind: 'state', code, title: placeT(`${name} Home Loans`), description: `Home loans in ${name} with Nick Flores of SunnyHill Financial: loan options, the state housing agency and regulator, and how to start.`, noindexAlways: !STATE_INFO[code].indexable };
   }),
   { path: '/mortgage-calculator', kind: 'calculator', title: T('Mortgage Payment Calculator'), description: 'Estimate a monthly mortgage payment with this educational calculator. Not a rate quote or commitment to lend. From Nick Flores' },
   { path: '/loans', kind: 'loans-index', title: T('Home Loan Options'), description: 'Every loan Nick Flores of SunnyHill Financial explains on this site: FHA, VA, conventional and jumbo loans, refinancing, and help for buyers.' },
@@ -89,7 +100,7 @@ export const REDIRECTS = [
   { from: '/privacy-disclosures', to: '/privacy' },
   { from: '/summerlin-mortgage-loan-officer', to: '/states/nevada/summerlin' },
   { from: '/southern-highlands-mortgage-loan-officer', to: '/states/nevada/southern-highlands' },
-  { from: '/nevada-down-payment-assistance', to: '/down-payment-help' },
+  { from: '/nevada-down-payment-assistance', to: '/states/nevada/down-payment-help' },
   // design preview, never published
   { from: '/preview-noir', to: '/' },
 ];
