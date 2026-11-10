@@ -6,7 +6,7 @@
 //   eq: optional ffmpeg eq filter for a hazy or flat clip (default eq=saturation=0.92).
 //   start/length: the window of the original to use, in seconds. slow: slow-motion factor (1.25 = 25 percent slower).
 //   fade: seconds of crossfade between the end and the start, so the loop has no visible seam. The loop is (length x slow) minus fade seconds long.
-// Output in public/video/: <slot>.mp4 (H.264), <slot>.webm (VP9), <slot>-poster.avif and <slot>-poster.jpg. All 1280 wide, 24 fps, silent, each
+// Output in public/video/: <slot>.mp4 (H.264), <slot>.webm (VP9), <slot>-poster.avif and <slot>-poster.jpg (1280), and -poster-640 / -960 / -1280 versions of both. All 1280 wide, 24 fps, silent, each
 // file under 1.5 MB. One light grade, the same for every clip: softer color, hot highlights pulled down, a slight warm shift in the shadows.
 // Writes src/content/video.json (what the pages read) and the video table in ASSETS.md.
 import fs from 'node:fs';
@@ -19,7 +19,8 @@ const inbox = 'assets/stock-inbox/video';
 const out = 'public/video';
 fs.mkdirSync(out, { recursive: true });
 const sources = JSON.parse(fs.readFileSync(`${inbox}/sources.json`, 'utf8'));
-const only = process.argv[2];
+const only = process.argv[2] && process.argv[2] !== '--posters' ? process.argv[2] : undefined;
+const postersOnly = process.argv.includes('--posters'); // keep the encoded videos, redo only the posters and the manifest
 const manifestPath = 'src/content/video.json';
 const manifest = fs.existsSync(manifestPath) ? JSON.parse(fs.readFileSync(manifestPath, 'utf8')) : {};
 const LIMIT = 1_500_000;
@@ -42,18 +43,23 @@ for (const [slot, src] of Object.entries(sources)) {
     + `[c][d]xfade=transition=fade:duration=${fade}:offset=${(T - 2 * fade).toFixed(3)}[o]`;
   const mp4 = path.join(out, `${slot}.mp4`);
   const webm = path.join(out, `${slot}.webm`);
-  for (let crf = 29; crf <= 40; crf += 2) {
+  if (!postersOnly) for (let crf = 29; crf <= 40; crf += 2) {
     run(['-i', input, '-filter_complex', filter, '-map', '[o]', '-an', '-c:v', 'libx264', '-profile:v', 'main', '-preset', 'slow', '-crf', String(crf), '-pix_fmt', 'yuv420p', '-movflags', '+faststart', mp4]);
     if (fs.statSync(mp4).size <= LIMIT) break;
   }
-  for (let crf = 36; crf <= 50; crf += 3) {
+  if (!postersOnly) for (let crf = 36; crf <= 50; crf += 3) {
     run(['-i', mp4, '-an', '-c:v', 'libvpx-vp9', '-crf', String(crf), '-b:v', '0', '-row-mt', '1', '-deadline', 'good', '-cpu-used', '2', webm]);
     if (fs.statSync(webm).size <= LIMIT) break;
   }
   const png = path.join(out, `${slot}-poster.png`);
   run(['-ss', String(src.poster ?? 2), '-i', mp4, '-frames:v', '1', png]);
-  await sharp(png).resize(1280).avif({ quality: 50 }).toFile(path.join(out, `${slot}-poster.avif`));
-  await sharp(png).resize(1280).jpeg({ quality: 72 }).toFile(path.join(out, `${slot}-poster.jpg`));
+  // Posters at 640, 960 and 1280 wide (the page picks the one it needs), so the picture that loads first is as small as it can be.
+  for (const w of [640, 960, 1280]) {
+    await sharp(png).resize(w).avif({ quality: 50 }).toFile(path.join(out, `${slot}-poster-${w}.avif`));
+    await sharp(png).resize(w).jpeg({ quality: 72 }).toFile(path.join(out, `${slot}-poster-${w}.jpg`));
+  }
+  fs.copyFileSync(path.join(out, `${slot}-poster-1280.avif`), path.join(out, `${slot}-poster.avif`));
+  fs.copyFileSync(path.join(out, `${slot}-poster-1280.jpg`), path.join(out, `${slot}-poster.jpg`));
   fs.unlinkSync(png);
   manifest[slot] = {
     alt: src.alt,

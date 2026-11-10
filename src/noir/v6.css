@@ -443,7 +443,7 @@ html[data-read] .n-readbar { display: block; position: absolute; left: 0; right:
 .n-rating { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 10px; }
 .n-trust__r { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
 .n-trust__r .n-stars { --s: 1.125rem; }
-@media print { .n-stars__on path { fill: #888; } }
+@media print { .n-stars__on path { fill: var(--muted); } }
 
 /* ---- Pause motion: icon and label, in the header top bar (and in the phone menu and the footer, where there is no top bar) ---- */
 .n-motion { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 14px; border-radius: var(--r-pill); border: 1.5px solid var(--line); background: var(--white); color: var(--ink); font: 600 0.875rem/1 var(--sans); cursor: pointer; transition: transform 160ms var(--ease-out), background-color 160ms var(--ease-out), border-color 160ms var(--ease-out); }
@@ -480,7 +480,7 @@ html[data-read] .n-readbar { display: block; position: absolute; left: 0; right:
 .n-hcard .b--r i { background: rgba(255, 255, 255, 0.75); }
 .n-hcard .b--typing { display: flex; gap: 8px; width: 28%; padding: 4% 6%; }
 .n-hcard .b--typing u { width: 10px; height: 10px; border-radius: 50%; background: var(--muted); opacity: 0.35; }
-.n-hcard .r { display: flex; align-items: center; gap: 5%; padding: 4% 5%; border-radius: 16px; background: var(--white); }
+.n-hcard .r { display: flex; align-items: center; gap: 5%; padding: 4% 5%; border-radius: var(--r-field); background: var(--white); }
 .n-hcard .r b { flex: none; width: 9%; aspect-ratio: 1; border-radius: 8px; border: 2px solid var(--green); background: var(--white); display: grid; place-items: center; }
 .n-hcard .r b svg { width: 80%; height: 80%; fill: none; stroke: var(--green); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; opacity: 0; transform: scale(0.6); }
 .n-hcard__s--house svg, .n-hcard__s--key svg { width: 100%; height: 100%; max-height: 80%; justify-self: center; fill: none; stroke: var(--green); stroke-width: 3.5; stroke-linecap: round; stroke-linejoin: round; }
@@ -513,7 +513,7 @@ html[data-read] .n-readbar { display: block; position: absolute; left: 0; right:
 .n-how6__steps li { position: relative; padding: 4px 0 40px 76px; }
 .n-how6__steps li:last-child { padding-bottom: 0; }
 .n-how6__steps h3 { font-size: 2rem; margin-bottom: 6px; }
-.n-how6__btn { all: unset; display: block; cursor: pointer; color: var(--muted); font: inherit; border-radius: 8px; transition: color 240ms var(--ease-out), transform 160ms var(--ease-out); }
+.n-how6__btn { all: unset; display: flex; align-items: center; min-height: 44px; box-sizing: border-box; cursor: pointer; color: var(--muted); font: inherit; border-radius: 8px; transition: color 240ms var(--ease-out), transform 160ms var(--ease-out); }
 .n-how6__btn:focus-visible { outline: 2px solid var(--green); outline-offset: 6px; }
 .n-how6__btn:active { transform: scale(0.985); }
 .n-how6__n { position: absolute; left: 0; top: 0; width: 48px; height: 48px; border-radius: 50%; background: var(--white); border: 2px solid var(--line); color: var(--muted); font: 700 1.25rem/44px var(--display); text-align: center; transition: background-color 240ms var(--ease-out), border-color 240ms var(--ease-out), color 240ms var(--ease-out); }

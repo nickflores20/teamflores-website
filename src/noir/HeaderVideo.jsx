@@ -6,6 +6,9 @@ import { useEffect, useRef, useState } from 'react';
 import manifest from '../content/video.json';
 import { registerAmbient, useMotionPaused } from '../lib/ambient';
 
+const POSTER_W = [640, 960, 1280];
+const SIZES = '(min-width: 1024px) 560px, 100vw';
+
 const allowed = () => {
   if (typeof window === 'undefined') return false;
   if (!window.matchMedia('(min-width: 768px)').matches) return false;
@@ -56,8 +59,8 @@ export default function HeaderVideo({ slot, className = '' }) {
   return (
     <div className={`n-vid${className ? ` ${className}` : ''}${shown ? ' is-playing' : ''}`} ref={box}>
       <picture>
-        <source type="image/avif" srcSet={`/video/${slot}-poster.avif`} />
-        <img src={`/video/${slot}-poster.jpg`} alt={m.alt} width={m.w} height={m.h} decoding="async" {...{ fetchpriority: 'high' }} />
+        <source type="image/avif" srcSet={POSTER_W.map((w) => `/video/${slot}-poster-${w}.avif ${w}w`).join(', ')} sizes={SIZES} />
+        <img src={`/video/${slot}-poster.jpg`} srcSet={POSTER_W.map((w) => `/video/${slot}-poster-${w}.jpg ${w}w`).join(', ')} sizes={SIZES} alt={m.alt} width={m.w} height={m.h} loading="eager" {...{ fetchpriority: 'high' }} />
       </picture>
       {mount && !paused && (
         <video ref={vid} muted playsInline loop preload="none" disablePictureInPicture aria-hidden="true" tabIndex={-1} poster={`/video/${slot}-poster.jpg`} onPlaying={() => setShown(true)}>
