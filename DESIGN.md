@@ -25,6 +25,7 @@ colors:
   map-neutral-on-forest: "#6E8572"
   map-line-on-forest: "#B7C4B9"
   sheet-shadow: "rgba(15, 40, 18, 0.18)"
+  on-forest-75: "rgba(255, 255, 255, 0.75)"
   hairline: "rgba(0, 0, 0, 0.08)"
   header-glass: "rgba(250, 250, 250, 0.92)"
   header-glass-scrolled: "rgba(255, 255, 255, 0.92)"

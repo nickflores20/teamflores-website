@@ -15,8 +15,6 @@ import Tabs from './Tabs';
 import Hero from './Hero';
 import MiniMap from './MiniMap';
 import StateArt from './StateArt';
-import { VideoCard } from './Learn';
-import { VIDEOS, HOME_VIDEO_IDS } from '../content/videos';
 import StateOptions from './StateOptions';
 import { GuessLine, NickNotice } from './GuessNote';
 import { useGeoState } from '../lib/useGeoState';
@@ -111,16 +109,25 @@ const CalcIllustration = () => {
   const ref = useRef(null);
   useReveal(ref);
   return (
-    <svg ref={ref} className="n-calcart" viewBox="0 0 200 240" aria-hidden="true" focusable="false">
-      <rect className="panel" x="10" y="10" width="180" height="220" rx="14" />
-      <rect className="screen" x="28" y="28" width="144" height="28" rx="6" />
-      <line className="track" x1="32" y1="86" x2="168" y2="86" />
-      <circle className="knob" cx="32" cy="86" r="8" style={{ '--x': '78px' }} />
-      <line className="track" x1="32" y1="116" x2="168" y2="116" />
-      <circle className="knob" cx="32" cy="116" r="8" style={{ '--x': '44px' }} />
-      <rect className="bar" x="40" y="136" width="30" height="78" rx="4" style={{ '--d': '0ms' }} />
-      <rect className="bar" x="85" y="156" width="30" height="58" rx="4" style={{ '--d': '90ms' }} />
-      <rect className="bar" x="130" y="146" width="30" height="68" rx="4" style={{ '--d': '180ms' }} />
+    <svg ref={ref} className="n-calcart" viewBox="0 0 320 260" aria-hidden="true" focusable="false">
+      <rect className="bg" width="320" height="260" rx="28" />
+      <circle className="sun" cx="262" cy="70" r="34" />
+      <path className="hill2" d="M0 214 C 80 184, 200 182, 320 206 L 320 260 L 0 260 Z" />
+      <path className="hill" d="M0 236 C 100 210, 220 212, 320 230 L 320 260 L 0 260 Z" />
+      <rect className="shadow" x="44" y="40" width="190" height="186" rx="20" />
+      <rect className="panel" x="38" y="30" width="190" height="186" rx="20" />
+      <rect className="head" x="38" y="30" width="190" height="40" rx="20" />
+      <rect className="head" x="38" y="50" width="190" height="20" />
+      <circle className="dot" cx="60" cy="50" r="5" /><rect className="pill" x="74" y="45" width="76" height="10" rx="5" />
+      <line className="track" x1="58" y1="96" x2="208" y2="96" />
+      <line className="fill" x1="58" y1="96" x2="150" y2="96" />
+      <circle className="knob" cx="58" cy="96" r="9" style={{ '--x': '92px' }} />
+      <line className="track" x1="58" y1="126" x2="208" y2="126" />
+      <line className="fill" x1="58" y1="126" x2="112" y2="126" />
+      <circle className="knob" cx="58" cy="126" r="9" style={{ '--x': '54px' }} />
+      <rect className="bar b1" x="66" y="146" width="34" height="54" rx="8" style={{ '--d': '0ms' }} />
+      <rect className="bar b2" x="116" y="160" width="34" height="40" rx="8" style={{ '--d': '90ms' }} />
+      <rect className="bar b3" x="166" y="152" width="34" height="48" rx="8" style={{ '--d': '180ms' }} />
     </svg>
   );
 };
@@ -138,42 +145,53 @@ const HOW = [
 // it holds still on hover and focus; a click selects a step and holds for 12 seconds; the arrow keys work. Under reduced motion it shows step 1 and
 // the steps as plain text (a click still selects one). Nothing here scrolls or sticks.
 const HOLD_MS = 12000;
-const HOUSE = [[12, 52, 60, 12], [60, 12, 108, 52], [24, 46, 24, 88], [96, 46, 96, 88], [24, 88, 96, 88], [50, 88, 50, 62], [50, 62, 70, 62], [70, 62, 70, 88]];
 
 function HowCard({ step }) {
   return (
-    <div className="n-hcard" aria-hidden="true">
+    <div className="n-hcard" aria-hidden="true" style={{ '--k': step }}>
+      {/* the small sun from the brand motif: it rises a little with each step and drops back when the loop starts over */}
+      <span className="n-hcard__sun" />
       <div className={`n-hcard__s n-hcard__s--chat${step === 0 ? ' is-on' : ''}`}>
-        <span className="b b--l"><i /><i style={{ width: '62%' }} /></span>
-        <span className="b b--r"><i style={{ width: '82%' }} /></span>
+        <span className="b b--l">Hi Nick, we are looking at our first home.</span>
+        <span className="b b--r">Glad to help. When is a good time to talk?</span>
         <span className="b b--l b--typing"><u /><u /><u /></span>
       </div>
       <div className={`n-hcard__s n-hcard__s--docs${step === 1 ? ' is-on' : ''}`}>
-        {[0, 1, 2].map((k) => (
-          <span className="r" key={k}>
-            <b><svg viewBox="0 0 24 24" focusable="false"><path d="M5 12.5 10 17.5 19 7.5" /></svg></b>
-            <i style={{ width: `${86 - k * 14}%` }} />
-          </span>
-        ))}
+        <div className="n-hcard__paper">
+          <p className="n-hcard__ph">What to gather</p>
+          {['Photo ID', 'Pay stubs', 'Bank statements'].map((t) => (
+            <span className="r" key={t}>
+              <b><svg viewBox="0 0 24 24" focusable="false"><path d="M6 12.5 10.2 16.5 18 8" /></svg></b>
+              {t}
+            </span>
+          ))}
+        </div>
       </div>
       <div className={`n-hcard__s n-hcard__s--house${step === 2 ? ' is-on' : ''}`}>
-        <svg viewBox="0 0 120 100" focusable="false">
-          {HOUSE.map(([x1, y1, x2, y2], k) => (
-            <line key={k} className="ln" x1={x1} y1={y1} x2={x2} y2={y2} style={{ transformOrigin: `${x1}px ${y1}px`, animationDelay: `${k * 260}ms` }} />
-          ))}
+        <svg viewBox="0 0 160 120" focusable="false">
+          <rect className="pt wall" x="52" y="58" width="56" height="40" rx="2" />
+          <path className="pt roof" d="M46 60 L80 34 L114 60 Z" />
+          <rect className="pt door" x="73" y="74" width="14" height="24" rx="2" />
+          <rect className="pt win" x="58" y="66" width="10" height="10" rx="1.5" />
+          <rect className="pt win" x="92" y="66" width="10" height="10" rx="1.5" />
         </svg>
       </div>
       <div className={`n-hcard__s n-hcard__s--key${step === 3 ? ' is-on' : ''}`}>
-        <svg viewBox="0 0 120 100" focusable="false">
-          <rect className="lock" x="64" y="22" width="40" height="56" rx="10" />
-          <circle className="hole" cx="84" cy="46" r="5" />
-          <path className="hole" d="M84 50v12" />
-          <g className="key"><circle cx="22" cy="46" r="11" /><path d="M33 46h40M60 46v8M68 46v6" /></g>
+        <svg viewBox="0 0 160 120" focusable="false">
+          <rect className="lock" x="94" y="24" width="44" height="64" rx="12" />
+          <circle className="hole" cx="116" cy="50" r="6" />
+          <rect className="hole" x="113" y="52" width="6" height="16" rx="3" />
+          <g className="key">
+            <circle cx="34" cy="56" r="14" />
+            <circle className="key__eye" cx="34" cy="56" r="5" />
+            <path d="M48 52 H 108 V 60 H 98 V 66 H 90 V 60 H 48 Z" />
+          </g>
         </svg>
       </div>
     </div>
   );
 }
+
 
 function HowSection() {
   const root = useRef(null);
@@ -355,22 +373,6 @@ export function Home() {
 
       <section className="n-section n-bg-white" aria-labelledby="h-how">
         <HowSection />
-      </section>
-
-      <section className="n-section n-bg-warm" aria-labelledby="h-learn">
-        <div className="n-wrap">
-          <div className="n-head2">
-            <h2 id="h-learn">Learn first</h2>
-            <p className="n-note">Short videos from SunnyHill Financial, each with a plain summary. <Link className="n-link" to="/learn">See all the videos</Link>.</p>
-          </div>
-          <div className="n-vgrid n-vgrid--3">
-            {HOME_VIDEO_IDS.map((id) => VIDEOS.find((v) => v.id === id)).filter(Boolean).map((v) => <VideoCard key={v.id} video={v} level="h3" />)}
-          </div>
-          <p className="n-note" style={{ marginTop: 20 }}>
-            Posted in 2018, so they may not match today&apos;s programs. Not a rate, an offer or a commitment to lend.{' '}
-            <Pending>COMPLIANCE: VIDEOS: confirm these three can be shown on the home page</Pending>
-          </p>
-        </div>
       </section>
 
       <section className="n-section n-deep n-dark" aria-labelledby="h-where">

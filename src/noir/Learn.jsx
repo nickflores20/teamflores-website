@@ -17,9 +17,12 @@ export function VideoFacade({ video }) {
   }
   return (
     <button type="button" className="n-video n-video--poster" onClick={() => setOn(true)} aria-label={`Play video: ${video.shown}. ${video.length}. Opens a YouTube player.`}>
+      <svg className="n-video__art" viewBox="0 0 320 180" aria-hidden="true" focusable="false" preserveAspectRatio="xMidYMid slice">
+        <circle cx="268" cy="44" r="16" fill="#FAC03B" />
+        <path d="M0 138 C 80 116, 210 114, 320 132 L 320 180 L 0 180 Z" fill="#1E771E" />
+      </svg>
       <span className="n-video__play" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M8 5.5v13l11-6.5z" /></svg></span>
-      <span className="n-video__t">{video.shown}</span>
-      <span className="n-video__len">{video.length}</span>
+      <span className="n-video__t">{video.shown}<small>Posted {video.uploaded.slice(0, 4)}. {video.length}</small></span>
     </button>
   );
 }
