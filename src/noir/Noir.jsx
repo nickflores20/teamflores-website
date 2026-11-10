@@ -357,12 +357,13 @@ export function CtaActions({ slug, label = 'Get started', startTo = '/get-starte
 }
 
 // Inner page hero: plain text on the page.
-export function PageHero({ crumbs, h1, lead, slug, startTo, photo, video }) {
-  const vid = video && videoManifest[video] ? video : '';
-  const kind = !vid && photo && headerKind(photo);
+export function PageHero({ crumbs, h1, lead, slug, startTo, photo, video, media }) {
+  const vid = !media && video && videoManifest[video] ? video : '';
+  const kind = !media && !vid && photo && headerKind(photo);
+  const side = media || vid || kind;
   return (
-    <header className={`n-pagehero${kind || vid ? ' n-pagehero--photo' : ''}`}>
-      <div className={kind || vid ? 'n-wrap n-pagehero__grid' : 'n-wrap'}>
+    <header className={`n-pagehero${side ? ' n-pagehero--photo' : ''}`}>
+      <div className={side ? 'n-wrap n-pagehero__grid' : 'n-wrap'}>
         <div className="n-pagehero__text">
           {crumbs && (
             <nav className="n-crumbs" aria-label="Breadcrumb">
@@ -375,6 +376,7 @@ export function PageHero({ crumbs, h1, lead, slug, startTo, photo, video }) {
           {lead && <p className="n-pagehero__lead">{lead}</p>}
           {slug && <CtaActions slug={slug} startTo={startTo} />}
         </div>
+        {media}
         {vid && <HeaderVideo slot={vid} />}
         {kind && <Stock slot={photo} kind={kind} eager fetchHigh sizes="(min-width: 1024px) 560px, 100vw" />}
       </div>

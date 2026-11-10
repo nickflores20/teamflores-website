@@ -623,3 +623,8 @@ html[data-read] .n-readbar { display: block; position: absolute; left: 0; right:
 /* Get started, step 4: fields at a readable width, consent text 14px */
 .n-flow .n-form__grid, .n-flow form .n-consent, .n-flow form .n-flow__nav { max-width: 560px; }
 .n-flow .n-consent, .n-flow .n-consent span { font-size: 0.875rem; }
+
+/* state page header: the state's outline on a green hill with a small sun, drawn in code (StateArt.jsx) */
+.n-stateart { aspect-ratio: 4 / 3; border-radius: var(--r-img); overflow: hidden; background: var(--warm); }
+.n-stateart svg { display: block; width: 100%; height: 100%; }
+@media (max-width: 899px) { .n-stateart { aspect-ratio: 16 / 10; } .n-stateart svg { height: 100%; } }

@@ -14,6 +14,7 @@ import UsMap from './UsMap';
 import Tabs from './Tabs';
 import Hero from './Hero';
 import MiniMap from './MiniMap';
+import StateArt from './StateArt';
 import { VideoCard } from './Learn';
 import { VIDEOS, HOME_VIDEO_IDS } from '../content/videos';
 import StateOptions from './StateOptions';
@@ -734,9 +735,6 @@ export function WhereWeLend() {
 // Short on purpose (noindex until Nick adds local detail). No rates, payments or limits. Links to the state housing agency and regulator.
 const STATE_LOANS = [['/fha-loans', 'FHA loans'], ['/va-loans', 'VA loans'], ['/conventional-loans', 'Conventional loans'], ['/jumbo-loans', 'Jumbo loans'], ['/refinance', 'Refinance'], ['/cash-out-refinance', 'Cash-out refinance']];
 
-// The tile-roof aerial reads as the Southwest, so only those states get it. Every other state gets the house photo.
-const SUNBELT = ['NV', 'AZ', 'CA', 'TX', 'FL'];
-
 const GOALS_OK = ['buy', 'refinance', 'equity'];
 export function StatePage({ code }) {
   // A goal chosen on the home page (?goal=) rides along into Get started. Read after hydration, so the static page is the same for everyone.
@@ -759,8 +757,7 @@ export function StatePage({ code }) {
         lead={nickLit ? `Nick Flores is licensed in ${name}. Here is what he offers and where to check.` : `Nick's license in ${name} is still being checked. Call to confirm.`}
         slug={`state-${code.toLowerCase()}`}
         startTo={startHref}
-        photo={SUNBELT.includes(code) ? 'aerial-pools' : 'countryside'}
-        video="aerial-hills"
+        media={<StateArt code={code} />}
       />
       <section className="n-section n-section--rule">
         <div className="n-wrap n-statelayout">
