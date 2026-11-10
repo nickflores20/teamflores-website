@@ -643,7 +643,7 @@ export const ARTICLES = {
 
   'nevada-down-payment-help': {
     h1: 'Down payment help in Nevada',
-    lead: 'Nevada\'s main down payment program is Home Is Possible, run by the Nevada Housing Division. You apply through one of its participating lenders and take a homebuyer education course. The program sets the amounts, the limits and who qualifies.',
+    lead: 'Nevada\'s main down payment program is Home Is Possible, run by the Nevada Housing Division. You apply through one of its participating lenders and take a homebuyer education course. The program sets the amounts, the limits and who qualifies. This page does not say that Nick or SunnyHill Financial is a participating lender.',
     crumbs: [{ label: 'Home', to: '/' }, { label: 'Where we lend', to: '/where-we-lend' }, { label: 'Nevada', to: '/states/nevada' }, { label: 'Down payment help' }],
     start: '/get-started?state=NV&goal=buy',
     reviews: null,

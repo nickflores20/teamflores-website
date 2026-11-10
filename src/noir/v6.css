@@ -706,3 +706,10 @@ html[data-read] .n-readbar { display: block; position: absolute; left: 0; right:
 .n-qa__item { padding: 18px 0; border-bottom: 1px solid var(--line); }
 .n-qa dt { font: 700 1.125rem/1.35 var(--display); letter-spacing: -0.01em; color: var(--ink); }
 .n-qa dd { margin: 8px 0 0; font-size: 1rem; line-height: 1.7; max-width: 65ch; }
+
+/* How it works keyframes (restored: the Step 3h rewrite dropped them, which stopped the steps from advancing). */
+@keyframes n-pop { from { opacity: 0; transform: translateY(8px) scale(0.97); } to { opacity: 1; transform: none; } }
+@keyframes n-tick { from { opacity: 0; transform: scale(0.6); } to { opacity: 1; transform: none; } }
+@keyframes n-slide-in { from { opacity: 0; transform: translateX(-46px); } to { opacity: 1; transform: none; } }
+@keyframes n-type { 0%, 100% { opacity: 0.3; } 30% { opacity: 1; } }
+@keyframes n-bar { from { transform: scaleY(0); } to { transform: scaleY(1); } }

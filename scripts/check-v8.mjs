@@ -131,7 +131,8 @@ const videoRequests = (reqs) => reqs.filter((u) => /\/video\/[^/]+\.(mp4|webm)(\
   await page.goto(base + '/where-we-lend', { waitUntil: 'networkidle' });
   await page.waitForTimeout(3500);
   seen.push(await page.evaluate(() => { const v = document.querySelector('.n-vid video source'); return v ? v.getAttribute('src') : ''; }));
-  ok('video: state pages and Where we lend use two different videos', seen[0] && seen[1] && seen[0] !== seen[1], seen.join(' | '));
+  // v9: state pages show a drawn state outline instead of a video; the video stays on Where we lend only.
+  ok('video: state pages have no video, Where we lend has one', !seen[0] && Boolean(seen[1]), seen.join(' | '));
   await ctx.close();
 }
 
