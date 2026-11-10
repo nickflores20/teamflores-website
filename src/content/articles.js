@@ -514,7 +514,7 @@ export const ARTICLES = {
     lead: 'Nick Flores helps buyers and homeowners in and near Summerlin understand their loan options in plain words.',
     crumbs: [{ label: 'Home', to: '/' }, { label: 'Where we lend', to: '/where-we-lend' }, { label: 'Nevada', to: '/states/nevada' }, { label: 'Summerlin' }],
     reviews: null,
-    thin: 'Not ready to publish. FACTS.md has nothing about Summerlin, so this page is short and stays out of the sitemap until Nick adds local details.',
+    thin: 'Draft. FACTS.md has nothing about Summerlin, so this page is noindex, unlinked and out of the sitemap until Nick writes local notes.',
     noindex: true,
     related: [
       { to: '/states/nevada/las-vegas', title: 'Las Vegas home loans', text: 'How I work with buyers across the valley.' },
@@ -542,7 +542,7 @@ export const ARTICLES = {
     lead: 'Nick Flores helps buyers and homeowners in and near Southern Highlands understand their loan options in plain words.',
     crumbs: [{ label: 'Home', to: '/' }, { label: 'Where we lend', to: '/where-we-lend' }, { label: 'Nevada', to: '/states/nevada' }, { label: 'Southern Highlands' }],
     reviews: null,
-    thin: 'Not ready to publish. FACTS.md has nothing about Southern Highlands, so this page is short and stays out of the sitemap until Nick adds local details.',
+    thin: 'Draft. FACTS.md has nothing about Southern Highlands, so this page is noindex, unlinked and out of the sitemap until Nick writes local notes.',
     noindex: true,
     related: [
       { to: '/states/nevada/las-vegas', title: 'Las Vegas home loans', text: 'How I work with buyers across the valley.' },

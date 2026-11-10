@@ -10,7 +10,7 @@ const ctx = await browser.newContext({ viewport: { width: 1280, height: 800 } })
 const p = await ctx.newPage();
 await p.goto(base + '/', { waitUntil: 'networkidle' });
 ok('mock off: the banner is the draft-pending-approval banner', /DRAFT, pending company compliance approval/.test(await p.locator('.n-banner').innerText()));
-ok('mock off: [[VERIFY]] notes are visible without a parameter', (await p.locator('.n-pending:visible').count()) > 5);
+ok('mock off: no [[VERIFY]] note reaches a build (they are listed in VERIFY-LIST.md and shown in dev with ?showTags=1)', (await p.locator('.n-pending').count()) === 0 && !/\[\[VERIFY/.test(await p.content()));
 await p.goto(base + '/where-we-lend', { waitUntil: 'networkidle' });
 await p.locator('.n-usmap').scrollIntoViewIfNeeded();
 await p.waitForSelector('.n-usmap__s');

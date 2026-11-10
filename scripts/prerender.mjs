@@ -35,8 +35,17 @@ function build(route, renderUrl, outFile) {
     .replace('<!--app-html-->', render(renderUrl));
   const h1s = (html.match(/<h1[\s>]/g) || []).length;
   if (h1s !== 1) problems.push(`${route.path}: expected 1 <h1>, found ${h1s}`);
-  write(outFile, html);
+  write(outFile, clean(html));
   pages.push({ route, html });
+}
+
+// Internal notes never ship. The server render still contains every [[VERIFY]] note (so they can be listed and guarded, below); the file that is
+// written has them cut out, along with any HTML comment that is not React's own text separator.
+function clean(html) {
+  return html
+    .replace(/<span class="n-pending"[^>]*>[\s\S]*?<\/span>/g, '')
+    .replace(/\s?\[\[VERIFY[^\]]*\]\]/g, '')
+    .replace(/<!--(?! -->)(?!\/?\$)[\s\S]*?-->/g, '');
 }
 
 for (const route of ROUTES) {
@@ -44,6 +53,17 @@ for (const route of ROUTES) {
   build(route, route.path, out);
 }
 build(NOT_FOUND_ROUTE, '/__not-found__', path.join(dist, '404.html'));
+
+// ---- every [[VERIFY]] note, by page, for npm run verify:list (a file outside dist, never served)
+{
+  const tags = [];
+  for (const { route, html } of pages) {
+    if (route === NOT_FOUND_ROUTE) continue;
+    for (const m of html.replace(/<!-- -->/g, '').replace(/<[^>]+>/g, '').matchAll(/\[\[VERIFY:\s*([^\]]*?)\]\]/g)) tags.push({ page: route.path, text: m[1] });
+  }
+  fs.mkdirSync(path.join(root, '.cache'), { recursive: true });
+  fs.writeFileSync(path.join(root, '.cache', 'verify-tags.json'), JSON.stringify(tags, null, 1));
+}
 
 // ---- launch guard. SITE_LIVE=true must never ship a mockup or an unresolved [[VERIFY]] tag.
 // Tags stay in the HTML even when mock mode hides them on screen, so this scan sees every one.

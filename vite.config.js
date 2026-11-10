@@ -46,12 +46,32 @@ function leadApi(env) {
   };
 }
 
+// Production client build only: internal [[VERIFY]] notes never reach the browser. <Pending>...</Pending> loses its text (the component renders
+// nothing in production) and inline [[VERIFY ...]] markers are cut out of content strings. The SSR build keeps them, so the prerender script can
+// collect them for VERIFY-LIST.md and the launch guard, and then strips them from the HTML it writes (scripts/prerender.mjs).
+function stripMarkers() {
+  return {
+    name: 'strip-verify-markers',
+    apply: 'build',
+    enforce: 'pre',
+    transform(code, id) {
+      if (!/[\\/]src[\\/].*\.(jsx?|tsx?)$/.test(id)) return null;
+      const out = code
+        .replace(/<Pending(\s[^>]*)?>[\s\S]*?<\/Pending>/g, (m, a) => `<Pending${a || ''} />`)
+        .replace(/\s?\[\[VERIFY[^\]]*\]\]/g, '');
+      return out === code ? null : { code: out, map: null };
+    },
+  };
+}
+
 export default defineConfig(({ mode, isSsrBuild }) => {
   const env = loadEnv(mode, process.cwd(), '');
   return {
     // Expose SITE_LIVE (no VITE_ prefix) to the code, next to the VITE_ variables.
     envPrefix: ['VITE_', 'SITE_LIVE'],
-    plugins: [react(), leadApi(env)],
+    plugins: [...(isSsrBuild ? [] : [stripMarkers()]), react(), leadApi(env)],
+    // No comments of any kind (legal comments included) in the shipped JS and CSS.
+    esbuild: { legalComments: 'none' },
     // Do not watch big folders that are not source (screenshots, build output, skills, the old prototype). Keeps the dev server light.
     server: { port: 3000, open: false, watch: { ignored: ['**/node_modules/**', '**/.git/**', '**/screenshots/**', '**/temporary screenshots/**', '**/dist/**', '**/dist-server/**', '**/.claude/**', '**/.agents/**', '**/warm-noir/**', '**/assets/ai-inbox/**'] } },
     preview: { port: 3000 },

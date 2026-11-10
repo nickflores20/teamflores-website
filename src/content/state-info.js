@@ -17,8 +17,6 @@ export const STATE_INFO = {
     places: [
       { to: '/states/nevada/henderson', title: 'Henderson', text: 'Where Nick\'s office is.' },
       { to: '/states/nevada/las-vegas', title: 'Las Vegas', text: 'How Nick works with buyers across the valley.' },
-      { to: '/states/nevada/summerlin', title: 'Summerlin', text: 'A short page, waiting on Nick\'s local details.' },
-      { to: '/states/nevada/southern-highlands', title: 'Southern Highlands', text: 'A short page, waiting on Nick\'s local details.' },
     ],
     // Nevada-only sources and facts live here, not on the shared loan pages.
     programs: [

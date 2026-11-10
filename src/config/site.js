@@ -50,7 +50,6 @@ export const ZILLOW_PROFILE = 'https://www.zillow.com/lender-profile/floresnick/
 export const FOOTER_DISCLOSURE = 'Not a commitment to lend. Subject to underwriting approval.';
 export const EHO_STATEMENT = 'Equal Housing Opportunity';
 
-export const isVerified = (value) => !String(value || '').includes('[[VERIFY');
 
 // ── Domain ──────────────────────────────────────────────────────────────────
 export const PLACEHOLDER_SITE_URL = 'https://PLACEHOLDER-DOMAIN.example';

@@ -64,8 +64,11 @@ function useShowTags() {
 }
 
 // Small dashed note for anything not yet confirmed. Starts with who must answer, e.g. "NICK: ...".
+// In production the browser never gets these notes: the client build cuts them out (vite.config.js) and this renders nothing. The server render
+// keeps them so the prerender script can list them (VERIFY-LIST.md, the launch guard) before it strips them from the HTML. ?showTags=1 works in dev.
 export function Pending({ children }) {
   const show = useShowTags();
+  if (!(import.meta.env.DEV || import.meta.env.SSR)) return null;
   return <span className="n-pending" hidden={MOCK_APPROVED && !show}>[[VERIFY: {children}]]</span>;
 }
 
@@ -76,9 +79,9 @@ export function Ext({ href, children }) {
 // Tiny markup for page copy: [text](/path) internal link, [text](sourceKey or https://...) outside link,
 // [[VERIFY: WHO: what]] pending note.
 export function rich(text) {
-  const parts = String(text).split(/(\[\[VERIFY:[^\]]*\]\]|\[[^\]]+\]\([^)]+\))/g);
+  const parts = String(text).split((import.meta.env.DEV || import.meta.env.SSR) ? /(\[\[VERIFY:[^\]]*\]\]|\[[^\]]+\]\([^)]+\))/g : /(\[[^\]]+\]\([^)]+\))/g);
   return parts.map((part, i) => {
-    let m = part.match(/^\[\[VERIFY:\s*([^\]]*)\]\]$/);
+    let m = (import.meta.env.DEV || import.meta.env.SSR) && part.match(/^\[\[VERIFY:\s*([^\]]*)\]\]$/);
     if (m) return <Pending key={i}>{m[1].trim()}</Pending>;
     m = part.match(/^\[([^\]]+)\]\(([^)]+)\)$/);
     if (m) return m[2].startsWith('/') ? <Link key={i} className="n-link" to={m[2]}>{m[1]}</Link> : <Ext key={i} href={m[2]}>{m[1]}</Ext>;

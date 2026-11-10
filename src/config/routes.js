@@ -7,7 +7,8 @@ const T = (t) => `${t} | Nick Flores`;
 
 const article = (slug, title, description, extra = {}) => ({ path: `/${slug}`, kind: 'article', slug, title: T(title), description, ...extra });
 
-// The Nevada places (Henderson, Las Vegas, Summerlin, Southern Highlands) live under /states/nevada/ and are linked only from the Nevada page.
+// The Nevada places live under /states/nevada/. Henderson and Las Vegas are linked from the Nevada page. Summerlin and Southern Highlands are kept
+// as noindex drafts, linked from nowhere and out of the sitemap, until Nick writes local notes (they are listed in VERIFY-LIST.md).
 const place = (slug, loc, title, description, extra = {}) => ({ path: `/states/nevada/${loc}`, kind: 'article', slug, title: T(title), description, ...extra });
 
 export const ROUTES = [
@@ -28,8 +29,8 @@ export const ROUTES = [
   place('henderson-mortgage-loan-officer', 'henderson', 'Henderson Mortgage Loan Officer', 'Looking for a mortgage loan officer in Henderson, NV? Nick Flores explains FHA, VA, conventional and jumbo options for Henderson homes.'),
   place('las-vegas-mortgage-loan-officer', 'las-vegas', 'Las Vegas Mortgage Loan Officer', 'Looking for a mortgage loan officer in Las Vegas? Nick Flores explains FHA, VA, conventional and jumbo options across the valley.'),
   // Thin until Nick adds local details: noindex and out of the sitemap.
-  place('summerlin-mortgage-loan-officer', 'summerlin', 'Summerlin Mortgage Loan Officer', 'Draft: mortgage help near Summerlin from Nick Flores. Waiting on local details from Nick. Not published.', { noindexAlways: true }),
-  place('southern-highlands-mortgage-loan-officer', 'southern-highlands', 'Southern Highlands Mortgage Loan Officer', 'Draft: mortgage help near Southern Highlands from Nick Flores. Waiting on local details from Nick. Not published.', { noindexAlways: true }),
+  place('summerlin-mortgage-loan-officer', 'summerlin', 'Summerlin Mortgage Loan Officer', 'Draft: mortgage help near Summerlin, Nevada, from Nick Flores of SunnyHill Financial. Not linked and not indexed until it has local notes.', { noindexAlways: true }),
+  place('southern-highlands-mortgage-loan-officer', 'southern-highlands', 'Southern Highlands Mortgage Loan Officer', 'Draft: mortgage help near Southern Highlands, Nevada, from Nick Flores of SunnyHill Financial. Not linked or indexed until it has local notes.', { noindexAlways: true }),
 
   { path: '/get-started', kind: 'getstarted', title: T('Get Started'), description: 'Answer a few questions and Nick Flores will call you. This is not an application and not a commitment to lend.', noindexAlways: true },
   { path: '/reviews', kind: 'reviews', title: T('Reviews of Nick Flores'), description: 'Read what clients say about Nick Flores on Zillow and Bankrate, with dates and a link to each source. Newest first.' },
