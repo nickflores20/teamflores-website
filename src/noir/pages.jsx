@@ -826,7 +826,7 @@ export function StatePage({ code }) {
             {COMPANY.legalName} (NMLS #{COMPANY.nmls}) is licensed there too. {info.local && rich(info.local)}
           </p>
           {code === 'WA' && <p><Pending>NICK: WA: Washington was added by the owner for the mockup (VERIFY NICK WA). Confirm Nick holds a Washington license before launch</Pending></p>}
-          <p><Pending>NICK: add what you know about {name}, in your words, so this page can be indexed. It is short on purpose until then</Pending></p>
+          <p><Pending>{info.indexable ? `NICK: add what you know about ${name}, in your words` : `NICK: add what you know about ${name}, in your words, so this page can be indexed. It is short on purpose until then`}</Pending></p>
 
           <h2>What loans does Nick offer?</h2>
           <ul className="n-list">

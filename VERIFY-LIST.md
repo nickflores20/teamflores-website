@@ -60,7 +60,7 @@ The build refuses to go live (SITE_LIVE=true) while any tag is left, and while m
   Pages: /states/nevada/southern-highlands
 - NEW HEADSHOT: the file is 336 x 424, so it is shown at 150px or less. Send a larger one and it can be shown bigger and sharper  
   Pages: /reviews, /where-we-lend, /about, /disclosures-and-licenses
-- add what you know about Nevada, in your words, so this page can be indexed. It is short on purpose until then  
+- add what you know about Nevada, in your words  
   Pages: /states/nevada
 - add what you know about Arizona, in your words, so this page can be indexed. It is short on purpose until then  
   Pages: /states/arizona
