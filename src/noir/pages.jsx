@@ -93,6 +93,17 @@ function AboutLicenses() {
   );
 }
 
+// A hill between two home sections, in the colour of the next one, with a small sun that rises into place once (the brand motif: the sun over a
+// green hill). Drawn in code, not taken from the logo, and not animated after that one rise.
+const HillDivider = ({ from, to, flip = false }) => (
+  <div className={`n-hill${flip ? ' n-hill--flip' : ''}`} style={{ '--from': from, '--to': to }} aria-hidden="true">
+    <svg viewBox="0 0 1440 120" preserveAspectRatio="none" focusable="false">
+      <path d={flip ? 'M0 120 L0 84 C 360 40, 900 30, 1440 82 L1440 120 Z' : 'M0 120 L0 82 C 540 30, 1080 40, 1440 84 L1440 120 Z'} />
+    </svg>
+    <span className="n-hill__sun" />
+  </div>
+);
+
 // ───────────────────────── Home ─────────────────────────
 // Order: hero, path chooser, "which loan fits" tables, calculators, reviews, meet Nick. Then the footer (in <Page>).
 const QUICK = [
@@ -346,6 +357,7 @@ export function Home() {
         <div className="n-wrap">
           <h2 id="h-paths">What do you want to do?</h2>
           <div className="n-tiles">
+            <span className="n-arch" aria-hidden="true" />
             {QUICK.map((q, i) => (
               <Link key={q.id} className={`n-tile n-tile--${i}`} to={q.to}>
                 <Stock slot={q.slot} kind={i === 0 ? 'portrait' : 'tile'} sizes={i === 0 ? '(min-width: 1440px) 700px, (min-width: 900px) 50vw, 100vw' : '(min-width: 1440px) 590px, (min-width: 900px) 42vw, 100vw'} />
@@ -376,6 +388,7 @@ export function Home() {
         <HowSection />
       </section>
 
+      <HillDivider from="var(--white)" to="var(--green-deep)" />
       <section className="n-section n-deep n-dark" aria-labelledby="h-where">
         <div className="n-wrap">
           <h2 id="h-where">Where we lend</h2>
@@ -426,6 +439,7 @@ export function Home() {
         </div>
       </section>
 
+      <HillDivider from="var(--white)" to="var(--green)" flip />
       <section className="n-section n-cta" aria-labelledby="h-cta">
         <div className="n-wrap n-cta__in">
           <h2 id="h-cta">Start with your state.</h2>

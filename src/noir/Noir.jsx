@@ -10,7 +10,7 @@ import Stars from './Stars';
 import { OFFICE } from '../config/office';
 import HeaderVideo from './HeaderVideo';
 import videoManifest from '../content/video.json';
-import { registerAmbient, setMotionPaused, useMotionPaused, useReducedMotionFlag } from '../lib/ambient';
+import { registerAmbient, setMotionPaused, isMotionPaused, useMotionPaused, useReducedMotionFlag } from '../lib/ambient';
 import { ratingFor } from '../content/ratings';
 import {
   OFFICER, COMPANY, DRAFT_BANNER, DRAFT_BANNER_TEXT, MOCK_APPROVED, PHOTO_SLOTS, FOOTER_DISCLOSURE, EHO_STATEMENT, NMLS_CONSUMER_ACCESS, ZILLOW_PROFILE,
@@ -702,7 +702,8 @@ export default function Page({ children }) {
     const root = ref.current;
     if (!root) return undefined;
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (reduce || !('IntersectionObserver' in window)) return undefined;
+    // Reduced motion, or Pause motion pressed: everything is shown in its final place, nothing rises.
+    if (reduce || isMotionPaused() || !('IntersectionObserver' in window)) return undefined;
     // Only sections that start below the fold fade in, so nothing flashes on load.
     const els = [...root.querySelectorAll('main .n-section')].filter((el) => el.getBoundingClientRect().top > window.innerHeight);
     els.forEach((el) => el.setAttribute('data-reveal', ''));
@@ -714,6 +715,8 @@ export default function Page({ children }) {
     const marks = [
       ...[...root.querySelectorAll('main h2')].filter(below).map((el) => [el, 'n-mask']),
       ...[...root.querySelectorAll('.n-meet__photo, .n-photo img')].filter(below).map((el) => [el, 'n-clip']),
+      // the sun and hill motif: the arch behind the path tiles and the small suns on the hill dividers rise into place once
+      ...[...root.querySelectorAll('.n-arch, .n-hill__sun')].filter(below).map((el) => [el, 'n-riseonce']),
     ];
     marks.forEach(([el, c]) => el.classList.add(c, 'is-armed'));
     // The clipped element itself can report no area, so its parent is the one that is watched.

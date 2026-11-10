@@ -12,6 +12,7 @@ colors:
   green-deep: "#103714"
   sun: "#FAC03B"
   sun-deep: "#8A6200"
+  sun-pale: "#FDF0CC"
   star-empty: "#E4E1DA"
   star-empty-line: "#8F8B83"
   green-bright: "#73C13F"

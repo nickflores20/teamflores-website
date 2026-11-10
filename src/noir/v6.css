@@ -679,3 +679,24 @@ html[data-read] .n-readbar { display: block; position: absolute; left: 0; right:
 .n-office__load { position: absolute; left: 50%; bottom: 16px; transform: translateX(-50%); background: var(--ink); color: #fff; border-radius: var(--r-pill); padding: 10px 18px; font: 600 1rem/1 var(--sans); }
 .n-office__maplinks { font-size: 0.875rem; color: var(--muted); }
 @media (max-width: 899px) { .n-office { grid-template-columns: minmax(0, 1fr); } }
+
+/* ---- the sun and hill motif (one motif only, drawn in code) ---- */
+/* 1. a pale sun arch behind the three path tiles, rising once */
+.n-tiles { position: relative; isolation: isolate; }
+.n-arch { position: absolute; z-index: -1; left: 50%; top: -56px; width: min(88%, 1100px); aspect-ratio: 2 / 1; transform: translateX(-50%); border-radius: 50% 50% 0 0 / 100% 100% 0 0; background: #FDF0CC; pointer-events: none; }
+/* 2. hill dividers: the next section's colour as a hill, a small sun behind it */
+.n-hill { position: relative; height: clamp(48px, 7vw, 104px); background: var(--from); overflow: hidden; margin-bottom: -1px; }
+.n-hill svg { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 1; }
+.n-hill path { fill: var(--to); }
+.n-hill__sun { position: absolute; z-index: 0; left: 72%; top: 2%; width: clamp(28px, 3.4vw, 48px); aspect-ratio: 1; border-radius: 50%; background: var(--sun); }
+.n-hill--flip .n-hill__sun { left: 22%; }
+/* the one-time rise (armed by the page script only when motion is allowed) */
+.n-arch.n-riseonce.is-armed { opacity: 0; transform: translate(-50%, 48px); }
+.n-arch.n-riseonce.is-in { opacity: 1; transform: translate(-50%, 0); transition: opacity 900ms var(--ease-out), transform 900ms var(--ease-out); }
+.n-hill__sun.n-riseonce.is-armed { transform: translateY(70%); }
+.n-hill__sun.n-riseonce.is-in { transform: none; transition: transform 900ms var(--ease-out) 150ms; }
+/* 3. arch-top crops on the three path tile photos only */
+.n-tile .n-stock, .n-tile .n-stock img { border-radius: 50% 50% var(--r-img) var(--r-img) / 22% 22% var(--r-img) var(--r-img); }
+.n-tile::before { border-radius: 50% 50% var(--r-img) var(--r-img) / 22% 22% var(--r-img) var(--r-img); }
+@media (max-width: 899px) { .n-tile { border-radius: 50% 50% var(--r-img) var(--r-img) / 14% 14% var(--r-img) var(--r-img); } .n-tile .n-stock, .n-tile .n-stock img { border-radius: 50% 50% 0 0 / 18% 18% 0 0; } .n-arch { display: none; } }
+@media (prefers-reduced-motion: reduce) { .n-arch.n-riseonce, .n-hill__sun.n-riseonce { opacity: 1; transform: none; transition: none; } .n-arch { transform: translateX(-50%) !important; } }
