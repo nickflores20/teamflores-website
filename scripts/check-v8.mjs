@@ -147,8 +147,14 @@ const videoRequests = (reqs) => reqs.filter((u) => /\/video\/[^/]+\.(mp4|webm)(\
   const cards = await page.locator('.n-review').evaluateAll((els) => els.map((e) => ({ id: e.id.replace(/^r-/, ''), stars: e.querySelector('.n-stars .n-sr') ? e.querySelector('.n-stars .n-sr').textContent : '', tag: !!e.querySelector('.n-pending') })));
   const bad = cards.filter((c) => { const r = ratings.ratings[c.id]; return r ? !c.stars || c.tag : c.stars || !c.tag; });
   ok('stars: a review shows stars only if its source rating was read, otherwise no stars and a VERIFY tag', cards.length > 0 && bad.length === 0, JSON.stringify(bad));
-  const anna = cards.find((c) => c.id === 'bankrate-2026-10-19-annap');
-  ok('stars: the Bankrate review shows its own 10 out of 10', anna && /10 out of 10 on Bankrate, which is 5 out of 5 stars/.test(anna.stars), JSON.stringify(anna));
+  const shownIds = cards.map((c) => c.id);
+  const src = fs.readFileSync('src/content/reviews.js', 'utf8');
+  const flagged = [...src.matchAll(/"id": "([^"]+)"[\s\S]*?"claimFlag": (\[[^\]]*\])/g)].filter((m) => JSON.parse(m[2]).length).map((m) => m[1]);
+  ok('stars: flagged reviews (claim words) are not displayed', flagged.length > 0 && flagged.every((id) => !shownIds.includes(id)), JSON.stringify({ flagged, shownIds }));
+  ok('stars: every shown review has its source rating (no blanks left)', cards.every((c) => c.stars && !c.tag), JSON.stringify(cards));
+  ok('stars: the held 2026-07-23 review keeps its stored rating and stays hidden', ratings.ratings['zillow-2026-07-23-mohammadtehrani'] && ratings.ratings['zillow-2026-07-23-mohammadtehrani'].value === 1 && !shownIds.includes('zillow-2026-07-23-mohammadtehrani'));
+  const all = ratings.zillowProfile.ratings.map((x) => x.stars);
+  ok('stars: the 24 profile ratings average to the live Zillow rating', Math.abs(all.reduce((a, b) => a + b, 0) / all.length - parseFloat(rating)) < 0.005, String(all.length));
   ok('stars: every star row is aria-hidden SVG with a hidden sentence', await page.locator('.n-stars').evaluateAll((els) => els.every((e) => [...e.querySelectorAll('svg')].every((s) => s.getAttribute('aria-hidden') === 'true') && e.querySelector('.n-sr'))));
   ok('stars: the selected reviews label and the Zillow link stay', /Selected reviews\./.test(await page.locator('main').innerText()) && (await page.locator('a[href="https://www.zillow.com/lender-profile/floresnick/"]').count()) > 0);
   const ld = await page.evaluate(() => [...document.querySelectorAll('script[type="application/ld+json"]')].map((e) => e.textContent).join(''));

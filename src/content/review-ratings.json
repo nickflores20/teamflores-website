@@ -6,9 +6,251 @@
       "scale": 10,
       "source": "Bankrate",
       "readOn": "2026-11-09"
+    },
+    "zillow-2026-07-23-mohammadtehrani": {
+      "value": 1,
+      "scale": 5,
+      "source": "Zillow",
+      "readOn": "2026-11-09",
+      "readBy": "a person, from the live Zillow profile"
+    },
+    "zillow-2026-06-04-camillem": {
+      "value": 5,
+      "scale": 5,
+      "source": "Zillow",
+      "readOn": "2026-11-09",
+      "readBy": "a person, from the live Zillow profile"
+    },
+    "zillow-2025-10-10-anthonytran": {
+      "value": 5,
+      "scale": 5,
+      "source": "Zillow",
+      "readOn": "2026-11-09",
+      "readBy": "a person, from the live Zillow profile"
+    },
+    "zillow-2015-05-19-auggie88": {
+      "value": 5,
+      "scale": 5,
+      "source": "Zillow",
+      "readOn": "2026-11-09",
+      "readBy": "a person, from the live Zillow profile"
+    },
+    "zillow-2015-04-08-kirchie967": {
+      "value": 5,
+      "scale": 5,
+      "source": "Zillow",
+      "readOn": "2026-11-09",
+      "readBy": "a person, from the live Zillow profile"
+    },
+    "zillow-2015-04-07-rmcpro6667": {
+      "value": 5,
+      "scale": 5,
+      "source": "Zillow",
+      "readOn": "2026-11-09",
+      "readBy": "a person, from the live Zillow profile"
+    },
+    "zillow-2015-04-02-kim5139": {
+      "value": 5,
+      "scale": 5,
+      "source": "Zillow",
+      "readOn": "2026-11-09",
+      "readBy": "a person, from the live Zillow profile"
+    },
+    "zillow-2015-01-21-user92780871": {
+      "value": 5,
+      "scale": 5,
+      "source": "Zillow",
+      "readOn": "2026-11-09",
+      "readBy": "a person, from the live Zillow profile"
+    },
+    "zillow-2015-01-10-rmilay": {
+      "value": 5,
+      "scale": 5,
+      "source": "Zillow",
+      "readOn": "2026-11-09",
+      "readBy": "a person, from the live Zillow profile"
+    },
+    "zillow-2014-11-21-andres1manuel": {
+      "value": 5,
+      "scale": 5,
+      "source": "Zillow",
+      "readOn": "2026-11-09",
+      "readBy": "a person, from the live Zillow profile"
     }
   },
-  "notes": [
-    "Zillow: the reviews panel did not load (\"Connection error\"), so no per-review stars were read. Nothing was written for Zillow."
-  ]
+  "notes": [],
+  "zillowProfile": {
+    "readOn": "2026-11-09",
+    "note": "Every rating on the live Zillow profile, read by a person. \"review\" is the id of the review whose text is on file here, or null when its text was never copied (those ratings count in the average but show nowhere).",
+    "ratings": [
+      {
+        "name": "Mohammad Tehrani",
+        "date": "2026-07-23",
+        "stars": 1,
+        "loanType": "Refinance",
+        "review": "zillow-2026-07-23-mohammadtehrani"
+      },
+      {
+        "name": "Camille M.",
+        "date": "2026-06-04",
+        "stars": 5,
+        "loanType": "Purchase",
+        "review": "zillow-2026-06-04-camillem"
+      },
+      {
+        "name": "Anthony Tran",
+        "date": "2025-10-10",
+        "stars": 5,
+        "loanType": "Refinance",
+        "review": "zillow-2025-10-10-anthonytran"
+      },
+      {
+        "name": "auggie88",
+        "date": "2015-05-19",
+        "stars": 5,
+        "loanType": "Refinance",
+        "review": "zillow-2015-05-19-auggie88"
+      },
+      {
+        "name": "kirchie967",
+        "date": "2015-04-08",
+        "stars": 5,
+        "loanType": "Refinance",
+        "review": "zillow-2015-04-08-kirchie967"
+      },
+      {
+        "name": "rmcpro6667",
+        "date": "2015-04-07",
+        "stars": 5,
+        "loanType": "Refinance",
+        "review": "zillow-2015-04-07-rmcpro6667"
+      },
+      {
+        "name": "Kim5139",
+        "date": "2015-04-02",
+        "stars": 5,
+        "loanType": "Refinance",
+        "review": "zillow-2015-04-02-kim5139"
+      },
+      {
+        "name": "user92780871",
+        "date": "2015-01-21",
+        "stars": 5,
+        "loanType": "Purchase",
+        "review": "zillow-2015-01-21-user92780871"
+      },
+      {
+        "name": "rmilay",
+        "date": "2015-01-10",
+        "stars": 5,
+        "loanType": "Refinance",
+        "review": "zillow-2015-01-10-rmilay"
+      },
+      {
+        "name": "andres1manuel",
+        "date": "2014-11-21",
+        "stars": 5,
+        "loanType": "Refinance",
+        "review": "zillow-2014-11-21-andres1manuel"
+      },
+      {
+        "name": "claudiamq2286",
+        "date": "2014-11-16",
+        "stars": 5,
+        "loanType": null,
+        "review": null
+      },
+      {
+        "name": "1029",
+        "date": "2014-10-18",
+        "stars": 5,
+        "loanType": "Refinance",
+        "review": null
+      },
+      {
+        "name": "lantrinh168",
+        "date": "2014-10-16",
+        "stars": 5,
+        "loanType": "Purchase",
+        "review": null
+      },
+      {
+        "name": "cyimsrlv",
+        "date": "2014-10-08",
+        "stars": 5,
+        "loanType": "Purchase",
+        "review": null
+      },
+      {
+        "name": "Chen",
+        "date": "2014-10-07",
+        "stars": 5,
+        "loanType": "Refinance",
+        "review": null
+      },
+      {
+        "name": "Sarmiento",
+        "date": "2014-10-07",
+        "stars": 5,
+        "loanType": "Purchase",
+        "review": null
+      },
+      {
+        "name": "itsaudreyy",
+        "date": "2014-07-29",
+        "stars": 5,
+        "loanType": "Purchase",
+        "review": null
+      },
+      {
+        "name": "user41348206",
+        "date": "2014-07-28",
+        "stars": 5,
+        "loanType": "Refinance",
+        "review": null
+      },
+      {
+        "name": "CALVIN1046",
+        "date": "2014-07-28",
+        "stars": 5,
+        "loanType": "Refinance",
+        "review": null
+      },
+      {
+        "name": "onzfonzerelli",
+        "date": "2014-07-28",
+        "stars": 5,
+        "loanType": "Purchase",
+        "review": null
+      },
+      {
+        "name": "fjclasvegas",
+        "date": "2014-04-01",
+        "stars": 5,
+        "loanType": "Purchase",
+        "review": null
+      },
+      {
+        "name": "stephy dl",
+        "date": "2014-03-31",
+        "stars": 5,
+        "loanType": "Purchase",
+        "review": null
+      },
+      {
+        "name": "cbelene",
+        "date": "2014-02-12",
+        "stars": 5,
+        "loanType": "Refinance",
+        "review": null
+      },
+      {
+        "name": "pbrunold",
+        "date": "2014-02-10",
+        "stars": 5,
+        "loanType": "Refinance",
+        "review": null
+      }
+    ]
+  }
 }

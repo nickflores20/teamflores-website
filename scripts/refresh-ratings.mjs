@@ -73,5 +73,5 @@ try {
 } catch (e) { notes.push(`Zillow: ${String(e.message).slice(0, 80)}`); }
 
 await browser.close();
-fs.writeFileSync(FILE, JSON.stringify({ readOn: today, ratings, notes }, null, 2) + '\n');
+fs.writeFileSync(FILE, JSON.stringify({ ...prev, readOn: today, ratings, notes }, null, 2) + '\n');
 console.log('\n' + (notes.length ? notes.join('\n') : 'All ratings read.'));

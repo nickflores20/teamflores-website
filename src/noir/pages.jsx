@@ -4,8 +4,8 @@ import { Fragment, lazy, Suspense, useEffect, useRef, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import Page, {
   useMounted,
-  Pending, Ext, rich, PageHero, ContactBlock, PhotoSlot, ReviewAggregate, ReviewQuote, ReviewList, ReviewMarquee, LoanReviews, Band,
-  visibleReviews, heroReview, ZILLOW, READ_ON, formatDate, nickStateLinks,
+  Pending, Ext, rich, PageHero, ContactBlock, PhotoSlot, ReviewAggregate, ReviewList, ReviewMarquee, LoanReviews, Band,
+  visibleReviews, ZILLOW, READ_ON, formatDate, nickStateLinks,
 } from './Noir';
 import LeadForm from '../components/LeadForm';
 import { OFFICER, COMPANY, NMLS_CONSUMER_ACCESS, ZILLOW_PROFILE, FOOTER_DISCLOSURE, EHO_STATEMENT, SHOW_HEADSHOT, CALENDLY_URL } from '../config/site';
@@ -331,9 +331,7 @@ const MeetPhoto = () => (
 export function Home() {
   return (
     <Page>
-      <Hero>
-        <div className="n-voice"><ReviewQuote review={heroReview()} /></div>
-      </Hero>
+      <Hero />
 
       <section className="n-section n-bg-white" aria-labelledby="h-paths">
         <div className="n-wrap">

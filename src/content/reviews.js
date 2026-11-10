@@ -27,7 +27,8 @@ export const REVIEWS = [
     "loanType": null,
     "status": null,
     "chips": [],
-    "display": true,
+    "claimFlag": ["quick", "seamless"],
+    "display": false,
     "ownerResponse": ""
   },
   // HELD BACK, NOT DELETED: display is false for this review (title "Slow and non responding"). The owner asked for it to be held back
@@ -45,6 +46,7 @@ export const REVIEWS = [
     "loanType": "Refinance",
     "status": "Service date Jul 2026",
     "chips": [],
+    "claimFlag": [],
     "display": false,
     "ownerResponse": ""
   },
@@ -63,6 +65,7 @@ export const REVIEWS = [
       "CONVENTIONAL LOAN",
       "FIRST-TIME HOME BUYER"
     ],
+    "claimFlag": [],
     "display": true,
     "ownerResponse": ""
   },
@@ -81,7 +84,8 @@ export const REVIEWS = [
       "30 YEAR FIXED",
       "FHA LOAN"
     ],
-    "display": true,
+    "claimFlag": ["best", "efficient", "faster", "seamless", "smoothly", "top"],
+    "display": false,
     "ownerResponse": ""
   },
   {
@@ -96,6 +100,7 @@ export const REVIEWS = [
     "loanType": "Refinance",
     "status": "Closed May 2015",
     "chips": [],
+    "claimFlag": [],
     "display": true,
     "ownerResponse": ""
   },
@@ -111,7 +116,8 @@ export const REVIEWS = [
     "loanType": "Refinance",
     "status": "Closed Apr 2015",
     "chips": [],
-    "display": true,
+    "claimFlag": ["fast"],
+    "display": false,
     "ownerResponse": ""
   },
   {
@@ -126,7 +132,8 @@ export const REVIEWS = [
     "loanType": "Refinance",
     "status": "Closed Apr 2015",
     "chips": [],
-    "display": true,
+    "claimFlag": ["top"],
+    "display": false,
     "ownerResponse": ""
   },
   {
@@ -141,6 +148,7 @@ export const REVIEWS = [
     "loanType": "Refinance",
     "status": "Closed Apr 2015",
     "chips": [],
+    "claimFlag": [],
     "display": true,
     "ownerResponse": ""
   },
@@ -156,6 +164,7 @@ export const REVIEWS = [
     "loanType": "Purchase",
     "status": "Closed Jan 2015",
     "chips": [],
+    "claimFlag": [],
     "display": true,
     "ownerResponse": ""
   },
@@ -171,6 +180,7 @@ export const REVIEWS = [
     "loanType": "Refinance",
     "status": "Closed Jan 2015",
     "chips": [],
+    "claimFlag": ["best"],
     "display": false,
     "ownerResponse": "",
     "hold": "Holds a payment-difference claim (\"$800 less\") and a superlative. Compliance must clear it before it is shown."
@@ -187,6 +197,7 @@ export const REVIEWS = [
     "loanType": "Refinance",
     "status": "Closed Nov 2014",
     "chips": [],
+    "claimFlag": [],
     "display": true,
     "ownerResponse": ""
   }
