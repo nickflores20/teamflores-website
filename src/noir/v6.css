@@ -54,8 +54,8 @@ textarea.n-field { min-height: 120px; }
 /* ---- header: a white top bar, then a translucent main row that gains its blur and hairline once the page has scrolled ---- */
 .n-header { background: transparent; border-bottom: 0; }
 .n-topbar { background: var(--white); border-bottom: 1px solid var(--line); }
-.n-mainbar { background: rgba(250, 250, 250, 0.72); border-bottom: 1px solid transparent; transition: background-color 200ms var(--ease-out), border-color 200ms var(--ease-out); }
-.n-header[data-scrolled='true'] .n-mainbar { background: rgba(255, 255, 255, 0.8); border-bottom-color: rgba(0, 0, 0, 0.08); }
+.n-mainbar { background: rgba(250, 250, 250, 0.92); border-bottom: 1px solid transparent; transition: background-color 200ms var(--ease-out), border-color 200ms var(--ease-out); }
+.n-header[data-scrolled='true'] .n-mainbar { background: rgba(255, 255, 255, 0.92); border-bottom-color: rgba(0, 0, 0, 0.08); }
 @supports (backdrop-filter: blur(1px)) {
   .n-header[data-scrolled='true'] .n-mainbar { backdrop-filter: saturate(180%) blur(16px); -webkit-backdrop-filter: saturate(180%) blur(16px); }
 }
@@ -582,3 +582,44 @@ html[data-read] .n-readbar { display: block; position: absolute; left: 0; right:
 /* footer: the two divider lines run the full width of the footer, the same length; the text inside keeps a readable measure */
 .n-footer__states, .n-footer__legal { max-width: none; }
 .n-footer__states > *, .n-footer__legal > p { max-width: 64rem; }
+
+/* ---- text pages with Nick's card on the right (About, Reviews, Disclosures, Where we lend) ---- */
+.n-withside { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: clamp(32px, 5vw, 88px); align-items: start; }
+.n-nickcard { position: sticky; top: 140px; display: grid; gap: 16px; background: var(--white); border-radius: var(--r-img); padding: 24px; box-shadow: var(--shadow-float); }
+.n-nickcard__who { display: flex; gap: 16px; align-items: flex-start; }
+.n-nickcard__who img { flex: none; width: 120px; height: auto; aspect-ratio: 336 / 424; object-fit: cover; border-radius: var(--r-card); display: block; background: var(--line); }
+.n-nickcard__who > div { min-width: 0; }
+.n-nickcard__n { font: 700 1.25rem/1.25 var(--display); letter-spacing: -0.02em; }
+.n-nickcard__m { font-size: 0.875rem; color: var(--muted); margin: 4px 0 8px; line-height: 1.45; }
+.n-nickcard .n-link { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; }
+.n-nickcard .n-btn { width: 100%; }
+.n-nickcard__fine { font-size: 0.875rem; color: var(--muted); text-align: center; }
+@media (max-width: 1023px) { .n-withside { grid-template-columns: minmax(0, 1fr); } .n-nickcard { position: static; order: -1; max-width: 480px; } }
+
+/* ---- map: the panel beside the map (sticky) on wide screens, a bottom sheet on phones ---- */
+.n-usmap__stage { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 32px; align-items: start; }
+.n-usmap__side { position: sticky; top: 150px; }
+.n-usmap__side .n-usmap__panel { margin-top: 0; max-width: none; }
+.n-usmap__hint { font-size: 1rem; color: var(--muted); border: 1.5px dashed var(--line); border-radius: var(--r-card); padding: 20px 22px; }
+.n-deep .n-usmap__hint { color: #fff; border-color: rgba(255, 255, 255, 0.45); }
+.n-usmap.is-compact { max-width: none; }
+@media (max-width: 899px) {
+  .n-usmap__stage { grid-template-columns: minmax(0, 1fr); }
+  .n-usmap__side { position: static; }
+  .n-usmap__hint { display: none; }
+  .n-usmap__side .n-usmap__panel { position: fixed; left: 0; right: 0; bottom: 0; z-index: 70; border-radius: 24px 24px 0 0; max-height: 70vh; overflow: auto; padding: 22px 24px calc(24px + env(safe-area-inset-bottom)); box-shadow: 0 -12px 40px rgba(15, 40, 18, 0.18); animation: n-sheet-up 260ms var(--ease-out) both; }
+}
+@keyframes n-sheet-up { from { transform: translateY(100%); } to { transform: none; } }
+@media (prefers-reduced-motion: reduce) { .n-usmap__side .n-usmap__panel { animation: none; } }
+
+/* map on the deep green band: states with no license are a lighter neutral with a light border, so every shape holds 3:1 against the band;
+   Nick's states stay the brightest */
+.n-deep .n-usmap__base { fill: #6E8572; stroke: #B7C4B9; stroke-width: 1; }
+.n-deep .n-usmap__over { stroke: #B7C4B9; }
+
+/* over a dark band or a photo the header is solid white, with no blur */
+.n-header[data-dark='true'] .n-mainbar { background: var(--white); -webkit-backdrop-filter: none; backdrop-filter: none; border-bottom-color: rgba(0, 0, 0, 0.08); }
+
+/* Get started, step 4: fields at a readable width, consent text 14px */
+.n-flow .n-form__grid, .n-flow form .n-consent, .n-flow form .n-flow__nav { max-width: 560px; }
+.n-flow .n-consent, .n-flow .n-consent span { font-size: 0.875rem; }

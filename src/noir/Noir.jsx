@@ -309,9 +309,21 @@ export function Header() {
     window.addEventListener('scroll', on, { passive: true });
     return () => window.removeEventListener('scroll', on);
   }, []);
+  // While a dark band or a photo header is under the header, the header goes solid white (no see-through smudge over dark color).
+  const [dark, setDark] = useState(false);
+  useEffect(() => {
+    if (!('IntersectionObserver' in window)) return undefined;
+    const under = new Set();
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((e) => { if (e.isIntersecting) under.add(e.target); else under.delete(e.target); });
+      setDark(under.size > 0);
+    }, { rootMargin: '0px 0px -85% 0px' });
+    document.querySelectorAll('.n-deep, .n-cta, .n-band, .n-home__media, .n-pagehero--photo .n-vid, .n-pagehero--photo .n-stock, .n-tiles, .n-footer').forEach((el) => io.observe(el));
+    return () => io.disconnect();
+  }, [pathname]);
   return (
     <>
-      <header className="n-header" data-scrolled={scrolled}>
+      <header className="n-header" data-scrolled={scrolled} data-dark={dark}>
         <div className="n-readbar" aria-hidden="true" />
         <div className="n-topbar">
           <div className="n-wrap n-topbar__in">
@@ -367,6 +379,30 @@ export function PageHero({ crumbs, h1, lead, slug, startTo, photo, video }) {
         {kind && <Stock slot={photo} kind={kind} eager fetchHigh sizes="(min-width: 1024px) 560px, 100vw" />}
       </div>
     </header>
+  );
+}
+
+// Nick's card for the right side of text pages (About, Reviews, Disclosures, Where we lend): sticky on wide screens, first on phones.
+// The headshot is 150px (it is a 336px file, so never shown above 60 percent of its width).
+export function NickCard({ startTo = '/get-started', from = 'side-card' }) {
+  return (
+    <aside className="n-nickcard" aria-label="Talk with Nick Flores">
+      <div className="n-nickcard__who">
+        <picture>
+          <source type="image/avif" srcSet="/brand_assets/nick-336.avif" />
+          <source type="image/webp" srcSet="/brand_assets/nick-336.webp" />
+          <img src="/brand_assets/nick-336.webp" alt={`${OFFICER.name}, ${OFFICER.title} at ${COMPANY.name}`} width="150" height="189" loading="lazy" decoding="async" />
+        </picture>
+        <div>
+          <p className="n-nickcard__n">{OFFICER.name}</p>
+          <p className="n-nickcard__m">{OFFICER.title}<br />NMLS #{OFFICER.nmls}</p>
+          <a className="n-link" href={OFFICER.phoneHref}><Icon name="phone" size="sm" />{OFFICER.phoneDisplay}</a>
+        </div>
+      </div>
+      <Link className="n-btn n-btn--primary" to={startTo} data-from={from}>Get started</Link>
+      <p className="n-nickcard__fine">Not a commitment to lend.</p>
+      <Pending>NICK: NEW HEADSHOT: the file is 336 x 424, so it is shown at 150px or less. Send a larger one and it can be shown bigger and sharper</Pending>
+    </aside>
   );
 }
 

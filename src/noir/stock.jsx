@@ -27,12 +27,16 @@ const SIZES = {
 };
 
 // kind: hero (5:4), wide (21:9), tile (4:3), portrait (4:5), bg (16:9). Only kinds exported for that photo exist.
-export function Stock({ slot, kind = 'wide', className = '', eager = false, fetchHigh = false, sizes: sizesProp }) {
+// Sharpness rule: the file the browser picks must be at least 1.5 times the width the photo is shown at (2 times for the home hero). The sizes
+// attribute is the shown width, scaled by that factor (media conditions are left alone), so the browser asks for a big enough file.
+export const oversize = (sizes, f = 1.5) => sizes.replace(/(\d+(?:\.\d+)?)(px|vw)/g, (m, n, u, off, str) => (/width:\s*$/.test(str.slice(0, off)) ? m : `${Math.round(Number(n) * f)}${u}`));
+
+export function Stock({ slot, kind = 'wide', className = '', eager = false, fetchHigh = false, sizes: sizesProp, sharp = 1.5 }) {
   const m = slot && manifest[slot];
   const spec = m && m.kinds && m.kinds[kind];
   if (!spec) return null;
   const set = (ext) => spec.widths.map((w) => `/stock/${slot}-${kind}-${w}.${ext} ${w}w`).join(', ');
-  const sizes = sizesProp || SIZES[kind];
+  const sizes = oversize(sizesProp || SIZES[kind], sharp);
   const largest = spec.widths[spec.widths.length - 1];
   return (
     <picture className={`n-stock n-stock--${kind}${className ? ` ${className}` : ''}`}>

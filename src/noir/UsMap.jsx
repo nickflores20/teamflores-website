@@ -74,7 +74,7 @@ export default function UsMap({ compact = false }) {
   const pickedGroup = picked ? groups[picked.code] : null;
   const pickedInfo = picked ? STATE_INFO[picked.code] : null;
   const detail = !picked ? null : (
-    <div className="n-usmap__panel" ref={panel} tabIndex={-1} role="region" aria-label={`${picked.name} details`}>
+    <div className="n-usmap__panel" ref={panel} tabIndex={-1} role="dialog" aria-modal="false" aria-label={`${picked.name} details`}>
       <div className="n-usmap__panelhead">
         <h3>{picked.name}</h3>
         <button type="button" className="n-usmap__close" onClick={close}>Close</button>
@@ -126,11 +126,18 @@ export default function UsMap({ compact = false }) {
         <Key kind="nick">Nick Flores is licensed</Key>
         <Key kind="company">{COMPANY.name} is licensed</Key>
       </ul>
-      <div className="n-usmap__map" ref={box}>
-        {near && <Suspense fallback={null}><UsMapSvg groups={groups} onInfo={setActive} onPick={setPicked} /></Suspense>}
+      {/* The map and its panel side by side on wide screens (the panel stays in view); on phones the panel is a bottom sheet. */}
+      <div className="n-usmap__stage">
+        <div>
+          <div className="n-usmap__map" ref={box}>
+            {near && <Suspense fallback={null}><UsMapSvg groups={groups} onInfo={setActive} onPick={setPicked} /></Suspense>}
+          </div>
+          <p className="n-usmap__info" aria-live="polite">{info || 'Hover over or move to a state to see its status. Click or press Enter for details.'}</p>
+        </div>
+        <div className="n-usmap__side">
+          {detail || <p className="n-usmap__hint">Pick a state on the map to see who is licensed there, its state page and its housing agency.</p>}
+        </div>
       </div>
-      <p className="n-usmap__info" aria-live="polite">{info || 'Hover over or move to a state to see its status. Click or press Enter for details.'}</p>
-      {detail}
       {compact ? (
         <details className="n-usmap__details">
           <summary>See the lists of states</summary>

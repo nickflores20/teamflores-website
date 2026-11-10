@@ -4,7 +4,7 @@ import { Fragment, lazy, Suspense, useEffect, useRef, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import Page, {
   useMounted,
-  Pending, Ext, rich, PageHero, ContactBlock, PhotoSlot, ReviewAggregate, ReviewList, ReviewMarquee, LoanReviews, Band,
+  Pending, Ext, rich, PageHero, NickCard, ContactBlock, PhotoSlot, ReviewAggregate, ReviewList, ReviewMarquee, LoanReviews, Band,
   visibleReviews, ZILLOW, READ_ON, formatDate, nickStateLinks,
 } from './Noir';
 import LeadForm from '../components/LeadForm';
@@ -49,17 +49,6 @@ const Blocks = ({ blocks, steps = false }) => blocks.map((b, i) => {
   return null;
 });
 
-// The headshot: AVIF and WebP at two sizes, the original JPG as the fallback. The file is 336 x 424, so it is never enlarged.
-const Photo = ({ lazy: isLazy }) => (
-  <figure className="n-photo">
-    <picture>
-      <source type="image/avif" srcSet="/brand_assets/nick-224.avif 224w, /brand_assets/nick-336.avif 336w" sizes="200px" />
-      <source type="image/webp" srcSet="/brand_assets/nick-224.webp 224w, /brand_assets/nick-336.webp 336w" sizes="200px" />
-      <img src="/brand_assets/nick.jpg" alt={`${OFFICER.name}, ${OFFICER.title} at ${COMPANY.name}, in a dark suit and tie`} width="336" height="424" {...(isLazy ? { loading: 'lazy', decoding: 'async' } : { fetchpriority: 'high' })} />
-    </picture>
-    <figcaption><Pending>NICK: NEW HEADSHOT: the file is 336 x 424, so it is shown at that size or smaller. Send a larger one and it will be sharper</Pending></figcaption>
-  </figure>
-);
 
 // The closing band's form: a state dropdown (suggested from the visitor's approximate region after load) and Get started.
 function CtaStart() {
@@ -322,8 +311,8 @@ function FitTable({ data }) {
 
 const MeetPhoto = () => (
   <picture>
-    <source type="image/avif" srcSet="/brand_assets/nick-224.avif 224w, /brand_assets/nick-336.avif 336w" sizes="200px" />
-    <source type="image/webp" srcSet="/brand_assets/nick-224.webp 224w, /brand_assets/nick-336.webp 336w" sizes="200px" />
+    <source type="image/avif" srcSet="/brand_assets/nick-336.avif" />
+    <source type="image/webp" srcSet="/brand_assets/nick-336.webp" />
     <img className="n-meet__photo" src="/brand_assets/nick-336.webp" alt={`${OFFICER.name}, ${OFFICER.title} at ${COMPANY.name}`} width="336" height="424" loading="lazy" decoding="async" />
   </picture>
 );
@@ -339,7 +328,7 @@ export function Home() {
           <div className="n-tiles">
             {QUICK.map((q, i) => (
               <Link key={q.id} className={`n-tile n-tile--${i}`} to={q.to}>
-                <Stock slot={q.slot} kind={i === 0 ? 'portrait' : 'tile'} />
+                <Stock slot={q.slot} kind={i === 0 ? 'portrait' : 'tile'} sizes={i === 0 ? '(min-width: 1440px) 700px, (min-width: 900px) 50vw, 100vw' : '(min-width: 1440px) 590px, (min-width: 900px) 42vw, 100vw'} />
                 <span className="n-tile__t"><strong>{q.label}</strong><span>{q.line1}</span></span>
               </Link>
             ))}
@@ -579,8 +568,7 @@ export function About() {
     <Page>
       <PageHero crumbs={[{ label: 'Home', to: '/' }, { label: 'About' }]} h1="About Nick Flores" lead={`${OFFICER.title} at ${COMPANY.name}, helping home buyers and homeowners in the states where he is licensed.`} slug="about" />
       <section className="n-section n-section--rule">
-        <div className={SHOW_HEADSHOT ? 'n-wrap n-split' : 'n-wrap'}>
-          {SHOW_HEADSHOT && <div className="n-split__head"><Photo lazy /></div>}
+        <div className="n-wrap n-withside">
           <div className="n-article" style={{ display: 'block', maxWidth: 720 }}>
             <h2>Who is Nick Flores?</h2>
             <p>
@@ -617,6 +605,7 @@ export function About() {
             <ContactBlock />
             <PhotoSlot label="A client closing" note="A real photo from a closing, with the client's permission" />
           </div>
+          {SHOW_HEADSHOT && <NickCard from="about-card" />}
         </div>
       </section>
       <Band slug="about" heading="Have a question for Nick?" />
@@ -670,9 +659,12 @@ export function Reviews() {
     <Page>
       <PageHero crumbs={[{ label: 'Home', to: '/' }, { label: 'Reviews' }]} h1="Reviews of Nick Flores" lead="Reviews from Zillow and Bankrate, each with its date and a link to where it was posted. Newest first." />
       <section className="n-section n-section--rule">
-        <div className="n-wrap">
-          <ReviewAggregate />
-          <ReviewList reviews={list} />
+        <div className="n-wrap n-withside">
+          <div>
+            <ReviewAggregate />
+            <ReviewList reviews={list} />
+          </div>
+          <NickCard from="reviews-card" />
         </div>
       </section>
       <section className="n-section n-section--rule" aria-labelledby="h-about-reviews">
@@ -701,7 +693,8 @@ export function WhereWeLend() {
     <Page>
       <PageHero crumbs={[{ label: 'Home', to: '/' }, { label: 'Where we lend' }]} h1="Where does Nick lend?" lead="A loan officer must be licensed in the state where the home is. Here is where Nick Flores and SunnyHill Financial are licensed." slug="where-we-lend" photo="aerial-golden" video="aerial-sunset" />
       <section className="n-section n-section--rule">
-        <div className="n-wrap n-article" style={{ display: 'block' }}>
+        <div className="n-wrap n-withside">
+        <div className="n-article" style={{ display: 'block' }}>
           <h2>Which states can Nick lend in?</h2>
           {nick.length > 0 ? (
             <p>
@@ -720,6 +713,10 @@ export function WhereWeLend() {
           <p>
             <Pending>COMPLIANCE: read NMLS Consumer Access for NMLS 422150 and 1708856 by hand and set each state to verified in src/content/states.js (VERIFY-STATES.md). Until then these states are owner-confirmed only</Pending>
           </p>
+        </div>
+        <NickCard from="where-card" />
+        </div>
+        <div className="n-wrap" style={{ marginTop: 48 }}>
           <UsMap />
           <h2>Where is Nick&apos;s office?</h2>
           <p>
@@ -815,8 +812,8 @@ export function StatePage({ code }) {
           <p className="n-statecard__h">{nickLit ? `Nick is licensed in ${name}` : `Nick's ${name} license is being checked`}</p>
           <div className="n-statecard__who">
             <picture>
-              <source type="image/avif" srcSet="/brand_assets/nick-224.avif 224w, /brand_assets/nick-336.avif 336w" sizes="150px" />
-              <source type="image/webp" srcSet="/brand_assets/nick-224.webp 224w, /brand_assets/nick-336.webp 336w" sizes="150px" />
+              <source type="image/avif" srcSet="/brand_assets/nick-336.avif" />
+              <source type="image/webp" srcSet="/brand_assets/nick-336.webp" />
               <img src="/brand_assets/nick-336.webp" alt={`${OFFICER.name}, ${OFFICER.title} at ${COMPANY.name}`} width="150" height="189" loading="lazy" decoding="async" />
             </picture>
             <div>
@@ -888,7 +885,8 @@ export function Disclosures() {
       <PageHero crumbs={[{ label: 'Home', to: '/' }, { label: 'Disclosures and licenses' }]} h1="Disclosures and licenses" lead="Who is licensed, where to check, and the notices that apply to loans on this site." />
       <section className="n-section n-section--rule">
         {/* Draft pending compliance review. */}
-        <div className="n-wrap n-article" style={{ display: 'block', maxWidth: 760 }}>
+        <div className="n-wrap n-withside">
+        <div className="n-article" style={{ display: 'block', maxWidth: 760 }}>
           <p><Pending>COMPLIANCE: this page is a draft and needs review by SunnyHill Financial compliance and legal before launch</Pending></p>
           <h2>Who is licensed, and where can I check?</h2>
           <p>
@@ -936,6 +934,8 @@ export function Disclosures() {
             {EHO_STATEMENT}.{' '}
             <Pending>COMPLIANCE: LOGO: confirm the size and placement of the HUD Equal Housing Opportunity logo (source in ASSETS.md)</Pending>
           </p>
+        </div>
+        <NickCard from="disclosures-card" />
         </div>
       </section>
     </Page>
@@ -991,12 +991,18 @@ export function Accessibility() {
       <section className="n-section n-section--rule">
         <div className="n-wrap n-article" style={{ display: 'block', maxWidth: 760 }}>
           <p><Pending>COMPLIANCE: the accessibility statement is a draft and needs review by SunnyHill Financial legal before launch</Pending></p>
-          <h2>What are you doing about it?</h2>
+          <h2>What standard does this site aim for?</h2>
           <p>
-            This site is built to work with a keyboard, a screen reader and zoom. Text is set large with strong contrast, every link and button
-            can be reached and used without a mouse, and motion switches off if your device asks for less motion. We aim to meet the Web Content
-            Accessibility Guidelines (WCAG) 2.2, level AA, and we check pages with automated tools and by hand.
+            We aim to meet the Web Content Accessibility Guidelines (WCAG) 2.2, level AA.{' '}
+            <Pending>COMPLIANCE: approve this wording, and whether the site may say it aims to meet WCAG 2.2 AA</Pending>
           </p>
+          <h2>What does that mean on this site?</h2>
+          <ul className="n-list">
+            <li>Every link, button and form can be used with a keyboard.</li>
+            <li>Pages are built to work with screen readers and with browser zoom.</li>
+            <li>Moving parts stop when your device asks for less motion, and a Pause motion button stops them at any time.</li>
+            <li>Pages are checked with automated tools and by hand. Automated tools do not find every problem.</li>
+          </ul>
           <h2>How do I get help using this site?</h2>
           <p>
             Call <a className="n-link" href={OFFICER.phoneHref}>{OFFICER.phoneDisplay}</a> or write to{' '}
@@ -1022,7 +1028,12 @@ export function CalculatorPage() {
   return (
     <Page>
       <PageHero crumbs={[{ label: 'Home', to: '/' }, { label: 'Calculator' }]} h1="Mortgage payment calculator" lead="An educational estimate you run with your own numbers. It is not a rate quote, an offer, or a commitment to lend." slug="calculator" />
-      {/* Static text so crawlers and AI search can read what the calculator does, even before JavaScript runs. */}
+      <section className="n-calc">
+        <ClientOnly fallback={<div style={{ minHeight: 480, padding: '64px 24px' }}>Loading calculator...</div>}>
+          <MortgageCalculator />
+        </ClientOnly>
+      </section>
+      {/* The explanation sits under the tool. It is static text, so crawlers and AI search read it before JavaScript runs. */}
       <section className="n-section n-section--rule">
         <div className="n-wrap n-article" style={{ display: 'block' }}>
           <h2>How is a monthly mortgage payment calculated?</h2>
@@ -1037,11 +1048,6 @@ export function CalculatorPage() {
           <h2>What does the calculator leave out?</h2>
           <p>It does not show closing costs, HOA dues, or your actual loan terms, which depend on the loan program, your finances, the property, and underwriting approval.</p>
         </div>
-      </section>
-      <section className="n-calc">
-        <ClientOnly fallback={<div style={{ minHeight: 480, padding: '64px 24px' }}>Loading calculator...</div>}>
-          <MortgageCalculator />
-        </ClientOnly>
       </section>
       <Band slug="calculator" heading="Want numbers for your own situation?" text="A calculator only tests assumptions. Talk with Nick about real options." />
     </Page>

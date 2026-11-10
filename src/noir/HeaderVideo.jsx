@@ -5,9 +5,10 @@
 import { useEffect, useRef, useState } from 'react';
 import manifest from '../content/video.json';
 import { registerAmbient, useMotionPaused } from '../lib/ambient';
+import { oversize } from './stock';
 
 const POSTER_W = [640, 960, 1280];
-const SIZES = '(min-width: 1024px) 560px, 100vw';
+const SIZES = oversize('(min-width: 1024px) 560px, 100vw');
 
 const allowed = () => {
   if (typeof window === 'undefined') return false;
