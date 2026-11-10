@@ -3,6 +3,7 @@ import {
   ALLOW_INDEXING, SITE_URL, BRAND_NAME, OFFICER, COMPANY, ZILLOW_PROFILE, LINKEDIN_URL, NMLS_PERSON_URL, NMLS_COMPANY_URL,
 } from '../config/site';
 import { ARTICLES } from '../content/articles';
+import { OFFICE } from '../config/office';
 import { nickStateCodes, stateName } from '../content/states';
 
 const OG_IMAGE = `${SITE_URL}/assets/og-image.jpg`;
@@ -83,6 +84,11 @@ export function buildSchema(route) {
           'Mortgage loan officer services for home buyers and homeowners in the states where Nick Flores is licensed.',
         areaServed: areaServed(),
         employee: { '@id': personId },
+        // The office address and hours go into the schema only once someone has confirmed them (src/config/office.js).
+        ...(OFFICE.confirmed ? {
+          address: { '@type': 'PostalAddress', streetAddress: `${OFFICE.street}, ${OFFICE.suite}`, addressLocality: OFFICE.city, addressRegion: OFFICE.region, postalCode: OFFICE.zip, addressCountry: 'US' },
+          openingHours: OFFICE.hours,
+        } : {}),
       },
       {
         '@type': 'Person',

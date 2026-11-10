@@ -15,6 +15,7 @@ import Tabs from './Tabs';
 import Hero from './Hero';
 import MiniMap from './MiniMap';
 import StateArt from './StateArt';
+import OfficeCard from './OfficeCard';
 import StateOptions from './StateOptions';
 import { GuessLine, NickNotice } from './GuessNote';
 import { useGeoState } from '../lib/useGeoState';
@@ -551,6 +552,11 @@ export function ArticlePage({ slug, draft = false }) {
           </aside>
         </div>
       </section>
+      {slug === 'henderson-mortgage-loan-officer' && (
+        <section className="n-section n-bg-warm" aria-label="Nick's office">
+          <div className="n-wrap"><OfficeCard /></div>
+        </section>
+      )}
       {a.reviews && <LoanReviews {...a.reviews} />}
       {a.related && (
         <section className="n-section n-section--rule" aria-labelledby="h-more">
@@ -611,6 +617,9 @@ export function About() {
           {SHOW_HEADSHOT && <NickCard from="about-card" />}
         </div>
       </section>
+      <section className="n-section n-bg-warm" aria-label="Nick's office">
+        <div className="n-wrap"><OfficeCard /></div>
+      </section>
       <Band slug="about" heading="Have a question for Nick?" />
     </Page>
   );
@@ -626,7 +635,6 @@ export function Contact() {
           <div className="n-split__head"><h2>How do I reach Nick?</h2></div>
           <div>
             <ContactBlock />
-            <p className="n-hours" style={{ marginTop: 20 }}>Hours: <Pending>NICK: office hours</Pending></p>
             <p>
               Please do not send your Social Security number, bank numbers, or other sensitive details by email or through the form.
               Nick will tell you how to share documents safely.
@@ -650,6 +658,9 @@ export function Contact() {
           {CALENDLY_URL ? <p><a className="n-link" href={CALENDLY_URL} target="_blank" rel="noopener noreferrer">Book a time to talk</a></p> : null}
           <p><Pending>NICK: Calendly link: set VITE_CALENDLY_URL to your real booking link and it shows here and on the Get started done screen</Pending></p>
         </div>
+      </section>
+      <section className="n-section n-bg-warm" aria-label="Nick's office">
+        <div className="n-wrap"><OfficeCard /></div>
       </section>
     </Page>
   );
@@ -826,6 +837,11 @@ export function StatePage({ code }) {
         </aside>
         </div>
       </section>
+      {code === 'NV' && (
+        <section className="n-section n-bg-warm" aria-label="Nick's office">
+          <div className="n-wrap"><OfficeCard /></div>
+        </section>
+      )}
       {matching.length > 0 && (
         <section className="n-section n-section--rule" aria-labelledby="h-state-rev">
           <div className="n-wrap">

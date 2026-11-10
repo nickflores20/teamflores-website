@@ -7,12 +7,13 @@ import './noir.css';
 import './v6.css';
 import { Stock, headerKind } from './stock';
 import Stars from './Stars';
+import { OFFICE } from '../config/office';
 import HeaderVideo from './HeaderVideo';
 import videoManifest from '../content/video.json';
 import { registerAmbient, setMotionPaused, useMotionPaused, useReducedMotionFlag } from '../lib/ambient';
 import { ratingFor } from '../content/ratings';
 import {
-  OFFICER, COMPANY, OFFICE, DRAFT_BANNER, DRAFT_BANNER_TEXT, MOCK_APPROVED, PHOTO_SLOTS, FOOTER_DISCLOSURE, EHO_STATEMENT, NMLS_CONSUMER_ACCESS, ZILLOW_PROFILE,
+  OFFICER, COMPANY, DRAFT_BANNER, DRAFT_BANNER_TEXT, MOCK_APPROVED, PHOTO_SLOTS, FOOTER_DISCLOSURE, EHO_STATEMENT, NMLS_CONSUMER_ACCESS, ZILLOW_PROFILE,
 } from '../config/site';
 import { ctaUrl } from '../lib/cta';
 import { nickStateCodes, stateName } from '../content/states';
@@ -415,7 +416,7 @@ export function ContactBlock() {
       <span className="n-contact__row"><Icon name="user" size="sm" /><span><strong>{OFFICER.contactName}</strong>, NMLS {OFFICER.nmls}</span></span>
       <span className="n-contact__row"><Icon name="phone" size="sm" /><a className="n-link" href={OFFICER.phoneHref}>{OFFICER.phoneDisplay}</a></span>
       <span className="n-contact__row"><Icon name="mail" size="sm" /><a className="n-link" href={`mailto:${OFFICER.email}`}>{OFFICER.email}</a></span>
-      <span className="n-contact__row"><Icon name="pin" size="sm" /><span>{OFFICE.line1}, {OFFICE.city}<br /><Pending>{OFFICE.verify}</Pending></span></span>
+      <span className="n-contact__row"><Icon name="pin" size="sm" /><span>{OFFICE.street}, {OFFICE.suite}<br />{OFFICE.city}, {OFFICE.region} {OFFICE.zip}</span></span>
     </address>
   );
 }
@@ -631,8 +632,10 @@ export function Footer() {
               {COMPANY.legalName}<br />
               <a className="n-link" href={NMLS_CONSUMER_ACCESS} target="_blank" rel="noopener noreferrer">Company NMLS #{COMPANY.nmls}</a>
             </p>
-            <div style={{ marginTop: 16 }}><ContactBlock /></div>
-            <p className="n-hours" style={{ marginTop: 10 }}><Icon name="clock" size="sm" /> Hours: <Pending>NICK: office hours</Pending></p>
+            <address className="n-contact" style={{ marginTop: 16 }}>
+              <span className="n-contact__row"><Icon name="phone" size="sm" /><a className="n-link" href={OFFICE.phoneHref}>{OFFICE.phoneDisplay}</a></span>
+              <span className="n-contact__row"><Icon name="pin" size="sm" /><span>{OFFICE.street}, {OFFICE.suite}<br />{OFFICE.city}, {OFFICE.region} {OFFICE.zip}</span></span>
+            </address>
           </div>
           {FOOT.map(([h, items]) => (
             <nav key={h} aria-label={h}>

@@ -37,12 +37,7 @@ export const OFFICER = {
 export const COMPANY = { name: 'SunnyHill Financial', legalName: 'SunnyHill Financial, Inc.', nmls: '1708856' };
 export const BRAND_NAME = 'SunnyHill Financial - Nick Flores';
 
-// Office, as given by Nick's team. Address and hours still need Nick's confirmation.
-export const OFFICE = {
-  line1: '871 Coronado Center Drive, Suite 200, Office 230',
-  city: 'Henderson NV',
-  verify: 'NICK: confirm the office address, suite and office number, and hours',
-};
+// The office lives in src/config/office.js.
 
 export const NMLS_CONSUMER_ACCESS = 'https://www.nmlsconsumeraccess.org';
 export const ZILLOW_PROFILE = 'https://www.zillow.com/lender-profile/floresnick/';
@@ -75,6 +70,11 @@ export const NMLS_PERSON_URL = 'https://www.nmlsconsumeraccess.org/EntityDetails
 export const NMLS_COMPANY_URL = 'https://www.nmlsconsumeraccess.org/EntityDetails.aspx/COMPANY/1708856';
 
 export const UTM = { source: 'website', medium: 'cta', campaign: 'nv-lead-gen' };
+
+// The "Apply now" link, unchanged: SunnyHill's secure application page, with the campaign tag above added by src/lib/cta.js.
+// [[VERIFY: SUNNYHILL: which application link and campaign tag to use for all states. The tag "nv-lead-gen" reads Nevada-only, and Zillow lists a
+// different link (sunnyhillfinancial.pos.yoursonar.com). See OFFICE-VERIFY.md]]
+export const APPLY_URL = SONAR_URLS.startApplication;
 
 export const CTAS = {
   startApplication: { key: 'startApplication', label: 'Start Application', utmContent: 'start-application' },
