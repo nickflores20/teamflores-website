@@ -58,7 +58,9 @@ function stripMarkers() {
       if (!/[\\/]src[\\/].*\.(jsx?|tsx?)$/.test(id)) return null;
       const out = code
         .replace(/<Pending(\s[^>]*)?>[\s\S]*?<\/Pending>/g, (m, a) => `<Pending${a || ''} />`)
-        .replace(/\s?\[\[VERIFY[^\]]*\]\]/g, '');
+        // A marker becomes a private-use character that rich() (Noir.jsx) splits on and drops. The text on each side then stays a separate
+        // text node, exactly as in the server render (where the note was a <span>, and the prerender leaves an empty comment in its place).
+        .replace(/\[\[VERIFY[^\]]*\]\]/g, '\\uE000');
       return out === code ? null : { code: out, map: null };
     },
   };

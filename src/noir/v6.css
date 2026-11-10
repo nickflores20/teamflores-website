@@ -578,3 +578,7 @@ html[data-read] .n-readbar { display: block; position: absolute; left: 0; right:
 .n-statecard .n-btn { width: 100%; }
 .n-statecard__fine { font-size: 0.875rem; color: var(--muted); text-align: center; }
 @media (max-width: 1023px) { .n-statelayout { grid-template-columns: minmax(0, 1fr); } .n-statecard { position: static; order: -1; } }
+
+/* footer: the two divider lines run the full width of the footer, the same length; the text inside keeps a readable measure */
+.n-footer__states, .n-footer__legal { max-width: none; }
+.n-footer__states > *, .n-footer__legal > p { max-width: 64rem; }

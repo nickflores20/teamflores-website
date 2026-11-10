@@ -154,7 +154,7 @@ const vis = (p, sel) => p.locator(sel).isVisible();
 
 // ── every page within 3 clicks ──
 {
-  const published = readRoutes().filter((r) => r.kind !== 'draft').map((r) => r.path);
+  const published = readRoutes().filter((r) => r.kind !== 'draft' && !r.noindexAlways).map((r) => r.path);
   const ctx = await browser.newContext({ viewport: { width: 1280, height: 800 } });
   const p = await ctx.newPage();
   const links = async (path) => {

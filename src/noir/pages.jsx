@@ -488,6 +488,12 @@ function useReadBar() {
 
 export function ArticlePage({ slug, draft = false }) {
   useReadBar();
+  // A link like /conventional-loans#fixed-or-adjustable opens that question and scrolls to it.
+  useEffect(() => {
+    const id = decodeURIComponent((window.location.hash || '').slice(1));
+    const el = id && document.getElementById(id);
+    if (el && el.tagName === 'DETAILS') { el.open = true; el.scrollIntoView({ block: 'start' }); }
+  }, [slug]);
   const a = draft ? DRAFT_PAGES[slug] : ARTICLES[slug];
   const [intro, ...rest] = a.sections;
   const fit = rest.find((s) => /(good fit|right fit|who is)/i.test(s.h));
@@ -529,7 +535,7 @@ export function ArticlePage({ slug, draft = false }) {
                 <h2>Questions and answers</h2>
                 <div className="n-faq">
                   {faq.map((s) => (
-                    <details key={s.h}>
+                    <details key={s.h} id={s.id}>
                       <summary>{s.h}</summary>
                       <div className="n-faq__a"><Blocks blocks={s.blocks} steps={/steps/i.test(s.h)} /></div>
                     </details>
@@ -736,7 +742,16 @@ const STATE_LOANS = [['/fha-loans', 'FHA loans'], ['/va-loans', 'VA loans'], ['/
 // The tile-roof aerial reads as the Southwest, so only those states get it. Every other state gets the house photo.
 const SUNBELT = ['NV', 'AZ', 'CA', 'TX', 'FL'];
 
+const GOALS_OK = ['buy', 'refinance', 'equity'];
 export function StatePage({ code }) {
+  // A goal chosen on the home page (?goal=) rides along into Get started. Read after hydration, so the static page is the same for everyone.
+  const [goal, setGoal] = useState('');
+  useEffect(() => {
+    const g = new URLSearchParams(window.location.search).get('goal');
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- the query string only exists in the browser
+    if (GOALS_OK.includes(g)) setGoal(g);
+  }, []);
+  const startHref = `/get-started?state=${code}${goal ? `&goal=${goal}` : ''}`;
   const info = STATE_INFO[code];
   const name = stateName(code);
   const nickLit = nickStateCodes().includes(code);
@@ -748,7 +763,7 @@ export function StatePage({ code }) {
         h1={`Home loans in ${name}`}
         lead={nickLit ? `Nick Flores is licensed in ${name}. Here is what he offers and where to check.` : `Nick's license in ${name} is still being checked. Call to confirm.`}
         slug={`state-${code.toLowerCase()}`}
-        startTo={`/get-started?state=${code}`}
+        startTo={startHref}
         photo={SUNBELT.includes(code) ? 'aerial-pools' : 'countryside'}
         video="aerial-hills"
       />
@@ -812,7 +827,7 @@ export function StatePage({ code }) {
               <a className="n-link" href={OFFICER.phoneHref}><Icon name="phone" size="sm" />{OFFICER.phoneDisplay}</a>
             </div>
           </div>
-          <Link className="n-btn n-btn--primary" to={`/get-started?state=${code}`} data-from={`state-card-${code.toLowerCase()}`}>Get started in {name}</Link>
+          <Link className="n-btn n-btn--primary" to={startHref} data-from={`state-card-${code.toLowerCase()}`}>Get started in {name}</Link>
           <p className="n-statecard__fine">Not a commitment to lend.</p>
         </aside>
         </div>
@@ -1031,6 +1046,40 @@ export function CalculatorPage() {
         </ClientOnly>
       </section>
       <Band slug="calculator" heading="Want numbers for your own situation?" text="A calculator only tests assumptions. Talk with Nick about real options." />
+    </Page>
+  );
+}
+
+// ───────────────────────── /loans: every loan page in one list (the "Loans" breadcrumb goes here) ─────────────────────────
+export function LoansIndex() {
+  return (
+    <Page>
+      <PageHero crumbs={[{ label: 'Home', to: '/' }, { label: 'Loans' }]} h1="Home loan options" lead="Each loan has its own page with how it works, who it can fit, what to gather, and the official sources." slug="loans" />
+      <section className="n-section n-bg-white" aria-labelledby="h-loans-buy">
+        <div className="n-wrap">
+          <h2 id="h-loans-buy">Loans for buying a home</h2>
+          <Links items={[
+            { to: '/fha-loans', title: 'FHA loans', text: 'A loan insured by the Federal Housing Administration.' },
+            { to: '/va-loans', title: 'VA loans', text: 'A loan backed by the U.S. Department of Veterans Affairs.' },
+            { to: '/conventional-loans', title: 'Conventional loans', text: 'Fixed and adjustable rates, with no government guarantee.' },
+            { to: '/jumbo-loans', title: 'Jumbo loans', text: 'For a loan amount above the usual limit.' },
+          ]} />
+          <h2 style={{ marginTop: 56 }}>Refinancing and home equity</h2>
+          <Links items={[
+            { to: '/refinance', title: 'Refinance', text: 'When a refinance makes sense and when it does not.' },
+            { to: '/rate-and-term-refinance', title: 'Rate-and-term refinance', text: 'Replace your loan with a new rate or term.' },
+            { to: '/va-refinance', title: 'VA refinance', text: 'Refinance options for eligible veterans and service members.' },
+            { to: '/cash-out-refinance', title: 'Cash-out refinance', text: 'Borrow against your home, with the risks first.' },
+          ]} />
+          <h2 style={{ marginTop: 56 }}>Help for buyers</h2>
+          <Links items={[
+            { to: '/buy-a-home', title: 'Buy a home', text: 'The steps from the first call to closing.' },
+            { to: '/first-time-buyer', title: 'First-time buyers', text: 'The paperwork and the questions worth asking early.' },
+            { to: '/down-payment-help', title: 'Down payment help', text: 'Where help can come from, and where to read the rules.' },
+          ]} />
+        </div>
+      </section>
+      <Band slug="loans" />
     </Page>
   );
 }

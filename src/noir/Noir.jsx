@@ -31,6 +31,7 @@ export const SOURCES = {
   vaFee: 'https://www.va.gov/housing-assistance/home-loans/funding-fee-and-closing-costs/',
   cfpbBuying: 'https://www.consumerfinance.gov/owning-a-home/',
   cfpbEstimate: 'https://www.consumerfinance.gov/owning-a-home/loan-estimate/',
+  cfpbArm: 'https://www.consumerfinance.gov/ask-cfpb/what-is-the-difference-between-a-fixed-rate-and-adjustable-rate-mortgage-arm-loan-en-100/',
   nhd: 'https://www.homeispossiblenv.org/',
   nhdLenders: 'https://www.homeispossiblenv.org/find-lender-agent/find-lender.php',
   nhdEducation: 'https://www.homeispossiblenv.org/page/buyers-education',
@@ -79,8 +80,9 @@ export function Ext({ href, children }) {
 // Tiny markup for page copy: [text](/path) internal link, [text](sourceKey or https://...) outside link,
 // [[VERIFY: WHO: what]] pending note.
 export function rich(text) {
-  const parts = String(text).split((import.meta.env.DEV || import.meta.env.SSR) ? /(\[\[VERIFY:[^\]]*\]\]|\[[^\]]+\]\([^)]+\))/g : /(\[[^\]]+\]\([^)]+\))/g);
+  const parts = String(text).split((import.meta.env.DEV || import.meta.env.SSR) ? /(\[\[VERIFY:[^\]]*\]\]|\[[^\]]+\]\([^)]+\))/g : /(|\[[^\]]+\]\([^)]+\))/g);
   return parts.map((part, i) => {
+    if (part === '') return null; // where a note was (production build): nothing, but the text around it stays in two pieces
     let m = (import.meta.env.DEV || import.meta.env.SSR) && part.match(/^\[\[VERIFY:\s*([^\]]*)\]\]$/);
     if (m) return <Pending key={i}>{m[1].trim()}</Pending>;
     m = part.match(/^\[([^\]]+)\]\(([^)]+)\)$/);
@@ -127,22 +129,24 @@ export const MENUS = [
       ['/va-loans', 'VA loans'],
       ['/conventional-loans', 'Conventional loans'],
       ['/jumbo-loans', 'Jumbo loans'],
-      ['/conventional-loans', 'Fixed and adjustable rate'],
+      ['/conventional-loans#fixed-or-adjustable', 'Fixed and adjustable rate'],
+      ['/loans', 'All loan options'],
     ],
   },
   {
-    key: 'tools', label: 'Calculators',
+    key: 'tools', label: 'Tools',
     popular: [
       ['/mortgage-calculator', 'Mortgage calculator'],
       ['/tools/document-checklist', 'Document checklist'],
-      ['/tools/which-loan', 'Which loan to read about'],
+      ['/tools/which-loan', 'Which loan guide'],
+      ['/tools', 'All tools'],
     ],
   },
   {
     key: 'about', label: 'About',
     popular: [
       ['/about', 'About Nick'],
-      ['/learn', 'Learn: videos'],
+      ['/learn', 'Videos'],
     ],
   },
 ];
@@ -572,7 +576,7 @@ export function Band({ slug, heading = 'Talk with Nick', text = 'Send a short me
 const FOOT = [
   ['Loan options', [['/fha-loans', 'FHA loans'], ['/va-loans', 'VA loans'], ['/conventional-loans', 'Conventional loans'], ['/jumbo-loans', 'Jumbo loans'], ['/cash-out-refinance', 'Cash-out refinance']]],
   ['Buy and refinance', [['/buy-a-home', 'Buy a home'], ['/first-time-buyer', 'First-time buyer'], ['/down-payment-help', 'Down payment help'], ['/refinance', 'Refinance'], ['/rate-and-term-refinance', 'Rate-and-term refinance'], ['/va-refinance', 'VA refinance']]],
-  ['SunnyHill and Nick', [['/about', 'About Nick'], ['/learn', 'Learn'], ['/reviews', 'Reviews'], ['/mortgage-calculator', 'Calculators'], ['/tools/document-checklist', 'Document checklist'], ['/tools/which-loan', 'Which loan to read about'], ['/where-we-lend', 'Where we lend']]],
+  ['SunnyHill and Nick', [['/about', 'About Nick'], ['/learn', 'Videos'], ['/reviews', 'Reviews'], ['/mortgage-calculator', 'Calculators'], ['/tools/document-checklist', 'Document checklist'], ['/tools/which-loan', 'Which loan guide'], ['/where-we-lend', 'Where we lend']]],
   ['Legal and support', [['/disclosures-and-licenses', 'Disclosures and licenses'], ['/privacy', 'Privacy policy'], ['/terms', 'Terms'], ['/accessibility', 'Accessibility'], ['/contact', 'Talk to us']]],
 ];
 export const FOOTER_LINKS = FOOT.flatMap(([, items]) => items);
@@ -588,10 +592,6 @@ export function Footer() {
             <p>
               {COMPANY.legalName}<br />
               <a className="n-link" href={NMLS_CONSUMER_ACCESS} target="_blank" rel="noopener noreferrer">Company NMLS #{COMPANY.nmls}</a>
-            </p>
-            <p style={{ marginTop: 14 }}>
-              {OFFICER.name}, {OFFICER.title}<br />
-              <a className="n-link" href={NMLS_CONSUMER_ACCESS} target="_blank" rel="noopener noreferrer">NMLS #{OFFICER.nmls}</a>
             </p>
             <div style={{ marginTop: 16 }}><ContactBlock /></div>
             <p className="n-hours" style={{ marginTop: 10 }}><Icon name="clock" size="sm" /> Hours: <Pending>NICK: office hours</Pending></p>

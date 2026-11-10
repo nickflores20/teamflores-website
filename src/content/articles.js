@@ -19,7 +19,7 @@ export const ARTICLES = {
     h1: 'FHA home loans',
     disclaimer: 'Not affiliated with HUD or the Federal Housing Administration.',
     lead: 'An FHA loan is a mortgage insured by the Federal Housing Administration. Here is how it works, what to ask, and what to gather before you apply.',
-    crumbs: [{ label: 'Home', to: '/' }, { label: 'Loans' }, { label: 'FHA loans' }],
+    crumbs: [{ label: 'Home', to: '/' }, { label: 'Loans', to: '/loans' }, { label: 'FHA loans' }],
     reviews: { chip: 'FHA LOAN', name: 'FHA loans' },
     related: [
       { to: '/va-loans', title: 'VA loans', text: 'For eligible veterans, service members, and certain surviving spouses.' },
@@ -83,7 +83,7 @@ export const ARTICLES = {
     h1: 'VA home loans',
     disclaimer: 'Sunnyhill Financial is not endorsed or sponsored by the Department of Veterans Affairs or any government agency.',
     lead: 'A VA loan is a home loan backed by the U.S. Department of Veterans Affairs. Here is who it is for, what to ask, and how to get ready.',
-    crumbs: [{ label: 'Home', to: '/' }, { label: 'Loans' }, { label: 'VA loans' }],
+    crumbs: [{ label: 'Home', to: '/' }, { label: 'Loans', to: '/loans' }, { label: 'VA loans' }],
     reviews: { chip: 'VA LOAN', name: 'VA loans' },
     related: [
       { to: '/fha-loans', title: 'FHA loans', text: 'Another program to compare.' },
@@ -140,7 +140,7 @@ export const ARTICLES = {
   'first-time-buyer': {
     h1: 'Buying your first home',
     lead: 'Buying a first home has a lot of steps you have never done. Here they are in order, with the questions worth asking early.',
-    crumbs: [{ label: 'Home', to: '/' }, { label: 'Loans' }, { label: 'First-time buyers' }],
+    crumbs: [{ label: 'Home', to: '/' }, { label: 'Loans', to: '/loans' }, { label: 'First-time buyers' }],
     reviews: { chip: 'FIRST-TIME HOME BUYER', name: 'first-time buyers' },
     related: [
       { to: '/fha-loans', title: 'FHA loans', text: 'A program many first-time buyers compare.' },
@@ -264,7 +264,7 @@ export const ARTICLES = {
   refinance: {
     h1: 'Refinancing a home loan',
     lead: 'A refinance replaces your current mortgage with a new one. Whether it makes sense depends on your numbers and your plans.',
-    crumbs: [{ label: 'Home', to: '/' }, { label: 'Loans' }, { label: 'Refinance' }],
+    crumbs: [{ label: 'Home', to: '/' }, { label: 'Loans', to: '/loans' }, { label: 'Refinance' }],
     reviews: { loanType: 'Refinance', name: 'refinancing' },
     related: [
       { to: '/cash-out-refinance', title: 'Cash-out refinance', text: 'Borrowing against your home\'s value, and the risks.' },
@@ -311,7 +311,7 @@ export const ARTICLES = {
   'cash-out-refinance': {
     h1: 'Cash-out refinance',
     lead: 'A cash-out refinance replaces your mortgage with a bigger one and gives you the difference in cash. It is a big decision, so here are the questions to ask first.',
-    crumbs: [{ label: 'Home', to: '/' }, { label: 'Loans' }, { label: 'Cash-out refinance' }],
+    crumbs: [{ label: 'Home', to: '/' }, { label: 'Loans', to: '/loans' }, { label: 'Cash-out refinance' }],
     reviews: null,
     thin: 'Thin on purpose. Nick has not given limits or product details, so none are stated.',
     related: [
@@ -354,7 +354,7 @@ export const ARTICLES = {
   'conventional-loans': {
     h1: 'Conventional loans',
     lead: 'A conventional loan is a mortgage that is not insured or guaranteed by a government agency. Here is how the choices work.',
-    crumbs: [{ label: 'Home', to: '/' }, { label: 'Loans' }, { label: 'Conventional loans' }],
+    crumbs: [{ label: 'Home', to: '/' }, { label: 'Loans', to: '/loans' }, { label: 'Conventional loans' }],
     reviews: { chip: 'CONVENTIONAL LOAN', name: 'conventional loans' },
     related: [
       { to: '/jumbo-loans', title: 'Jumbo loans', text: 'When the loan amount is above the usual limit.' },
@@ -365,7 +365,9 @@ export const ARTICLES = {
       { h: 'What is a conventional loan?', blocks: [
         'A conventional loan is a mortgage made by a private lender without a government guarantee or insurance. Many follow the rules set by Fannie Mae and Freddie Mac. [[VERIFY: SUNNYHILL: confirm Fannie Mae and Freddie Mac wording and add their official links]]',
       ] },
-      { h: 'Should I choose a fixed or an adjustable rate?', blocks: [
+      { h: 'Should I choose a fixed or an adjustable rate?', id: 'fixed-or-adjustable', blocks: [
+        'The CFPB puts it simply: with a fixed-rate mortgage, the interest rate is set when you take out the loan and does not change. With an adjustable-rate mortgage (ARM), the rate can go up or down. [Read the CFPB explanation](cfpbArm).',
+        'An ARM usually starts with an introductory period, which can last months or years. After that, the rate changes at regular intervals. It is tied to an index, plus a set amount called the margin, within any caps written into the contract. The CFPB also warns not to assume you will be able to sell or refinance before the rate changes.',
         'A fixed-rate loan keeps the same interest rate for the whole loan. An adjustable-rate loan, or ARM, starts with a fixed period, and then it can change.',
         'SunnyHill Financial offers fixed-rate loans in several terms and adjustable-rate loans. An ARM named 7/6 means the rate is fixed for the first 7 years, then can adjust every 6 months. [[VERIFY: SUNNYHILL: current terms and ARM types offered]]',
         'An ARM can cost more or less over time. Ask Nick to explain how the adjustments work, and what limits apply, before you choose one.',
@@ -396,7 +398,7 @@ export const ARTICLES = {
   'jumbo-loans': {
     h1: 'Jumbo loans',
     lead: 'A jumbo loan is a mortgage for an amount above the usual loan limit. Here is how it differs and how to get ready.',
-    crumbs: [{ label: 'Home', to: '/' }, { label: 'Loans' }, { label: 'Jumbo loans' }],
+    crumbs: [{ label: 'Home', to: '/' }, { label: 'Loans', to: '/loans' }, { label: 'Jumbo loans' }],
     reviews: null,
     thin: 'Thin on purpose. Limits and product details are not stated until SunnyHill confirms them.',
     related: [

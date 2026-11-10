@@ -37,9 +37,8 @@ function CycleWord({ name }) {
   );
 }
 
-function GetStartedCard() {
+function GetStartedCard({ goal, setGoal }) {
   const nav = useNavigate();
-  const [goal, setGoal] = useState('buy');
   const [state, setState] = useState('');
   const { guess, pick } = useGeoState(state, setState);
   const go = (e) => {
@@ -78,9 +77,10 @@ function GetStartedCard() {
   );
 }
 
-const Chips = ({ active }) => (
+// Each chip carries the goal chosen in the card, so the state page (and its Get started button) keeps it.
+const Chips = ({ active, goal }) => (
   <ul className="n-chips" aria-label="States where Nick Flores is licensed">
-    {nickStateCodes().map((c) => (stateLink(c) ? <li key={c}><Link className={`n-chip${active === c ? ' is-ring' : ''}`} to={stateLink(c)}>{nameOf(c)}</Link></li> : null))}
+    {nickStateCodes().map((c) => (stateLink(c) ? <li key={c}><Link className={`n-chip${active === c ? ' is-ring' : ''}`} to={`${stateLink(c)}?goal=${goal}`}>{nameOf(c)}</Link></li> : null))}
   </ul>
 );
 
@@ -133,6 +133,7 @@ export default function Hero({ children }) {
   const textRef = useRef(null);
   const sceneRef = useRef(null);
   const [i, setI] = useState(-1);
+  const [goal, setGoal] = useState('buy');
   const hold = useRef(false); // hovering or focus inside the text column
   const live = useRef(false); // the ambient manager says the headline may move
   useEffect(() => {
@@ -165,8 +166,8 @@ export default function Hero({ children }) {
             <span className="n-h1__l">explained plainly.</span>
           </h1>
           <p className="n-home__lead">Pick your state and a goal. Nick Flores takes it from there.</p>
-          <GetStartedCard />
-          <Chips active={code} />
+          <GetStartedCard goal={goal} setGoal={setGoal} />
+          <Chips active={code} goal={goal} />
         </div>
         {(photo || SHOW_HEADSHOT) && (
           <div className="n-home__media" ref={sceneRef}>

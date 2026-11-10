@@ -1,6 +1,8 @@
 // The two tool pages. The page text is static (so it reads without script); the tool itself is its own chunk, loaded only here and only in the browser.
 import { lazy, Suspense } from 'react';
+import { Link } from 'react-router-dom';
 import Page, { useMounted, PageHero, Band } from './Noir';
+import { Icon } from './icons';
 
 const DocumentChecklist = lazy(() => import('../tools/DocumentChecklist'));
 const WhichLoan = lazy(() => import('../tools/WhichLoan'));
@@ -15,7 +17,7 @@ export function DocumentChecklistPage() {
   return (
     <Page>
       <PageHero
-        crumbs={[{ label: 'Home', to: '/' }, { label: 'Tools' }, { label: 'Document checklist' }]}
+        crumbs={[{ label: 'Home', to: '/' }, { label: 'Tools', to: '/tools' }, { label: 'Document checklist' }]}
         h1="Document checklist"
         lead="Answer a few questions and get a plain list of documents that are commonly requested. Print it and start gathering."
         slug="tool-documents"
@@ -40,7 +42,7 @@ export function WhichLoanPage() {
   return (
     <Page>
       <PageHero
-        crumbs={[{ label: 'Home', to: '/' }, { label: 'Tools' }, { label: 'Which loan to read about' }]}
+        crumbs={[{ label: 'Home', to: '/' }, { label: 'Tools', to: '/tools' }, { label: 'Which loan to read about' }]}
         h1="Which loan should I read about first?"
         lead="Four plain questions. You get the pages worth reading first. It is education only: it does not say what you can get."
         slug="tool-which-loan"
@@ -57,6 +59,37 @@ export function WhichLoanPage() {
         </div>
       </section>
       <Band slug="tool-which-loan" heading="Want to talk it through?" text="Send a short message. Nick will answer in plain words." />
+    </Page>
+  );
+}
+
+// /tools: the three tools in one list (the "Tools" breadcrumb goes here).
+const TOOLS = [
+  { to: '/mortgage-calculator', icon: 'calculator', title: 'Mortgage calculator', text: 'An educational estimate you run with your own numbers. Not a rate quote or an offer.' },
+  { to: '/tools/document-checklist', icon: 'list', title: 'Document checklist', text: 'Four answers, one plain list of documents that are commonly requested. Print it.' },
+  { to: '/tools/which-loan', icon: 'target', title: 'Which loan guide', text: 'Four plain questions that point to the loan pages worth reading first.' },
+];
+
+export function ToolsIndex() {
+  return (
+    <Page>
+      <PageHero crumbs={[{ label: 'Home', to: '/' }, { label: 'Tools' }]} h1="Mortgage tools" lead="Three free tools. Nothing you enter is sent anywhere, and none of them is a loan decision." slug="tools" />
+      <section className="n-section n-bg-white" aria-labelledby="h-tools">
+        <div className="n-wrap">
+          <h2 id="h-tools" className="n-sr">The tools</h2>
+          <ul className="n-links2">
+            {TOOLS.map((t) => (
+              <li key={t.to}>
+                <Link to={t.to}>
+                  <span className="t"><Icon name={t.icon} size="md" className="n-i--accent" />{t.title}</span>
+                  <span className="d">{t.text}</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+      <Band slug="tools" />
     </Page>
   );
 }

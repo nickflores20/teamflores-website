@@ -41,6 +41,8 @@ export const ROUTES = [
     return { path: `/states/${STATE_INFO[code].slug}`, kind: 'state', code, title: T(`${name} Home Loans`), description: `Home loans in ${name} with Nick Flores of SunnyHill Financial: loan options, the state housing agency and regulator, and how to start.`, noindexAlways: true };
   }),
   { path: '/mortgage-calculator', kind: 'calculator', title: T('Mortgage Payment Calculator'), description: 'Estimate a monthly mortgage payment with this educational calculator. Not a rate quote or commitment to lend. From Nick Flores' },
+  { path: '/loans', kind: 'loans-index', title: T('Home Loan Options'), description: 'Every loan Nick Flores of SunnyHill Financial explains on this site: FHA, VA, conventional and jumbo loans, refinancing, and help for buyers.' },
+  { path: '/tools', kind: 'tools-index', title: T('Mortgage Tools'), description: 'Free tools from Nick Flores: a mortgage payment calculator, a document checklist and a guide to which loan pages to read first.' },
   { path: '/learn', kind: 'learn', title: T('Learn About Home Loans'), description: 'Short videos from SunnyHill Financial about home loans, with a plain summary of each. Education only, not a rate or a commitment to lend.' },
   { path: '/tools/document-checklist', kind: 'tool-documents', title: T('Mortgage Document Checklist'), description: 'Answer four questions and get a plain list of documents lenders commonly ask for. A general list, not a loan decision. From Nick Flores.' },
   { path: '/tools/which-loan', kind: 'tool-which-loan', title: T('Which Loan Should I Read About?'), description: 'Four plain questions that point you to the loan pages worth reading first. General education, not a loan decision or a commitment to lend.' },

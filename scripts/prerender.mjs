@@ -43,8 +43,9 @@ function build(route, renderUrl, outFile) {
 // written has them cut out, along with any HTML comment that is not React's own text separator.
 function clean(html) {
   return html
-    .replace(/<span class="n-pending"[^>]*>[\s\S]*?<\/span>/g, '')
-    .replace(/\s?\[\[VERIFY[^\]]*\]\]/g, '')
+    // A removed note leaves an empty comment in its place, so the text on each side stays a separate text node (as the browser render expects).
+    .replace(/<span class="n-pending"[^>]*>[\s\S]*?<\/span>/g, '<!-- -->')
+    .replace(/\[\[VERIFY[^\]]*\]\]/g, '')
     .replace(/<!--(?! -->)(?!\/?\$)[\s\S]*?-->/g, '');
 }
 
