@@ -29,6 +29,7 @@ import { BANKRATE_PAGE, BANKRATE } from '../content/reviews';
 import { stateName, nickStateCodes, companyOnlyStateCodes } from '../content/states';
 import { STATE_INFO } from '../content/state-info';
 import { FAQS, stateFaqs } from '../content/faqs';
+import { LeyLineBanner } from './LeyLine';
 
 // Short sourced answers (src/content/faqs.js), always open. The FAQPage schema is built from the same list, so it only holds what is shown here.
 export function QuickAnswers({ items }) {
@@ -467,6 +468,8 @@ export function Home() {
           <CtaStart />
         </div>
       </section>
+      {/* Below the residential content: the way to the commercial side (LeyLine Lending). */}
+      <LeyLineBanner variant="home" />
     </Page>
   );
 }
@@ -510,6 +513,10 @@ function useReadBar() {
     return () => { delete root.dataset.read; off(); };
   }, []);
 }
+
+// The residential loan pages that carry the small LeyLine strip near the bottom.
+const LOAN_PAGES = ['fha-loans', 'va-loans', 'conventional-loans', 'jumbo-loans', 'refinance', 'rate-and-term-refinance', 'va-refinance', 'cash-out-refinance',
+  'first-time-buyer', 'buy-a-home', 'down-payment-help', 'nevada-fha-loans', 'nevada-va-loans', 'nevada-down-payment-help'];
 
 export function ArticlePage({ slug, draft = false }) {
   useReadBar();
@@ -613,6 +620,7 @@ export function ArticlePage({ slug, draft = false }) {
           </div>
         </section>
       )}
+      {LOAN_PAGES.includes(slug) && <LeyLineBanner />}
       <Band slug={slug} />
     </Page>
   );
@@ -634,6 +642,10 @@ export function About() {
             <p>
               Nick&apos;s goal is to create lasting relationships with each of his clients so that he may continue providing excellent
               service for many years to come.
+            </p>
+            <p>
+              Nick also handles commercial financing through <Link className="n-link" to="/commercial-financing">LeyLine Lending</Link>, the
+              commercial finance division of {COMPANY.name}: commercial real estate, construction and data center projects.
             </p>
             <p><Pending>NICK: his background in his own words. No years of experience until he confirms them.</Pending></p>
 

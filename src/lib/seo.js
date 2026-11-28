@@ -41,7 +41,17 @@ function extraNodes(route, orgId, personId) {
     });
   }
   if (route.kind === 'commercial') {
-    // The commercial division as a Service. No amounts, rates or terms. Its status is tagged for SunnyHill on the page.
+    // LeyLine Lending as an Organization, with SunnyHill Financial as its parent (the owner's description; tagged for SunnyHill on the page).
+    nodes.push({
+      '@type': 'Organization',
+      '@id': `${SITE_URL}/commercial-financing#leyline`,
+      name: 'LeyLine Lending',
+      slogan: 'Capital for Complex Transactions.',
+      url: canonicalFor(route.path),
+      parentOrganization: { '@type': 'Organization', name: COMPANY.legalName, identifier: { '@type': 'PropertyValue', propertyID: 'NMLS', value: COMPANY.nmls } },
+      employee: { '@id': personId },
+    });
+    // The commercial division as a Service. No amounts, rates or terms.
     nodes.push({
       '@type': 'Service',
       '@id': `${canonicalFor(route.path)}#service`,
@@ -49,7 +59,7 @@ function extraNodes(route, orgId, personId) {
       serviceType: 'Commercial real estate and project financing',
       description: route.description,
       url: canonicalFor(route.path),
-      provider: { '@type': 'Organization', name: 'LeyLine Lending', parentOrganization: { '@id': orgId } },
+      provider: { '@id': `${SITE_URL}/commercial-financing#leyline` },
       areaServed: { '@type': 'Country', name: 'United States' },
     });
   }

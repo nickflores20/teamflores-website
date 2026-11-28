@@ -19,7 +19,7 @@ for (const r of routes) {
   const file = path.join(dist, r.path === '/' ? 'index.html' : `${r.path.slice(1)}/index.html`);
   if (!fs.existsSync(file)) { ok(`${r.path}: prerendered`, false); continue; }
   const html = fs.readFileSync(file, 'utf8');
-  const title = (html.match(/<title>([^<]*)<\/title>/) || [])[1] || '';
+  const title = ((html.match(/<title>([^<]*)<\/title>/) || [])[1] || '').replace(/&amp;/g, '&');
   ok(`${r.path}: title under 60 (${title.length})`, title.length < 60, title);
   titles.set(title, [...(titles.get(title) || []), r.path]);
   ok(`${r.path}: one H1`, (html.match(/<h1[\s>]/g) || []).length === 1);

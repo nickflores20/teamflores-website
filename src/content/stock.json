@@ -825,5 +825,51 @@
       "date": "2026-11-09",
       "file": "pexels-curtis-adams-1694007-7601136.jpg"
     }
+  },
+  "leyline-tower": {
+    "alt": "A modern glass office tower at dusk, seen from below between two dark buildings",
+    "people": false,
+    "kinds": {
+      "bg": {
+        "w": 2000,
+        "h": 1125,
+        "widths": [
+          800,
+          1400,
+          2000
+        ]
+      }
+    },
+    "source": {
+      "url": "https://www.pexels.com/photo/steel-and-glass-skyscraper-at-dusk-18893526/",
+      "photographer": "Kyle Miller",
+      "site": "Pexels",
+      "license": "Pexels License",
+      "date": "2026-11-28",
+      "file": "pexels-kyle-miller-18893526.jpg"
+    }
+  },
+  "home-golden": {
+    "alt": "Rooftops of a Las Vegas valley neighborhood at sunset, with the mountains behind",
+    "people": false,
+    "kinds": {
+      "bg": {
+        "w": 2000,
+        "h": 1125,
+        "widths": [
+          800,
+          1400,
+          2000
+        ]
+      }
+    },
+    "source": {
+      "url": "https://www.pexels.com/photo/suburban-las-vegas-neighborhood-at-twilight-36567847/",
+      "photographer": "Petra Nesti",
+      "site": "Pexels",
+      "license": "Pexels License",
+      "date": "2026-11-28",
+      "file": "pexels-petra-nesti-36567847.jpg"
+    }
   }
 }

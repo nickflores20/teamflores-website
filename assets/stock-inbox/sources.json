@@ -195,7 +195,7 @@
     "file": "pexels-edmond-dantes-4344906.jpg",
     "alt": "A bearded man in glasses shaking hands across a wooden table",
     "url": "https://www.pexels.com/photo/4344906/",
-    "photographer": "Edmond Dant\u00e8s",
+    "photographer": "Edmond Dantès",
     "site": "Pexels",
     "license": "Pexels License",
     "date": "2026-11-09",
@@ -325,5 +325,35 @@
     "file": "pexels-introspectivedsgn-12551268.jpg",
     "unused": true,
     "reason": "Dark, heavy moody grade, power lines and street signs in frame; not warm or bright."
+  },
+  "leyline-tower": {
+    "file": "pexels-kyle-miller-18893526.jpg",
+    "alt": "A modern glass office tower at dusk, seen from below between two dark buildings",
+    "url": "https://www.pexels.com/photo/steel-and-glass-skyscraper-at-dusk-18893526/",
+    "photographer": "Kyle Miller",
+    "site": "Pexels",
+    "license": "Pexels License",
+    "date": "2026-11-28",
+    "kinds": [
+      "bg"
+    ],
+    "position": "centre"
+  },
+  "home-golden": {
+    "file": "pexels-petra-nesti-36567847.jpg",
+    "alt": "Rooftops of a Las Vegas valley neighborhood at sunset, with the mountains behind",
+    "url": "https://www.pexels.com/photo/suburban-las-vegas-neighborhood-at-twilight-36567847/",
+    "photographer": "Petra Nesti",
+    "site": "Pexels",
+    "license": "Pexels License",
+    "date": "2026-11-28",
+    "kinds": [
+      "bg"
+    ],
+    "crop": {
+      "top": 0.22,
+      "bottom": 0.36
+    },
+    "position": "centre"
   }
 }

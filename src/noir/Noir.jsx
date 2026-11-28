@@ -141,7 +141,6 @@ export const MENUS = [
       ['/jumbo-loans', 'Jumbo loans'],
       ['/conventional-loans#fixed-or-adjustable', 'Fixed and adjustable rate'],
       ['/loans', 'All loan options'],
-      ['/commercial-financing', 'Commercial financing (LeyLine Lending)'],
     ],
   },
   {
@@ -161,7 +160,7 @@ export const MENUS = [
     ],
   },
 ];
-export const PLAIN_LINKS = [['/reviews', 'Reviews']];
+export const PLAIN_LINKS = [['/reviews', 'Reviews'], ['/commercial-financing', 'Commercial']];
 // Kept for tests and the footer: every page the header can reach.
 export const NAV_LINKS = [...MENUS.flatMap((m) => [...m.popular, ...(m.states ? nickStateLinks() : [])]), ...PLAIN_LINKS, ['/contact', 'Talk to Nick'], ['/get-started', 'Get started']];
 
@@ -169,6 +168,21 @@ export const NAV_LINKS = [...MENUS.flatMap((m) => [...m.popular, ...(m.states ? 
 const Logo = ({ width = 160, className = '', loading = 'eager' }) => (
   <img className={className} src="/brand_assets/sunnyhill-logo-290.webp" alt="SunnyHill Financial" width={width} height={Math.round((width * 91) / 290)} loading={loading} decoding="async" />
 );
+
+// Residential | Commercial: two real links (crawlable), on every page. The active one carries aria-current: SunnyHill green on the
+// residential site, LeyLine gold on the commercial page.
+export function SiteSwitch() {
+  const { pathname } = useLocation();
+  const commercial = pathname.startsWith('/commercial-financing');
+  return (
+    <nav aria-label="Residential or commercial">
+      <ul className="n-switch">
+        <li><Link className="n-switch__res" to="/" aria-current={commercial ? undefined : (pathname === '/' ? 'page' : 'true')}>Residential</Link></li>
+        <li><Link className="n-switch__com" to="/commercial-financing" aria-current={commercial ? 'page' : undefined}>Commercial</Link></li>
+      </ul>
+    </nav>
+  );
+}
 
 function DesktopNav() {
   const { pathname } = useLocation();
@@ -329,7 +343,7 @@ export function Header() {
       entries.forEach((e) => { if (e.isIntersecting) under.add(e.target); else under.delete(e.target); });
       setDark(under.size > 0);
     }, { rootMargin: '0px 0px -85% 0px' });
-    document.querySelectorAll('.n-deep, .n-cta, .n-band, .n-home__media, .n-pagehero--photo .n-vid, .n-pagehero--photo .n-stock, .n-tiles, .n-footer').forEach((el) => io.observe(el));
+    document.querySelectorAll('.n-deep, .n-cta, .n-band, .n-ll__hero, .n-ll__dark, .n-ll__homeband, .n-ll__strip, .n-home__media, .n-pagehero--photo .n-vid, .n-pagehero--photo .n-stock, .n-tiles, .n-footer').forEach((el) => io.observe(el));
     return () => io.disconnect();
   }, [pathname]);
   return (
@@ -339,11 +353,14 @@ export function Header() {
         <div className="n-topbar">
           <div className="n-wrap n-topbar__in">
             <p className="n-topbar__id">{OFFICER.contactName}, {OFFICER.title}, NMLS #{OFFICER.nmls}</p>
+            <SiteSwitch />
             <MotionToggle className="n-motion--top" />
             <a className="n-topbar__phone" href={OFFICER.phoneHref}><Icon name="phone" size="sm" />{OFFICER.phoneDisplay}</a>
             <a className="n-btn n-btn--primary n-btn--sm" href={ctaUrl('startApplication', 'header')} rel="noopener">Apply now</a>
           </div>
         </div>
+        {/* Phones hide the top bar, so the switch gets its own thin row above the menu bar (never inside the menu). */}
+        <div className="n-switchbar"><div className="n-wrap"><SiteSwitch /></div></div>
         <div className="n-mainbar">
           <div className="n-wrap n-mainbar__in">
             <Link className="n-logo" to="/" aria-label="SunnyHill Financial, home"><Logo width={160} /></Link>

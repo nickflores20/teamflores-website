@@ -1,0 +1,41 @@
+// LeyLine Lending brand pieces shared by the commercial page, the home page band and the loan page strip. The logo shows only once the
+// supplied file has been converted (scripts/make-leyline-logo.mjs writes src/content/leyline-logo.json); it is never drawn or recreated.
+import { Link } from 'react-router-dom';
+import LOGO from '../content/leyline-logo.json';
+
+export const LEYLINE = { name: 'LeyLine Lending', tagline: 'Capital for Complex Transactions.', line: ['Debt', 'Equity', 'Structured Capital'] };
+
+export function LeyLineLogo({ className = '' }) {
+  if (!LOGO.src) return null;
+  return <img className={className} src={LOGO.src} srcSet={LOGO.srcSet || undefined} sizes={`${LOGO.width}px`} alt="LeyLine Lending logo" width={LOGO.width} height={LOGO.height} loading="eager" decoding="async" />;
+}
+
+// The navy and gold strip used on the home page and the loan pages to point to LeyLine Lending.
+export function LeyLineBanner({ variant = 'small' }) {
+  if (variant === 'home') {
+    return (
+      <section className="n-section n-ll n-ll__homeband" aria-labelledby="h-ll-band">
+        <div className="n-wrap n-ll__bandin">
+          <div>
+            <LeyLineLogo className="n-ll__logo n-ll__logo--sm" />
+            <h2 id="h-ll-band">Commercial &amp; Institutional Financing through LeyLine Lending</h2>
+            <ul className="n-ll__bullets">
+              <li>Data centers and infrastructure</li>
+              <li>Construction and development</li>
+              <li>CRE acquisitions and refinancing</li>
+            </ul>
+          </div>
+          <Link className="n-btn n-ll__btn n-ll__btn--gold" to="/commercial-financing">Learn more</Link>
+        </div>
+      </section>
+    );
+  }
+  return (
+    <aside className="n-ll n-ll__strip" aria-label="Commercial financing">
+      <div className="n-wrap n-ll__stripin">
+        <p>Financing a commercial project? LeyLine Lending handles commercial real estate, construction, and data centers.</p>
+        <Link className="n-ll__more" to="/commercial-financing">Learn more</Link>
+      </div>
+    </aside>
+  );
+}

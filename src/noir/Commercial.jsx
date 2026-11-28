@@ -1,26 +1,32 @@
-// /commercial-financing: LeyLine Lending, the commercial finance division of SunnyHill Financial (as the owner described it; confirmation is
-// tagged below). Linked from the nav and the footer only; the body links back to the home loan pages.
-// Rules: no rates, terms, leverage, fees or dollar amounts. Minimums are tagged for SunnyHill, never stated.
+// /commercial-financing: LeyLine Lending, the commercial finance division of SunnyHill Financial (as the owner describes it; tagged below).
+// This page alone uses the LeyLine look: deep navy, gold accents, white text (tokens in v6.css under .n-ll). The header, footer and the
+// rest of the site stay SunnyHill. Rules: no rates, terms, leverage, fees or dollar amounts. Minimums are tagged for SunnyHill, never stated.
 import { Link } from 'react-router-dom';
-import Page, { Pending, PageHero } from './Noir';
+import Page, { Pending } from './Noir';
 import { QuickAnswers } from './pages';
+import { Icon } from './icons';
+import { Stock } from './stock';
 import CommercialForm from '../components/CommercialForm';
 import { FAQS } from '../content/faqs';
+import { LEYLINE, LeyLineLogo } from './LeyLine';
 import { OFFICER, COMPANY, FOOTER_DISCLOSURE } from '../config/site';
 
+
 const FINANCE = [
-  ['Acquisitions', 'Buying an existing commercial property or a portfolio of them.'],
-  ['Construction', 'Ground-up building and major renovation, usually drawn in stages as the work is done.'],
-  ['Bridge financing', 'Short-term financing that carries a property or project until longer-term financing or a sale.'],
-  ['Refinancing', 'Replacing existing debt on a commercial property, for example when a loan comes due.'],
-  ['Data centers', 'Facilities built or bought to house servers and network equipment.'],
-  ['Infrastructure and power', 'Energy, power and other infrastructure projects.'],
-  ['Hospitality', 'Hotels and other lodging properties.'],
+  ['building', 'Acquisitions', 'Buying an existing commercial property or a portfolio of them.'],
+  ['hammer', 'Construction', 'Ground-up building and major renovation, usually drawn in stages as the work is done.'],
+  ['bridge', 'Bridge', 'Short-term financing that carries a property or project until longer-term financing or a sale.'],
+  ['refresh', 'Refinancing', 'Replacing existing debt on a commercial property, for example when a loan comes due.'],
+  ['server', 'Data Centers', 'Facilities built or bought to house servers, network and power equipment.'],
+  ['zap', 'Infrastructure & Power', 'Energy, power and other infrastructure projects.'],
+  ['hotel', 'Hospitality', 'Hotels and other lodging properties.'],
+  ['layers', 'Private Credit & Structured Debt', 'Financing built in layers, such as senior and subordinate debt, when one loan does not fit the deal.'],
+  ['handshake', 'Equity & JV Capital', 'Equity and joint-venture partners for projects that need more than debt.'],
 ];
 
 const STEPS = [
-  ['Send a short summary', 'Use the form below: the project type, the location, an estimated deal size, the timeline and a few sentences about the project.'],
-  ['Talk it through', 'The team reviews the summary, calls you to ask questions, and tells you which documents a full review would need.'],
+  ['Submit a deal', 'Use the form below: the project type, the location, an estimated deal size, the timeline and a few sentences about the project.'],
+  ['Talk it through', 'Nick reviews the summary, calls you with questions, and tells you which documents a full review would need.'],
   ['See the options in writing', 'If the project fits, any terms come in writing after a full review. Nothing is offered or committed before that.'],
 ];
 
@@ -32,65 +38,129 @@ const WHO = [
   'Businesses buying or building their own space.',
 ];
 
+const HOME_LOANS = [['/fha-loans', 'FHA loans'], ['/va-loans', 'VA loans'], ['/conventional-loans', 'Conventional loans'], ['/first-time-buyer', 'First-time buyers'], ['/refinance', 'Refinance']];
+
+
 export default function Commercial() {
   return (
     <Page>
-      <PageHero
-        crumbs={[{ label: 'Home', to: '/' }, { label: 'Commercial financing' }]}
-        h1="LeyLine Lending: Commercial Finance Division of SunnyHill Financial"
-        lead="Capital for Complex Transactions."
-      />
-      <section className="n-section n-section--rule">
-        <div className="n-wrap n-article" style={{ display: 'block', maxWidth: 760 }}>
-          <p><Pending>SUNNYHILL: confirm LeyLine Lending is SunnyHill Financial&apos;s commercial finance division, its legal name, how it is licensed, and approve this page before launch</Pending></p>
-          <p>
-            LeyLine Lending arranges financing for commercial property and projects: buying, building, carrying and refinancing them. It is part
-            of {COMPANY.name}. Home loans for the place you live are a separate service, covered by {OFFICER.name} on the
-            {' '}<Link className="n-link" to="/loans">home loan pages</Link>.
-          </p>
+      <div className="n-ll">
+        <header className="n-ll__hero">
+          <Stock slot="leyline-tower" kind="bg" className="n-ll__bg" eager fetchHigh sizes="(min-width: 900px) 55vw, 100vw" />
+          <div className="n-wrap n-ll__herotext">
+            <nav className="n-crumbs n-ll__crumbs" aria-label="Breadcrumb"><span><Link to="/">Home</Link></span><span> / Commercial financing</span></nav>
+            <LeyLineLogo className="n-ll__logo" />
+            <h1>LeyLine Lending: Commercial Finance Division of SunnyHill Financial</h1>
+            <p className="n-ll__tagline">{LEYLINE.tagline}</p>
+            <p className="n-ll__line" aria-label={LEYLINE.line.join(', ')}>
+              {LEYLINE.line.map((w, i) => <span key={w}>{i > 0 && <span className="n-ll__sep" aria-hidden="true">|</span>}{w}</span>)}
+            </p>
+            <p className="n-ll__actions">
+              <a className="n-btn n-ll__btn n-ll__btn--gold" href="#commercial-form">Submit a Deal</a>
+              <a className="n-btn n-ll__btn n-ll__btn--ghost" href="tel:+17024976370"><Icon name="phone" size="sm" />Call Nick</a>
+            </p>
+          </div>
+        </header>
 
-          <h2>What does LeyLine Lending finance?</h2>
-          <dl className="n-calcsample">
-            {FINANCE.map(([t, d]) => <div key={t}><dt>{t}</dt><dd>{d}</dd></div>)}
-          </dl>
-          <p>
-            Each program sets its own minimum and maximum deal size and its own rules for the property and the borrower. This page does not list
-            amounts, because they change. <Pending>SUNNYHILL: dollar minimums (and maximums) for each program. They stay off the page until confirmed</Pending>
-          </p>
+        <section className="n-section n-ll__intro">
+          <div className="n-wrap" style={{ maxWidth: 760 }}>
+            <p><Pending>SUNNYHILL: confirm LeyLine Lending is SunnyHill Financial&apos;s commercial finance division, its legal name, how it is licensed, and approve this page before launch</Pending></p>
+            <p>
+              LeyLine Lending arranges commercial financing: buying, building, carrying and refinancing commercial property and projects. It is part
+              of {COMPANY.name}. Need a home loan instead? Nick also handles residential financing; see the <Link className="n-link" to="/loans">home loan options</Link>.
+            </p>
+          </div>
+        </section>
 
-          <h2>How does it work?</h2>
-          <ol className="n-steps3">
-            {STEPS.map(([t, d], i) => <li key={t}><span className="n-steps3__n" aria-hidden="true">{i + 1}</span><div><h3>{t}</h3><p>{d}</p></div></li>)}
-          </ol>
-          <p><Pending>SUNNYHILL: confirm these three steps describe how LeyLine Lending works</Pending></p>
+        <section className="n-section n-ll__dark" aria-labelledby="h-ll-finance">
+          <div className="n-wrap">
+            <h2 id="h-ll-finance">What we finance</h2>
+            <ul className="n-ll__grid">
+              {FINANCE.map(([icon, t, d]) => (
+                <li key={t} className="n-ll__card">
+                  <Icon name={icon} size="lg" className="n-ll__icon" />
+                  <h3>{t}</h3>
+                  <p>{d}</p>
+                </li>
+              ))}
+            </ul>
+            <p className="n-ll__note">
+              Each program sets its own minimum and maximum deal size and its own rules for the property and the borrower. This page does not list
+              amounts, because they change. <Pending>SUNNYHILL: dollar minimums (and maximums) for each program. They stay off the page until confirmed. Also confirm that equity, JV capital and structured debt are offered, and how they are licensed</Pending>
+            </p>
+          </div>
+        </section>
 
-          <h2>Who does LeyLine Lending work with?</h2>
-          <ul className="n-list">{WHO.map((w) => <li key={w}>{w}</li>)}</ul>
-          <p><Pending>SUNNYHILL: confirm the borrowers and partners LeyLine Lending works with</Pending></p>
+        <section className="n-section" aria-labelledby="h-ll-approach">
+          <div className="n-wrap n-ll__split">
+            <div>
+              <h2 id="h-ll-approach">Our approach</h2>
+              <p>
+                LeyLine works through a network of banks, private lenders, institutional capital providers and family offices to structure debt,
+                equity and structured capital for each deal. The structure follows the project, not the other way around.{' '}
+                <Pending>SUNNYHILL: confirm the capital sources LeyLine Lending works with</Pending>
+              </p>
 
-          <QuickAnswers items={FAQS['commercial-financing']} />
+              <h2>How it works</h2>
+              <ol className="n-steps3">
+                {STEPS.map(([t, d], i) => <li key={t}><span className="n-steps3__n" aria-hidden="true">{i + 1}</span><div><h3>{t}</h3><p>{d}</p></div></li>)}
+              </ol>
+              <p><Pending>SUNNYHILL: confirm these three steps describe how LeyLine Lending works</Pending></p>
 
-          <h2>Looking for a home loan instead?</h2>
-          <p>
-            For the home you live in, a second home or a refinance, see <Link className="n-link" to="/fha-loans">FHA loans</Link>,
-            {' '}<Link className="n-link" to="/va-loans">VA loans</Link>, <Link className="n-link" to="/conventional-loans">conventional loans</Link>,
-            {' '}<Link className="n-link" to="/refinance">refinancing</Link> or <Link className="n-link" to="/first-time-buyer">buying your first home</Link>.
-          </p>
+              <h2>Who we work with</h2>
+              <ul className="n-list">{WHO.map((w) => <li key={w}>{w}</li>)}</ul>
+              <p><Pending>SUNNYHILL: confirm the borrowers and partners LeyLine Lending works with</Pending></p>
+            </div>
+            <aside className="n-ll__contact" aria-label="Your contact at LeyLine Lending">
+              <p className="n-ll__eyebrow">Your contact</p>
+              <picture>
+                <source type="image/avif" srcSet="/brand_assets/nick-336.avif" />
+                <source type="image/webp" srcSet="/brand_assets/nick-336.webp" />
+                <img src="/brand_assets/nick-336.webp" alt={`${OFFICER.name}, ${OFFICER.title}`} width="120" height="151" loading="lazy" decoding="async" />
+              </picture>
+              <p className="n-ll__cname">{OFFICER.name}</p>
+              <p className="n-ll__crole">{OFFICER.title}<br />{COMPANY.name} / LeyLine Lending<br />NMLS #{OFFICER.nmls}</p>
+              <p className="n-ll__crow"><Icon name="phone" size="sm" /><a href="tel:+17024976370">702-497-6370</a></p>
+              <p className="n-ll__crow"><Icon name="mail" size="sm" /><a href="mailto:Nick@sunnyhillfinancial.com">Nick@sunnyhillfinancial.com</a></p>
+              <a className="n-btn n-ll__btn n-ll__btn--gold" href="#commercial-form">Submit a Deal</a>
+            </aside>
+          </div>
+        </section>
 
-          <h2>Disclaimer</h2>
-          <p className="n-note n-disclaimer">
-            Commercial financing is for business purposes only, not for personal, family or household use. Information on this page is general.
-            It is not an offer, a commitment to lend or a guarantee of terms. All financing is subject to review and approval, and programs and
-            requirements change. {FOOTER_DISCLOSURE}{' '}
-            <Pending>COMPLIANCE: approve this disclaimer and add any commercial lending license or disclosure lines that apply</Pending>
-          </p>
-        </div>
-      </section>
-      <section className="n-section n-section--rule">
-        <div className="n-wrap" style={{ maxWidth: 760 }}>
-          <CommercialForm />
-        </div>
-      </section>
+        <section className="n-section n-section--rule">
+          <div className="n-wrap" style={{ maxWidth: 760 }}>
+            <QuickAnswers items={FAQS['commercial-financing']} />
+          </div>
+        </section>
+
+        <section className="n-section n-ll__formwrap">
+          <div className="n-wrap" style={{ maxWidth: 760 }}>
+            <CommercialForm />
+          </div>
+        </section>
+
+        <section className="n-section n-ll__home" aria-labelledby="h-ll-home">
+          <div className="n-wrap" style={{ maxWidth: 760 }}>
+            <h2 id="h-ll-home">Looking for a home loan?</h2>
+            <p>Nick also handles residential financing with {COMPANY.name}, NMLS #{COMPANY.nmls}. Start with a plain guide:</p>
+            <ul className="n-ll__homelinks">
+              {HOME_LOANS.map(([to, l]) => <li key={to}><Link to={to}>{l}</Link></li>)}
+            </ul>
+          </div>
+        </section>
+
+        <section className="n-section n-section--rule">
+          <div className="n-wrap" style={{ maxWidth: 760 }}>
+            <h2>Disclaimer</h2>
+            <p className="n-note n-disclaimer">
+              Commercial financing is for business purposes only, not for personal, family or household use. Information on this page is general.
+              It is not an offer, a commitment to lend or a guarantee of terms. All financing is subject to review and approval, and programs and
+              requirements change. {FOOTER_DISCLOSURE}{' '}
+              <Pending>COMPLIANCE: approve this disclaimer and add any commercial lending license or disclosure lines that apply</Pending>
+            </p>
+          </div>
+        </section>
+      </div>
     </Page>
   );
 }

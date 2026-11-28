@@ -43,6 +43,8 @@ Free-license photos, color-graded together (one light grade, no retouching) by `
 | public/stock/family-*.avif and .webp (hero, tile, portrait, square, wide) | STOCK PEOPLE: A family of four hugging with their backs to the camera, in front of a tall bright window | https://www.pexels.com/photo/a-family-hugging-each-other-7642040/ | Alena Darmel | Pexels | Pexels License | 2026-11-09 |
 | public/stock/key-hand-*.avif and .webp (tile, wide) | STOCK PEOPLE: A hand holding up a house key on a key ring, against a soft green and white background | https://www.pexels.com/photo/person-holding-silver-key-with-clear-gemstone-7578975/ | Kindel Media | Pexels | Pexels License | 2026-11-09 |
 | public/stock/kitchen-white-*.avif and .webp (tile, wide) | A white kitchen with a large island, four wooden stools, pendant lights and a white door with a green wreath | https://www.pexels.com/photo/modern-white-kitchen-interior-design-7601136/ | Curtis Adams | Pexels | Pexels License | 2026-11-09 |
+| public/stock/leyline-tower-*.avif and .webp (bg) | A modern glass office tower at dusk, seen from below between two dark buildings | https://www.pexels.com/photo/steel-and-glass-skyscraper-at-dusk-18893526/ | Kyle Miller | Pexels | Pexels License | 2026-11-28 |
+| public/stock/home-golden-*.avif and .webp (bg) | Rooftops of a Las Vegas valley neighborhood at sunset, with the mountains behind | https://www.pexels.com/photo/suburban-las-vegas-neighborhood-at-twilight-36567847/ | Petra Nesti | Pexels | Pexels License | 2026-11-28 |
 <!-- stock:end -->
 
 <!-- video:start -->
