@@ -48,6 +48,22 @@ Two sets of 6 were run because the first was slowed by other programs on this ma
 
 Set 2 is the BEFORE number. The same build scored 99 on 2026-11-09 on a quiet machine. SEO is 69 only because the draft is `noindex`.
 
+## AFTER, round 2 (2026-11-28, end of Phases 1 to 3 of this pass)
+
+Home `/`, Lighthouse mobile, median of 6 runs, same method as BEFORE round 2.
+
+| Run | Performance | SEO | Accessibility | Best practices | LCP | TBT | CLS |
+|---|---|---|---|---|---|---|---|
+| First AFTER set (before the fix below) | 78 to 82 | 69 | 100 | 100 | 4.2 s | 216 to 315 ms | 0 |
+| **Final** | **90** (an earlier set the same build scored 91) | 69 | 100 | 100 | 3.0 s | 236 ms | 0 |
+
+What happened: showing only the four FACTS.md states took six chips out of the hero, which moved the hero photo up into the first screen on
+phones, so the photo became the LCP element (before, it was the headline text). Two things made that photo slow: on phones the 2x sharpness
+rule stacked on the phone's pixel ratio (the 1600 px file was fetched), and the preload asked for different sizes than the image itself.
+Fixed: one shared `HERO_SIZES` string for the image and its preload, 2x on desktop and 1x the device width on phones (still at least twice
+the CSS width). LCP is still 3.0 s in Lighthouse's slow 4G simulation because the photo now shares the first screen with fonts and scripts;
+on the real network every one of those files arrives in under 100 ms. Performance stays at 90 or above. SEO is 69 only because of `noindex`.
+
 ## Notes
 - All page text is in the prerendered HTML. With JavaScript off, every page has the same visible words as with it on, except the calculator widget itself; its explanation and an example are static text.
 - Scores move a few points run to run.

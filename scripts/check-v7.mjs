@@ -167,7 +167,7 @@ const newPage = async (opts = {}) => {
   await page.waitForSelector('[data-code="NV"]');
   await page.waitForTimeout(1500);
   const order = await page.evaluate(() => [...document.querySelectorAll('.n-usmap__over.is-nick')].map((e) => parseInt(e.style.getPropertyValue('--d'), 10)));
-  ok('map: Nick\'s states fill one after another (staggered delays)', new Set(order).size === order.length && order.length === 10, JSON.stringify(order));
+  ok('map: Nick\'s states fill one after another (staggered delays)', new Set(order).size === order.length && order.length === 4, JSON.stringify(order)); // FACTS.md: CA, FL, NV, TX
   const nvDelay = await page.evaluate(() => parseInt(document.querySelectorAll('.n-usmap__over.is-nick')[0].style.getPropertyValue('--d'), 10));
   const firstCode = await page.evaluate(() => {
     const els = [...document.querySelectorAll('.n-usmap__over.is-nick')];

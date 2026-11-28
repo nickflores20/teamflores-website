@@ -31,6 +31,10 @@ const SIZES = {
 // attribute is the shown width, scaled by that factor (media conditions are left alone), so the browser asks for a big enough file.
 export const oversize = (sizes, f = 1.5) => sizes.replace(/(\d+(?:\.\d+)?)(px|vw)/g, (m, n, u, off, str) => (/width:\s*$/.test(str.slice(0, off)) ? m : `${Math.round(Number(n) * f)}${u}`));
 
+// The home hero: twice its width on desktop (50vw shown, so 100vw asked); on phones the plain width, because the phone's pixel ratio already
+// gives at least twice the CSS width. The preload in src/lib/seo.js uses this same string, so the browser fetches one file, once.
+export const HERO_SIZES = '(min-width: 1024px) 100vw, 100vw';
+
 export function Stock({ slot, kind = 'wide', className = '', eager = false, fetchHigh = false, sizes: sizesProp, sharp = 1.5 }) {
   const m = slot && manifest[slot];
   const spec = m && m.kinds && m.kinds[kind];

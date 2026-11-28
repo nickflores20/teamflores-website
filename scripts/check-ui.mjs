@@ -186,7 +186,7 @@ const vis = (p, sel) => p.locator(sel).isVisible();
   await p.goto(base + '/?showTags=1', { waitUntil: 'networkidle' });
   await p.waitForTimeout(300);
   ok('build: ?showTags=1 shows nothing in a build (it works in dev only)', (await p.locator('.n-pending').count()) === 0);
-  ok('mock: the map is lit for owner-confirmed states', await (async () => { await p.goto(base + '/where-we-lend', { waitUntil: 'networkidle' }); await p.locator('.n-usmap').scrollIntoViewIfNeeded(); await p.waitForSelector('.n-usmap__over'); return (await p.locator('.n-usmap__over.is-nick').count()) === 10; })());
+  ok('mock: the map is lit for the four FACTS.md states (CA, FL, NV, TX)', await (async () => { await p.goto(base + '/where-we-lend', { waitUntil: 'networkidle' }); await p.locator('.n-usmap').scrollIntoViewIfNeeded(); await p.waitForSelector('.n-usmap__over'); return (await p.locator('.n-usmap__over.is-nick').count()) === 4; })());
   ok('mock: the Equal Housing logo is in the footer', (await p.locator('footer img[alt="Equal Housing Opportunity logo"]').count()) === 1);
   await ctx.close();
 }

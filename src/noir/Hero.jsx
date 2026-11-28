@@ -12,7 +12,7 @@ import { HERO_PHOTOS } from '../config/hero-photos';
 import { nickStateCodes } from '../content/states';
 import { stateLink } from '../content/state-info';
 import { ZILLOW, READ_ON, formatDate } from '../content/reviews';
-import { Stock, hasStock } from './stock';
+import { Stock, hasStock, HERO_SIZES } from './stock';
 import StateOptions, { nameOf } from './StateOptions';
 import { Icon } from './icons';
 import Stars from './Stars';
@@ -171,7 +171,7 @@ export default function Hero({ children }) {
         </div>
         {(photo || SHOW_HEADSHOT) && (
           <div className="n-home__media" ref={sceneRef}>
-            {photo && <Stock slot={HERO_PHOTOS.main} kind="hero" eager fetchHigh className="n-home__main" sizes="(min-width: 1024px) 50vw, 100vw" sharp={2} />}
+            {photo && <Stock slot={HERO_PHOTOS.main} kind="hero" eager fetchHigh className="n-home__main" sizes={HERO_SIZES} sharp={1} />}
             {smalls.map((slot, k) => <Stock key={slot} slot={slot} kind="square" className={`n-home__small n-home__small--${k}`} sizes="(min-width: 900px) 264px, 128px" />)}
             {SHOW_HEADSHOT && <Officer />}
           </div>
