@@ -149,25 +149,27 @@ if (problems.length) {
 fs.mkdirSync(path.join(root, '.cache'), { recursive: true });
 fs.writeFileSync(path.join(root, '.cache', 'routes.json'), JSON.stringify(ROUTES.map((r) => ({ path: r.path, kind: r.kind, noindexAlways: Boolean(r.noindexAlways) })), null, 2));
 
-// ---- robots, sitemap and llms.txt depend on ONE switch: SITE_LIVE.
-// SITE_LIVE is false unless the build sets it to true, and only a person does that (LAUNCH-CHECKLIST.md).
-//   false: every page is noindex (see src/lib/seo.js), robots.txt disallows everything, and there is NO sitemap.xml and NO llms.txt.
-//   true:  noindex is removed from indexable pages, sitemap.xml and llms.txt are written, and search and AI crawlers are allowed.
+// ---- robots, sitemap and llms.txt. Indexing depends on ONE switch: SITE_LIVE (false unless a person sets it, LAUNCH-CHECKLIST.md).
+//   Every build writes sitemap.xml (indexable pages only) and robots.launch.txt (the version to use at launch).
+//   false: every page is noindex (see src/lib/seo.js) and robots.txt disallows everything. No llms.txt.
+//   true:  noindex is removed from indexable pages, robots.txt is the launch version, and llms.txt is written.
 const BOTS = ['Googlebot', 'Bingbot', 'OAI-SearchBot', 'GPTBot', 'ClaudeBot', 'PerplexityBot', 'Google-Extended'];
+const lastmod = new Date().toISOString().slice(0, 10);
+const indexable = ROUTES.filter((r) => !r.noindexAlways);
+const urls = indexable.map((r) => `  <url><loc>${SITE_URL}${r.path}</loc><lastmod>${lastmod}</lastmod></url>`).join('\n');
+write(path.join(dist, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`);
+const launchRobots = [
+  ...BOTS.map((b) => `User-agent: ${b}\nAllow: /\nDisallow: /api/\n`),
+  'User-agent: *\nAllow: /\nDisallow: /api/\n',
+  `Sitemap: ${SITE_URL}/sitemap.xml\n`,
+].join('\n');
+write(path.join(dist, 'robots.launch.txt'), launchRobots);
 if (ALLOW_INDEXING) {
-  const lastmod = new Date().toISOString().slice(0, 10);
-  const indexable = ROUTES.filter((r) => !r.noindexAlways);
-  const urls = indexable.map((r) => `  <url><loc>${SITE_URL}${r.path}</loc><lastmod>${lastmod}</lastmod></url>`).join('\n');
-  write(path.join(dist, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`);
-  write(path.join(dist, 'robots.txt'), [
-    ...BOTS.map((b) => `User-agent: ${b}\nAllow: /\nDisallow: /api/\n`),
-    'User-agent: *\nAllow: /\nDisallow: /api/\n',
-    `Sitemap: ${SITE_URL}/sitemap.xml\n`,
-  ].join('\n'));
+  write(path.join(dist, 'robots.txt'), launchRobots);
   const pageList = indexable.map((r) => `- [${r.title.replace(/ \| .*$/, '')}](${SITE_URL}${r.path}): ${r.description}`).join('\n');
   write(path.join(dist, 'llms.txt'), `# Nick Flores, SunnyHill Financial\n\n> Plain-language pages about home loans from Nick Flores, Division Director at SunnyHill Financial (NMLS 422150; company NMLS 1708856). This file is informational. It does not grant or restrict access: robots.txt and the licensing and disclosure pages govern use. Nothing here is an offer, a rate quote or a commitment to lend.\n\n## Key pages\n\n${pageList}\n`);
 } else {
-  write(path.join(dist, 'robots.txt'), '# DRAFT: this site is not approved for indexing.\nUser-agent: *\nDisallow: /\n');
+  write(path.join(dist, 'robots.txt'), '# DRAFT: this site is not approved for indexing. At launch the build uses robots.launch.txt.\nUser-agent: *\nDisallow: /\n');
 }
 
 fs.rmSync(path.join(root, 'dist-server'), { recursive: true, force: true });

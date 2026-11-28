@@ -9,7 +9,8 @@ This site does not promise rankings, traffic or leads, and neither should anythi
 | --- | --- | --- |
 | Meta robots | `noindex, nofollow` on every page | `index, follow` on indexable pages. Pages marked `noindexAlways` (drafts, thin state pages) stay noindex |
 | `robots.txt` | `User-agent: *` and `Disallow: /` | Googlebot, Bingbot, GPTBot, ClaudeBot, PerplexityBot, Google-Extended, OAI-SearchBot and everyone else allowed, `/api/` blocked, `Sitemap:` line |
-| `sitemap.xml` | not created | created, indexable pages only |
+| `sitemap.xml` | created, indexable pages only (robots.txt still blocks crawlers, and the domain is the placeholder until `VITE_SITE_URL` is set) | created, indexable pages only |
+| `robots.launch.txt` | created: the launch rules, ready to read and compare | created (the same text is used as `robots.txt`) |
 | `llms.txt` | not created | created, informational |
 | Build guard | none | fails if mock mode is on, if a `[[VERIFY]]` tag remains, or if `VITE_SITE_URL` is still the placeholder |
 

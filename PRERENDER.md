@@ -24,7 +24,7 @@ look at `dist/` (or run the checks below).
 
 Not prerendered: `/api/*` (serverless functions). Routes marked `noindexAlways` are still prerendered (so a direct visit works) but are linked
 from nowhere and left out of the sitemap. Robots, noindex and the launch guard work exactly as before: with `SITE_LIVE` unset every page is
-noindex, `robots.txt` disallows everything and there is no sitemap.
+noindex and `robots.txt` disallows everything. `sitemap.xml` (indexable pages only) and `robots.launch.txt` are written on every build.
 
 Parts that only make sense in a browser (the calculator, the two tools, the map drawing, the header video, the location suggestion) render a
 static fallback in the HTML and load after hydration. Their pages still carry full text.
