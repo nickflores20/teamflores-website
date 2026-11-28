@@ -1010,3 +1010,16 @@ h2 { font-size: clamp(2rem, 3.6vw, 3rem); line-height: 1.1; letter-spacing: -0.0
 /* Comfortable line length for body copy. */
 main p, main li, main dd { max-width: 65ch; }
 main .n-qcard span, main .n-review p, main .n-ll__card p { max-width: none; }
+
+/* ───────── Design pass, Part 2 ───────── */
+/* The comparison heading: title on the left, the note under it. */
+.n-head2 { display: block; margin-bottom: 32px; }
+.n-head2 .n-note { margin-top: 12px; }
+/* Nothing is hidden waiting for a scroll animation. */
+.n-js [data-reveal], .n-mask.is-armed, .n-clip.is-armed { opacity: 1 !important; clip-path: none !important; transform: none !important; }
+/* How it works: a real photo beside the four steps. */
+.n-how6__photo { margin: 24px 0 0; }
+.n-how6__photo .n-stock, .n-how6__photo img { display: block; width: 100%; height: auto; border-radius: 24px; }
+.n-how6__photo img { aspect-ratio: 4 / 3; object-fit: cover; box-shadow: 0 2px 6px rgba(46, 40, 20, 0.08), 0 18px 40px rgba(46, 40, 20, 0.14); }
+/* About 30 percent less vertical padding between sections. */
+main > .n-section { padding-top: clamp(48px, 6.2vw, 88px); padding-bottom: clamp(48px, 6.2vw, 88px); }

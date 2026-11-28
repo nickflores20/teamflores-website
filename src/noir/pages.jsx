@@ -20,7 +20,7 @@ import OfficeCard from './OfficeCard';
 import StateOptions from './StateOptions';
 import { GuessLine, NickNotice } from './GuessNote';
 import { useGeoState } from '../lib/useGeoState';
-import { PAGE_STOCK } from './stock';
+import { Stock, PAGE_STOCK } from './stock';
 import { useReveal } from './useReveal';
 import { Icon, PAGE_ICON } from './icons';
 import { ARTICLES, DRAFT_PAGES } from '../content/articles';
@@ -179,51 +179,6 @@ const HOW = [
 // the steps as plain text (a click still selects one). Nothing here scrolls or sticks.
 const HOLD_MS = 12000;
 
-function HowCard({ step }) {
-  return (
-    <div className="n-hcard" aria-hidden="true" style={{ '--k': step }}>
-      {/* the small sun from the brand motif: it rises a little with each step and drops back when the loop starts over */}
-      <span className="n-hcard__sun" />
-      <div className={`n-hcard__s n-hcard__s--chat${step === 0 ? ' is-on' : ''}`}>
-        <span className="b b--l">Hi Nick, we are looking at our first home.</span>
-        <span className="b b--r">Glad to help. When is a good time to talk?</span>
-        <span className="b b--l b--typing"><u /><u /><u /></span>
-      </div>
-      <div className={`n-hcard__s n-hcard__s--docs${step === 1 ? ' is-on' : ''}`}>
-        <div className="n-hcard__paper">
-          <p className="n-hcard__ph">What to gather</p>
-          {['Photo ID', 'Pay stubs', 'Bank statements'].map((t) => (
-            <span className="r" key={t}>
-              <b><svg viewBox="0 0 24 24" focusable="false"><path d="M6 12.5 10.2 16.5 18 8" /></svg></b>
-              {t}
-            </span>
-          ))}
-        </div>
-      </div>
-      <div className={`n-hcard__s n-hcard__s--house${step === 2 ? ' is-on' : ''}`}>
-        <svg viewBox="0 0 160 120" focusable="false">
-          <rect className="pt wall" x="52" y="58" width="56" height="40" rx="2" />
-          <path className="pt roof" d="M46 60 L80 34 L114 60 Z" />
-          <rect className="pt door" x="73" y="74" width="14" height="24" rx="2" />
-          <rect className="pt win" x="58" y="66" width="10" height="10" rx="1.5" />
-          <rect className="pt win" x="92" y="66" width="10" height="10" rx="1.5" />
-        </svg>
-      </div>
-      <div className={`n-hcard__s n-hcard__s--key${step === 3 ? ' is-on' : ''}`}>
-        <svg viewBox="0 0 160 120" focusable="false">
-          <rect className="lock" x="94" y="24" width="44" height="64" rx="12" />
-          <circle className="hole" cx="116" cy="50" r="6" />
-          <rect className="hole" x="113" y="52" width="6" height="16" rx="3" />
-          <g className="key">
-            <circle cx="34" cy="56" r="14" />
-            <circle className="key__eye" cx="34" cy="56" r="5" />
-            <path d="M48 52 H 108 V 60 H 98 V 66 H 90 V 60 H 48 Z" />
-          </g>
-        </svg>
-      </div>
-    </div>
-  );
-}
 
 
 function HowSection() {
@@ -264,7 +219,9 @@ function HowSection() {
         <Eyebrow>How it works</Eyebrow>
         <h2 id="h-how">How does it work?</h2>
         <p>Four steps, in order. Nick tells you what he needs before he needs it.</p>
-        <HowCard step={step} />
+        <figure className="n-how6__photo">
+          <Stock slot="how-couple" kind="tile" sizes="(min-width: 900px) 600px, 100vw" />
+        </figure>
       </div>
       <ol className="n-how6__steps" ref={list}>
         {HOW.map((h, k) => (

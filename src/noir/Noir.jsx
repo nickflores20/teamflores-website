@@ -11,7 +11,6 @@ import { OFFICE } from '../config/office';
 import LEYLINE_LOGO from '../content/leyline-logo.json';
 import HeaderVideo from './HeaderVideo';
 import videoManifest from '../content/video.json';
-import { isMotionPaused } from '../lib/ambient';
 import { ratingFor } from '../content/ratings';
 import {
   OFFICER, COMPANY, DRAFT_BANNER, DRAFT_BANNER_TEXT, MOCK_APPROVED, PHOTO_SLOTS, FOOTER_DISCLOSURE, EHO_STATEMENT, NMLS_CONSUMER_ACCESS, ZILLOW_PROFILE, NICK_LICENSES,
@@ -773,39 +772,8 @@ export default function Page({ children }) {
   const { pathname } = useLocation();
   const ref = useRef(null);
   const [fade] = useState(() => !firstView);
-  useEffect(() => {
-    firstView = false;
-    const root = ref.current;
-    if (!root) return undefined;
-    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    // Reduced motion, or Pause motion pressed: everything is shown in its final place, nothing rises.
-    if (reduce || isMotionPaused() || !('IntersectionObserver' in window)) return undefined;
-    // Only sections that start below the fold fade in, so nothing flashes on load.
-    const els = [...root.querySelectorAll('main .n-section')].filter((el) => el.getBoundingClientRect().top > window.innerHeight);
-    els.forEach((el) => el.setAttribute('data-reveal', ''));
-    const io = new IntersectionObserver((entries) => entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('n-in'); io.unobserve(e.target); } }), { threshold: 0, rootMargin: '0px 0px -8% 0px' });
-    els.forEach((el) => io.observe(el));
-    // Section headings reveal through a mask once, and split-section photos reveal from an edge once. Only those that start below the fold,
-    // so nothing flashes on load and nothing above the fold waits on script.
-    const below = (el) => el.getBoundingClientRect().top > window.innerHeight * 0.9;
-    const marks = [
-      ...[...root.querySelectorAll('main h2')].filter(below).map((el) => [el, 'n-mask']),
-      ...[...root.querySelectorAll('.n-meet__photo, .n-photo img')].filter(below).map((el) => [el, 'n-clip']),
-      // the sun and hill motif: the arch behind the path tiles and the small suns on the hill dividers rise into place once
-      ...[...root.querySelectorAll('.n-arch, .n-hill__sun')].filter(below).map((el) => [el, 'n-riseonce']),
-    ];
-    marks.forEach(([el, c]) => el.classList.add(c, 'is-armed'));
-    // The clipped element itself can report no area, so its parent is the one that is watched.
-    // The armed clip keeps a 1px sliver, so the element still reports an area and the observer can see it.
-    const io2 = new IntersectionObserver((entries) => entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('is-in'); io2.unobserve(e.target); } }), { threshold: 0, rootMargin: '0px 0px -12% 0px' });
-    marks.forEach(([el]) => io2.observe(el));
-    return () => {
-      io.disconnect();
-      io2.disconnect();
-      els.forEach((el) => { el.removeAttribute('data-reveal'); el.classList.remove('n-in'); });
-      marks.forEach(([el, c]) => el.classList.remove(c, 'is-armed', 'is-in'));
-    };
-  }, []);
+  // Everything is visible from the first paint: no section, heading or photo waits on a scroll animation (design pass, 2026-11-28).
+  useEffect(() => { firstView = false; }, []);
   return (
     <div ref={ref} className={`${isCommercialPath(pathname) ? 'theme-commercial' : 'theme-residential'}${js ? ' n-js' : ''}${fade ? ' n-nav-fade' : ''}`}>
       <IconSprite />
