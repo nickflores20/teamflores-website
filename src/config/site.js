@@ -34,7 +34,24 @@ export const OFFICER = {
   photo: '/brand_assets/nick.webp',
 };
 
-export const COMPANY = { name: 'SunnyHill Financial', legalName: 'SunnyHill Financial, Inc.', nmls: '1708856' };
+// FACTS.md: SunnyHill Financial, Inc. is a mortgage broker, not a direct lender. Corporate office and phone from FACTS.md.
+export const COMPANY = {
+  name: 'SunnyHill Financial', legalName: 'SunnyHill Financial, Inc.', nmls: '1708856', kind: 'mortgage broker',
+  address: '600 California St, Suite 12-032, San Francisco, CA 94108', phoneDisplay: '(510) 288-9800', phoneHref: 'tel:+15102889800',
+};
+
+// Nick's individual state licenses, from his own email signature (FACTS.md). Texas is confirmed on SunnyHill's site with no number on file.
+// [[VERIFY: COMPLIANCE: check each number on NMLS Consumer Access for NMLS 422150 before launch]]
+export const NICK_LICENSES = [
+  { state: 'Nevada', label: 'Nevada license #23814' },
+  { state: 'Florida', label: 'Florida license #LO58864' },
+  { state: 'California', label: 'California DFPI (CA-DBO) license #422150' },
+];
+export const NICK_LICENSE_REGULATOR = 'Licensed by Nevada Dept. of Business & Industry/Mortgage Lending Division';
+
+// Texas consumer complaint notice, 7 TAC §80.200(b) (the regulation's wording). SunnyHill publishes its approved copy at TEXAS_NOTICE_URL.
+export const TEXAS_NOTICE_URL = 'https://www.sunnyhillfinancial.com/texas-notice';
+export const TEXAS_NOTICE = 'Consumers wishing to file a complaint against a company or a residential mortgage loan originator should complete and send a complaint form to the Texas Department of Savings and Mortgage Lending, 2601 North Lamar, Suite 201, Austin, Texas 78705. Complaint forms and instructions may be obtained from the department\'s website at www.sml.texas.gov. A toll-free consumer hotline is available at 1-877-276-5550. The department maintains a recovery fund to make payments of certain actual out of pocket damages sustained by borrowers caused by acts of licensed residential mortgage loan originators. A written application for reimbursement from the recovery fund must be filed with and investigated by the department prior to the payment of a claim. For more information about the recovery fund, please consult the department\'s website at www.sml.texas.gov.';
 export const BRAND_NAME = 'SunnyHill Financial - Nick Flores';
 
 // The office lives in src/config/office.js.

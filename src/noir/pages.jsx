@@ -8,7 +8,7 @@ import Page, {
   visibleReviews, ZILLOW, READ_ON, formatDate, nickStateLinks,
 } from './Noir';
 import LeadForm from '../components/LeadForm';
-import { OFFICER, COMPANY, NMLS_CONSUMER_ACCESS, ZILLOW_PROFILE, FOOTER_DISCLOSURE, EHO_STATEMENT, SHOW_HEADSHOT, CALENDLY_URL } from '../config/site';
+import { OFFICER, COMPANY, NICK_LICENSES, NICK_LICENSE_REGULATOR, TEXAS_NOTICE, TEXAS_NOTICE_URL, NMLS_CONSUMER_ACCESS, ZILLOW_PROFILE, FOOTER_DISCLOSURE, EHO_STATEMENT, SHOW_HEADSHOT, CALENDLY_URL } from '../config/site';
 import { StepList } from './visuals';
 import UsMap from './UsMap';
 import Tabs from './Tabs';
@@ -825,7 +825,6 @@ export function StatePage({ code }) {
             {OFFICER.name}, {OFFICER.title} at {COMPANY.name} (NMLS #{OFFICER.nmls}), {nickLit ? `is licensed in ${name}` : `may be able to help in ${name}`}.{' '}
             {COMPANY.legalName} (NMLS #{COMPANY.nmls}) is licensed there too. {info.local && rich(info.local)}
           </p>
-          {code === 'WA' && <p><Pending>NICK: WA: Washington was added by the owner for the mockup (VERIFY NICK WA). Confirm Nick holds a Washington license before launch</Pending></p>}
           <p><Pending>{info.indexable ? `NICK: add what you know about ${name}, in your words` : `NICK: add what you know about ${name}, in your words, so this page can be indexed. It is short on purpose until then`}</Pending></p>
 
           <h2>What loans does Nick offer?</h2>
@@ -868,7 +867,8 @@ export function StatePage({ code }) {
           <QuickAnswers items={stateFaqs(code)} />
 
           <h2>What disclosures apply in {name}?</h2>
-          <p><Pending>COMPLIANCE: required {name} disclosures, copied from the regulator{code === 'TX' ? '. Texas needs the complaint notice (7 TAC 80.200(b))' : ''}</Pending></p>
+          {code === 'TX' && <p className="n-txnotice">{TEXAS_NOTICE} (7 TAC §80.200(b).)</p>}
+          <p><Pending>COMPLIANCE: required {name} disclosures, copied from the regulator</Pending></p>
           <p>{FOOTER_DISCLOSURE} See also <Link className="n-link" to="/disclosures-and-licenses">disclosures and licenses</Link>.</p>
         </div>
         <aside className="n-statecard" aria-label={`Nick Flores in ${name}`}>
@@ -970,8 +970,7 @@ export function Disclosures() {
                 {nick.map((c) => <li key={c}>{stateName(c)}</li>)}
               </ul>
               <p>{COMPANY.name} is also licensed in: {coOnly.map(stateName).join(', ')}.</p>
-              <p><Pending>NICK: WA: Washington was added by the owner for the mockup (VERIFY NICK WA). Confirm Nick holds a Washington license before launch</Pending></p>
-              <p><Pending>COMPLIANCE: these states are owner-confirmed. Read NMLS Consumer Access for each one, add the license number and set it to verified in src/content/states.js</Pending></p>
+              <p><Pending>COMPLIANCE: these states are confirmed in FACTS.md (SunnyHill's public site). Arizona, Oregon, Tennessee, Utah, Virginia and Washington are claimed for Nick and stay hidden until confirmed. Read NMLS Consumer Access for each one, add the license number and set it to verified in src/content/states.js</Pending></p>
             </>
           ) : (
             <p>
@@ -979,8 +978,15 @@ export function Disclosures() {
               See <Link className="n-link" to="/where-we-lend">where we lend</Link>.
             </p>
           )}
-          <p><Pending>COMPLIANCE: state license numbers and state disclosures, added only after each state is checked on NMLS Consumer Access</Pending></p>
-          <p><Pending>COMPLIANCE: Texas complaint notice (7 TAC 80.200(b)), paste the approved text if Texas is named</Pending></p>
+          <h2>What are Nick&apos;s state license numbers?</h2>
+          <ul className="n-list">{NICK_LICENSES.map((l) => <li key={l.state}>{l.label}</li>)}</ul>
+          <p>{NICK_LICENSE_REGULATOR}. Texas is listed on SunnyHill Financial&apos;s site for Nick; look up the Texas record on <Ext href={NMLS_CONSUMER_ACCESS}>NMLS Consumer Access</Ext>.</p>
+          <p><Pending>COMPLIANCE: these numbers are from Nick&apos;s email signature (FACTS.md). Check each one on NMLS Consumer Access, add the Texas number and any required state disclosures</Pending></p>
+          <h2>Who is SunnyHill Financial?</h2>
+          <p>{COMPANY.legalName} (NMLS #{COMPANY.nmls}) is a {COMPANY.kind}, not a direct lender. Its corporate office is at {COMPANY.address}. Phone: <a className="n-link" href={COMPANY.phoneHref}>{COMPANY.phoneDisplay}</a>.</p>
+          <h2 id="texas">How do Texas consumers file a complaint?</h2>
+          <p className="n-txnotice">{TEXAS_NOTICE}</p>
+          <p>Figure: 7 TAC §80.200(b). SunnyHill Financial&apos;s own copy of this notice is on <Ext href={TEXAS_NOTICE_URL}>its Texas notice page</Ext>. <Pending>COMPLIANCE: compare this text word for word with SunnyHill&apos;s approved Texas notice</Pending></p>
 
           <h2>What loan disclosures apply?</h2>
           <p><strong>{FOOTER_DISCLOSURE}</strong></p>

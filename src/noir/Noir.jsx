@@ -13,7 +13,7 @@ import videoManifest from '../content/video.json';
 import { registerAmbient, setMotionPaused, isMotionPaused, useMotionPaused, useReducedMotionFlag } from '../lib/ambient';
 import { ratingFor } from '../content/ratings';
 import {
-  OFFICER, COMPANY, DRAFT_BANNER, DRAFT_BANNER_TEXT, MOCK_APPROVED, PHOTO_SLOTS, FOOTER_DISCLOSURE, EHO_STATEMENT, NMLS_CONSUMER_ACCESS, ZILLOW_PROFILE,
+  OFFICER, COMPANY, DRAFT_BANNER, DRAFT_BANNER_TEXT, MOCK_APPROVED, PHOTO_SLOTS, FOOTER_DISCLOSURE, EHO_STATEMENT, NMLS_CONSUMER_ACCESS, ZILLOW_PROFILE, NICK_LICENSES, NICK_LICENSE_REGULATOR,
 } from '../config/site';
 import { ctaUrl } from '../lib/cta';
 import { nickStateCodes, stateName } from '../content/states';
@@ -673,8 +673,16 @@ export function Footer() {
           <p><Pending>NICK: VERIFY NAME: the first version of the site used "Nick Flores Sr." and this site uses "Nick Flores". Confirm which name to show</Pending></p>
           <p><Pending>SUNNYHILL: brand approval for the SunnyHill logo and the green palette taken from sunnyhillfinancial.com</Pending></p>
           <p><Pending>COMPLIANCE: the Apply page this site links to was flagged for showing rate content, confirm it is approved to link</Pending></p>
-          <p><Pending>COMPLIANCE: state license numbers and state disclosures, shown only after each state is checked on NMLS Consumer Access</Pending></p>
-          <p><Pending>COMPLIANCE: Texas complaint notice (7 TAC 80.200(b)), paste the approved text if Texas is named</Pending></p>
+          <p>
+            {OFFICER.name} state licenses: {NICK_LICENSES.map((l) => l.label).join('; ')}. {NICK_LICENSE_REGULATOR}.{' '}
+            <Pending>COMPLIANCE: license numbers are from Nick&apos;s email signature (FACTS.md). Check each on NMLS Consumer Access, and add the Texas number</Pending>
+          </p>
+          <p>
+            {COMPANY.legalName} is a {COMPANY.kind}, not a direct lender. Corporate office: {COMPANY.address}. <a className="n-link" href={COMPANY.phoneHref}>{COMPANY.phoneDisplay}</a>.
+          </p>
+          <p>
+            Texas consumers: <Link to="/disclosures-and-licenses#texas">how to file a complaint</Link> (7 TAC §80.200(b)).
+          </p>
           <p><Pending>COMPLIANCE: rate and APR disclaimer area</Pending></p>
         </div>
       </div>

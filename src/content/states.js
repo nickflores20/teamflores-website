@@ -6,7 +6,7 @@
 //   - With mock mode off, only rows with `verified: true` count. Follow VERIFY-STATES.md to set that, one state at a time.
 // License numbers are not shown anywhere. Each is a [[VERIFY]] to fill in from the NMLS record, never from the notes below.
 //
-// Nick (individual), 10 states: AZ, CA, FL, NV, OR, TN, TX, UT, VA, WA. Washington was added by the owner for the mockup.
+// Nick (individual): CA, FL, NV, TX are shown (FACTS.md). AZ, OR, TN, UT, VA, WA are claimed and stay unlit until confirmed.
 // SunnyHill (company), 26 jurisdictions: AL, AZ, CA, CO, DC, FL, GA, ID, IL, IN, IA, LA, MD, MI, MN, NV, NC, OH, OR, PA, TN, TX, UT,
 // VA, WA, WI. Never write a state count in copy: use the helpers below, which count from this data.
 
@@ -17,6 +17,9 @@ const NMLS = 'https://www.nmlsconsumeraccess.org';
 const nameOf = (code) => (US_STATES.find((s) => s.code === code) || { name: code }).name;
 
 const NICK = ['AZ', 'CA', 'FL', 'NV', 'OR', 'TN', 'TX', 'UT', 'VA', 'WA'];
+// FACTS.md: name a state for Nick only once it is confirmed. Confirmed on SunnyHill's public site: CA, FL, NV, TX (NV, FL and CA are also on his
+// signature). AZ, OR, TN, UT, VA and WA are claimed but not confirmed, so they stay in the data, unlit, until NMLS Consumer Access shows them.
+const NICK_CONFIRMED = ['CA', 'FL', 'NV', 'TX'];
 const COMPANY = ['AL', 'AZ', 'CA', 'CO', 'DC', 'FL', 'GA', 'ID', 'IL', 'IN', 'IA', 'LA', 'MD', 'MI', 'MN', 'NV', 'NC', 'OH', 'OR', 'PA', 'TN', 'TX', 'UT', 'VA', 'WA', 'WI'];
 
 // Old notes kept only to help a person find the right record. They are unverified and are never shown on the site.
@@ -48,7 +51,7 @@ const row = (scope, state, extra = {}) => ({
 });
 
 export const STATES = [
-  ...NICK.map((c) => row('individual', c, c === 'WA' ? { note: 'Added by the owner for the mockup. [[VERIFY NICK WA]]: confirm Nick holds a Washington license before launch.' } : {})),
+  ...NICK.map((c) => row('individual', c, NICK_CONFIRMED.includes(c) ? {} : { status: 'claimed', ownerConfirmed: false, note: 'Claimed, not confirmed in FACTS.md. Not shown until NMLS Consumer Access confirms it.' })),
   ...COMPANY.map((c) => row('company', c)),
 ];
 
