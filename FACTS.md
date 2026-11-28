@@ -1,12 +1,21 @@
 # FACTS.md
 Public info only. Never put passwords or logins in this file or anywhere in the repo.
-Sources: dad's own email signature (Mar 2026), sunnyhillfinancial.com, Zillow, LinkedIn, Bankrate. Anything marked [VERIFY] needs dad or compliance to confirm.
+Sources: NMLS Consumer Access record for NMLS 422150 (pulled 11/28/2026, the source of truth for name and licenses), dad's own email signature (Mar 2026), sunnyhillfinancial.com, Zillow, LinkedIn, Bankrate. Anything marked [VERIFY] needs dad or compliance to confirm.
+
+## Decisions (2026-11-28, from the NMLS record)
+- Name: legal name Nicholas Bondoc Flores. NMLS lists "Nick Flores" as an approved other name. Use "Nick Flores" on the site; use "Nicholas Bondoc Flores" in the Disclosures page license section.
+- Licenses: see "Individual licenses (NMLS record)" below. The old "only CA, FL, NV, TX" rule is removed.
+- Office: show the Henderson office as Nick's local office (one config value, src/config/office.js). VERIFY BEFORE LAUNCH: confirm Henderson is a registered SunnyHill branch on NMLS. Use it in LocalBusiness schema, with SunnyHill's San Francisco main office as the parent company. City pages other than Henderson show no local street address; they say "Serving [City]."
+- Reno: allowed as a city page.
+- City pages: no loan limits, market stats, rates or dollar figures. Each is unique: county name, 3 to 5 neighborhoods or nearby areas, state homebuyer programs by name only, 4 local FAQs in plain text, links to each loan page.
+- URLs: keep the /states/nevada/... structure. Do not change existing URLs.
+- Leads: the commercial form uses /api/lead with lead_type stored as its own field. Leads go to Nick@sunnyhillfinancial.com.
 
 ## Loan officer
-- Name: Nick Flores Sr. (Nicholas Flores)
+- Name: Nick Flores (legal name Nicholas Bondoc Flores; "Nick Flores" is an approved other name on NMLS). The first site used "Nick Flores Sr."
 - Title: Division Director, SunnyHill Financial (SunnyHill's team page says "Outside Sales Division Director". Ask which title compliance wants.)
 - Individual NMLS ID: 422150
-- Individual state licenses from his own email signature: NV #23814, FL #LO58864, CA-DBO #422150
+- Individual state licenses: see "Individual licenses (NMLS record)" below. (His old email signature listed NV #23814, FL #LO58864, CA-DBO #422150; the NMLS record replaces those.)
 - Signature line: "Licensed by Nevada Dept. of Business & Industry/Mortgage Lending Division"
 - Phone: 702-497-6370
 - Email: Nick@SunnyhillFinancial.com
@@ -15,17 +24,23 @@ Sources: dad's own email signature (Mar 2026), sunnyhillfinancial.com, Zillow, L
 - WARNING: Drive file "Flores_Nicholas_Headshot_Cropped.jpg" is Nick Jr., not his dad. Do not use it.
 - Headshot: SunnyHill hosts one at https://www.sunnyhillfinancial.com/pictures/block_pictures_thumbs/3202/nick.jpg (thumbnail, low resolution). Ask dad or SunnyHill for the original file.
 
-## Individual states
-- Confirmed on SunnyHill public site: CA, FL, NV, TX
-- Licenses on his signature: NV, FL, CA
-- Claimed but NOT confirmed: AZ, OR, TN, UT, VA, WA (his paid ads run in AZ, FL, NV, TN, VA, so some are likely active)
-- RULE: Name a state only after it is confirmed on NMLS Consumer Access for NMLS 422150. Until then use NV, FL, CA, TX only.
-- If TX is named, add the Texas complaint notice (7 TAC 80.200(b)). SunnyHill's site has the approved text. [VERIFY with compliance]
+## Individual licenses (NMLS record for NMLS 422150, pulled 11/28/2026)
+- Arizona: Loan Originator License LO-2013475
+- California (DFPI): Mortgage Loan Originator License CA-DOC422150
+- Florida: Mortgage Loan Originator License LO58864
+- Nevada: Mortgage Loan Originator License NMLO-1201568
+- Oregon: Mortgage Loan Originator License, NMLS 422150 (no separate state number)
+- Tennessee: Mortgage Loan Originator License 422150
+- Texas (SML): Mortgage Loan Originator, NMLS 422150 (no separate state number)
+- Virginia: Mortgage Loan Originator License MLO-79932VA
+- Washington: Mortgage Loan Originator License MLO-422150
+- Utah (DRE): Temporary Authority only, not a full license. Show "Utah: Temporary Authority to operate" [VERIFY with compliance]. No Utah city pages yet.
+- If TX is named, add the Texas complaint notice (7 TAC 80.200(b)). SunnyHill's site has the approved text at sunnyhillfinancial.com/texas-notice. [VERIFY with compliance]
 
 ## Company
 - Legal name: SunnyHill Financial, Inc. (mortgage broker, not a direct lender)
 - Company NMLS ID: 1708856 (confirmed in his own signature; ignore 1708865, a typo on third-party sites)
-- Corporate address: 600 California St, Suite 12-032, San Francisco, CA 94108
+- Main office: 600 California St, Suite 12-032, San Francisco, CA 94108
 - Company phone: 510-288-9800
 
 ## Company state license numbers (from sunnyhillfinancial.com, verify before launch)
@@ -78,17 +93,17 @@ Strongest products: FHA and VA (priced #1 at his standard scenario). Not competi
 
 ## Still needed from my dad (ask before launch)
 1. High resolution headshot (1200px or wider)
-2. Confirm current office address (Henderson) and fix Zillow
+2. Confirm Henderson is a registered SunnyHill branch on NMLS, and fix Zillow
 3. Confirm title wording and bio facts, including years in business
 4. 3 to 5 clients who OK a published quote
 5. Final domain and whether a LeadPops site already uses it
-6. Confirmed state list on his NMLS record (check NMLS Consumer Access #422150)
+6. Done 11/28/2026: state list read from his NMLS record (above)
 7. Does SunnyHill offer DSCR, non-QM, reverse mortgage, vacation home loans?
 8. SunnyHill compliance contact for site review
 
 ## Footer rules
 - Show individual NMLS ID and company NMLS ID on every page.
-- Show his state license numbers for confirmed states (NV #23814, FL #LO58864, CA-DBO #422150).
+- Show his state license numbers from the NMLS record (above), and Utah as Temporary Authority.
 - Link to NMLS Consumer Access (https://www.nmlsconsumeraccess.org).
 - Show Equal Housing Opportunity logo and statement.
 - Add code comment at top of footer: COMPLIANCE REVIEW REQUIRED BEFORE LAUNCH
