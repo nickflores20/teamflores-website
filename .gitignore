@@ -20,3 +20,6 @@ assets/stock-inbox/*.webp
 assets/stock-inbox/video/*.mp4
 assets/stock-inbox/video/*.mov
 scripts/_*.mjs
+
+# Full-size originals for the 2026-11-28 design pass (processed copies live in public/stock).
+brand_assets/photos/

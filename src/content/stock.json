@@ -871,5 +871,140 @@
       "date": "2026-11-28",
       "file": "pexels-petra-nesti-36567847.jpg"
     }
+  },
+  "home-dusk": {
+    "alt": "A hillside neighborhood at dusk, with lit windows and mountains under an orange sunset sky",
+    "people": false,
+    "kinds": {
+      "bg": {
+        "w": 2000,
+        "h": 1125,
+        "widths": [
+          800,
+          1400,
+          2000
+        ]
+      }
+    },
+    "source": {
+      "url": "https://www.pexels.com/photo/evening-photo-of-a-residential-neighbourhood-with-mountains-in-the-background-16808494/",
+      "photographer": "David Brown",
+      "site": "Pexels",
+      "license": "Pexels License",
+      "date": "2026-11-28",
+      "file": "pexels-ninobur-16808494.png"
+    }
+  },
+  "how-couple": {
+    "alt": "A smiling couple holding up the keys to their new home",
+    "people": true,
+    "kinds": {
+      "portrait": {
+        "w": 1200,
+        "h": 1500,
+        "widths": [
+          560,
+          900,
+          1200
+        ]
+      },
+      "tile": {
+        "w": 1200,
+        "h": 900,
+        "widths": [
+          480,
+          800,
+          1200
+        ]
+      }
+    },
+    "source": {
+      "url": "https://www.pexels.com/photo/a-couple-holding-their-keys-8292853/",
+      "photographer": "RDNE Stock project",
+      "site": "Pexels",
+      "license": "Pexels License",
+      "date": "2026-11-28",
+      "file": "pexels-8292853.jpeg"
+    }
+  },
+  "com-skyline": {
+    "alt": "Glass office and residential towers at dusk",
+    "people": false,
+    "kinds": {
+      "bg": {
+        "w": 2000,
+        "h": 1125,
+        "widths": [
+          800,
+          1400,
+          2000
+        ]
+      }
+    },
+    "source": {
+      "url": "https://www.pexels.com/photo/modern-urban-skyline-at-twilight-37113660/",
+      "photographer": "J.D. Books",
+      "site": "Pexels",
+      "license": "Pexels License",
+      "date": "2026-11-28",
+      "file": "pexels-37113660.jpeg"
+    }
+  },
+  "com-cranes": {
+    "alt": "Construction cranes against a gold sunset sky",
+    "people": false,
+    "kinds": {
+      "wide": {
+        "w": 2000,
+        "h": 857,
+        "widths": [
+          640,
+          1000,
+          1400,
+          2000
+        ]
+      }
+    },
+    "source": {
+      "url": "https://www.pexels.com/photo/sunset-over-city-skyline-with-construction-cranes-40328174/",
+      "photographer": "OMAR",
+      "site": "Pexels",
+      "license": "Pexels License",
+      "date": "2026-11-28",
+      "file": "pexels-40328174.jpeg"
+    }
+  },
+  "com-datacenter": {
+    "alt": "A server cabinet in a data center under blue light",
+    "people": false,
+    "kinds": {
+      "wide": {
+        "w": 2000,
+        "h": 857,
+        "widths": [
+          640,
+          1000,
+          1400,
+          2000
+        ]
+      },
+      "tile": {
+        "w": 1200,
+        "h": 900,
+        "widths": [
+          480,
+          800,
+          1200
+        ]
+      }
+    },
+    "source": {
+      "url": "https://www.pexels.com/photo/computer-server-in-data-center-room-17489163/",
+      "photographer": "panumas nikhomkhai",
+      "site": "Pexels",
+      "license": "Pexels License",
+      "date": "2026-11-28",
+      "file": "pexels-17489163.jpeg"
+    }
   }
 }

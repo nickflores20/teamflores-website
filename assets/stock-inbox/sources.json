@@ -358,5 +358,79 @@
     "saturation": 1.3,
     "brightness": 1.12,
     "sharpen": 0.6
+  },
+  "home-dusk": {
+    "file": "pexels-ninobur-16808494.png",
+    "alt": "A hillside neighborhood at dusk, with lit windows and mountains under an orange sunset sky",
+    "url": "https://www.pexels.com/photo/evening-photo-of-a-residential-neighbourhood-with-mountains-in-the-background-16808494/",
+    "photographer": "David Brown",
+    "site": "Pexels",
+    "license": "Pexels License",
+    "date": "2026-11-28",
+    "kinds": [
+      "bg"
+    ],
+    "position": "centre"
+  },
+  "how-couple": {
+    "file": "pexels-8292853.jpeg",
+    "alt": "A smiling couple holding up the keys to their new home",
+    "url": "https://www.pexels.com/photo/a-couple-holding-their-keys-8292853/",
+    "photographer": "RDNE Stock project",
+    "site": "Pexels",
+    "license": "Pexels License",
+    "date": "2026-11-28",
+    "kinds": [
+      "portrait",
+      "tile"
+    ],
+    "people": true,
+    "position": "centre"
+  },
+  "com-skyline": {
+    "file": "pexels-37113660.jpeg",
+    "alt": "Glass office and residential towers at dusk",
+    "url": "https://www.pexels.com/photo/modern-urban-skyline-at-twilight-37113660/",
+    "photographer": "J.D. Books",
+    "site": "Pexels",
+    "license": "Pexels License",
+    "date": "2026-11-28",
+    "kinds": [
+      "bg"
+    ],
+    "crop": {
+      "right": 0.38
+    },
+    "position": "centre"
+  },
+  "com-cranes": {
+    "file": "pexels-40328174.jpeg",
+    "alt": "Construction cranes against a gold sunset sky",
+    "url": "https://www.pexels.com/photo/sunset-over-city-skyline-with-construction-cranes-40328174/",
+    "photographer": "OMAR",
+    "site": "Pexels",
+    "license": "Pexels License",
+    "date": "2026-11-28",
+    "kinds": [
+      "wide"
+    ],
+    "crop": {
+      "bottom": 0.58
+    },
+    "position": "centre"
+  },
+  "com-datacenter": {
+    "file": "pexels-17489163.jpeg",
+    "alt": "A server cabinet in a data center under blue light",
+    "url": "https://www.pexels.com/photo/computer-server-in-data-center-room-17489163/",
+    "photographer": "panumas nikhomkhai",
+    "site": "Pexels",
+    "license": "Pexels License",
+    "date": "2026-11-28",
+    "kinds": [
+      "wide",
+      "tile"
+    ],
+    "position": "right"
   }
 }

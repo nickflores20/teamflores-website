@@ -45,6 +45,11 @@ Free-license photos, color-graded together (one light grade, no retouching) by `
 | public/stock/kitchen-white-*.avif and .webp (tile, wide) | A white kitchen with a large island, four wooden stools, pendant lights and a white door with a green wreath | https://www.pexels.com/photo/modern-white-kitchen-interior-design-7601136/ | Curtis Adams | Pexels | Pexels License | 2026-11-09 |
 | public/stock/leyline-tower-*.avif and .webp (bg) | A modern glass office tower at dusk, seen from below between two dark buildings | https://www.pexels.com/photo/steel-and-glass-skyscraper-at-dusk-18893526/ | Kyle Miller | Pexels | Pexels License | 2026-11-28 |
 | public/stock/home-golden-*.avif and .webp (bg) | Rooftops of a Las Vegas valley neighborhood at sunset, with the mountains behind | https://www.pexels.com/photo/suburban-las-vegas-neighborhood-at-twilight-36567847/ | Petra Nesti | Pexels | Pexels License | 2026-11-28 |
+| public/stock/home-dusk-*.avif and .webp (bg) | A hillside neighborhood at dusk, with lit windows and mountains under an orange sunset sky | https://www.pexels.com/photo/evening-photo-of-a-residential-neighbourhood-with-mountains-in-the-background-16808494/ | David Brown | Pexels | Pexels License | 2026-11-28 |
+| public/stock/how-couple-*.avif and .webp (portrait, tile) | STOCK PEOPLE: A smiling couple holding up the keys to their new home | https://www.pexels.com/photo/a-couple-holding-their-keys-8292853/ | RDNE Stock project | Pexels | Pexels License | 2026-11-28 |
+| public/stock/com-skyline-*.avif and .webp (bg) | Glass office and residential towers at dusk | https://www.pexels.com/photo/modern-urban-skyline-at-twilight-37113660/ | J.D. Books | Pexels | Pexels License | 2026-11-28 |
+| public/stock/com-cranes-*.avif and .webp (wide) | Construction cranes against a gold sunset sky | https://www.pexels.com/photo/sunset-over-city-skyline-with-construction-cranes-40328174/ | OMAR | Pexels | Pexels License | 2026-11-28 |
+| public/stock/com-datacenter-*.avif and .webp (wide, tile) | A server cabinet in a data center under blue light | https://www.pexels.com/photo/computer-server-in-data-center-room-17489163/ | panumas nikhomkhai | Pexels | Pexels License | 2026-11-28 |
 <!-- stock:end -->
 
 <!-- video:start -->

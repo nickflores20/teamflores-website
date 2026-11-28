@@ -6,6 +6,7 @@ import path from 'node:path';
 const FAMILIES = [
   'family=Schibsted+Grotesk:wght@700',
   'family=Public+Sans:wght@400..600',
+  'family=Fraunces:wght@600',
 ];
 const UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/146.0.0.0 Safari/537.36';
 const css = await (await fetch(`https://fonts.googleapis.com/css2?${FAMILIES.join('&')}&display=swap`, { headers: { 'User-Agent': UA } })).text();
