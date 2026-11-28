@@ -1060,3 +1060,78 @@ main > .n-section { padding-top: clamp(48px, 6.2vw, 88px); padding-bottom: clamp
 .n-revband .n-rating .n-link, .n-revband > .n-wrap > .n-note .n-link { color: #FAC03B; text-decoration-color: #FAC03B; }
 .n-revband .n-link:focus-visible { outline: 2px solid #FAC03B; outline-offset: 2px; }
 .theme-residential .n-meet { background: #FFF4D6; }
+
+/* ───────── Design pass, Part 4: commercial (LeyLine: navy and gold, premium, institutional) ───────── */
+/* The whole page is navy: deep navy and a slightly lighter navy, alternating. Gold for accents, links, step numbers and dividers. */
+.n-ll__sec { background: #0B1A33; color: #FFFFFF; }
+.n-ll__sec--2 { background: #13254A; }
+.n-ll__sec p, .n-ll__sec li, .n-ll__sec dd { color: #D9DFE8; }
+.n-ll__sec h2, .n-ll__sec h3, .n-ll__sec dt { color: #FFFFFF; }
+.n-ll a:not(.n-btn), .n-ll .n-link { color: #C9A24B; text-decoration-color: rgba(201, 162, 75, 0.6); }
+.n-ll a:not(.n-btn):hover { color: #D9B865; }
+.n-ll a:not(.n-btn):focus-visible { outline: 2px solid #C9A24B; outline-offset: 2px; }
+.n-ll__sec + .n-ll__sec { border-top: 1px solid rgba(201, 162, 75, 0.22); }
+/* Header mark: the logo at 48px, LEYLINE LENDING beside it, the parent line under the name. */
+.n-llmark { flex-direction: row !important; align-items: center !important; gap: 12px !important; }
+.n-llmark__img { width: 48px !important; height: 48px !important; border-radius: 6px; flex: none; }
+.n-llmark__txt { display: flex; flex-direction: column; gap: 3px; }
+.n-llmark__name { font: 600 1.25rem/1 var(--serif) !important; letter-spacing: 0.12em !important; text-transform: uppercase; color: #FFFFFF; }
+.n-llmark--foot .n-llmark__img { width: 48px !important; height: 48px !important; }
+/* Hero: no logo above the H1; the H1 reads as a big name and a smaller line. */
+.n-ll__h1 { margin: 0; }
+.n-ll__h1name { display: block; font: 600 clamp(3rem, 7vw, 5.5rem)/1 var(--serif); letter-spacing: -0.03em; color: #FFFFFF; }
+.n-ll__h1sub { display: block; margin-top: 14px; font: 600 clamp(1.25rem, 2.2vw, 1.75rem)/1.25 var(--serif); letter-spacing: -0.01em; color: #E9DCB8; }
+/* How it works: gold numbered circles joined by a thin gold line. */
+.n-steps3--gold { position: relative; }
+.n-steps3--gold li { position: relative; }
+.n-steps3--gold li:not(:last-child)::after { content: ""; position: absolute; left: 19px; top: 44px; bottom: -20px; width: 2px; background: #C9A24B; opacity: 0.7; }
+.n-steps3--gold .n-steps3__n { background: #C9A24B; color: #0B1A33; border-color: #C9A24B; }
+/* Who we work with: five small cards with gold icons, in a row. */
+.n-ll__who { list-style: none; margin: 16px 0 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; }
+.n-ll__who li { max-width: none; display: grid; gap: 10px; align-content: start; padding: 18px 16px; border-radius: 16px; background: #0B1A33; border: 1px solid rgba(201, 162, 75, 0.35); color: #FFFFFF; font-size: 0.9375rem; line-height: 1.45; }
+.n-ll__who .n-ll__icon { color: #C9A24B; }
+@media (max-width: 1199px) { .n-ll__who { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 599px) { .n-ll__who { grid-template-columns: minmax(0, 1fr); } }
+/* Your contact stays in view beside the content on desktop. */
+@media (min-width: 900px) { .n-ll__split { align-items: start; } .n-ll__contact { position: sticky; top: 150px; } }
+/* FAQ: two columns on desktop, questions in serif, thin gold dividers, answers always visible. */
+.n-ll__faq .n-qa dl { border-top: 1px solid rgba(201, 162, 75, 0.45); }
+.n-ll__faq .n-qa__item { border-bottom: 1px solid rgba(201, 162, 75, 0.35); }
+@media (min-width: 900px) {
+  .n-ll__faq .n-qa dl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 56px; }
+}
+.n-ll__faq .n-qa dt { color: #FFFFFF; font-size: 1.25rem; }
+/* The data centers card carries a small photo. */
+.n-ll__card--photo { padding-top: 0; overflow: hidden; }
+.n-ll__cardimg { display: block; margin: 0 -24px 16px; }
+.n-ll__cardimg img { display: block; width: 100%; height: 140px; object-fit: cover; border-radius: 0; }
+/* Image section: cranes at sunset under a navy wash, one line. */
+.n-ll__band { position: relative; overflow: hidden; background: #0B1A33; min-height: clamp(220px, 26vw, 340px); display: grid; align-items: center; }
+.n-ll__bandimg { position: absolute; inset: 0; margin: 0; }
+.n-ll__bandimg img { width: 100%; height: 100%; object-fit: cover; border-radius: 0; }
+.n-ll__band::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(11, 26, 51, 0.92) 0%, rgba(11, 26, 51, 0.7) 55%, rgba(11, 26, 51, 0.45) 100%); }
+.n-ll__bandtext { position: relative; z-index: 1; }
+.n-ll__bandtext p { margin: 0; max-width: 22ch; font: 600 clamp(1.75rem, 3.4vw, 2.75rem)/1.15 var(--serif); color: #FFFFFF; letter-spacing: -0.02em; border-left: 3px solid #C9A24B; padding-left: 20px; }
+/* The commercial form: a navy card, gold focus states, a gold submit button. */
+.n-ll__formwrap .n-form { background: #0B1A33; border: 1px solid rgba(201, 162, 75, 0.4); border-radius: 24px; padding: clamp(24px, 4vw, 44px); box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35); }
+.n-ll__formwrap .n-form h2 { color: #FFFFFF; }
+.n-ll__formwrap .n-form__intro, .n-ll__formwrap .n-label, .n-ll__formwrap .n-consent span { color: #D9DFE8; }
+.n-ll__formwrap .n-field { background: #FFFFFF; color: #0B1A33; border-color: rgba(201, 162, 75, 0.5); }
+.n-ll__formwrap .n-field:focus, .n-ll__formwrap .n-field:focus-visible { outline: 2px solid #C9A24B; outline-offset: 1px; border-color: #C9A24B; }
+.n-ll__formwrap .n-consent input:focus-visible { outline: 2px solid #C9A24B; outline-offset: 2px; }
+.n-ll__formwrap .n-btn--primary { background: #C9A24B; border-color: #C9A24B; color: #0B1A33; }
+@media (hover: hover) and (pointer: fine) { .n-ll__formwrap .n-btn--primary:hover { background: #D9B865; border-color: #D9B865; color: #0B1A33; } }
+.n-ll__formwrap .n-btn--primary:focus-visible { outline: 2px solid #FFFFFF; outline-offset: 2px; }
+.n-ll__formwrap .n-err { color: #FFB4A8; }
+/* "Looking for a home loan?": gold on navy now (no green on commercial pages). */
+.n-ll__home { border-top: 0; }
+.n-ll__homelinks a { border-color: #C9A24B !important; color: #C9A24B !important; }
+@media (hover: hover) and (pointer: fine) { .n-ll__homelinks a:hover { background: #C9A24B !important; color: #0B1A33 !important; } }
+.n-ll__homelinks a:focus-visible { outline: 2px solid #C9A24B !important; }
+.n-ll .n-disclaimer { color: #B9C3D3; }
+.n-ll__cardimg { height: 140px; overflow: hidden; }
+.n-ll__cardimg picture, .n-ll__cardimg img { height: 140px !important; width: 100%; }
+.n-ll__intro { padding-top: clamp(32px, 4vw, 48px) !important; padding-bottom: clamp(32px, 4vw, 48px) !important; }
+.n-ll__herotext > .n-ll__h1 { max-width: none; }
+.n-ll__card .n-ll__cardimg { display: block; width: calc(100% + 48px); max-width: none; margin: 0 -24px 16px; border-radius: 0; }
+.n-ll__card .n-ll__cardimg img { display: block; width: 100% !important; object-fit: cover; object-position: 70% 50%; border-radius: 0 !important; }

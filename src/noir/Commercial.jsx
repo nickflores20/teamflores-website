@@ -8,7 +8,7 @@ import { Icon } from './icons';
 import { Stock } from './stock';
 import CommercialForm from '../components/CommercialForm';
 import { FAQS } from '../content/faqs';
-import { LEYLINE, LeyLineLogo } from './LeyLine';
+import { LEYLINE } from './LeyLine';
 import { OFFICER, COMPANY, FOOTER_DISCLOSURE } from '../config/site';
 
 
@@ -39,18 +39,21 @@ const WHO = [
 ];
 
 const HOME_LOANS = [['/fha-loans', 'FHA loans'], ['/va-loans', 'VA loans'], ['/conventional-loans', 'Conventional loans'], ['/first-time-buyer', 'First-time buyers'], ['/refinance', 'Refinance']];
-
+const WHO_ICONS = ['building', 'hammer', 'coins', 'handshake', 'landmark'];
 
 export default function Commercial() {
   return (
     <Page>
       <div className="n-ll">
         <header className="n-ll__hero">
-          <Stock slot="leyline-tower" kind="bg" className="n-ll__bg" eager fetchHigh sizes="(min-width: 900px) 55vw, 100vw" />
+          <Stock slot="com-skyline" kind="bg" className="n-ll__bg" eager fetchHigh sizes="(min-width: 900px) 55vw, 100vw" />
           <div className="n-wrap n-ll__herotext">
             <nav className="n-crumbs n-ll__crumbs" aria-label="Breadcrumb"><span><Link to="/">Home</Link></span><span> / Commercial financing</span></nav>
-            <LeyLineLogo className="n-ll__logo" />
-            <h1>LeyLine Lending: Commercial Finance Division of SunnyHill Financial</h1>
+            {/* The H1 text stays "LeyLine Lending: Commercial Finance Division of SunnyHill Financial"; it is shown as a big name and a smaller line. */}
+            <h1 className="n-ll__h1">
+              <span className="n-ll__h1name">LeyLine Lending</span><span className="n-sr">: </span>
+              <span className="n-ll__h1sub">Commercial Finance Division of SunnyHill Financial</span>
+            </h1>
             <p className="n-ll__tagline">{LEYLINE.tagline}</p>
             <p className="n-ll__line" aria-label={LEYLINE.line.join(', ')}>
               {LEYLINE.line.map((w, i) => <span key={w}>{i > 0 && <span className="n-ll__sep" aria-hidden="true">|</span>}{w}</span>)}
@@ -62,7 +65,7 @@ export default function Commercial() {
           </div>
         </header>
 
-        <section className="n-section n-ll__intro n-ll__dark">
+        <section className="n-section n-ll__sec n-ll__sec--2 n-ll__intro">
           <div className="n-wrap" style={{ maxWidth: 760 }}>
             <p><Pending>SUNNYHILL: confirm LeyLine Lending is SunnyHill Financial&apos;s commercial finance division, its legal name, how it is licensed, and approve this page before launch</Pending></p>
             <p>
@@ -72,13 +75,14 @@ export default function Commercial() {
           </div>
         </section>
 
-        <section className="n-section n-ll__dark n-ll__finance" id="what-we-finance" aria-labelledby="h-ll-finance">
+        <section className="n-section n-ll__sec n-ll__finance" id="what-we-finance" aria-labelledby="h-ll-finance">
           <div className="n-wrap">
             <Eyebrow>What we finance</Eyebrow>
             <h2 id="h-ll-finance">What we finance</h2>
             <ul className="n-ll__grid">
               {FINANCE.map(([icon, t, d]) => (
-                <li key={t} className="n-ll__card">
+                <li key={t} className={`n-ll__card${icon === 'server' ? ' n-ll__card--photo' : ''}`}>
+                  {icon === 'server' && <Stock slot="com-datacenter" kind="tile" className="n-ll__cardimg" sizes="(min-width: 1024px) 360px, (min-width: 600px) 50vw, 100vw" />}
                   <Icon name={icon} size="lg" className="n-ll__icon" />
                   <h3>{t}</h3>
                   <p>{d}</p>
@@ -92,7 +96,13 @@ export default function Commercial() {
           </div>
         </section>
 
-        <section className="n-section" aria-labelledby="our-approach">
+        {/* One image section: cranes at sunset under a navy wash, with one line. */}
+        <section className="n-ll__band" aria-label="Debt, equity, and structured capital for complex projects">
+          <Stock slot="com-cranes" kind="wide" className="n-ll__bandimg" sizes="100vw" />
+          <div className="n-wrap n-ll__bandtext"><p>Debt, equity, and structured capital for complex projects.</p></div>
+        </section>
+
+        <section className="n-section n-ll__sec n-ll__sec--2" aria-labelledby="our-approach">
           <div className="n-wrap n-ll__split">
             <div>
               <Eyebrow>Our approach</Eyebrow>
@@ -105,14 +115,14 @@ export default function Commercial() {
 
               <Eyebrow>How it works</Eyebrow>
               <h2>How it works</h2>
-              <ol className="n-steps3">
+              <ol className="n-steps3 n-steps3--gold">
                 {STEPS.map(([t, d], i) => <li key={t}><span className="n-steps3__n" aria-hidden="true">{i + 1}</span><div><h3>{t}</h3><p>{d}</p></div></li>)}
               </ol>
               <p><Pending>SUNNYHILL: confirm these three steps describe how LeyLine Lending works</Pending></p>
 
               <Eyebrow>Who we work with</Eyebrow>
               <h2 id="who-we-work-with">Who we work with</h2>
-              <ul className="n-list">{WHO.map((w) => <li key={w}>{w}</li>)}</ul>
+              <ul className="n-ll__who">{WHO.map((w, i) => <li key={w}><Icon name={WHO_ICONS[i]} size="lg" className="n-ll__icon" /><span>{w}</span></li>)}</ul>
               <p><Pending>SUNNYHILL: confirm the borrowers and partners LeyLine Lending works with</Pending></p>
             </div>
             <aside className="n-ll__contact" id="contact" aria-label="Your contact at LeyLine Lending">
@@ -131,19 +141,19 @@ export default function Commercial() {
           </div>
         </section>
 
-        <section className="n-section n-section--rule" id="faq">
-          <div className="n-wrap" style={{ maxWidth: 760 }}>
+        <section className="n-section n-ll__sec n-ll__faq" id="faq">
+          <div className="n-wrap">
             <QuickAnswers items={FAQS['commercial-financing']} />
           </div>
         </section>
 
-        <section className="n-section n-ll__formwrap">
-          <div className="n-wrap" style={{ maxWidth: 760 }}>
+        <section className="n-section n-ll__sec n-ll__sec--2 n-ll__formwrap">
+          <div className="n-wrap" style={{ maxWidth: 820 }}>
             <CommercialForm />
           </div>
         </section>
 
-        <section className="n-section n-ll__home" aria-labelledby="h-ll-home">
+        <section className="n-section n-ll__sec n-ll__home" aria-labelledby="h-ll-home">
           <div className="n-wrap" style={{ maxWidth: 760 }}>
             <Eyebrow>Residential</Eyebrow>
             <h2 id="h-ll-home">Looking for a home loan?</h2>
@@ -154,7 +164,7 @@ export default function Commercial() {
           </div>
         </section>
 
-        <section className="n-section n-section--rule">
+        <section className="n-section n-ll__sec n-ll__sec--2">
           <div className="n-wrap" style={{ maxWidth: 760 }}>
             <Eyebrow>Disclosures</Eyebrow>
             <h2>Disclaimer</h2>
