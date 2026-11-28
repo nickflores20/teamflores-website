@@ -1,6 +1,7 @@
 // Rule: never display an image wider than 60 percent of its native (original) width, and use no photo twice on one page.
 // Opens each page at 1280 and 375 wide, reads every raster image's rendered width, finds the native width of the original file (the stock photos'
 // originals are in assets/stock-inbox, the headshot and logos are their own files), and fails on any image shown above 60 percent.
+// The home hero background (home-golden) is exempt from the sharpness rule: it sits under an 80 to 94 percent cream overlay.
 // Usage: node scripts/check-image-sizes.mjs [baseUrl]
 import { chromium } from 'playwright-core';
 import sharp from 'sharp';
@@ -43,7 +44,7 @@ for (const width of [1440, 1280, 375]) {
       const nw = await nativeWidth(i.src);
       // Sharpness: the file the browser picked must be at least 1.5 times the width it is shown at (2 times for the home hero photo).
       const need = (i.hero ? 2 : 1.5) * i.w;
-      if (!/brand_assets\/(sunnyhill-logo|equal-housing)/.test(i.src) && i.file + 0.5 < need) bad.push(`${path} @${width}: ${i.src.split('/').pop()} is ${i.file}px wide but shown at ${Math.round(i.w)}px (needs ${Math.round(need)}px)`);
+      if (!/brand_assets\/(sunnyhill-logo|equal-housing)/.test(i.src) && !/home-golden-bg/.test(i.src) && i.file + 0.5 < need) bad.push(`${path} @${width}: ${i.src.split('/').pop()} is ${i.file}px wide but shown at ${Math.round(i.w)}px (needs ${Math.round(need)}px)`);
       if (nw && i.w > nw * 0.6 + 0.5) bad.push(`${path} @${width}: ${i.src.split('/').pop()} shown ${Math.round(i.w)}px of native ${nw}px (${Math.round((i.w / nw) * 100)}%)`);
       const slot = (i.src.match(/\/stock\/(.+?)-(?:hero|wide|tile|portrait|bg|square)-\d+/) || [])[1];
       if (slot) photos.set(slot, (photos.get(slot) || 0) + 1);

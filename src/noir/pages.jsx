@@ -4,7 +4,7 @@ import { Fragment, lazy, Suspense, useEffect, useRef, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import Page, {
   useMounted,
-  Pending, Ext, rich, PageHero, NickCard, ContactBlock, PhotoSlot, ReviewAggregate, ReviewList, ReviewMarquee, LoanReviews, Band,
+  Pending, Ext, rich, PageHero, NickCard, ContactBlock, PhotoSlot, ReviewAggregate, ReviewList, LoanReviews, Band,
   visibleReviews, ZILLOW, READ_ON, formatDate, nickStateLinks,
 } from './Noir';
 import LeadForm from '../components/LeadForm';
@@ -20,7 +20,7 @@ import OfficeCard from './OfficeCard';
 import StateOptions from './StateOptions';
 import { GuessLine, NickNotice } from './GuessNote';
 import { useGeoState } from '../lib/useGeoState';
-import { Stock, PAGE_STOCK } from './stock';
+import { PAGE_STOCK } from './stock';
 import { useReveal } from './useReveal';
 import { registerAmbient } from '../lib/ambient';
 import { Icon, PAGE_ICON } from './icons';
@@ -377,15 +377,18 @@ export function Home() {
       <section className="n-section n-bg-white" aria-labelledby="h-paths">
         <div className="n-wrap">
           <h2 id="h-paths">What do you want to do?</h2>
-          <div className="n-tiles">
-            <span className="n-arch" aria-hidden="true" />
-            {QUICK.map((q, i) => (
-              <Link key={q.id} className={`n-tile n-tile--${i}`} to={q.to}>
-                <Stock slot={q.slot} kind={i === 0 ? 'portrait' : 'tile'} sizes={i === 0 ? '(min-width: 1440px) 700px, (min-width: 900px) 50vw, 100vw' : '(min-width: 1440px) 590px, (min-width: 900px) 42vw, 100vw'} />
-                <span className="n-tile__t"><strong>{q.label}</strong><span>{q.line1}</span></span>
-              </Link>
+          <ul className="n-qcards">
+            {QUICK.map((q) => (
+              <li key={q.id} className="n-qcard">
+                <Link to={q.to}>
+                  <Icon name={q.icon} size="lg" />
+                  <strong>{q.label}</strong>
+                  <span>{q.line1}</span>
+                  <em>{q.cta}</em>
+                </Link>
+              </li>
             ))}
-          </div>
+          </ul>
           <p className="n-also">Also see{' '}
             {ALSO.map(([to, label], i) => <Fragment key={to}>{i > 0 && ', '}<Link className="n-link" to={to}>{label}</Link></Fragment>)}.
           </p>
@@ -432,7 +435,7 @@ export function Home() {
         <div className="n-wrap">
           <h2 id="h-rev">What do clients say?</h2>
           <div style={{ marginTop: 16 }}><ReviewAggregate /></div>
-          <ReviewMarquee reviews={visibleReviews().slice(0, 6)} />
+          <div className="n-home-reviews"><ReviewList reviews={visibleReviews().slice(0, 3)} /></div>
           <p className="n-note" style={{ marginTop: 20 }}><Link className="n-link" to="/reviews">See more selected reviews</Link>.</p>
         </div>
       </section>
@@ -444,12 +447,18 @@ export function Home() {
             <div className="n-statement">
               <h2 id="h-meet">Meet Nick</h2>
               <p style={{ marginTop: 16 }}>
-                Nick Flores is a {OFFICER.title} at {COMPANY.name}.
+                Nick Flores is a {OFFICER.title} at {COMPANY.name}, working from Henderson and licensed in {nickStateCodes().length} states. He is
+                committed to giving every client the highest level of service on a home loan, and he handles commercial financing too, through
+                {' '}<Link className="n-link" to="/commercial-financing">LeyLine Lending</Link>.
               </p>
               <p>
                 Nick&apos;s goal is to create lasting relationships with each of his clients so that he may continue providing excellent
                 service for many years to come. <Link className="n-link" to="/about">More about Nick</Link>.
               </p>
+              <blockquote className="n-motto">
+                <p>&ldquo;You can&apos;t have a positive life with a negative mind.&rdquo;</p>
+                <footer>A line Nick lives by. <Pending>NICK: confirm you want this line on the site. It is widely credited to Joyce Meyer, so it is shown as a line Nick lives by, not as his own words</Pending></footer>
+              </blockquote>
               <p>
                 <a className="n-link" href={OFFICER.phoneHref}>{OFFICER.phoneDisplay}</a>,{' '}
                 <a className="n-link" href={`mailto:${OFFICER.email}`}>{OFFICER.email}</a><br />
