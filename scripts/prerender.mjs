@@ -119,9 +119,8 @@ for (const { route, html } of pages) {
 }
 
 // ---- vercel.json redirects must match src/config/routes.js
-// www.teamfloreslending.com always goes to the non-www address (one main version), then the page redirects.
-const WWW = { source: '/:path*', has: [{ type: 'host', value: 'www.teamfloreslending.com' }], destination: 'https://teamfloreslending.com/:path*', permanent: true };
-const wanted = [WWW, ...REDIRECTS.map((r) => ({ source: r.from, destination: r.to, permanent: true }))];
+// No host redirect here: Vercel's domain settings send teamfloreslending.com to www (the main version). A second one would loop.
+const wanted = REDIRECTS.map((r) => ({ source: r.from, destination: r.to, permanent: true }));
 const vercelPath = path.join(root, 'vercel.json');
 const vercel = JSON.parse(fs.readFileSync(vercelPath, 'utf8'));
 const key = (r) => `${r.source}>${r.destination}>${r.permanent}>${JSON.stringify(r.has || null)}`;

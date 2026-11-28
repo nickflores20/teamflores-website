@@ -73,8 +73,9 @@ export const EHO_STATEMENT = 'Equal Housing Opportunity';
 
 // ── Domain ──────────────────────────────────────────────────────────────────
 export const PLACEHOLDER_SITE_URL = 'https://PLACEHOLDER-DOMAIN.example';
-// The site's address: https://teamfloreslending.com, non-www (www redirects to it in vercel.json). VITE_SITE_URL overrides it.
-export const PRODUCTION_SITE_URL = 'https://teamfloreslending.com';
+// The site's address: https://www.teamfloreslending.com. www is the main version; Vercel's domain settings send the bare domain to it,
+// so the code has no host redirect of its own (that would loop). VITE_SITE_URL overrides it.
+export const PRODUCTION_SITE_URL = 'https://www.teamfloreslending.com';
 export const SITE_URL = (env.VITE_SITE_URL || PRODUCTION_SITE_URL).replace(/\/$/, '');
 
 // ── SunnyHill tools (FACTS.md). Env vars override them. ─────────────────────
