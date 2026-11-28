@@ -1,12 +1,19 @@
 // Nick's Henderson office. One place for every fact shown in the office card, the contact block, the footer and (only once confirmed) the schema.
 // Anything not yet confirmed carries a [[VERIFY]] note next to it on the page (dev only, see MOCKUP-MODE.md) and is listed in OFFICE-VERIFY.md.
-// While `confirmed` is false, the schema never includes the address or the hours.
-export const OFFICE = {
+// The owner decided (11/28/2026) to show this office and use it in the LocalBusiness schema; the hours stay out of the schema until confirmed.
+// Nick's local office: ONE value. Change it here, or set it to null to remove the address from every page, the footer and the schema.
+// VERIFY BEFORE LAUNCH: confirm Henderson is a registered SunnyHill branch on NMLS.
+export const OFFICE_ADDRESS = {
   street: '871 Coronado Center Drive',
   suite: 'Suite 200',
   city: 'Henderson',
   region: 'NV',
   zip: '89052',
+};
+
+export const OFFICE = {
+  ...(OFFICE_ADDRESS || { city: 'Henderson', region: 'NV' }),
+  hasAddress: Boolean(OFFICE_ADDRESS),
   // The old site said Office 230; the map listing shows Suite 200 only.
   officeNumber: '230',
   officeNumberVerify: 'NICK: confirm the office number (the old site said Office 230; the map listing shows Suite 200 only)',

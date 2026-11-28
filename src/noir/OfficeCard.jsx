@@ -89,6 +89,7 @@ function OfficeMap() {
 
 export default function OfficeCard({ heading = 'Nick\'s office in Henderson', level = 'h2' }) {
   const H = level;
+  if (!OFFICE.hasAddress) return null;
   return (
     <section className="n-office" aria-label={heading}>
       <div className="n-office__info">

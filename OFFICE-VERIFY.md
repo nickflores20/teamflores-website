@@ -24,6 +24,9 @@ schema leaves out the address and hours while `confirmed` is false.
    Henderson office.
 5. **Name.** The first site used "Nick Flores Sr."; this site uses "Nick Flores". Confirm which to show.
 
-## When everything is confirmed
+## Decision (2026-11-28)
 
-Set `confirmed: true` in `src/config/office.js`. The schema then includes the address and hours, and the notes can be removed.
+The owner decided to show the Henderson office as Nick's local office and to use it in the LocalBusiness schema now, with SunnyHill's San
+Francisco main office as the parent company. The address is one value, `OFFICE_ADDRESS` in `src/config/office.js`. **VERIFY BEFORE LAUNCH:
+confirm Henderson is a registered SunnyHill branch on NMLS.** If it is not, set `OFFICE_ADDRESS` to `null` and the address leaves every page,
+the footer and the schema. The hours stay out of the schema until Nick confirms them.

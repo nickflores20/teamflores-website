@@ -1,7 +1,7 @@
 // SEO checks on the prerendered pages (run after `npm run build`):
 //   titles under 60 characters and unique; one H1; indexable loan, state and city pages have at least 300 words in <main>;
 //   loan, state and city pages have 4 to 6 "Common questions", the FAQPage schema holds exactly those, and nothing in it is a note;
-//   BreadcrumbList on every inner page; no review, rating or address schema while the office is unconfirmed.
+//   BreadcrumbList on every inner page; LocalBusiness at the Henderson office with SunnyHill Financial as parent; no review or rating schema.
 import fs from 'node:fs';
 import path from 'node:path';
 
@@ -34,7 +34,7 @@ for (const r of routes) {
   if (r.path !== '/') ok(`${r.path}: BreadcrumbList`, types.includes('BreadcrumbList'));
   ok(`${r.path}: Person schema`, types.includes('Person'));
   const s = JSON.stringify(ld);
-  ok(`${r.path}: LocalBusiness and Person (Division Director) schema, no review, rating or address`, !/AggregateRating|"Review"|PostalAddress/.test(s) && /"LocalBusiness"/.test(s) && /"jobTitle":"Division Director"/.test(s));
+  ok(`${r.path}: LocalBusiness at the Henderson office with SunnyHill as parent, Person (Division Director), no review or rating`, !/AggregateRating|"Review"/.test(s) && /"LocalBusiness"/.test(s) && /"jobTitle":"Division Director"/.test(s) && /"addressLocality":"Henderson"/.test(s) && /"parentOrganization":\{[^}]*"name":"SunnyHill Financial, Inc."/.test(s));
   const faqNode = graph.find((g) => g['@type'] === 'FAQPage');
   const shown = (main.match(/<div class="n-qa__item">/g) || []).length;
   if (FAQ_PAGES.test(r.path)) {

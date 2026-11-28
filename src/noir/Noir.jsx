@@ -426,7 +426,7 @@ export function ContactBlock() {
       <span className="n-contact__row"><Icon name="user" size="sm" /><span><strong>{OFFICER.contactName}</strong>, NMLS {OFFICER.nmls}</span></span>
       <span className="n-contact__row"><Icon name="phone" size="sm" /><a className="n-link" href={OFFICER.phoneHref}>{OFFICER.phoneDisplay}</a></span>
       <span className="n-contact__row"><Icon name="mail" size="sm" /><a className="n-link" href={`mailto:${OFFICER.email}`}>{OFFICER.email}</a></span>
-      <span className="n-contact__row"><Icon name="pin" size="sm" /><span>{OFFICE.street}, {OFFICE.suite}<br />{OFFICE.city}, {OFFICE.region} {OFFICE.zip}</span></span>
+      {OFFICE.hasAddress && <span className="n-contact__row"><Icon name="pin" size="sm" /><span>{OFFICE.street}, {OFFICE.suite}<br />{OFFICE.city}, {OFFICE.region} {OFFICE.zip}</span></span>}
     </address>
   );
 }
@@ -644,7 +644,7 @@ export function Footer() {
             </p>
             <address className="n-contact" style={{ marginTop: 16 }}>
               <span className="n-contact__row"><Icon name="phone" size="sm" /><a className="n-link" href={OFFICE.phoneHref}>{OFFICE.phoneDisplay}</a></span>
-              <span className="n-contact__row"><Icon name="pin" size="sm" /><span>{OFFICE.street}, {OFFICE.suite}<br />{OFFICE.city}, {OFFICE.region} {OFFICE.zip}</span></span>
+              {OFFICE.hasAddress && <span className="n-contact__row"><Icon name="pin" size="sm" /><span>{OFFICE.street}, {OFFICE.suite}<br />{OFFICE.city}, {OFFICE.region} {OFFICE.zip}</span></span>}
             </address>
           </div>
           {FOOT.map(([h, items]) => (

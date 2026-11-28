@@ -92,7 +92,7 @@ function extraNodes(route, orgId, personId) {
   return nodes;
 }
 
-// Person + FinancialService. No street address, email, or company NMLS until confirmed.
+// Person + LocalBusiness (FinancialService) for Nick's Henderson office, with SunnyHill Financial as the parent company. No reviews or ratings.
 export function buildSchema(route) {
   const orgId = `${SITE_URL}/#financialservice`;
   const personId = `${SITE_URL}/#person`;
@@ -108,18 +108,25 @@ export function buildSchema(route) {
         url: `${SITE_URL}/`,
         telephone: OFFICER.phoneE164,
         email: OFFICER.email,
-        identifier: { '@type': 'PropertyValue', propertyID: 'NMLS', value: COMPANY.nmls },
-        legalName: COMPANY.legalName,
-        sameAs: [NMLS_COMPANY_URL],
         description:
           `Mortgage broker services from ${OFFICER.name}, ${OFFICER.title} at ${COMPANY.legalName}, for home buyers and homeowners in the states where he is licensed.`,
-        areaServed: areaServed(),
+        // A city page adds its own city to the area served.
+        areaServed: [...areaServed(), ...(route.city ? [{ '@type': 'City', name: `${route.city.name}, NV`, containedInPlace: { '@type': 'AdministrativeArea', name: `${route.city.county}, Nevada` } }] : [])],
         employee: { '@id': personId },
-        // The office address and hours go into the schema only once someone has confirmed them (src/config/office.js).
-        ...(OFFICE.confirmed ? {
+        // Nick's Henderson office, from the one OFFICE_ADDRESS value in src/config/office.js (the owner's decision, 11/28/2026).
+        // VERIFY BEFORE LAUNCH: confirm Henderson is a registered SunnyHill branch on NMLS. Hours stay out until confirmed.
+        ...(OFFICE.hasAddress ? {
           address: { '@type': 'PostalAddress', streetAddress: `${OFFICE.street}, ${OFFICE.suite}`, addressLocality: OFFICE.city, addressRegion: OFFICE.region, postalCode: OFFICE.zip, addressCountry: 'US' },
-          openingHours: OFFICE.hours,
         } : {}),
+        // SunnyHill Financial, the parent company, at its San Francisco main office.
+        parentOrganization: {
+          '@type': 'Organization',
+          name: COMPANY.legalName,
+          identifier: { '@type': 'PropertyValue', propertyID: 'NMLS', value: COMPANY.nmls },
+          sameAs: [NMLS_COMPANY_URL],
+          address: { '@type': 'PostalAddress', streetAddress: '600 California St, Suite 12-032', addressLocality: 'San Francisco', addressRegion: 'CA', postalCode: '94108', addressCountry: 'US' },
+          telephone: '+15102889800',
+        },
       },
       {
         '@type': 'Person',

@@ -3,6 +3,11 @@
 Nothing here is done by the build or by a script. **A person flips `SITE_LIVE`.** It is `false` unless the build environment sets it to `true`.
 This site does not promise rankings, traffic or leads, and neither should anything written about it.
 
+
+## First, before anything else
+
+- [ ] **VERIFY BEFORE LAUNCH: confirm Henderson is a registered SunnyHill branch on NMLS.** The Henderson office is shown on the site and in the LocalBusiness schema from one value, `OFFICE_ADDRESS` in `src/config/office.js` (set it to `null` to remove it everywhere).
+
 ## What `SITE_LIVE` does
 
 | | `SITE_LIVE` not set, or `false` (the default) | `SITE_LIVE=true` |
