@@ -34,7 +34,7 @@ for (const r of routes) {
   if (r.path !== '/') ok(`${r.path}: BreadcrumbList`, types.includes('BreadcrumbList'));
   ok(`${r.path}: Person schema`, types.includes('Person'));
   const s = JSON.stringify(ld);
-  ok(`${r.path}: no review, rating or address schema`, !/AggregateRating|"Review"|PostalAddress|LocalBusiness/.test(s));
+  ok(`${r.path}: LocalBusiness and Person (Division Director) schema, no review, rating or address`, !/AggregateRating|"Review"|PostalAddress/.test(s) && /"LocalBusiness"/.test(s) && /"jobTitle":"Division Director"/.test(s));
   const faqNode = graph.find((g) => g['@type'] === 'FAQPage');
   const shown = (main.match(/<div class="n-qa__item">/g) || []).length;
   if (FAQ_PAGES.test(r.path)) {

@@ -87,7 +87,8 @@ export function buildSchema(route) {
     '@context': 'https://schema.org',
     '@graph': [
       {
-        '@type': 'FinancialService',
+        // A local mortgage broker: FinancialService is a LocalBusiness type in schema.org, and both are named so either reading works.
+        '@type': ['LocalBusiness', 'FinancialService'],
         '@id': orgId,
         name: BRAND_NAME,
         url: `${SITE_URL}/`,
@@ -97,7 +98,7 @@ export function buildSchema(route) {
         legalName: COMPANY.legalName,
         sameAs: [NMLS_COMPANY_URL],
         description:
-          'Mortgage loan officer services for home buyers and homeowners in the states where Nick Flores is licensed.',
+          `Mortgage broker services from ${OFFICER.name}, ${OFFICER.title} at ${COMPANY.legalName}, for home buyers and homeowners in the states where he is licensed.`,
         areaServed: areaServed(),
         employee: { '@id': personId },
         // The office address and hours go into the schema only once someone has confirmed them (src/config/office.js).
