@@ -89,7 +89,7 @@ const Officer = () => (
     <picture>
       <source type="image/avif" srcSet="/brand_assets/nick-224.avif" />
       <source type="image/webp" srcSet="/brand_assets/nick-224.webp" />
-      <img src="/brand_assets/nick-224.webp" alt={`${OFFICER.name}, ${OFFICER.title}`} width="80" height="101" decoding="async" />
+      <img src="/brand_assets/nick-224.webp" alt={`${OFFICER.name}, ${OFFICER.title}`} width="80" height="101" loading="eager" decoding="async" />
     </picture>
     <div>
       <p className="n-officer__k">Your loan officer</p>

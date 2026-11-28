@@ -164,8 +164,8 @@ export const PLAIN_LINKS = [['/reviews', 'Reviews']];
 export const NAV_LINKS = [...MENUS.flatMap((m) => [...m.popular, ...(m.states ? nickStateLinks() : [])]), ...PLAIN_LINKS, ['/contact', 'Talk to Nick'], ['/get-started', 'Get started']];
 
 // The company logo, as supplied by SunnyHill. Used at its natural size. Needs company brand approval (see the footer note).
-const Logo = ({ width = 160, className = '' }) => (
-  <img className={className} src="/brand_assets/sunnyhill-logo-290.webp" alt="SunnyHill Financial" width={width} height={Math.round((width * 91) / 290)} />
+const Logo = ({ width = 160, className = '', loading = 'eager' }) => (
+  <img className={className} src="/brand_assets/sunnyhill-logo-290.webp" alt="SunnyHill Financial" width={width} height={Math.round((width * 91) / 290)} loading={loading} decoding="async" />
 );
 
 function DesktopNav() {
@@ -634,7 +634,7 @@ export function Footer() {
       <div className="n-wrap">
         <div className="n-footer__grid">
           <div className="n-footer__id">
-            <Logo className="n-footer__logo" width={150} />
+            <Logo className="n-footer__logo" width={150} loading="lazy" />
             <p className="n-footer__name">{COMPANY.name}</p>
             <p>
               {COMPANY.legalName}<br />

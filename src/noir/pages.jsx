@@ -648,8 +648,38 @@ export function About() {
             </ul>
             <p><Pending>NICK: confirm this list, and say whether vacation homes and reverse mortgages should be added</Pending></p>
 
+            <h2>Which loans does SunnyHill Financial offer?</h2>
+            <p>SunnyHill Financial&apos;s own loan list names these, and each one has a plain guide on this site:</p>
+            <ul className="n-list">
+              <li><Link className="n-link" to="/fha-loans">FHA loans</Link> and <Link className="n-link" to="/va-loans">VA loans</Link>, the two programs Nick helps with most.</li>
+              <li><Link className="n-link" to="/conventional-loans">Fixed-rate loans</Link> with 30, 20, 15 and 10 year terms.</li>
+              <li><Link className="n-link" to="/conventional-loans#fixed-or-adjustable">Adjustable-rate loans</Link>: 10/6, 7/6 and 5/6. The first number is the years the rate stays fixed; after that it can change every 6 months.</li>
+              <li><Link className="n-link" to="/jumbo-loans">Jumbo loans</Link>, fixed and adjustable, for loan amounts above the conforming limit.</li>
+              <li><Link className="n-link" to="/refinance">Refinancing</Link>, including <Link className="n-link" to="/cash-out-refinance">cash-out refinance</Link>.</li>
+            </ul>
+            <p>
+              This site does not post rates. Which loan fits depends on the home, your income and savings, and the lender&apos;s review, so Nick
+              shows the choices side by side with your own numbers. <Pending>SUNNYHILL: confirm this product list is current (from sunnyhillfinancial.com/loan-types)</Pending>
+            </p>
+
+            <h2>Who is SunnyHill Financial?</h2>
+            <p>
+              {COMPANY.legalName} (NMLS #{COMPANY.nmls}) is a {COMPANY.kind}, not a direct lender. A broker arranges your loan with a lender
+              and guides you through the application; the lender funds the loan and makes the final decision through underwriting. Its corporate
+              office is at {COMPANY.address}, and its main line is <a className="n-link" href={COMPANY.phoneHref}>{COMPANY.phoneDisplay}</a>.
+              Nick works from the Henderson office.
+            </p>
+
             <h2>Where is Nick licensed?</h2>
             <AboutLicenses />
+            <p>His state license numbers: {NICK_LICENSES.map((l) => l.label).join('; ')}. {NICK_LICENSE_REGULATOR}. See <Link className="n-link" to="/disclosures-and-licenses">disclosures and licenses</Link> for the full list.</p>
+
+            <h2>How does Nick work with real estate agents?</h2>
+            <p>
+              Many buyers come to Nick with an agent already. He works with the agent so everyone keeps the same timeline: what the lender
+              needs, when the appraisal is ordered, and when the file is ready to close. If you do not have an agent yet, he can talk you through
+              what to look for. <Pending>NICK: describe how you work with agents, in your own words</Pending>
+            </p>
 
             <h2>What do clients say?</h2>
             <p>
@@ -659,6 +689,7 @@ export function About() {
 
             <h2>How do I reach Nick?</h2>
             <ContactBlock />
+            <p>Read the plain guides first if you like: <Link className="n-link" to="/first-time-buyer">buying your first home</Link>, <Link className="n-link" to="/states/nevada/henderson">Henderson home loans</Link> and <Link className="n-link" to="/states/nevada/las-vegas">Las Vegas home loans</Link>.</p>
             <PhotoSlot label="A client closing" note="A real photo from a closing, with the client's permission" />
           </div>
           {SHOW_HEADSHOT && <NickCard from="about-card" />}
@@ -705,6 +736,26 @@ export function Contact() {
             <Pending>NICK: say who will contact the visitor and how soon, in your own words. No time is promised on this page until you give a real one</Pending>
           </p>
           {CALENDLY_URL ? <p><a className="n-link" href={CALENDLY_URL} target="_blank" rel="noopener noreferrer">Book a time to talk</a></p> : null}
+          <h2 style={{ marginTop: 56, fontSize: '1.5rem' }}>Where does Nick work?</h2>
+          <p style={{ marginTop: 12 }}>
+            Nick&apos;s office is in Henderson, Nevada, and he helps buyers and homeowners in the states where he is licensed: {nickStateLinks().map(([, l]) => l).join(', ')}.
+            A loan officer can only help with a home in a state where they hold a license. See <Link className="n-link" to="/where-we-lend">where Nick lends</Link>.{' '}
+            <Pending>NICK: say whether you meet clients by phone, email and video as well as at the office</Pending>
+          </p>
+          <h2 style={{ marginTop: 40, fontSize: '1.5rem' }}>What should I have ready for the first call?</h2>
+          <p style={{ marginTop: 12 }}>You do not need documents for a first call. It helps to know:</p>
+          <ul className="n-list">
+            <li>Whether you are buying, refinancing or using your home&apos;s equity.</li>
+            <li>The state, and the city or area, where the home is.</li>
+            <li>A rough price range or loan amount, and when you hope to move.</li>
+            <li>Whether you or your spouse served in the military, which matters for a <Link className="n-link" to="/va-loans">VA loan</Link>.</li>
+          </ul>
+          <p>When you are ready for paperwork, the <Link className="n-link" to="/tools/document-checklist">document checklist</Link> lists what lenders commonly ask for.</p>
+          <h2 style={{ marginTop: 40, fontSize: '1.5rem' }}>How do I reach SunnyHill Financial?</h2>
+          <p style={{ marginTop: 12 }}>
+            {COMPANY.legalName} (NMLS #{COMPANY.nmls}) is a {COMPANY.kind}. Its corporate office is at {COMPANY.address}, and its main line
+            is <a className="n-link" href={COMPANY.phoneHref}>{COMPANY.phoneDisplay}</a>. For your loan, call Nick directly at <a className="n-link" href={OFFICER.phoneHref}>{OFFICER.phoneDisplay}</a>.
+          </p>
           <p><Pending>NICK: Calendly link: set VITE_CALENDLY_URL to your real booking link and it shows here and on the Get started done screen</Pending></p>
         </div>
       </section>
