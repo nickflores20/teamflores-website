@@ -38,14 +38,15 @@ for (const width of [1440, 1280, 375]) {
     await page.goto(base + path, { waitUntil: 'networkidle' });
     await page.evaluate(async () => { for (let y = 0; y < document.body.scrollHeight; y += 600) { window.scrollTo(0, y); await new Promise((r) => setTimeout(r, 40)); } window.scrollTo(0, 0); });
     await page.waitForTimeout(400);
-    const imgs = await page.evaluate(() => [...document.querySelectorAll('img')].filter((i) => i.complete && i.naturalWidth > 0 && i.getBoundingClientRect().width > 0 && !/\.svg/.test(i.currentSrc)).map((i) => ({ src: new URL(i.currentSrc).pathname, w: i.getBoundingClientRect().width, file: Number((new URL(i.currentSrc).pathname.match(/-(\d+)\.(?:avif|webp|jpe?g|png)$/) || [])[1]) || i.naturalWidth, hero: !!i.closest('.n-home__main'), alt: i.alt })));
+    const imgs = await page.evaluate(() => [...document.querySelectorAll('img')].filter((i) => i.complete && i.naturalWidth > 0 && i.getBoundingClientRect().width > 0 && !/\.svg/.test(i.currentSrc)).map((i) => ({ src: new URL(i.currentSrc).pathname, w: i.getBoundingClientRect().width, file: Number((new URL(i.currentSrc).pathname.match(/-(\d+)\.(?:avif|webp|jpe?g|png)$/) || [])[1]) || i.naturalWidth, hero: !!i.closest('.n-home__main'), nick: !!i.closest('.n-nick'), alt: i.alt })));
     const photos = new Map();
     for (const i of imgs) {
       const nw = await nativeWidth(i.src);
       // Sharpness: the file the browser picked must be at least 1.5 times the width it is shown at (2 times for the home hero photo).
-      const need = (i.hero ? 2 : 1.5) * i.w;
+      // The home hero portrait is the owner's choice (2026-11-28): up to 280px from the 336px headshot, never enlarged (at most 1x native).
+      const need = i.nick ? i.w : (i.hero ? 2 : 1.5) * i.w;
       if (!/brand_assets\/(sunnyhill-logo|equal-housing|leyline-logo)/.test(i.src) && !/home-golden-bg/.test(i.src) && i.file + 0.5 < need) bad.push(`${path} @${width}: ${i.src.split('/').pop()} is ${i.file}px wide but shown at ${Math.round(i.w)}px (needs ${Math.round(need)}px)`);
-      if (nw && i.w > nw * 0.6 + 0.5) bad.push(`${path} @${width}: ${i.src.split('/').pop()} shown ${Math.round(i.w)}px of native ${nw}px (${Math.round((i.w / nw) * 100)}%)`);
+      if (nw && i.w > nw * (i.nick ? 1 : 0.6) + 0.5) bad.push(`${path} @${width}: ${i.src.split('/').pop()} shown ${Math.round(i.w)}px of native ${nw}px (${Math.round((i.w / nw) * 100)}%)`);
       const slot = (i.src.match(/\/stock\/(.+?)-(?:hero|wide|tile|portrait|bg|square)-\d+/) || [])[1];
       if (slot) photos.set(slot, (photos.get(slot) || 0) + 1);
     }

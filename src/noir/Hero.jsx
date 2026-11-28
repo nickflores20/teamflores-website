@@ -84,14 +84,14 @@ const HeroPhoto = () => (
   </picture>
 );
 
-// Nick, large: the 336px headshot shown at 200px (the file is 1.68 times its display size, inside the sharpness rule), in a circle with a thin gold ring.
+// Nick, large: the 336px headshot shown at up to 280px on desktop: never enlarged at standard pixel density (a sharper retina view needs a larger original), in a circle with a thin gold ring.
 const NickPortrait = () => (
   <figure className="n-nick">
     <div className="n-nick__ring">
       <picture>
         <source type="image/avif" srcSet="/brand_assets/nick-336.avif" />
         <source type="image/webp" srcSet="/brand_assets/nick-336.webp" />
-        <img src="/brand_assets/nick-336.webp" alt={`${OFFICER.name}, ${OFFICER.title} at ${COMPANY.name}`} width="200" height="200" loading="eager" decoding="async" />
+        <img src="/brand_assets/nick-336.webp" alt={`${OFFICER.name}, ${OFFICER.title} at ${COMPANY.name}`} width="280" height="280" loading="eager" decoding="async" />
       </picture>
     </div>
     <figcaption>

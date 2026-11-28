@@ -6,7 +6,8 @@
 //   kinds: which shapes to export. hero 5:4, wide 21:9, tile 4:3, portrait 4:5, bg 16:9, square 1:1.
 //   people: true marks a stock photo with people in it (ASSETS.md says so; they are lifestyle only, never next to reviews, never clients).
 //   crop: fractions to cut from each side BEFORE resizing (used to remove a stray sign: it is cut out, never blurred or painted over).
-//   saturation: an extra multiplier for one photo that is too vivid, on top of the shared grade.
+//   saturation: an extra multiplier on top of the shared grade (below 1 calms a vivid photo, above 1 warms a dull one).
+//   brightness, sharpen: optional light lift for one photo (brightness 1.1 = 10 percent brighter; sharpen = sigma, about 0.6).
 //
 // Every photo gets ONE shared light grade (a touch less saturation, a very slight warm shift). Nothing is retouched. A photo narrower than the
 // biggest width asked for is exported only up to its own size (never enlarged). Output: AVIF and WebP at several widths in public/stock/,
@@ -36,7 +37,11 @@ const manifest = only && fs.existsSync('src/content/stock.json') ? JSON.parse(fs
 const problems = [];
 
 // The shared grade: slightly softer color, a touch warmer. The same numbers for every image.
-const grade = (img, extraSat = 1) => img.modulate({ saturation: 0.92 * extraSat }).recomb([[1.02, 0, 0], [0, 1, 0], [0, 0, 0.96]]);
+// brightness and sharpen are optional per photo (a light lift for a hero that reads dull); nothing is painted, cloned or removed.
+const grade = (img, extraSat = 1, bright = 1, sharpen = 0) => {
+  const g = img.modulate({ saturation: 0.92 * extraSat, brightness: bright }).recomb([[1.02, 0, 0], [0, 1, 0], [0, 0, 0.96]]);
+  return sharpen ? g.sharpen({ sigma: sharpen }) : g;
+};
 
 for (const [slot, src] of Object.entries(sources)) {
   if (src.unused || (only && only !== slot)) continue;
@@ -59,7 +64,7 @@ for (const [slot, src] of Object.entries(sources)) {
     if (!widths.length) widths.push(maxW);
     for (const w of widths) {
       const h = Math.round(w / spec.ratio);
-      const base = grade(sharp(input).rotate().extract(cropBox).resize(w, h, { fit: 'cover', position: src.position || 'centre' }), src.saturation || 1);
+      const base = grade(sharp(input).rotate().extract(cropBox).resize(w, h, { fit: 'cover', position: src.position || 'centre' }), src.saturation || 1, src.brightness || 1, src.sharpen || 0);
       await base.clone().avif({ quality: 52 }).toFile(`${out}/${slot}-${kind}-${w}.avif`);
       await base.clone().webp({ quality: 76 }).toFile(`${out}/${slot}-${kind}-${w}.webp`);
     }
