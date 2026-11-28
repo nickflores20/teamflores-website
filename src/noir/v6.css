@@ -993,3 +993,20 @@ main > .n-section { padding-top: clamp(72px, 9vw, 128px); padding-bottom: clamp(
 .n-ll__finance { padding-top: clamp(24px, 3vw, 40px); }
 .n-ll [id] { scroll-margin-top: 140px; }
 @media (prefers-reduced-motion: reduce) { .n-btn--deal { transition: none; } .n-btn--deal:active { transform: none; } }
+
+/* ───────── Design pass, Part 1: typography. Headings in Fraunces (serif), body stays Public Sans. ─────────
+   Residential headings in deep green, commercial headings in white; eyebrows green on residential, gold on commercial. */
+@font-face { font-family: 'Fraunces Fallback'; src: local('Georgia'); size-adjust: 104%; ascent-override: 92%; }
+:root { --serif: 'Fraunces', 'Fraunces Fallback', Georgia, 'Times New Roman', serif; }
+h1, h2, h3, .n-qa dt, .n-faq--open h3, .n-qcard strong, .n-nick__n, .n-ll__cname, .n-steps3 h3, .n-ll__card h3 { font-family: var(--serif) !important; font-weight: 600 !important; }
+h1 { letter-spacing: -0.025em !important; }
+h2 { font-size: clamp(2rem, 3.6vw, 3rem); line-height: 1.1; letter-spacing: -0.02em; }
+.theme-residential main h1, .theme-residential main h2, .theme-residential main h3 { color: #103714; }
+.theme-residential .n-dark h2, .theme-residential .n-deep h2, .theme-residential .n-cta h2, .theme-residential .n-band h2, .theme-residential .n-ll h2 { color: #FFFFFF; }
+.theme-commercial main h1, .theme-commercial main h2, .theme-commercial main h3 { color: #FFFFFF; }
+.n-eyebrow { margin: 0 0 12px; font: 700 0.875rem/1.2 var(--sans); letter-spacing: 0.16em; text-transform: uppercase; color: var(--green); }
+.n-dark .n-eyebrow, .n-deep .n-eyebrow, .n-cta .n-eyebrow, .n-band .n-eyebrow { color: #FAC03B; }
+.theme-commercial .n-eyebrow, .n-ll .n-eyebrow { color: #C9A24B; }
+/* Comfortable line length for body copy. */
+main p, main li, main dd { max-width: 65ch; }
+main .n-qcard span, main .n-review p, main .n-ll__card p { max-width: none; }

@@ -5,7 +5,7 @@ import { Link, useNavigate } from 'react-router-dom';
 import Page, {
   useMounted,
   Pending, Ext, rich, PageHero, NickCard, ContactBlock, PhotoSlot, ReviewAggregate, ReviewList, LoanReviews, Band,
-  visibleReviews, ZILLOW, READ_ON, formatDate, nickStateLinks,
+  visibleReviews, ZILLOW, READ_ON, formatDate, nickStateLinks, Eyebrow,
 } from './Noir';
 import LeadForm from '../components/LeadForm';
 import { OFFICER, COMPANY, LEGAL_NAME, NMLS_PERSON_URL, NICK_LICENSES, TEXAS_NOTICE, TEXAS_NOTICE_URL, NMLS_CONSUMER_ACCESS, ZILLOW_PROFILE, FOOTER_DISCLOSURE, EHO_STATEMENT, SHOW_HEADSHOT, CALENDLY_URL, CTAS } from '../config/site';
@@ -35,6 +35,7 @@ export function QuickAnswers({ items }) {
   if (!items || !items.length) return null;
   return (
     <section className="n-qa" aria-labelledby="h-qa">
+      <Eyebrow>FAQ</Eyebrow>
       <h2 id="h-qa">Common questions</h2>
       <dl>
         {items.map((f) => (
@@ -260,6 +261,7 @@ function HowSection() {
       onBlur={() => setStill(false)}
     >
       <div className="n-how6__side">
+        <Eyebrow>How it works</Eyebrow>
         <h2 id="h-how">How does it work?</h2>
         <p>Four steps, in order. Nick tells you what he needs before he needs it.</p>
         <HowCard step={step} />
@@ -375,6 +377,7 @@ export function Home() {
 
       <section className="n-section n-bg-white" aria-labelledby="h-paths">
         <div className="n-wrap">
+          <Eyebrow>Get started</Eyebrow>
           <h2 id="h-paths">What do you want to do?</h2>
           <ul className="n-qcards">
             {QUICK.map((q) => (
@@ -397,6 +400,7 @@ export function Home() {
       <section className="n-section n-bg-warm" aria-labelledby="h-fit">
         <div className="n-wrap">
           <div className="n-head2">
+            <Eyebrow>Compare loans</Eyebrow>
             <h2 id="h-fit">See the difference. Find your fit.</h2>
             <p className="n-note">Plain comparisons, not quotes. Each loan has its own page with the details and the official sources.</p>
           </div>
@@ -414,6 +418,7 @@ export function Home() {
       <HillDivider from="var(--white)" to="var(--green-deep)" />
       <section className="n-section n-deep n-dark" aria-labelledby="h-where">
         <div className="n-wrap">
+          <Eyebrow>Licensed states</Eyebrow>
           <h2 id="h-where">Where we lend</h2>
           <UsMap compact />
         </div>
@@ -423,6 +428,7 @@ export function Home() {
         <div className="n-wrap n-calcblock">
           <CalcIllustration />
           <div>
+            <Eyebrow>Tools</Eyebrow>
             <h2 id="h-calc">Calculators</h2>
             <p style={{ marginTop: 16 }}>An educational estimate you run with your own numbers. It is not a rate quote, an offer, or a commitment to lend.</p>
             <p style={{ marginTop: 28 }}><Link className="n-btn n-btn--outline" to="/mortgage-calculator">Open the mortgage calculator</Link></p>
@@ -432,6 +438,7 @@ export function Home() {
 
       <section className="n-section n-bg-warm" aria-labelledby="h-rev">
         <div className="n-wrap">
+          <Eyebrow>Reviews</Eyebrow>
           <h2 id="h-rev">What do clients say?</h2>
           <div style={{ marginTop: 16 }}><ReviewAggregate /></div>
           <div className="n-home-reviews"><ReviewList reviews={visibleReviews().slice(0, 3)} /></div>
@@ -444,6 +451,7 @@ export function Home() {
           <div className="n-meet">
             <MeetPhoto />
             <div className="n-statement">
+              <Eyebrow>Your loan officer</Eyebrow>
               <h2 id="h-meet">Meet Nick</h2>
               <p style={{ marginTop: 16 }}>
                 Nick Flores is a {OFFICER.title} at {COMPANY.name}, working from Henderson and licensed in {nickStateCodes().length} states. He is
@@ -471,6 +479,7 @@ export function Home() {
       <HillDivider from="var(--white)" to="var(--green)" flip />
       <section className="n-section n-cta" aria-labelledby="h-cta">
         <div className="n-wrap n-cta__in">
+          <Eyebrow>Start here</Eyebrow>
           <h2 id="h-cta">Start with your state.</h2>
           <p>A few short questions, and Nick follows up. Not a commitment to lend.</p>
           <CtaStart />
@@ -560,18 +569,21 @@ export function ArticlePage({ slug, draft = false }) {
             </p>
             {intro && (
               <>
+                <Eyebrow>{(a.crumbs && a.crumbs[a.crumbs.length - 1].label) || 'Overview'}</Eyebrow>
                 <h2>{intro.h}</h2>
                 <Blocks blocks={intro.blocks} />
               </>
             )}
             {fit && (
               <div className="n-fit">
+                <Eyebrow>Is it a fit</Eyebrow>
                 <h2>Is this right for you?</h2>
                 <Blocks blocks={fit.blocks} />
               </div>
             )}
             {need.map((s) => (
               <Fragment key={s.h}>
+                <Eyebrow>Checklist</Eyebrow>
                 <h2>What you need</h2>
                 <Blocks blocks={s.blocks} />
               </Fragment>
@@ -579,11 +591,13 @@ export function ArticlePage({ slug, draft = false }) {
             {'localNotes' in a && (a.localNotes
               ? <><h2>Local notes from Nick</h2><Blocks blocks={[a.localNotes]} /></>
               : <p><Pending>NICK: local notes from Nick, in his own words (the section stays hidden until this is filled in)</Pending></p>)}
+            <Eyebrow>How it works</Eyebrow>
             <h2>Next steps</h2>
             <StepList items={steps} render={bold} />
             <QuickAnswers items={FAQS[slug]} />
             {faq.length > 0 && (
               <>
+                <Eyebrow>More detail</Eyebrow>
                 <h2>{FAQS[slug] ? 'More questions' : 'Questions and answers'}</h2>
                 {/* Answers are plain, always-visible text (no accordion), so readers and crawlers see every one. */}
                 <div className="n-faq n-faq--open">
@@ -623,6 +637,7 @@ export function ArticlePage({ slug, draft = false }) {
       {a.related && (
         <section className="n-section n-section--rule" aria-labelledby="h-more">
           <div className="n-wrap">
+            <Eyebrow>Keep reading</Eyebrow>
             <h2 id="h-more">Related loan options</h2>
             <Links items={a.related} />
           </div>

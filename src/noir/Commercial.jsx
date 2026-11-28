@@ -2,7 +2,7 @@
 // This page alone uses the LeyLine look: deep navy, gold accents, white text (tokens in v6.css under .n-ll). The header, footer and the
 // rest of the site stay SunnyHill. Rules: no rates, terms, leverage, fees or dollar amounts. Minimums are tagged for SunnyHill, never stated.
 import { Link } from 'react-router-dom';
-import Page, { Pending } from './Noir';
+import Page, { Pending, Eyebrow } from './Noir';
 import { QuickAnswers } from './pages';
 import { Icon } from './icons';
 import { Stock } from './stock';
@@ -74,6 +74,7 @@ export default function Commercial() {
 
         <section className="n-section n-ll__dark n-ll__finance" id="what-we-finance" aria-labelledby="h-ll-finance">
           <div className="n-wrap">
+            <Eyebrow>What we finance</Eyebrow>
             <h2 id="h-ll-finance">What we finance</h2>
             <ul className="n-ll__grid">
               {FINANCE.map(([icon, t, d]) => (
@@ -94,6 +95,7 @@ export default function Commercial() {
         <section className="n-section" aria-labelledby="our-approach">
           <div className="n-wrap n-ll__split">
             <div>
+              <Eyebrow>Our approach</Eyebrow>
               <h2 id="our-approach">Our approach</h2>
               <p>
                 LeyLine works through a network of banks, private lenders, institutional capital providers and family offices to structure debt,
@@ -101,12 +103,14 @@ export default function Commercial() {
                 <Pending>SUNNYHILL: confirm the capital sources LeyLine Lending works with</Pending>
               </p>
 
+              <Eyebrow>How it works</Eyebrow>
               <h2>How it works</h2>
               <ol className="n-steps3">
                 {STEPS.map(([t, d], i) => <li key={t}><span className="n-steps3__n" aria-hidden="true">{i + 1}</span><div><h3>{t}</h3><p>{d}</p></div></li>)}
               </ol>
               <p><Pending>SUNNYHILL: confirm these three steps describe how LeyLine Lending works</Pending></p>
 
+              <Eyebrow>Who we work with</Eyebrow>
               <h2 id="who-we-work-with">Who we work with</h2>
               <ul className="n-list">{WHO.map((w) => <li key={w}>{w}</li>)}</ul>
               <p><Pending>SUNNYHILL: confirm the borrowers and partners LeyLine Lending works with</Pending></p>
@@ -141,6 +145,7 @@ export default function Commercial() {
 
         <section className="n-section n-ll__home" aria-labelledby="h-ll-home">
           <div className="n-wrap" style={{ maxWidth: 760 }}>
+            <Eyebrow>Residential</Eyebrow>
             <h2 id="h-ll-home">Looking for a home loan?</h2>
             <p>Nick also handles residential financing with {COMPANY.name}, NMLS #{COMPANY.nmls}. Start with a plain guide:</p>
             <ul className="n-ll__homelinks">
@@ -151,6 +156,7 @@ export default function Commercial() {
 
         <section className="n-section n-section--rule">
           <div className="n-wrap" style={{ maxWidth: 760 }}>
+            <Eyebrow>Disclosures</Eyebrow>
             <h2>Disclaimer</h2>
             <p className="n-note n-disclaimer">
               Commercial financing is for business purposes only, not for personal, family or household use. Information on this page is general.

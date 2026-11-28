@@ -170,6 +170,9 @@ const Logo = ({ width = 160, className = '', loading = 'eager' }) => (
   <img className={className} src="/brand_assets/sunnyhill-logo-290.webp" alt="SunnyHill Financial" width={width} height={Math.round((width * 91) / 290)} loading={loading} decoding="async" />
 );
 
+// A small uppercase label above a section title. Decorative (the heading says the same thing), so it is hidden from screen readers.
+export const Eyebrow = ({ children }) => <p className="n-eyebrow" aria-hidden="true">{children}</p>;
+
 // Two brands, one site: every commercial page uses the LeyLine theme, every other page SunnyHill (theme classes on the Page wrapper).
 export const isCommercialPath = (pathname) => pathname.startsWith('/commercial-financing');
 
