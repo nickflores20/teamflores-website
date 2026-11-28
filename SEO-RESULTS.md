@@ -36,6 +36,18 @@ What fixed it: the first run was 66 and 70 (LCP 4.4 to 5.0 s). Causes: render-bl
 a CSS color filter on the full-screen photo (now baked into the WebP), a 2000 px photo on phones (now a 1100 px WebP),
 and the camera animation starting before first paint (now starts after load).
 
+## BEFORE, round 2 (2026-11-28, start of the FACTS.md and SEO-MASTER-PROMPT.md pass, branch `restructure`, commit 9ac2d6e)
+
+Home `/`, Lighthouse mobile, median of 6 runs, gzip static server of `dist/` (`node scripts/lh-median.mjs scripts/gzserve.mjs / 6`).
+Two sets of 6 were run because the first was slowed by other programs on this machine (Chrome, Steam and Spotify were busy).
+
+| Run | Performance | SEO | Accessibility | Best practices | LCP | TBT | CLS |
+|---|---|---|---|---|---|---|---|
+| Set 1 (runs 70, 50, 62, 59, 71, 82) | 70 | 69 | 100 | 100 | 1.78 s | 1490 ms | 0.003 |
+| Set 2 | **92** | 69 | 100 | 100 | 1.74 s | 276 ms | 0.003 |
+
+Set 2 is the BEFORE number. The same build scored 99 on 2026-11-09 on a quiet machine. SEO is 69 only because the draft is `noindex`.
+
 ## Notes
 - All page text is in the prerendered HTML. With JavaScript off, every page has the same visible words as with it on, except the calculator widget itself; its explanation and an example are static text.
 - Scores move a few points run to run.
