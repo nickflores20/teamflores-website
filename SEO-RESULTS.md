@@ -64,6 +64,18 @@ Fixed: one shared `HERO_SIZES` string for the image and its preload, 2x on deskt
 the CSS width). LCP is still 3.0 s in Lighthouse's slow 4G simulation because the photo now shares the first screen with fonts and scripts;
 on the real network every one of those files arrives in under 100 ms. Performance stays at 90 or above. SEO is 69 only because of `noindex`.
 
+## LCP fix (2026-11-28, after the NMLS license decisions)
+
+Home `/`, Lighthouse mobile, median of 6 runs, same method.
+
+| Performance | SEO | Accessibility | Best practices | LCP | TBT | CLS |
+|---|---|---|---|---|---|---|
+| **98** | 69 | 100 | 100 | **0.99 s** | 206 ms | 0 |
+
+The hero photo has a preload, `fetchpriority="high"` and `loading="eager"` (never lazy), with the same sizes string as the image. The preload
+now sits first in the head, ahead of the two font preloads, so the photo is requested first. With all nine licensed states back in the hero
+chips, the photo sits just below the first screen on phones again, and the headline text is the LCP element. SEO is 69 only because of noindex.
+
 ## Notes
 - All page text is in the prerendered HTML. With JavaScript off, every page has the same visible words as with it on, except the calculator widget itself; its explanation and an example are static text.
 - Scores move a few points run to run.
