@@ -715,3 +715,6 @@ html[data-read] .n-readbar { display: block; position: absolute; left: 0; right:
 @keyframes n-bar { from { transform: scaleY(0); } to { transform: scaleY(1); } }
 /* A phone number never breaks across lines in the side cards. */
 .n-nickcard a[href^="tel:"], .n-statecard a[href^="tel:"], .n-office a[href^="tel:"] { white-space: nowrap; }
+/* "More questions": every answer is open, plain text. Same rhythm as "Common questions". */
+.n-faq--open .n-faq__item { border-bottom: 1px solid var(--line); padding-top: 20px; scroll-margin-top: 120px; }
+.n-faq--open h3 { margin: 0 0 10px; font: 700 1.125rem/1.35 var(--display); letter-spacing: -0.01em; color: var(--ink); }

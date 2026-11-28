@@ -513,11 +513,11 @@ function useReadBar() {
 
 export function ArticlePage({ slug, draft = false }) {
   useReadBar();
-  // A link like /conventional-loans#fixed-or-adjustable opens that question and scrolls to it.
+  // A link like /conventional-loans#fixed-or-adjustable scrolls to that question (answers are always open).
   useEffect(() => {
     const id = decodeURIComponent((window.location.hash || '').slice(1));
     const el = id && document.getElementById(id);
-    if (el && el.tagName === 'DETAILS') { el.open = true; el.scrollIntoView({ block: 'start' }); }
+    if (el) el.scrollIntoView({ block: 'start' });
   }, [slug]);
   const a = draft ? DRAFT_PAGES[slug] : ARTICLES[slug];
   const [intro, ...rest] = a.sections;
@@ -570,12 +570,13 @@ export function ArticlePage({ slug, draft = false }) {
             {faq.length > 0 && (
               <>
                 <h2>{FAQS[slug] ? 'More questions' : 'Questions and answers'}</h2>
-                <div className="n-faq">
+                {/* Answers are plain, always-visible text (no accordion), so readers and crawlers see every one. */}
+                <div className="n-faq n-faq--open">
                   {faq.map((s) => (
-                    <details key={s.h} id={s.id}>
-                      <summary>{s.h}</summary>
+                    <div key={s.h} id={s.id} className="n-faq__item">
+                      <h3>{s.h}</h3>
                       <div className="n-faq__a"><Blocks blocks={s.blocks} steps={/steps/i.test(s.h)} /></div>
-                    </details>
+                    </div>
                   ))}
                 </div>
               </>
