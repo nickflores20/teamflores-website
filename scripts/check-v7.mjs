@@ -100,14 +100,14 @@ const newPage = async (opts = {}) => {
     armed: document.querySelectorAll('.is-armed').length,
     reveal: [...document.querySelectorAll('[data-reveal]')].filter((e) => getComputedStyle(e).opacity !== '1').length,
     headings: [...document.querySelectorAll('main h2')].filter((e) => getComputedStyle(e).clipPath !== 'none').length,
-    heroImg: getComputedStyle(document.querySelector('.n-home__main img')).animationName,
-    tile: getComputedStyle(document.querySelector('.n-tile .n-stock img')).transitionDuration,
+    heroImg: getComputedStyle(document.querySelector('.n-home__bg img')).animationName,
+    tile: getComputedStyle(document.querySelector('.n-qcard a')).transitionDuration,
     steps: [...document.querySelectorAll('.n-how li')].filter((e) => getComputedStyle(e).opacity !== '1').length,
     chunks: performance.getEntriesByType('resource').map((x) => x.name).filter((n) => /gsap|scrolltrigger/i.test(n)).length,
   }));
   ok('reduced motion: nothing is animating', r.anims === 0, JSON.stringify(r));
   ok('reduced motion: nothing is armed or hidden', r.armed === 0 && r.reveal === 0 && r.headings === 0 && r.steps === 0, JSON.stringify(r));
-  ok('reduced motion: hero photo, tiles and the rest have no animation or transition', r.heroImg === 'none' && /^0s/.test(r.tile), JSON.stringify(r));
+  ok('reduced motion: hero photo, cards and the rest have no animation or transition', r.heroImg === 'none' && /^0s/.test(r.tile), JSON.stringify(r));
   ok('reduced motion: no animation library is loaded', r.chunks === 0);
   await page.goto(base + '/fha-loans', { waitUntil: 'networkidle' });
   ok('reduced motion: no read line on loan pages', (await page.evaluate(() => document.documentElement.dataset.read || '')) === '');
@@ -121,18 +121,17 @@ const newPage = async (opts = {}) => {
 {
   const { ctx, page, errs } = await newPage();
   await page.goto(base + '/', { waitUntil: 'networkidle' });
-  ok('motion: hero photos have entrance animations', await page.evaluate(() => [...document.querySelectorAll('.n-home__small, .n-gs, .n-officer')].every((e) => getComputedStyle(e).animationName !== 'none')));
-  ok('motion: the house photo settles', await page.evaluate(() => getComputedStyle(document.querySelector('.n-home__main img')).animationName.startsWith('n-settle')));
+  ok('motion: the hero photo does not move (nothing moves by itself)', await page.evaluate(() => getComputedStyle(document.querySelector('.n-home__bg img')).animationName === 'none'));
   await page.evaluate(async () => { for (let y = 0; y < document.body.scrollHeight; y += 400) { window.scrollTo(0, y); await new Promise((r) => setTimeout(r, 60)); } });
   await page.waitForTimeout(500);
   ok('motion: a section heading reveals through a mask, once', await page.evaluate(() => document.querySelectorAll('main h2.n-mask.is-in').length > 0));
-  await page.locator('.n-tiles').scrollIntoViewIfNeeded();
-  const before = await page.locator('.n-tile--1').evaluate((e) => getComputedStyle(e).transform);
-  await page.hover('.n-tile--1');
+  await page.locator('.n-qcards').scrollIntoViewIfNeeded();
+  const before = await page.locator('.n-qcard a').nth(1).evaluate((e) => getComputedStyle(e).transform);
+  await page.locator('.n-qcard a').nth(1).hover();
   await page.waitForTimeout(400);
-  const after = await page.locator('.n-tile--1').evaluate((e) => getComputedStyle(e).transform);
-  ok('motion: a tile lifts on hover', before !== after && /matrix/.test(after), `${before} -> ${after}`);
-  ok('motion: a tile lifts on keyboard focus too', await (async () => { await page.mouse.move(2, 2); await page.focus('.n-tile--2'); await page.waitForTimeout(400); return /matrix/.test(await page.locator('.n-tile--2').evaluate((e) => getComputedStyle(e).transform)); })());
+  const after = await page.locator('.n-qcard a').nth(1).evaluate((e) => getComputedStyle(e).transform);
+  ok('motion: a card lifts on hover', before !== after && /matrix/.test(after), `${before} -> ${after}`);
+  ok('motion: a card shows a visible outline on keyboard focus', await (async () => { await page.mouse.move(2, 2); await page.keyboard.press('Tab'); await page.locator('.n-qcard a').nth(2).focus(); await page.waitForTimeout(200); return page.locator('.n-qcard a').nth(2).evaluate((e) => getComputedStyle(e).outlineStyle !== 'none'); })());
   // header blur
   await page.evaluate(() => window.scrollTo(0, 500));
   await page.waitForTimeout(300);
