@@ -8,7 +8,8 @@ import Page, {
   visibleReviews, ZILLOW, READ_ON, formatDate, nickStateLinks,
 } from './Noir';
 import LeadForm from '../components/LeadForm';
-import { OFFICER, COMPANY, NICK_LICENSES, NICK_LICENSE_REGULATOR, TEXAS_NOTICE, TEXAS_NOTICE_URL, NMLS_CONSUMER_ACCESS, ZILLOW_PROFILE, FOOTER_DISCLOSURE, EHO_STATEMENT, SHOW_HEADSHOT, CALENDLY_URL } from '../config/site';
+import { OFFICER, COMPANY, NICK_LICENSES, NICK_LICENSE_REGULATOR, TEXAS_NOTICE, TEXAS_NOTICE_URL, NMLS_CONSUMER_ACCESS, ZILLOW_PROFILE, FOOTER_DISCLOSURE, EHO_STATEMENT, SHOW_HEADSHOT, CALENDLY_URL, CTAS } from '../config/site';
+import { ctaUrl } from '../lib/cta';
 import { StepList } from './visuals';
 import UsMap from './UsMap';
 import Tabs from './Tabs';
@@ -687,7 +688,9 @@ export function Contact() {
             <p className="n-actions">
               <Link className="n-btn n-btn--primary" to="/get-started" data-from="contact-body">Get started</Link>
               <a className="n-btn n-btn--outline" href={OFFICER.phoneHref}>Call Nick</a>
+              <a className="n-btn n-btn--outline" href={ctaUrl('checkPricing', 'contact-body')} target="_blank" rel="noopener noreferrer">{CTAS.checkPricing.label}</a>
             </p>
+            <p className="n-note">Check Pricing opens SunnyHill Financial&apos;s pricing tool in a new tab. This site does not show rates. <Pending>COMPLIANCE: confirm the pricing tool is approved to link from this site</Pending></p>
           </div>
         </div>
       </section>

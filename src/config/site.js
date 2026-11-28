@@ -70,6 +70,8 @@ export const SITE_URL = (env.VITE_SITE_URL || PLACEHOLDER_SITE_URL).replace(/\/$
 // ── SunnyHill tools (FACTS.md). Env vars override them. ─────────────────────
 export const SONAR_URLS = {
   startApplication: env.VITE_SONAR_START_APPLICATION_URL || 'https://sunnyhillfinancial.secure-clix.com/',
+  // The SunnyHill price tool (FACTS.md). The site never shows rates; this button opens SunnyHill's own tool.
+  checkPricing: env.VITE_SONAR_CHECK_PRICING_URL || 'https://sunnyhillfinancial.pos.yoursonar.com/rates?originator=nick%40sunnyhillfinancial.com',
 };
 
 // The consent text, the same on every form, and its version. Each lead record stores both, so what the visitor agreed to is on file.
@@ -95,4 +97,6 @@ export const APPLY_URL = SONAR_URLS.startApplication;
 
 export const CTAS = {
   startApplication: { key: 'startApplication', label: 'Start Application', utmContent: 'start-application' },
+  // The owner asked to keep this label exactly (2026-11-28).
+  checkPricing: { key: 'checkPricing', label: 'Check Pricing', utmContent: 'check-pricing' },
 };
