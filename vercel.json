@@ -3,6 +3,17 @@
   "trailingSlash": false,
   "redirects": [
     {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.teamfloreslending.com"
+        }
+      ],
+      "destination": "https://teamfloreslending.com/:path*",
+      "permanent": true
+    },
+    {
       "source": "/states",
       "destination": "/where-we-lend",
       "permanent": true

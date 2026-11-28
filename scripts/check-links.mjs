@@ -8,7 +8,7 @@ for (const f of walk('dist')) {
   const h = fs.readFileSync(f, 'utf8');
   for (const m of h.matchAll(/href="(https?:\/\/[^"]+)"/g)) {
     const u = m[1].replace(/&amp;/g, '&');
-    if (u.includes('PLACEHOLDER-DOMAIN.example')) continue;
+    if (u.includes('PLACEHOLDER-DOMAIN.example') || /^https:\/\/(www\.)?teamfloreslending\.com/.test(u)) continue; // the site itself (canonical, og:url)
     if (!urls.has(u)) urls.set(u, path.relative('dist', f).split(path.sep).join('/'));
   }
 }

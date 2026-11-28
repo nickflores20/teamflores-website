@@ -119,10 +119,12 @@ for (const { route, html } of pages) {
 }
 
 // ---- vercel.json redirects must match src/config/routes.js
-const wanted = REDIRECTS.map((r) => ({ source: r.from, destination: r.to, permanent: true }));
+// www.teamfloreslending.com always goes to the non-www address (one main version), then the page redirects.
+const WWW = { source: '/:path*', has: [{ type: 'host', value: 'www.teamfloreslending.com' }], destination: 'https://teamfloreslending.com/:path*', permanent: true };
+const wanted = [WWW, ...REDIRECTS.map((r) => ({ source: r.from, destination: r.to, permanent: true }))];
 const vercelPath = path.join(root, 'vercel.json');
 const vercel = JSON.parse(fs.readFileSync(vercelPath, 'utf8'));
-const key = (r) => `${r.source}>${r.destination}>${r.permanent}`;
+const key = (r) => `${r.source}>${r.destination}>${r.permanent}>${JSON.stringify(r.has || null)}`;
 const have = new Set((vercel.redirects || []).map(key));
 const same = wanted.length === have.size && wanted.every((r) => have.has(key(r)));
 if (!same) {

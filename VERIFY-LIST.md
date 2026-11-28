@@ -25,8 +25,12 @@ The build refuses to go live (SITE_LIVE=true) while any tag is left, and while m
 - /reno-mortgage-loan-officer: kept as a file, out of menus, lists and the sitemap until its content is written and confirmed.
 - /sparks-mortgage-loan-officer: kept as a file, out of menus, lists and the sitemap until its content is written and confirmed.
 
-## Nick Flores must answer (37)
+## Nick Flores must answer (39)
 
+- confirm the years (from your LinkedIn: more than 25 years). FACTS.md asks you to confirm any years  
+  Pages: /
+- confirm you want this line on the site. It is widely credited to Joyce Meyer, so it is shown as a line Nick lives by, not as his own words  
+  Pages: /
 - reviewed by (name and role) and the date this page was last reviewed. Leave both off until a person has reviewed it  
   Pages: /buy-a-home, /first-time-buyer, /down-payment-help and 22 more
 - confirm this describes how you work  
@@ -102,7 +106,7 @@ The build refuses to go live (SITE_LIVE=true) while any tag is left, and while m
 - do you want a Sparks page? FACTS.md says to keep Reno and Sparks out of the site.  
   Pages: /sparks-mortgage-loan-officer
 
-## SunnyHill Financial must answer (49)
+## SunnyHill Financial must answer (50)
 
 - confirm Fannie Mae and Freddie Mac wording and add their official links  
   Pages: /, /conventional-loans
@@ -190,7 +194,9 @@ The build refuses to go live (SITE_LIVE=true) while any tag is left, and while m
   Pages: /states/washington
 - confirm LeyLine Lending is SunnyHill Financial&#x27;s commercial finance division, its legal name, how it is licensed, and approve this page before launch  
   Pages: /commercial-financing
-- dollar minimums (and maximums) for each program. They stay off the page until confirmed  
+- dollar minimums (and maximums) for each program. They stay off the page until confirmed. Also confirm that equity, JV capital and structured debt are offered, and how they are licensed  
+  Pages: /commercial-financing
+- confirm the capital sources LeyLine Lending works with  
   Pages: /commercial-financing
 - confirm these three steps describe how LeyLine Lending works  
   Pages: /commercial-financing

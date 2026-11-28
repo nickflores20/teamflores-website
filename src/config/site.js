@@ -12,8 +12,8 @@ export const ALLOW_INDEXING = SITE_LIVE;
 // Mock mode shows the site the way it will look once everything is approved: no "pending" notes, owner-confirmed states lit on the
 // map. It is ON unless VITE_MOCK_APPROVED=false. A live build with mock mode on fails (scripts/prerender.mjs). See MOCKUP-MODE.md.
 export const MOCK_APPROVED = env.VITE_MOCK_APPROVED !== 'false';
-// Draft banner is ON unless VITE_DRAFT_BANNER=false at build time.
-export const DRAFT_BANNER = env.VITE_DRAFT_BANNER !== 'false';
+// Draft banner: shown in dev only (npm run dev), never in a production build (2026-11-28). VITE_DRAFT_BANNER=false hides it in dev too.
+export const DRAFT_BANNER = Boolean(env.DEV) && env.VITE_DRAFT_BANNER !== 'false';
 // Photo slots (dashed boxes where real photos go) are hidden unless VITE_PHOTO_SLOTS=on. Every page must look finished without them.
 export const PHOTO_SLOTS = env.VITE_PHOTO_SLOTS === 'on';
 // The headshot (the one real photo) shows unless VITE_HEADSHOT=off.
@@ -73,7 +73,9 @@ export const EHO_STATEMENT = 'Equal Housing Opportunity';
 
 // ── Domain ──────────────────────────────────────────────────────────────────
 export const PLACEHOLDER_SITE_URL = 'https://PLACEHOLDER-DOMAIN.example';
-export const SITE_URL = (env.VITE_SITE_URL || PLACEHOLDER_SITE_URL).replace(/\/$/, '');
+// The site's address: https://teamfloreslending.com, non-www (www redirects to it in vercel.json). VITE_SITE_URL overrides it.
+export const PRODUCTION_SITE_URL = 'https://teamfloreslending.com';
+export const SITE_URL = (env.VITE_SITE_URL || PRODUCTION_SITE_URL).replace(/\/$/, '');
 
 // ── SunnyHill tools (FACTS.md). Env vars override them. ─────────────────────
 export const SONAR_URLS = {

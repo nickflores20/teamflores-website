@@ -181,7 +181,8 @@ const vis = (p, sel) => p.locator(sel).isVisible();
   const ctx = await browser.newContext({ viewport: { width: 1280, height: 800 } });
   const p = await ctx.newPage();
   await p.goto(base + '/', { waitUntil: 'networkidle' });
-  ok('mock: banner reads "Draft mockup, not approved."', (await p.locator('.n-banner').innerText()).trim() === 'Draft mockup, not approved.');
+  // The draft banner shows in dev only (npm run dev); a production build has none (2026-11-28).
+  ok('build: no draft banner in a production build', (await p.locator('.n-banner').count()) === 0);
   ok('build: no [[VERIFY]] note is in the page at all', (await p.locator('.n-pending').count()) === 0 && !/\[\[|VERIFY/.test(await p.content()));
   await p.goto(base + '/?showTags=1', { waitUntil: 'networkidle' });
   await p.waitForTimeout(300);

@@ -192,7 +192,7 @@ function BrandMark({ footer = false }) {
   );
   return footer
     ? <p className="n-llmark n-llmark--foot">{inner}</p>
-    : <Link className="n-logo n-llmark" to="/commercial-financing" aria-label="LeyLine Lending, a division of SunnyHill Financial, commercial home">{inner}</Link>;
+    : <Link className="n-logo n-llmark" to="/commercial-financing">{inner}</Link>;
 }
 
 // Residential | Commercial: two real links (crawlable), on every page. The active one carries aria-current: SunnyHill green on the
