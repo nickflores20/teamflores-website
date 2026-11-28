@@ -8,6 +8,7 @@ import './v6.css';
 import { Stock, headerKind } from './stock';
 import Stars from './Stars';
 import { OFFICE } from '../config/office';
+import LEYLINE_LOGO from '../content/leyline-logo.json';
 import HeaderVideo from './HeaderVideo';
 import videoManifest from '../content/video.json';
 import { registerAmbient, setMotionPaused, isMotionPaused, useMotionPaused, useReducedMotionFlag } from '../lib/ambient';
@@ -168,6 +169,31 @@ export const NAV_LINKS = [...MENUS.flatMap((m) => [...m.popular, ...(m.states ? 
 const Logo = ({ width = 160, className = '', loading = 'eager' }) => (
   <img className={className} src="/brand_assets/sunnyhill-logo-290.webp" alt="SunnyHill Financial" width={width} height={Math.round((width * 91) / 290)} loading={loading} decoding="async" />
 );
+
+// Two brands, one site: every commercial page uses the LeyLine theme, every other page SunnyHill (theme classes on the Page wrapper).
+export const isCommercialPath = (pathname) => pathname.startsWith('/commercial-financing');
+
+// The header and footer mark: SunnyHill on residential pages, LeyLine on commercial pages with its parent line. LeyLine shows its supplied
+// logo once converted (scripts/make-leyline-logo.mjs); until then its name is set in type, never a drawn logo.
+function BrandMark({ footer = false }) {
+  const { pathname } = useLocation();
+  if (!isCommercialPath(pathname)) {
+    return footer
+      ? <Logo className="n-footer__logo" width={150} loading="lazy" />
+      : <Link className="n-logo" to="/" aria-label="SunnyHill Financial, home"><Logo width={160} /></Link>;
+  }
+  const inner = (
+    <>
+      {LEYLINE_LOGO.src
+        ? <img className="n-llmark__img" src={LEYLINE_LOGO.src} alt="LeyLine Lending logo" width={footer ? 120 : 112} height={Math.round(((footer ? 120 : 112) * LEYLINE_LOGO.height) / LEYLINE_LOGO.width)} loading={footer ? 'lazy' : 'eager'} decoding="async" />
+        : <span className="n-llmark__name">LeyLine Lending</span>}
+      <span className="n-llmark__sub">A division of SunnyHill Financial</span>
+    </>
+  );
+  return footer
+    ? <p className="n-llmark n-llmark--foot">{inner}</p>
+    : <Link className="n-logo n-llmark" to="/commercial-financing" aria-label="LeyLine Lending, a division of SunnyHill Financial, commercial home">{inner}</Link>;
+}
 
 // Residential | Commercial: two real links (crawlable), on every page. The active one carries aria-current: SunnyHill green on the
 // residential site, LeyLine gold on the commercial page.
@@ -363,7 +389,7 @@ export function Header() {
         <div className="n-switchbar"><div className="n-wrap"><SiteSwitch /></div></div>
         <div className="n-mainbar">
           <div className="n-wrap n-mainbar__in">
-            <Link className="n-logo" to="/" aria-label="SunnyHill Financial, home"><Logo width={160} /></Link>
+            <BrandMark />
             <DesktopNav />
             <button className="n-menu-btn" type="button" aria-expanded={menu} aria-controls="n-menu" onClick={() => setMenu(true)}>Menu</button>
           </div>
@@ -653,7 +679,7 @@ export function Footer() {
       <div className="n-wrap">
         <div className="n-footer__grid">
           <div className="n-footer__id">
-            <Logo className="n-footer__logo" width={150} loading="lazy" />
+            <BrandMark footer />
             <p className="n-footer__name">{COMPANY.name}</p>
             <p>
               {COMPANY.legalName}<br />
@@ -729,6 +755,7 @@ let firstView = true;
 // Nothing is hidden in the static HTML, and reduced motion shows everything as it is.
 export default function Page({ children }) {
   const js = useMounted();
+  const { pathname } = useLocation();
   const ref = useRef(null);
   const [fade] = useState(() => !firstView);
   useEffect(() => {
@@ -765,7 +792,7 @@ export default function Page({ children }) {
     };
   }, []);
   return (
-    <div ref={ref} className={`${js ? 'n-js' : ''}${fade ? ' n-nav-fade' : ''}`.trim()}>
+    <div ref={ref} className={`${isCommercialPath(pathname) ? 'theme-commercial' : 'theme-residential'}${js ? ' n-js' : ''}${fade ? ' n-nav-fade' : ''}`}>
       <IconSprite />
       <a className="n-skip" href="#main">Skip to content</a>
       {DRAFT_BANNER && <aside className="n-banner" aria-label="Draft notice">{DRAFT_BANNER_TEXT}</aside>}

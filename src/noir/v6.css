@@ -831,3 +831,65 @@ html[data-read] .n-readbar { display: block; position: absolute; left: 0; right:
 main > .n-section.n-ll__homeband { background: var(--ll-navy); }
 /* The hero photo runs to the edges: no rounded corners. */
 .n-ll__hero .n-ll__bg, .n-ll__hero .n-ll__bg img { border-radius: 0; }
+
+/* ───────── Two brands, one site. The Page wrapper carries theme-residential (SunnyHill) or theme-commercial (LeyLine). ─────────
+   Shared on both sides: grid, fonts, spacing, footer structure and the top bar with the Residential | Commercial toggle.
+   Only colors, imagery and tone change. Contrast: gold #C9A24B on navy #0B1A33 is 7.0:1; white on green #1E771E is 5.9:1. */
+.theme-residential { --brand: var(--green); --brand-deep: var(--green-deep); --brand-accent: #FAC03B; --brand-surface: #FBF8F1; --brand-on: #FFFFFF; }
+.theme-commercial { --brand: #0B1A33; --brand-deep: #071226; --brand-accent: #C9A24B; --brand-surface: #F4F2EC; --brand-on: #FFFFFF; }
+
+/* Commercial header: navy main bar, white links, gold underline for the current page. */
+.theme-commercial .n-header .n-mainbar,
+.theme-commercial .n-header[data-scrolled='true'] .n-mainbar,
+.theme-commercial .n-header[data-dark='true'] .n-mainbar { background: #0B1A33; border-bottom-color: rgba(201, 162, 75, 0.35); }
+.theme-commercial .n-nav__btn, .theme-commercial .n-nav > div > ul > li > a { color: #FFFFFF; }
+.theme-commercial .n-nav > div > ul > li > a[aria-current='page'] { text-decoration-color: #C9A24B; }
+@media (hover: hover) and (pointer: fine) { .theme-commercial .n-nav__btn:hover, .theme-commercial .n-nav > div > ul > li > a:hover { background: rgba(255, 255, 255, 0.08); color: #FFFFFF; } }
+.theme-commercial .n-nav__btn:focus-visible, .theme-commercial .n-nav > div > ul > li > a:focus-visible { outline: 2px solid #C9A24B; outline-offset: 2px; }
+.theme-commercial .n-menu-btn { color: #FFFFFF; border-color: rgba(255, 255, 255, 0.7); background: transparent; }
+.theme-commercial .n-menu-btn:focus-visible { outline: 2px solid #C9A24B; outline-offset: 2px; }
+.n-llmark { display: inline-flex; flex-direction: column; justify-content: center; gap: 2px; text-decoration: none; min-height: 44px; }
+.n-llmark__img { display: block; height: auto; }
+.n-llmark__name { font: 700 1.25rem/1 var(--display); letter-spacing: 0.14em; text-transform: uppercase; color: #FFFFFF; }
+.n-llmark__sub { font: 500 0.875rem/1.2 var(--sans); color: #C9A24B; letter-spacing: 0.02em; }
+.n-logo.n-llmark:focus-visible { outline: 2px solid #C9A24B; outline-offset: 4px; border-radius: 4px; }
+
+/* Commercial footer: navy with gold headings and links. */
+.theme-commercial .n-footer { background: #0B1A33; border-top: 3px solid #C9A24B; }
+.theme-commercial .n-footer h3 { color: #C9A24B; }
+@media (hover: hover) and (pointer: fine) { .theme-commercial .n-footer li a:hover { color: #C9A24B; } }
+.n-llmark--foot { display: flex; margin: 0 0 12px; }
+.n-llmark--foot .n-llmark__name { font-size: 1.125rem; }
+
+/* The toggle: Residential in green, Commercial in navy and gold. The active side is filled, the other is outlined in its own color. */
+.n-switch { border: 0; border-radius: 0; overflow: visible; gap: 6px; }
+.n-switch a { border-radius: var(--r-pill); border: 1.5px solid currentColor; min-height: 44px;
+  transition: background-color 200ms var(--ease-out), color 200ms var(--ease-out), border-color 200ms var(--ease-out); }
+.n-switch a.n-switch__res { color: var(--green); background: transparent; }
+.n-switch a.n-switch__com { color: #0B1A33; background: transparent; }
+.n-switch a[aria-current].n-switch__res { background: var(--green); border-color: var(--green); color: #FFFFFF; }
+.n-switch a[aria-current].n-switch__com { background: #0B1A33; border-color: #0B1A33; color: #C9A24B; }
+@media (hover: hover) and (pointer: fine) {
+  .n-switch a.n-switch__res:not([aria-current]):hover { background: var(--green); color: #FFFFFF; }
+  .n-switch a.n-switch__com:not([aria-current]):hover { background: #0B1A33; color: #C9A24B; }
+}
+.n-switch a.n-switch__res:focus-visible { outline: 2px solid var(--green); outline-offset: 2px; }
+.n-switch a.n-switch__com:focus-visible { outline: 2px solid #0B1A33; outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { .n-switch a { transition: none; } }
+/* Nav labels never wrap; the LeyLine mark is wider than the SunnyHill logo, so the commercial nav is a little tighter on mid-size screens. */
+.n-nav__btn, .n-nav > div > ul > li > a { white-space: nowrap; }
+.n-llmark__name, .n-llmark__sub { white-space: nowrap; }
+@media (min-width: 1024px) and (max-width: 1439px) {
+  .theme-commercial .n-nav__btn, .theme-commercial .n-nav > div > ul > li > a { padding: 0 8px; }
+  .theme-commercial .n-llmark__name { font-size: 1.0625rem; letter-spacing: 0.1em; }
+}
+/* The gold line stays on one line on phones. */
+@media (max-width: 599px) { .n-ll__line { flex-wrap: nowrap; letter-spacing: 0.08em; white-space: nowrap; } .n-ll__sep { margin: 0 8px; } }
+/* Ten top-level items (with Commercial) need room: below 1200px the menu button takes over, and the top bar drops the name line. */
+@media (max-width: 1199px) {
+  .n-nav { display: none; }
+  .n-menu-btn { display: inline-flex; align-items: center; }
+  .n-topbar__id { display: none; }
+}
+@media (max-width: 599px) { .n-ll__line { letter-spacing: 0.04em; } .n-ll__sep { margin: 0 6px; } }
+.n-llmark { align-items: flex-start; }
