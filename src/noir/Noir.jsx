@@ -11,7 +11,7 @@ import { OFFICE } from '../config/office';
 import LEYLINE_LOGO from '../content/leyline-logo.json';
 import HeaderVideo from './HeaderVideo';
 import videoManifest from '../content/video.json';
-import { registerAmbient, setMotionPaused, isMotionPaused, useMotionPaused, useReducedMotionFlag } from '../lib/ambient';
+import { isMotionPaused } from '../lib/ambient';
 import { ratingFor } from '../content/ratings';
 import {
   OFFICER, COMPANY, DRAFT_BANNER, DRAFT_BANNER_TEXT, MOCK_APPROVED, PHOTO_SLOTS, FOOTER_DISCLOSURE, EHO_STATEMENT, NMLS_CONSUMER_ACCESS, ZILLOW_PROFILE, NICK_LICENSES,
@@ -328,24 +328,11 @@ function MobileMenu({ onClose }) {
       <p className="n-sheet__actions">
         <a className="n-btn n-btn--primary" href={ctaUrl('startApplication', 'menu')} rel="noopener">Apply now</a>
         <a className="n-link" href={OFFICER.phoneHref}>{OFFICER.phoneDisplay}</a>
-        <MotionToggle className="n-motion--sheet" />
       </p>
     </div>
   );
 }
 
-// "Pause motion": stops every loop and the header video, and remembers the choice for the session. Under reduced motion nothing moves, so it is not shown.
-export function MotionToggle({ className = '' }) {
-  const paused = useMotionPaused();
-  const reduced = useReducedMotionFlag();
-  const mounted = useMounted();
-  if (!mounted || reduced) return null;
-  return (
-    <button type="button" className={`n-motion${className ? ` ${className}` : ''}`} aria-pressed={paused} onClick={() => setMotionPaused(!paused)}>
-      <Icon name={paused ? 'play' : 'pause'} size="sm" />{paused ? 'Play motion' : 'Pause motion'}
-    </button>
-  );
-}
 
 // Sticky two-part header: a thin bar with the phone and Apply now, then the logo and the main tabs.
 export function Header() {
@@ -380,7 +367,6 @@ export function Header() {
           <div className="n-wrap n-topbar__in">
             <p className="n-topbar__id">{OFFICER.contactName}, {OFFICER.title}, NMLS #{OFFICER.nmls}</p>
             <SiteSwitch />
-            <MotionToggle className="n-motion--top" />
             <a className="n-topbar__phone" href={OFFICER.phoneHref}><Icon name="phone" size="sm" />{OFFICER.phoneDisplay}</a>
             <a className="n-btn n-btn--primary n-btn--sm" href={ctaUrl('startApplication', 'header')} rel="noopener">Apply now</a>
           </div>
@@ -587,7 +573,7 @@ function MarqueeCard({ r }) {
 export function ReviewMarquee({ reviews }) {
   const box = useRef(null);
   const view = useRef(null);
-  useEffect(() => (box.current ? registerAmbient(box.current, { id: 'reviews-marquee', priority: 4, mobile: true }) : undefined), []);
+  useEffect(() => undefined, []);
   useEffect(() => {
     const el = view.current;
     const wrap = box.current;
@@ -704,7 +690,6 @@ export function Footer() {
           </p>
         )}
         <div className="n-footer__legal">
-          <MotionToggle className="n-motion--foot" />
           <p>
             {COMPANY.legalName}, NMLS #{COMPANY.nmls}. {OFFICER.name}, {OFFICER.title}, NMLS #{OFFICER.nmls}.{' '}
             <strong>{FOOTER_DISCLOSURE}</strong> Look up licenses on{' '}

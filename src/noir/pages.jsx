@@ -22,7 +22,6 @@ import { GuessLine, NickNotice } from './GuessNote';
 import { useGeoState } from '../lib/useGeoState';
 import { PAGE_STOCK } from './stock';
 import { useReveal } from './useReveal';
-import { registerAmbient } from '../lib/ambient';
 import { Icon, PAGE_ICON } from './icons';
 import { ARTICLES, DRAFT_PAGES } from '../content/articles';
 import { BANKRATE_PAGE, BANKRATE } from '../content/reviews';
@@ -231,10 +230,10 @@ function HowSection() {
   const list = useRef(null);
   const timer = useRef(0);
   const [step, setStep] = useState(0);
-  const [live, setLive] = useState(false);
+  // Steps change only when the visitor picks one: nothing plays by itself.
+  const live = false;
   const [hold, setHold] = useState(false);
   const [still, setStill] = useState(false);
-  useEffect(() => (root.current ? registerAmbient(root.current, { id: 'how-it-works', priority: 3, mobile: true, cb: setLive }) : undefined), []);
   useEffect(() => () => clearTimeout(timer.current), []);
   const running = live && !hold && !still;
   const pick = (k) => {
@@ -270,7 +269,7 @@ function HowSection() {
           <li key={h.t} className={k === step ? 'is-on' : k < step ? 'is-done' : ''}>
             <h3><button type="button" className="n-how6__btn" aria-current={k === step ? 'step' : undefined} onClick={() => pick(k)} onKeyDown={onKey(k)}><span className="n-how6__n" aria-hidden="true">{k + 1}</span>{h.t}</button></h3>
             <p>{h.d}</p>
-            <span className="n-how6__bar" aria-hidden="true" onAnimationEnd={() => { if (k === step && running) setStep((n) => (n + 1) % HOW.length); }} />
+            <span className="n-how6__bar" aria-hidden="true" />
           </li>
         ))}
       </ol>

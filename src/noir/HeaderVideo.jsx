@@ -10,13 +10,8 @@ import { oversize } from './stock';
 const POSTER_W = [640, 960, 1280];
 const SIZES = oversize('(min-width: 1024px) 560px, 100vw');
 
-const allowed = () => {
-  if (typeof window === 'undefined') return false;
-  if (!window.matchMedia('(min-width: 768px)').matches) return false;
-  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return false;
-  const c = navigator.connection;
-  return !(c && c.saveData);
-};
+// 2026-11-28: nothing on the site plays or loops by itself, so the video is never added; only the still poster shows.
+const allowed = () => false;
 
 export default function HeaderVideo({ slot, className = '' }) {
   const m = manifest[slot];

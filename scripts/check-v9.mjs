@@ -1,7 +1,7 @@
 // Playwright checks for the v9 work, on the built site. Usage: node scripts/with-server.mjs -- node scripts/check-v9.mjs [baseUrl]
 // Covers: no notes or markers in the served pages, the About licenses paragraph matches the states data, no placeholder text, a styled 404,
 // the reduced-motion review row, the map panel beside the map, the office card (buttons, copy, vCard, click-to-load map), the sun and hill motif
-// under Pause and reduced motion, the Nevada pages and their links, and the hero chips carrying the goal.
+// under reduced motion, the Nevada pages and their links, and the hero chips carrying the goal.
 // Stars, flagged reviews and the two-moving-things limit are in check-v8.mjs; prerender in check-prerender.mjs; image sharpness in
 // check-image-sizes.mjs; titles, FAQs and schema in check-seo.mjs.
 import { chromium } from 'playwright-core';
@@ -64,19 +64,13 @@ const newPage = async (opts = {}) => {
   await ctx.close();
 }
 
-// ── reduced motion: the review row still shows at least three cards; never a lone review under the trust bar ──
+// ── reviews on Home: a still row of three cards (no marquee since 2026-11-28); never a lone review under the trust bar ──
 {
   const { ctx, page } = await newPage({ reducedMotion: 'reduce' });
   await page.goto(base + '/', { waitUntil: 'networkidle' });
-  const row = page.locator('.n-marq').first();
-  await row.scrollIntoViewIfNeeded();
-  const vis = await page.evaluate(() => {
-    const view = document.querySelector('.n-marq__view');
-    if (!view) return 0;
-    const v = view.getBoundingClientRect();
-    return [...view.querySelectorAll('.n-marq__set:not(.n-marq__set--copy) > *')].filter((c) => { const b = c.getBoundingClientRect(); return b.width > 0 && b.left < v.right && b.right > v.left; }).length;
-  });
-  ok(`reduced motion: the review row shows at least 3 cards (${vis})`, vis >= 3);
+  const n = await page.locator('.n-home-reviews .n-review').count();
+  ok(`reviews: Home shows three review cards (${n})`, n === 3);
+  ok('reviews: each card shows the reviewer, a date and a link to Zillow', await page.locator('.n-home-reviews .n-review').evaluateAll((els) => els.every((e) => /\d{4}/.test(e.textContent) && e.querySelector('a[href*="zillow.com"]'))));
   ok('home: no single review sits under the trust bar', (await page.locator('.n-home .n-quote, .n-hero .n-quote').count()) === 0);
   await ctx.close();
 }
@@ -132,24 +126,14 @@ const newPage = async (opts = {}) => {
   await ctx.close();
 }
 
-// ── the sun and hill motif: rises once, never under Pause or reduced motion ──
-{
-  const { ctx, page } = await newPage();
-  await page.goto(base + '/', { waitUntil: 'networkidle' });
-  await page.locator('.n-motion--top').click();
-  await page.reload({ waitUntil: 'networkidle' });
-  await page.locator('.n-arch').first().scrollIntoViewIfNeeded();
-  await page.waitForTimeout(400);
-  ok('motif: with Pause on, the arch and hill sun do not rise', (await page.locator('.n-arch.n-riseonce, .n-hill__sun.n-riseonce').count()) === 0);
-  await ctx.close();
-}
+// ── the sun and hill motif: rises once, never under reduced motion (there is no Pause button since 2026-11-28) ──
 {
   const { ctx, page } = await newPage({ reducedMotion: 'reduce' });
   await page.goto(base + '/', { waitUntil: 'networkidle' });
-  await page.locator('.n-arch').first().scrollIntoViewIfNeeded();
+  await page.locator('.n-hill__sun').first().scrollIntoViewIfNeeded();
   await page.waitForTimeout(400);
-  const st = await page.locator('.n-arch').first().evaluate((e) => ({ o: getComputedStyle(e).opacity, t: getComputedStyle(e).transitionDuration }));
-  ok('motif: under reduced motion the arch is shown, with no transition', st.o === '1' && /^0s/.test(st.t), JSON.stringify(st));
+  const st = await page.locator('.n-hill__sun').first().evaluate((e) => ({ o: getComputedStyle(e).opacity, t: getComputedStyle(e).transitionDuration }));
+  ok('motif: under reduced motion the hill sun is shown, with no transition', st.o === '1' && /^0s/.test(st.t), JSON.stringify(st));
   await ctx.close();
 }
 {
