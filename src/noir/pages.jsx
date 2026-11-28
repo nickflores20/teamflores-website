@@ -31,7 +31,7 @@ import { STATE_INFO } from '../content/state-info';
 import { FAQS, stateFaqs } from '../content/faqs';
 
 // Short sourced answers (src/content/faqs.js), always open. The FAQPage schema is built from the same list, so it only holds what is shown here.
-function QuickAnswers({ items }) {
+export function QuickAnswers({ items }) {
   if (!items || !items.length) return null;
   return (
     <section className="n-qa" aria-labelledby="h-qa">

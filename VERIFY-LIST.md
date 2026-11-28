@@ -22,10 +22,10 @@ The build refuses to go live (SITE_LIVE=true) while any tag is left, and while m
 - /reno-mortgage-loan-officer: kept as a file, out of menus, lists and the sitemap until its content is written and confirmed.
 - /sparks-mortgage-loan-officer: kept as a file, out of menus, lists and the sitemap until its content is written and confirmed.
 
-## Nick Flores must answer (36)
+## Nick Flores must answer (37)
 
 - VERIFY NAME: the first version of the site used &quot;Nick Flores Sr.&quot; and this site uses &quot;Nick Flores&quot;. Confirm which name to show  
-  Pages: /, /buy-a-home, /first-time-buyer and 45 more
+  Pages: /, /buy-a-home, /first-time-buyer and 46 more
 - reviewed by (name and role) and the date this page was last reviewed. Leave both off until a person has reviewed it  
   Pages: /buy-a-home, /first-time-buyer, /down-payment-help and 19 more
 - confirm this describes how you work  
@@ -78,8 +78,6 @@ The build refuses to go live (SITE_LIVE=true) while any tag is left, and while m
   Pages: /states/texas
 - add what you know about Utah, in your words, so this page can be indexed. It is short on purpose until then  
   Pages: /states/utah
-- WA: Washington was added by the owner for the mockup (VERIFY NICK WA). Confirm Nick holds a Washington license before launch  
-  Pages: /states/washington, /disclosures-and-licenses
 - add what you know about Washington, in your words, so this page can be indexed. It is short on purpose until then  
   Pages: /states/washington
 - confirm the office and his exact title wording with SunnyHill compliance  
@@ -88,7 +86,11 @@ The build refuses to go live (SITE_LIVE=true) while any tag is left, and while m
   Pages: /about
 - confirm this list, and say whether vacation homes and reverse mortgages should be added  
   Pages: /about
+- describe how you work with agents, in your own words  
+  Pages: /about
 - say who will contact the visitor and how soon, in your own words. No time is promised on this page until you give a real one  
+  Pages: /contact
+- say whether you meet clients by phone, email and video as well as at the office  
   Pages: /contact
 - Calendly link: set VITE_CALENDLY_URL to your real booking link and it shows here and on the Get started done screen  
   Pages: /contact
@@ -97,7 +99,7 @@ The build refuses to go live (SITE_LIVE=true) while any tag is left, and while m
 - do you want a Sparks page? FACTS.md says to keep Reno and Sparks out of the site.  
   Pages: /sparks-mortgage-loan-officer
 
-## SunnyHill Financial must answer (43)
+## SunnyHill Financial must answer (48)
 
 - confirm Fannie Mae and Freddie Mac wording and add their official links  
   Pages: /, /conventional-loans
@@ -106,7 +108,7 @@ The build refuses to go live (SITE_LIVE=true) while any tag is left, and while m
 - confirm this plain-words description of keeping your current loan  
   Pages: /
 - brand approval for the SunnyHill logo and the green palette taken from sunnyhillfinancial.com  
-  Pages: /, /buy-a-home, /first-time-buyer and 45 more
+  Pages: /, /buy-a-home, /first-time-buyer and 46 more
 - standard document checklist  
   Pages: /first-time-buyer, /fha-loans, /conventional-loans
 - current list of loan products  
@@ -181,25 +183,33 @@ The build refuses to go live (SITE_LIVE=true) while any tag is left, and while m
   Pages: /states/utah
 - confirm which of these loan types are offered in Washington  
   Pages: /states/washington
+- confirm LeyLine Lending is SunnyHill Financial&#x27;s commercial finance division, its legal name, how it is licensed, and approve this page before launch  
+  Pages: /commercial-financing
+- dollar minimums (and maximums) for each program. They stay off the page until confirmed  
+  Pages: /commercial-financing
+- confirm these three steps describe how LeyLine Lending works  
+  Pages: /commercial-financing
+- confirm the borrowers and partners LeyLine Lending works with  
+  Pages: /commercial-financing
+- confirm this product list is current (from sunnyhillfinancial.com/loan-types)  
+  Pages: /about
 - do you offer non-QM loans? Keep this page as a draft until the answer is yes.  
   Pages: /non-qm-loans
 - do you offer DSCR or investor loans? Keep this page as a draft until the answer is yes.  
   Pages: /dscr-investor-loans
 
-## Compliance must answer (41)
+## Compliance must answer (44)
 
 - VERIFY COMPLIANCE: approve the selected-reviews wording  
   Pages: /, /buy-a-home, /first-time-buyer and 13 more
 - LOGO: confirm the size and placement of the HUD Equal Housing Opportunity logo (source in ASSETS.md)  
-  Pages: /, /buy-a-home, /first-time-buyer and 45 more
+  Pages: /, /buy-a-home, /first-time-buyer and 46 more
 - the Apply page this site links to was flagged for showing rate content, confirm it is approved to link  
-  Pages: /, /buy-a-home, /first-time-buyer and 45 more
-- state license numbers and state disclosures, shown only after each state is checked on NMLS Consumer Access  
-  Pages: /, /buy-a-home, /first-time-buyer and 45 more
-- Texas complaint notice (7 TAC 80.200(b)), paste the approved text if Texas is named  
-  Pages: /, /buy-a-home, /first-time-buyer and 45 more
+  Pages: /, /buy-a-home, /first-time-buyer and 46 more
+- license numbers are from Nick&#x27;s email signature (FACTS.md). Check each on NMLS Consumer Access, and add the Texas number  
+  Pages: /, /buy-a-home, /first-time-buyer and 46 more
 - rate and APR disclaimer area  
-  Pages: /, /buy-a-home, /first-time-buyer and 45 more
+  Pages: /, /buy-a-home, /first-time-buyer and 46 more
 - approve showing third-party reviews, and check the Zillow and Bankrate terms for displaying them  
   Pages: /reviews
 - ZILLOW REPLY: the public Zillow reply to the 2026-07-23 review needs a compliance review and likely an edit. It shares client file details and makes rate and superlative claims. It is not published here  
@@ -236,7 +246,7 @@ The build refuses to go live (SITE_LIVE=true) while any tag is left, and while m
   Pages: /states/oregon
 - confirm the Texas agency and regulator links are the right offices  
   Pages: /states/texas
-- required Texas disclosures, copied from the regulator. Texas needs the complaint notice (7 TAC 80.200(b))  
+- required Texas disclosures, copied from the regulator  
   Pages: /states/texas
 - confirm the Utah agency and regulator links are the right offices  
   Pages: /states/utah
@@ -246,10 +256,16 @@ The build refuses to go live (SITE_LIVE=true) while any tag is left, and while m
   Pages: /states/washington
 - required Washington disclosures, copied from the regulator  
   Pages: /states/washington
+- a worked example with figures (a sample price, rate and payment) can be added here only with approved wording and the required disclosures  
+  Pages: /mortgage-calculator
+- approve this disclaimer and add any commercial lending license or disclosure lines that apply  
+  Pages: /commercial-financing
 - VIDEOS: have compliance watch all five videos, confirm each can be shown, and say if any should come down because the program is not offered or the wording is out of date (the Doc Less and High Balance videos in particular)  
   Pages: /learn
 - VIDEOS: confirm the line about YouTube loading only on play, and add it to the privacy page if wanted  
   Pages: /learn
+- confirm the pricing tool is approved to link from this site  
+  Pages: /contact
 - this page is a draft and needs review by SunnyHill Financial compliance and legal before launch  
   Pages: /privacy, /disclosures-and-licenses
 - confirm this wording for the approximate-location suggestion (the host reports a region from the visitor&#x27;s network address and this site only reads it, nothing is saved)  
@@ -258,9 +274,11 @@ The build refuses to go live (SITE_LIVE=true) while any tag is left, and while m
   Pages: /privacy
 - link to the SunnyHill Financial privacy policy  
   Pages: /privacy
-- these states are owner-confirmed. Read NMLS Consumer Access for each one, add the license number and set it to verified in src/content/states.js  
+- these states are confirmed in FACTS.md (SunnyHill&#x27;s public site). Arizona, Oregon, Tennessee, Utah, Virginia and Washington are claimed for Nick and stay hidden until confirmed. Read NMLS Consumer Access for each one, add the license number and set it to verified in src/content/states.js  
   Pages: /disclosures-and-licenses
-- state license numbers and state disclosures, added only after each state is checked on NMLS Consumer Access  
+- these numbers are from Nick&#x27;s email signature (FACTS.md). Check each one on NMLS Consumer Access, add the Texas number and any required state disclosures  
+  Pages: /disclosures-and-licenses
+- compare this text word for word with SunnyHill&#x27;s approved Texas notice  
   Pages: /disclosures-and-licenses
 - rate and APR disclaimer wording  
   Pages: /disclosures-and-licenses

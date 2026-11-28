@@ -40,6 +40,19 @@ function extraNodes(route, orgId, personId) {
       })),
     });
   }
+  if (route.kind === 'commercial') {
+    // The commercial division as a Service. No amounts, rates or terms. Its status is tagged for SunnyHill on the page.
+    nodes.push({
+      '@type': 'Service',
+      '@id': `${canonicalFor(route.path)}#service`,
+      name: 'Commercial financing',
+      serviceType: 'Commercial real estate and project financing',
+      description: route.description,
+      url: canonicalFor(route.path),
+      provider: { '@type': 'Organization', name: 'LeyLine Lending', parentOrganization: { '@id': orgId } },
+      areaServed: { '@type': 'Country', name: 'United States' },
+    });
+  }
   // FAQPage only from the "Common questions" list the page shows (src/content/faqs.js).
   const faqs = faqsFor(route);
   if (faqs.length) {

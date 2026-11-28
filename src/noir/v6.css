@@ -724,3 +724,9 @@ html[data-read] .n-readbar { display: block; position: absolute; left: 0; right:
 .n-calcsample dt { font-weight: 700; color: var(--ink); }
 .n-calcsample dd { margin: 0; line-height: 1.7; }
 @media (max-width: 599px) { .n-calcsample > div { grid-template-columns: minmax(0, 1fr); } }
+/* LeyLine Lending: the three numbered steps. */
+.n-steps3 { list-style: none; margin: 12px 0 8px; padding: 0; display: grid; gap: 20px; }
+.n-steps3 li { display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 16px; align-items: start; }
+.n-steps3__n { width: 40px; height: 40px; border-radius: var(--r-pill); border: 1.5px solid var(--green); color: var(--green); display: grid; place-items: center; font: 700 1rem/1 var(--display); }
+.n-steps3 h3 { margin: 6px 0 4px; font: 700 1.125rem/1.35 var(--display); letter-spacing: -0.01em; }
+.n-steps3 p { margin: 0; line-height: 1.7; }

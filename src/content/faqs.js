@@ -116,6 +116,15 @@ export const FAQS = {
   ],
 };
 
+// LeyLine Lending, the commercial page. Internal links only: there is no official source for a lender's own process.
+FAQS['commercial-financing'] = [
+  { q: 'What is LeyLine Lending?', a: 'LeyLine Lending is the commercial finance division of SunnyHill Financial. It handles financing for business and investment properties and projects, not loans on the home you live in. For a home loan, see [home loan options](/loans).' },
+  { q: 'Is there a minimum deal size?', a: 'Each program sets its own minimum and maximum, and they change. Send a short summary with the [commercial inquiry form](#commercial-form) and the team will say whether the project fits.' },
+  { q: 'Is sending an inquiry the same as applying?', a: 'No. An inquiry is a short summary so the team can see whether the project fits. It is not an application, an offer or a commitment to lend. Any terms come in writing after a full review.' },
+  { q: 'What should I include in my inquiry?', a: 'The project type, the location, an estimated deal size, your timeline and a few sentences about the property or project. Do not send financial statements, account numbers or Social Security numbers through the form. [Contact the team](/contact) if you have questions first.' },
+  { q: 'Can LeyLine Lending help with a home loan?', a: 'No. Home loans for the place you live, a second home or a refinance go through Nick Flores at SunnyHill Financial. Start with [FHA loans](/fha-loans), [VA loans](/va-loans) or [conventional loans](/conventional-loans).' },
+];
+
 // Every state page gets the same five sourced answers, filled in from state-info.js. Links are the state's own offices.
 export function stateFaqs(code) {
   const info = STATE_INFO[code];
@@ -130,7 +139,7 @@ export function stateFaqs(code) {
   ];
 }
 
-export const faqsFor = (route) => (route.kind === 'state' ? stateFaqs(route.code) : (route.kind === 'article' && FAQS[route.slug]) || []);
+export const faqsFor = (route) => (route.kind === 'state' ? stateFaqs(route.code) : (['article', 'commercial'].includes(route.kind) && FAQS[route.slug]) || []);
 
 // The schema gets plain text: link markup becomes its words.
 export const faqPlain = (s) => String(s).replace(/\[\[[^\]]*\]\]/g, '').replace(/\[([^\]]+)\]\([^)]+\)/g, '$1').replace(/\s+/g, ' ').trim();

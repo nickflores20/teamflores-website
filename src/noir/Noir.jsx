@@ -95,6 +95,7 @@ export function rich(text) {
     let m = (import.meta.env.DEV || import.meta.env.SSR) && part.match(/^\[\[VERIFY:\s*([^\]]*)\]\]$/);
     if (m) return <Pending key={i}>{m[1].trim()}</Pending>;
     m = part.match(/^\[([^\]]+)\]\(([^)]+)\)$/);
+    if (m && m[2].startsWith('#')) return <a key={i} className="n-link" href={m[2]}>{m[1]}</a>;
     if (m) return m[2].startsWith('/') ? <Link key={i} className="n-link" to={m[2]}>{m[1]}</Link> : <Ext key={i} href={m[2]}>{m[1]}</Ext>;
     return <Fragment key={i}>{part}</Fragment>;
   });
@@ -140,6 +141,7 @@ export const MENUS = [
       ['/jumbo-loans', 'Jumbo loans'],
       ['/conventional-loans#fixed-or-adjustable', 'Fixed and adjustable rate'],
       ['/loans', 'All loan options'],
+      ['/commercial-financing', 'Commercial financing (LeyLine Lending)'],
     ],
   },
   {
@@ -621,7 +623,7 @@ export function Band({ slug, heading = 'Talk with Nick', text = 'Send a short me
 
 // ───────────────────────── Footer ─────────────────────────
 const FOOT = [
-  ['Loan options', [['/fha-loans', 'FHA loans'], ['/va-loans', 'VA loans'], ['/conventional-loans', 'Conventional loans'], ['/jumbo-loans', 'Jumbo loans'], ['/cash-out-refinance', 'Cash-out refinance']]],
+  ['Loan options', [['/fha-loans', 'FHA loans'], ['/va-loans', 'VA loans'], ['/conventional-loans', 'Conventional loans'], ['/jumbo-loans', 'Jumbo loans'], ['/cash-out-refinance', 'Cash-out refinance'], ['/commercial-financing', 'Commercial financing']]],
   ['Buy and refinance', [['/buy-a-home', 'Buy a home'], ['/first-time-buyer', 'First-time buyer'], ['/down-payment-help', 'Down payment help'], ['/refinance', 'Refinance'], ['/rate-and-term-refinance', 'Rate-and-term refinance'], ['/va-refinance', 'VA refinance']]],
   ['SunnyHill and Nick', [['/about', 'About Nick'], ['/learn', 'Videos'], ['/reviews', 'Reviews'], ['/mortgage-calculator', 'Calculators'], ['/tools/document-checklist', 'Document checklist'], ['/tools/which-loan', 'Which loan guide'], ['/where-we-lend', 'Where we lend']]],
   ['Legal and support', [['/disclosures-and-licenses', 'Disclosures and licenses'], ['/privacy', 'Privacy policy'], ['/terms', 'Terms'], ['/accessibility', 'Accessibility'], ['/contact', 'Talk to us']]],
