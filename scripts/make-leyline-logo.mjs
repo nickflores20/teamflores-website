@@ -14,7 +14,7 @@ if (!src || !fs.existsSync(src)) {
 }
 const meta = await sharp(src).metadata();
 const widths = [160, 320, 480].filter((w) => w <= meta.width);
-if (!widths.length) widths.push(meta.width);
+if (!widths.includes(meta.width) && meta.width < 480) widths.push(meta.width); // keep the full supplied size too
 fs.mkdirSync('public/brand_assets', { recursive: true });
 for (const w of widths) {
   await sharp(src).resize({ width: w }).webp({ quality: 90 }).toFile(path.join('public/brand_assets', `leyline-logo-${w}.webp`));

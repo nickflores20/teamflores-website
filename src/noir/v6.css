@@ -963,3 +963,8 @@ main > .n-section { padding-top: clamp(72px, 9vw, 128px); padding-bottom: clamp(
   .n-home__bg { display: none; }
   .n-home--warm::after { display: none; }
 }
+
+/* The LeyLine logo as supplied (a navy square with the mark and name), with the parent line under it in the header. */
+.n-llmark__img { width: 56px; height: 56px; border-radius: 6px; }
+.n-llmark--foot .n-llmark__img { width: 120px; height: 120px; }
+.n-header .n-llmark { flex-direction: column; align-items: flex-start; gap: 4px; padding: 6px 0; }

@@ -1,7 +1,7 @@
 {
-  "src": "",
-  "srcSet": "",
+  "src": "/brand_assets/leyline-logo-160.webp",
+  "srcSet": "/brand_assets/leyline-logo-160.webp 160w, /brand_assets/leyline-logo-200.webp 200w",
   "width": 160,
   "height": 160,
-  "source": ""
+  "source": "leyline-logo.png"
 }

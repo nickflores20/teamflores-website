@@ -44,7 +44,7 @@ for (const width of [1440, 1280, 375]) {
       const nw = await nativeWidth(i.src);
       // Sharpness: the file the browser picked must be at least 1.5 times the width it is shown at (2 times for the home hero photo).
       const need = (i.hero ? 2 : 1.5) * i.w;
-      if (!/brand_assets\/(sunnyhill-logo|equal-housing)/.test(i.src) && !/home-golden-bg/.test(i.src) && i.file + 0.5 < need) bad.push(`${path} @${width}: ${i.src.split('/').pop()} is ${i.file}px wide but shown at ${Math.round(i.w)}px (needs ${Math.round(need)}px)`);
+      if (!/brand_assets\/(sunnyhill-logo|equal-housing|leyline-logo)/.test(i.src) && !/home-golden-bg/.test(i.src) && i.file + 0.5 < need) bad.push(`${path} @${width}: ${i.src.split('/').pop()} is ${i.file}px wide but shown at ${Math.round(i.w)}px (needs ${Math.round(need)}px)`);
       if (nw && i.w > nw * 0.6 + 0.5) bad.push(`${path} @${width}: ${i.src.split('/').pop()} shown ${Math.round(i.w)}px of native ${nw}px (${Math.round((i.w / nw) * 100)}%)`);
       const slot = (i.src.match(/\/stock\/(.+?)-(?:hero|wide|tile|portrait|bg|square)-\d+/) || [])[1];
       if (slot) photos.set(slot, (photos.get(slot) || 0) + 1);

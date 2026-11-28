@@ -7,6 +7,7 @@ import { OFFICE } from '../config/office';
 import { nickStateCodes, stateName } from '../content/states';
 import { faqsFor, faqPlain } from '../content/faqs';
 import { HERO_SIZES } from '../noir/stock';
+import LEYLINE_LOGO from '../content/leyline-logo.json';
 
 const OG_IMAGE = `${SITE_URL}/assets/og-image.jpg`;
 
@@ -47,6 +48,7 @@ function extraNodes(route, orgId, personId) {
       '@id': `${SITE_URL}/commercial-financing#leyline`,
       name: 'LeyLine Lending',
       slogan: 'Capital for Complex Transactions.',
+      ...(LEYLINE_LOGO.src ? { logo: `${SITE_URL}/brand_assets/leyline-logo-200.webp` } : {}),
       url: canonicalFor(route.path),
       parentOrganization: { '@type': 'Organization', name: COMPANY.legalName, identifier: { '@type': 'PropertyValue', propertyID: 'NMLS', value: COMPANY.nmls } },
       employee: { '@id': personId },
