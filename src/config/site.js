@@ -40,14 +40,22 @@ export const COMPANY = {
   address: '600 California St, Suite 12-032, San Francisco, CA 94108', phoneDisplay: '(510) 288-9800', phoneHref: 'tel:+15102889800',
 };
 
-// Nick's individual state licenses, from his own email signature (FACTS.md). Texas is confirmed on SunnyHill's site with no number on file.
-// [[VERIFY: COMPLIANCE: check each number on NMLS Consumer Access for NMLS 422150 before launch]]
+// Nick's individual licenses, from his NMLS Consumer Access record for NMLS 422150 (pulled by the owner 11/28/2026, FACTS.md).
+// One list: the footer license line, the Disclosures page and src/content/states.js all read it. Utah is Temporary Authority only.
+export const LEGAL_NAME = 'Nicholas Bondoc Flores'; // "Nick Flores" is an approved other name on NMLS
 export const NICK_LICENSES = [
-  { state: 'Nevada', label: 'Nevada license #23814' },
-  { state: 'Florida', label: 'Florida license #LO58864' },
-  { state: 'California', label: 'California DFPI (CA-DBO) license #422150' },
+  { code: 'AZ', state: 'Arizona', label: 'Arizona: Loan Originator License LO-2013475' },
+  { code: 'CA', state: 'California', label: 'California (DFPI): Mortgage Loan Originator License CA-DOC422150' },
+  { code: 'FL', state: 'Florida', label: 'Florida: Mortgage Loan Originator License LO58864' },
+  { code: 'NV', state: 'Nevada', label: 'Nevada: Mortgage Loan Originator License NMLO-1201568' },
+  { code: 'OR', state: 'Oregon', label: 'Oregon: Mortgage Loan Originator License, NMLS 422150' },
+  { code: 'TN', state: 'Tennessee', label: 'Tennessee: Mortgage Loan Originator License 422150' },
+  { code: 'TX', state: 'Texas', label: 'Texas (SML): Mortgage Loan Originator, NMLS 422150' },
+  { code: 'VA', state: 'Virginia', label: 'Virginia: Mortgage Loan Originator License MLO-79932VA' },
+  { code: 'WA', state: 'Washington', label: 'Washington: Mortgage Loan Originator License MLO-422150' },
+  // [[VERIFY: COMPLIANCE: Utah is Temporary Authority only, not a full license; confirm this wording and whether Utah may be named]]
+  { code: 'UT', state: 'Utah', label: 'Utah: Temporary Authority to operate', temporary: true },
 ];
-export const NICK_LICENSE_REGULATOR = 'Licensed by Nevada Dept. of Business & Industry/Mortgage Lending Division';
 
 // Texas consumer complaint notice, 7 TAC §80.200(b) (the regulation's wording). SunnyHill publishes its approved copy at TEXAS_NOTICE_URL.
 export const TEXAS_NOTICE_URL = 'https://www.sunnyhillfinancial.com/texas-notice';

@@ -6,20 +6,21 @@
 //   - With mock mode off, only rows with `verified: true` count. Follow VERIFY-STATES.md to set that, one state at a time.
 // License numbers are not shown anywhere. Each is a [[VERIFY]] to fill in from the NMLS record, never from the notes below.
 //
-// Nick (individual): CA, FL, NV, TX are shown (FACTS.md). AZ, OR, TN, UT, VA, WA are claimed and stay unlit until confirmed.
+// Nick (individual): AZ, CA, FL, NV, OR, TN, TX, VA, WA from his NMLS record. UT is Temporary Authority only and stays unlit.
 // SunnyHill (company), 26 jurisdictions: AL, AZ, CA, CO, DC, FL, GA, ID, IL, IN, IA, LA, MD, MI, MN, NV, NC, OH, OR, PA, TN, TX, UT,
 // VA, WA, WI. Never write a state count in copy: use the helpers below, which count from this data.
 
-import { MOCK_APPROVED } from '../config/site';
+import { MOCK_APPROVED, NICK_LICENSES } from '../config/site';
 import { US_STATES } from './us-state-names.generated';
 
 const NMLS = 'https://www.nmlsconsumeraccess.org';
 const nameOf = (code) => (US_STATES.find((s) => s.code === code) || { name: code }).name;
 
 const NICK = ['AZ', 'CA', 'FL', 'NV', 'OR', 'TN', 'TX', 'UT', 'VA', 'WA'];
-// FACTS.md: name a state for Nick only once it is confirmed. Confirmed on SunnyHill's public site: CA, FL, NV, TX (NV, FL and CA are also on his
-// signature). AZ, OR, TN, UT, VA and WA are claimed but not confirmed, so they stay in the data, unlit, until NMLS Consumer Access shows them.
-const NICK_CONFIRMED = ['CA', 'FL', 'NV', 'TX'];
+// Nick's NMLS record (pulled by the owner 11/28/2026, FACTS.md): licensed in every state above except Utah, where he holds Temporary
+// Authority only. Utah stays in the data, unlit (no "licensed in Utah" anywhere), and the license line shows it as Temporary Authority.
+const NICK_LICENSED = NICK_LICENSES.filter((l) => !l.temporary).map((l) => l.code);
+const licenseOf = (c) => NICK_LICENSES.find((l) => l.code === c);
 const COMPANY = ['AL', 'AZ', 'CA', 'CO', 'DC', 'FL', 'GA', 'ID', 'IL', 'IN', 'IA', 'LA', 'MD', 'MI', 'MN', 'NV', 'NC', 'OH', 'OR', 'PA', 'TN', 'TX', 'UT', 'VA', 'WA', 'WI'];
 
 // Old notes kept only to help a person find the right record. They are unverified and are never shown on the site.
@@ -51,7 +52,9 @@ const row = (scope, state, extra = {}) => ({
 });
 
 export const STATES = [
-  ...NICK.map((c) => row('individual', c, NICK_CONFIRMED.includes(c) ? {} : { status: 'claimed', ownerConfirmed: false, note: 'Claimed, not confirmed in FACTS.md. Not shown until NMLS Consumer Access confirms it.' })),
+  ...NICK.map((c) => row('individual', c, NICK_LICENSED.includes(c)
+    ? { status: 'verified', verified: true, licenseType: licenseOf(c).label.split(': ')[1], licenseNumber: licenseOf(c).label, source: 'NMLS Consumer Access, NMLS 422150, read by the owner 11/28/2026' }
+    : { status: 'temporary-authority', ownerConfirmed: false, licenseType: 'Temporary Authority', note: 'Temporary Authority only (NMLS record). Not shown as licensed.' })),
   ...COMPANY.map((c) => row('company', c)),
 ];
 
