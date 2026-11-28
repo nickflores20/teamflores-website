@@ -33,14 +33,18 @@ export const ROUTES = [
   loan('conventional-loans', 'Conventional Loans', 'Compare fixed and adjustable conventional loans, plus when mortgage insurance applies. Plain answers from Nick Flores of SunnyHill Financial.'),
   loan('jumbo-loans', 'Jumbo Loans', 'Do you need a jumbo loan? Learn how jumbo loans differ and how to prepare. Talk with Nick Flores of SunnyHill Financial.'),
 
-  place('henderson-mortgage-loan-officer', 'henderson', cityT('Henderson'), 'Looking for a mortgage loan officer in Henderson, NV? Nick Flores explains FHA, VA, conventional and jumbo options for Henderson homes.'),
-  place('las-vegas-mortgage-loan-officer', 'las-vegas', cityT('Las Vegas'), 'Looking for a mortgage loan officer in Las Vegas? Nick Flores explains FHA, VA, conventional and jumbo options across the valley.'),
+  // Nevada city pages (src/content/cities.js). `city` feeds the areaServed schema.
+  place('henderson-mortgage-loan-officer', 'henderson', cityT('Henderson'), 'Mortgage loan officer in Henderson, NV, with a local office: Nick Flores compares FHA, VA, conventional and jumbo loans for Henderson homes.', { city: { name: 'Henderson', county: 'Clark County' } }),
+  place('las-vegas-mortgage-loan-officer', 'las-vegas', cityT('Las Vegas'), 'Home loans in Las Vegas, NV, from Downtown to Centennial Hills: Nick Flores of SunnyHill Financial explains your FHA, VA and conventional choices.', { city: { name: 'Las Vegas', county: 'Clark County' } }),
+  place('summerlin-mortgage-loan-officer', 'summerlin', cityT('Summerlin'), 'Buying in Summerlin, NV? Nick Flores explains HOAs, jumbo and conventional loans and Nevada programs for the west side of the valley.', { city: { name: 'Summerlin', county: 'Clark County' } }),
+  place('north-las-vegas-mortgage-loan-officer', 'north-las-vegas', cityT('North Las Vegas'), 'Home loans in North Las Vegas, NV, including VA loans for families near Nellis Air Force Base. Plain answers from Nick Flores, NMLS 422150.', { city: { name: 'North Las Vegas', county: 'Clark County' } }),
+  place('reno-nv-mortgage-loan-officer', 'reno', cityT('Reno'), 'Serving Reno, NV and Washoe County: Nick Flores, a Nevada-licensed loan officer at SunnyHill Financial, helps by phone, email and video.', { city: { name: 'Reno', county: 'Washoe County' } }),
+  place('boulder-city-mortgage-loan-officer', 'boulder-city', cityT('Boulder City'), 'Home loans in Boulder City, NV, near Lake Mead: what older homes mean for FHA and VA appraisals, and the loans to compare. From Nick Flores.', { city: { name: 'Boulder City', county: 'Clark County' } }),
   // Nevada loan pages, from HUD, VA and Nevada Housing Division sources (linked from the Nevada page and the national loan pages).
   place('nevada-fha-loans', 'fha-loans', loanT('Nevada FHA Loans'), 'FHA loans in Nevada: how HUD county limits work, Home Is Possible, and who licenses loan officers. From Nick Flores, NMLS 422150, SunnyHill Financial.'),
   place('nevada-va-loans', 'va-loans', loanT('Nevada VA Loans'), 'VA loans in Nevada: who is eligible, the COE, the funding fee, and Nevada help for veterans. From Nick Flores, NMLS 422150, SunnyHill Financial.'),
   place('nevada-down-payment-help', 'down-payment-help', placeT('Nevada Down Payment Help'), "How Nevada's Home Is Possible down payment program works: who runs it, who it is for, the class it requires and how to apply."),
   // Thin until Nick adds local details: noindex and out of the sitemap.
-  place('summerlin-mortgage-loan-officer', 'summerlin', T('Summerlin Mortgage Loan Officer'), 'Draft: mortgage help near Summerlin, Nevada, from Nick Flores of SunnyHill Financial. Not linked and not indexed until it has local notes.', { noindexAlways: true }),
   place('southern-highlands-mortgage-loan-officer', 'southern-highlands', T('Southern Highlands Mortgage Loan Officer'), 'Draft: mortgage help near Southern Highlands, Nevada, from Nick Flores of SunnyHill Financial. Not linked or indexed until it has local notes.', { noindexAlways: true }),
 
   { path: '/get-started', kind: 'getstarted', title: T('Get Started'), description: 'Answer a few questions and Nick Flores will call you. This is not an application and not a commitment to lend.', noindexAlways: true },

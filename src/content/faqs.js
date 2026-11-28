@@ -11,8 +11,6 @@ const RESCIND = { q: 'Can I cancel a refinance after I sign?', a: 'For many refi
 
 // Nevada answers shared by the Nevada pages.
 const NV_MLD = { q: 'Who licenses mortgage loan officers in Nevada?', a: 'The Nevada Division of Mortgage Lending. You can check a loan officer there, and on NMLS Consumer Access, before you share any documents. [Visit the Division of Mortgage Lending](mldNv).' };
-const NV_NMLS = { q: "How can I check Nick Flores's license?", a: 'Search NMLS Consumer Access for his NMLS ID, 422150. It lists the states where he holds a license and the company he works for. [Open NMLS Consumer Access](nmlsCa).' };
-const NV_HIP = { q: 'Is there down payment help in Nevada?', a: 'The Nevada Housing Division runs Home Is Possible. Its site lists programs for first-time buyers, for buyers who are not first-time, for teachers and for veterans. You apply through a participating lender. [Read about Home Is Possible](nhd).' };
 const NV_LIMITS = { q: 'Where can I look up the FHA limit for a Nevada county?', a: "HUD sets an FHA limit for each county, and it changes. Henderson and Las Vegas are in Clark County. Look up the current limit on [HUD's lookup tool](hudLimits)." };
 const NV_VETS = { q: 'Where can Nevada veterans get help with their benefits?', a: 'The Nevada Department of Veterans Services helps veterans with VA claims and lists housing resources. [Visit Nevada Veterans Services](ndvs).' };
 
@@ -88,8 +86,43 @@ export const FAQS = {
     { q: 'Which government-backed loans are there?', a: 'FHA loans are insured by HUD\'s Federal Housing Administration, and VA loans are backed by the Department of Veterans Affairs. [Read HUD\'s overview](hudFha), or [see VA\'s home loan page](vaLoans).' },
     COUNSELOR,
   ],
-  'henderson-mortgage-loan-officer': [NV_MLD, NV_NMLS, NV_HIP, NV_LIMITS, NV_VETS, COUNSELOR],
-  'las-vegas-mortgage-loan-officer': [NV_MLD, NV_NMLS, NV_HIP, NV_LIMITS, NV_VETS, COUNSELOR],
+  // Nevada city pages: four local questions each, none shared between cities.
+  'henderson-mortgage-loan-officer': [
+    { q: 'Which county is Henderson in?', a: 'Clark County. Property tax for a Henderson home is billed by the county, and the Clark County Assessor keeps the records for each parcel. [Visit the Clark County Assessor](https://www.clarkcountynv.gov/government/assessor/).' },
+    { q: 'Is Henderson part of Las Vegas?', a: 'No. Henderson is its own city, with its own city council, permits and services, even though it shares the valley with Las Vegas. [Visit the City of Henderson](https://www.cityofhenderson.com/).' },
+    { q: 'Can I meet a loan officer in person in Henderson?', a: 'Yes. Nick Flores works from an office in Henderson; call first so he is there when you arrive. [See the contact page](/contact).' },
+    { q: 'Which Nevada homebuyer programs can Henderson buyers look at?', a: 'The Nevada Housing Division runs Home Is Possible, with programs for first-time buyers and for buyers who are not first-time. [Read about Home Is Possible](nhd).' },
+  ],
+  'las-vegas-mortgage-loan-officer': [
+    { q: 'Is every Las Vegas mailing address inside the city of Las Vegas?', a: 'No. Many homes with a Las Vegas mailing address are in unincorporated Clark County, such as Spring Valley and Enterprise, which Clark County governs. [Visit Clark County](https://www.clarkcountynv.gov/).' },
+    { q: 'Is the Las Vegas Strip in the city of Las Vegas?', a: 'Most of the Strip is in unincorporated Clark County, not the City of Las Vegas. That matters when you look up who provides local services for a home nearby. [Visit the City of Las Vegas](https://www.lasvegasnevada.gov/).' },
+    { q: 'Where is the closest office to Las Vegas?', a: 'Nick Flores works from an office in Henderson, next to Las Vegas, and helps clients across the valley by phone and email too. [See the contact page](/contact).' },
+    { q: 'Is there a homebuyer program for Las Vegas teachers?', a: 'The Nevada Housing Division lists a Home Is Possible for Teachers program. The program sets who qualifies. [Read the teachers page](nhdTeachers).' },
+  ],
+  'summerlin-mortgage-loan-officer': [
+    { q: 'Is Summerlin a city?', a: 'No. Summerlin is a master-planned community. Most of it is in the City of Las Vegas, and Summerlin South is in unincorporated Clark County. [Visit Summerlin](https://www.summerlin.com/).' },
+    { q: 'Do Summerlin homes have HOA dues?', a: 'Yes. Summerlin homes belong to a community association, and many villages have their own association as well. A lender counts the dues in your monthly housing cost. [Visit Summerlin](https://www.summerlin.com/).' },
+    { q: 'Is there an age-restricted community in Summerlin?', a: 'Yes. Sun City Summerlin is an age-restricted community for buyers 55 and older, with its own association. [Visit Summerlin](https://www.summerlin.com/).' },
+    { q: 'Does Nick have a Summerlin office?', a: 'No. Nick Flores serves Summerlin from his Henderson office, by phone and email, and meets in person when that helps. [See the contact page](/contact).' },
+  ],
+  'north-las-vegas-mortgage-loan-officer': [
+    { q: 'Is North Las Vegas part of the City of Las Vegas?', a: 'No. North Las Vegas is a separate city in Clark County, with its own government and services. [Visit the City of North Las Vegas](https://www.cityofnorthlasvegas.com/).' },
+    { q: 'Can I use a VA loan if I am stationed at Nellis Air Force Base?', a: 'If you are eligible for the VA home loan benefit, yes. VA decides eligibility from your service history, and a lender reviews the rest. [See who is eligible](vaEligibility).' },
+    { q: 'Which county handles property records in North Las Vegas?', a: 'Clark County. The Clark County Assessor keeps the parcel records and values for North Las Vegas homes. [Visit the Clark County Assessor](https://www.clarkcountynv.gov/government/assessor/).' },
+    { q: 'Does Nevada have a homebuyer program for veterans?', a: 'Home Is Possible, from the Nevada Housing Division, has a page for veterans and people eligible for a VA loan. [Read the veterans page](nhdVets).' },
+  ],
+  'reno-nv-mortgage-loan-officer': [
+    { q: 'Which county is Reno in?', a: 'Washoe County. Reno is the county seat, and the Washoe County Assessor keeps the property records for Reno homes. [Visit the Washoe County Assessor](https://www.washoecounty.gov/assessor/).' },
+    { q: 'Are Reno and Sparks the same city?', a: 'No. Reno and Sparks are separate cities that sit side by side in the Truckee Meadows, each with its own government. [Visit the City of Reno](https://www.reno.gov/).' },
+    { q: 'Can a loan officer in Henderson help with a home in Reno?', a: 'Yes. A Nevada mortgage loan originator license covers the whole state, and Nick Flores holds one. You can check it on NMLS Consumer Access under NMLS 422150. [Open NMLS Consumer Access](nmlsCa).' },
+    { q: 'Is Home Is Possible available in northern Nevada?', a: "Home Is Possible is the Nevada Housing Division's statewide program, with programs for first-time buyers, repeat buyers, teachers and veterans. [Read about Home Is Possible](nhd)." },
+  ],
+  'boulder-city-mortgage-loan-officer': [
+    { q: 'Which county is Boulder City in?', a: 'Clark County, southeast of Henderson. Boulder City has its own city government. [Visit Boulder City](https://www.bcnv.org/).' },
+    { q: 'Why are there fewer new homes in Boulder City?', a: 'Boulder City limits new residential building under its growth control ordinance, so most homes for sale are existing ones. [Visit Boulder City](https://www.bcnv.org/).' },
+    { q: 'Is Lake Mead close to Boulder City?', a: 'Yes. Lake Mead National Recreation Area borders the city to the east, and Hoover Dam is a short drive away. [Visit Lake Mead National Recreation Area](https://www.nps.gov/lake/).' },
+    { q: 'Do FHA rules change for an older Boulder City home?', a: "The rules are the same, but an FHA appraisal checks that the home meets HUD's property standards, so an older home may need a repair before closing. [Read HUD's overview](hudFha)." },
+  ],
   'nevada-fha-loans': [
     { q: 'Do FHA loans work differently in Nevada?', a: 'The program is federal, so the rules come from HUD in every state. What differs is the loan limit, which HUD sets county by county. [Read HUD\'s overview](hudFha).' },
     NV_LIMITS,

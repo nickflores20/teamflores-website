@@ -25,6 +25,10 @@ export const STATE_INFO = {
     places: [
       { to: '/states/nevada/henderson', title: 'Henderson', text: 'Where Nick\'s office is.' },
       { to: '/states/nevada/las-vegas', title: 'Las Vegas', text: 'How Nick works with buyers across the valley.' },
+      { to: '/states/nevada/summerlin', title: 'Summerlin', text: 'The master-planned community on the west side.' },
+      { to: '/states/nevada/north-las-vegas', title: 'North Las Vegas', text: 'Including VA loans near Nellis Air Force Base.' },
+      { to: '/states/nevada/boulder-city', title: 'Boulder City', text: 'Older homes near Lake Mead.' },
+      { to: '/states/nevada/reno', title: 'Reno', text: 'Serving Reno and Washoe County remotely.' },
     ],
     // Nevada-only sources and facts live here, not on the shared loan pages.
     programs: [

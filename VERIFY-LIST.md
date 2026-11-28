@@ -7,9 +7,8 @@ The build refuses to go live (SITE_LIVE=true) while any tag is left, and while m
 
 - **SUNNYHILL / COMPLIANCE: VERIFY BEFORE LAUNCH: confirm Henderson is a registered SunnyHill branch on NMLS.** The site shows the Henderson office of Nick Flores (871 Coronado Center Drive, Suite 200, Henderson, NV 89052) as his local office and uses it in the LocalBusiness schema. It is one value, `OFFICE_ADDRESS` in `src/config/office.js`: change it there, or set it to `null` to remove it everywhere.
 
-## Draft pages, noindex and unlinked (16)
+## Draft pages, noindex and unlinked (15)
 
-- /states/nevada/summerlin: kept as a file, out of menus, lists and the sitemap until its content is written and confirmed.
 - /states/nevada/southern-highlands: kept as a file, out of menus, lists and the sitemap until its content is written and confirmed.
 - /get-started: kept as a file, out of menus, lists and the sitemap until its content is written and confirmed.
 - /states/arizona: kept as a file, out of menus, lists and the sitemap until its content is written and confirmed.
@@ -26,23 +25,17 @@ The build refuses to go live (SITE_LIVE=true) while any tag is left, and while m
 - /reno-mortgage-loan-officer: kept as a file, out of menus, lists and the sitemap until its content is written and confirmed.
 - /sparks-mortgage-loan-officer: kept as a file, out of menus, lists and the sitemap until its content is written and confirmed.
 
-## Nick Flores must answer (36)
+## Nick Flores must answer (37)
 
 - reviewed by (name and role) and the date this page was last reviewed. Leave both off until a person has reviewed it  
-  Pages: /buy-a-home, /first-time-buyer, /down-payment-help and 19 more
+  Pages: /buy-a-home, /first-time-buyer, /down-payment-help and 22 more
 - confirm this describes how you work  
   Pages: /fha-loans
-- confirm the office is current before this is published  
-  Pages: /states/nevada/henderson
 - local notes from Nick, in his own words (the section stays hidden until this is filled in)  
-  Pages: /states/nevada/henderson, /states/nevada/las-vegas
-- confirm the areas he lends in  
-  Pages: /states/nevada/henderson, /states/nevada/las-vegas
-- local notes for each area, in his words  
-  Pages: /states/nevada/henderson, /states/nevada/las-vegas
-- Henderson-specific HOA and property tax notes  
+  Pages: /states/nevada/henderson, /states/nevada/las-vegas, /states/nevada/summerlin and 3 more
+- confirm the Henderson areas you work in  
   Pages: /states/nevada/henderson
-- how he works with agents and what he can offer  
+- confirm whether visits are by appointment  
   Pages: /states/nevada/henderson
 - confirm the office number (the old site said Office 230; the map listing shows Suite 200 only)  
   Pages: /states/nevada/henderson, /states/nevada, /about, /contact
@@ -52,12 +45,22 @@ The build refuses to go live (SITE_LIVE=true) while any tag is left, and while m
   Pages: /states/nevada/henderson, /states/nevada, /about, /contact
 - is the office by appointment only?  
   Pages: /states/nevada/henderson, /states/nevada, /about, /contact
-- confirm the office and the areas he serves  
+- confirm you meet Las Vegas clients by phone, email and at the office  
   Pages: /states/nevada/las-vegas
-- confirm the office  
-  Pages: /states/nevada/summerlin, /states/nevada/southern-highlands, /where-we-lend
-- what he knows about Summerlin, such as the kinds of homes, HOA habits, and how often he works there  
+- confirm the Las Vegas areas you work in  
+  Pages: /states/nevada/las-vegas
+- confirm the Summerlin villages you work in  
   Pages: /states/nevada/summerlin
+- confirm the North Las Vegas areas you work in  
+  Pages: /states/nevada/north-las-vegas
+- confirm how you work with Reno clients, including video calls  
+  Pages: /states/nevada/reno
+- confirm the Reno areas you work in  
+  Pages: /states/nevada/reno
+- confirm the Boulder City areas you work in  
+  Pages: /states/nevada/boulder-city
+- confirm the office  
+  Pages: /states/nevada/southern-highlands, /where-we-lend
 - what he knows about Southern Highlands, such as the kinds of homes, HOA habits, and how often he works there  
   Pages: /states/nevada/southern-highlands
 - NEW HEADSHOT: the file is 336 x 424, so it is shown at 150px or less. Send a larger one and it can be shown bigger and sharper  
@@ -96,12 +99,10 @@ The build refuses to go live (SITE_LIVE=true) while any tag is left, and while m
   Pages: /contact
 - Calendly link: set VITE_CALENDLY_URL to your real booking link and it shows here and on the Get started done screen  
   Pages: /contact
-- do you want a Reno page? FACTS.md says to keep Reno and Sparks out of the site.  
-  Pages: /reno-mortgage-loan-officer
 - do you want a Sparks page? FACTS.md says to keep Reno and Sparks out of the site.  
   Pages: /sparks-mortgage-loan-officer
 
-## SunnyHill Financial must answer (48)
+## SunnyHill Financial must answer (49)
 
 - confirm Fannie Mae and Freddie Mac wording and add their official links  
   Pages: /, /conventional-loans
@@ -110,7 +111,7 @@ The build refuses to go live (SITE_LIVE=true) while any tag is left, and while m
 - confirm this plain-words description of keeping your current loan  
   Pages: /
 - brand approval for the SunnyHill logo and the green palette taken from sunnyhillfinancial.com  
-  Pages: /, /buy-a-home, /first-time-buyer and 46 more
+  Pages: /, /buy-a-home, /first-time-buyer and 49 more
 - standard document checklist  
   Pages: /first-time-buyer, /fha-loans, /conventional-loans
 - current list of loan products  
@@ -157,12 +158,14 @@ The build refuses to go live (SITE_LIVE=true) while any tag is left, and while m
   Pages: /jumbo-loans
 - which occupancy types you offer for jumbo loans  
   Pages: /jumbo-loans
-- current loan products  
-  Pages: /states/nevada/henderson, /states/nevada/las-vegas, /states/nevada/summerlin, /states/nevada/southern-highlands
+- confirm Henderson is a registered SunnyHill branch on NMLS  
+  Pages: /states/nevada/henderson
 - how HOA dues are treated  
-  Pages: /states/nevada/henderson, /states/nevada/las-vegas
+  Pages: /states/nevada/summerlin
 - is SunnyHill a participating Home Is Possible lender? Until confirmed, nothing on the site may imply it  
   Pages: /states/nevada/down-payment-help
+- current loan products  
+  Pages: /states/nevada/southern-highlands
 - confirm which of these loan types are offered in Nevada  
   Pages: /states/nevada
 - confirm whether SunnyHill is an approved lender for Nevada Housing Division programs  
@@ -205,13 +208,13 @@ The build refuses to go live (SITE_LIVE=true) while any tag is left, and while m
 - VERIFY COMPLIANCE: approve the selected-reviews wording  
   Pages: /, /buy-a-home, /first-time-buyer and 13 more
 - LOGO: confirm the size and placement of the HUD Equal Housing Opportunity logo (source in ASSETS.md)  
-  Pages: /, /buy-a-home, /first-time-buyer and 46 more
+  Pages: /, /buy-a-home, /first-time-buyer and 49 more
 - the Apply page this site links to was flagged for showing rate content, confirm it is approved to link  
-  Pages: /, /buy-a-home, /first-time-buyer and 46 more
+  Pages: /, /buy-a-home, /first-time-buyer and 49 more
 - Utah is Temporary Authority only, not a full license. Confirm this wording  
-  Pages: /, /buy-a-home, /first-time-buyer and 46 more
+  Pages: /, /buy-a-home, /first-time-buyer and 49 more
 - rate and APR disclaimer area  
-  Pages: /, /buy-a-home, /first-time-buyer and 46 more
+  Pages: /, /buy-a-home, /first-time-buyer and 49 more
 - approve showing third-party reviews, and check the Zillow and Bankrate terms for displaying them  
   Pages: /reviews
 - ZILLOW REPLY: the public Zillow reply to the 2026-07-23 review needs a compliance review and likely an edit. It shares client file details and makes rate and superlative claims. It is not published here  

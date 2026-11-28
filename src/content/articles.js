@@ -4,6 +4,8 @@
 // Rules: no rates, APRs, payments, loan limits, fee percentages, credit cutoffs or DTI numbers. No rankings or
 // superlatives. No years of experience. No local facts that are not in FACTS.md: use a [[VERIFY]] tag.
 
+import { CITY_ARTICLES } from './cities';
+
 const DOCS = [
   'A photo ID.',
   'Proof of income, such as pay stubs, W-2s, or tax returns.',
@@ -432,120 +434,7 @@ export const ARTICLES = {
   },
 
   // ───────────────────────────── LOCAL PAGES ─────────────────────────────
-  'henderson-mortgage-loan-officer': {
-    h1: 'Henderson, NV mortgage loan officer',
-    lead: 'Nick Flores helps Henderson buyers and homeowners understand their loan options in plain words, from the first call to closing.',
-    crumbs: [{ label: 'Home', to: '/' }, { label: 'Where we lend', to: '/where-we-lend' }, { label: 'Nevada', to: '/states/nevada' }, { label: 'Henderson' }],
-    reviews: { city: 'Henderson', name: 'Henderson' },
-    // Nick's own words about Henderson. Empty: the section stays hidden (a note shows in dev only).
-    localNotes: '',
-    thin: 'Thin on purpose. FACTS.md has no local details beyond the Henderson office, so local facts are tags for Nick to fill in.',
-    related: [
-      { to: '/fha-loans', title: 'FHA loans', text: 'A program many Henderson buyers compare.' },
-      { to: '/va-loans', title: 'VA loans', text: 'For eligible veterans, service members, and certain surviving spouses.' },
-      { to: '/states/nevada/las-vegas', title: 'Las Vegas home loans', text: 'How Nick works with buyers across the valley.' },
-    ],
-    sections: [
-      { h: 'Who is Nick Flores?', blocks: [
-        'Nick Flores is a Division Director at SunnyHill Financial. His NMLS ID is 422150. His office is in Henderson. [[VERIFY: NICK: confirm the office is current before this is published]]',
-        'Nick\'s goal is to create lasting relationships with each of his clients so that he may continue providing excellent service for many years to come. Read more on his [About page](/about).',
-      ] },
-      { h: 'What home loans can I ask about in Henderson?', blocks: [
-        'You can ask about FHA loans, VA loans, fixed-rate loans, adjustable-rate loans, and jumbo loans. These are the loan types SunnyHill Financial lists. [[VERIFY: SUNNYHILL: current loan products]]',
-        'FHA and VA loans are the two Nick helps with most. If you are buying your first home, start with the [first-time buyer page](/first-time-buyer). If you are not sure which program fits, ask Nick.',
-        { list: ['[How FHA loans work](/fha-loans)', '[How VA loans work](/va-loans)', '[When a jumbo loan applies](/jumbo-loans)', '[Questions to ask before a refinance](/refinance)'] },
-      ] },
-      { h: 'Which Henderson areas do buyers ask about?', blocks: [
-        'Buyers ask about areas like Green Valley, Anthem, Seven Hills, Inspirada, Lake Las Vegas, and Downtown Henderson. [[VERIFY: NICK: confirm the areas he lends in]]',
-        'This page does not describe each area. Local details should come from Nick, not from a template, and he has not confirmed any yet. [[VERIFY: NICK: local notes for each area, in his words]]',
-      ] },
-      { h: 'Do HOAs affect a Henderson home loan?', blocks: [
-        'They can. If a home is in a community with a homeowners association, the monthly dues count toward your housing costs when a lender reviews your loan. [[VERIFY: SUNNYHILL: how HOA dues are treated]]',
-        'Ask your agent for the HOA details early. Some associations have rules that matter to a lender. [[VERIFY: NICK: Henderson-specific HOA and property tax notes]]',
-      ] },
-      { h: 'Is down payment help available?', blocks: [
-        'Maybe. The Nevada Housing Division runs a homebuyer program called Home Is Possible. Read [down payment help in Nevada](/states/nevada/down-payment-help), then check the official [Home Is Possible site](nhd). This site does not state amounts or terms, because they change.',
-      ] },
-      { h: 'How do I work with my real estate agent and Nick?', blocks: [
-        'If you already have an agent, Nick will work with them so everyone is using the same timeline. [[VERIFY: NICK: how he works with agents and what he can offer]]',
-        ' Agents who want to know how Nick works can ask him directly.',
-      ] },
-      { h: 'How do I get started?', blocks: [
-        'Start with a short call or a message. Tell Nick what you want. Nick listens first, then you look at your numbers together.',
-        { list: ['Talk with Nick, or send the form on this page.', ' This site does not post rates.', 'Get pre-approved. A pre-approval is not a commitment to lend.', 'Shop with your agent, make an offer, and go through underwriting to closing.'] },
-      ] },
-      { h: 'Do you help outside Henderson?', blocks: [
-        'Nick also helps buyers across the Las Vegas valley. See the [Las Vegas page](/states/nevada/las-vegas).',
-      ] },
-    ],
-  },
-
-  'las-vegas-mortgage-loan-officer': {
-    h1: 'Las Vegas, NV mortgage loan officer',
-    lead: 'Nick Flores helps Las Vegas buyers and homeowners understand their loan options in plain words, from the first call to closing.',
-    crumbs: [{ label: 'Home', to: '/' }, { label: 'Where we lend', to: '/where-we-lend' }, { label: 'Nevada', to: '/states/nevada' }, { label: 'Las Vegas' }],
-    reviews: { city: 'Las Vegas', name: 'Las Vegas' },
-    // Nick's own words about Las Vegas. Empty: the section stays hidden (a note shows in dev only).
-    localNotes: '',
-    thin: 'Thin on purpose. FACTS.md has no Las Vegas local details, so local facts are tags for Nick to fill in.',
-    related: [
-      { to: '/fha-loans', title: 'FHA loans', text: 'A program many buyers compare.' },
-      { to: '/va-loans', title: 'VA loans', text: 'For eligible veterans, service members, and certain surviving spouses.' },
-      { to: '/states/nevada/henderson', title: 'Henderson home loans', text: 'Where Nick\'s office is.' },
-    ],
-    sections: [
-      { h: 'Who is Nick Flores?', blocks: [
-        'Nick Flores is a Division Director at SunnyHill Financial, NMLS #422150. His office is in Henderson, and he helps buyers across the Las Vegas valley. [[VERIFY: NICK: confirm the office and the areas he serves]]',
-        'Nick\'s goal is to create lasting relationships with each of his clients so that he may continue providing excellent service for many years to come.',
-      ] },
-      { h: 'What home loans can I ask about in Las Vegas?', blocks: [
-        'You can ask about FHA loans, VA loans, fixed-rate loans, adjustable-rate loans, and jumbo loans. [[VERIFY: SUNNYHILL: current loan products]]',
-        { list: ['[How FHA loans work](/fha-loans)', '[How VA loans work](/va-loans)', '[Buying your first home](/first-time-buyer)', '[Refinancing](/refinance)'] },
-      ] },
-      { h: 'Which Las Vegas areas do buyers ask about?', blocks: [
-        'Buyers ask about areas like Southern Highlands, Summerlin, Centennial Hills, Mountain\'s Edge, Enterprise, and Downtown Las Vegas. [[VERIFY: NICK: confirm the areas he lends in]]',
-        'This page does not describe each area. [[VERIFY: NICK: local notes for each area, in his words]]',
-      ] },
-      { h: 'Do I need to know about HOAs?', blocks: [
-        'If a home is in a community with a homeowners association, the monthly dues count toward your housing costs when a lender reviews your loan. [[VERIFY: SUNNYHILL: how HOA dues are treated]] Ask your agent for the HOA details early.',
-      ] },
-      { h: 'Is down payment help available?', blocks: [
-        'Maybe. Read [down payment help in Nevada](/states/nevada/down-payment-help), then check the official [Home Is Possible site](nhd). This site does not state amounts or terms, because they change.',
-      ] },
-      { h: 'How do I get started?', blocks: [
-        { list: ['Talk with Nick, or send the form on this page.', ' This site does not post rates.', 'Get pre-approved. A pre-approval is not a commitment to lend.', 'Shop with your agent, make an offer, and go through underwriting to closing.'] },
-      ] },
-    ],
-  },
-
-  'summerlin-mortgage-loan-officer': {
-    h1: 'Summerlin mortgage loan officer',
-    lead: 'Nick Flores helps buyers and homeowners in and near Summerlin understand their loan options in plain words.',
-    crumbs: [{ label: 'Home', to: '/' }, { label: 'Where we lend', to: '/where-we-lend' }, { label: 'Nevada', to: '/states/nevada' }, { label: 'Summerlin' }],
-    reviews: null,
-    thin: 'Draft. FACTS.md has nothing about Summerlin, so this page is noindex, unlinked and out of the sitemap until Nick writes local notes.',
-    noindex: true,
-    related: [
-      { to: '/states/nevada/las-vegas', title: 'Las Vegas home loans', text: 'How Nick works with buyers across the valley.' },
-      { to: '/fha-loans', title: 'FHA loans', text: 'A program many buyers compare.' },
-      { to: '/va-loans', title: 'VA loans', text: 'For eligible veterans, service members, and certain surviving spouses.' },
-    ],
-    sections: [
-      { h: 'Who is Nick Flores?', blocks: [
-        'Nick Flores is a Division Director at SunnyHill Financial, NMLS #422150. His office is in Henderson. [[VERIFY: NICK: confirm the office]]',
-      ] },
-      { h: 'What home loans can I ask about?', blocks: [
-        'You can ask about FHA loans, VA loans, fixed-rate loans, adjustable-rate loans, and jumbo loans. [[VERIFY: SUNNYHILL: current loan products]] See the [FHA page](/fha-loans), the [VA page](/va-loans), and the [first-time buyer page](/first-time-buyer).',
-      ] },
-      { h: 'What should I know about buying in Summerlin?', blocks: [
-        'There are no confirmed local details for Summerlin yet, and this page will not make them up. [[VERIFY: NICK: what he knows about Summerlin, such as the kinds of homes, HOA habits, and how often he works there]]',
-      ] },
-      { h: 'How do I get started?', blocks: [
-        'Call or send the form on this page. Tell Nick what you want. Nick listens first, then you look at your numbers together.',
-      ] },
-    ],
-  },
-
+  // Henderson, Las Vegas, Summerlin and the other Nevada city pages live in src/content/cities.js (added below).
   'southern-highlands-mortgage-loan-officer': {
     h1: 'Southern Highlands mortgage loan officer',
     lead: 'Nick Flores helps buyers and homeowners in and near Southern Highlands understand their loan options in plain words.',
@@ -746,12 +635,13 @@ export const ARTICLES = {
       ] },
     ],
   },
+  ...CITY_ARTICLES,
 };
 
 // Draft pages kept from the earlier site. noindex, not linked, not in the sitemap, pending SunnyHill confirmation.
 export const DRAFT_PAGES = {
   'non-qm-loans': { h1: 'Non-QM loans in Nevada', lead: 'Draft. SunnyHill Financial has not confirmed that it offers non-QM loans. Not published.', sections: [{ h: 'Is this page published?', blocks: ['No. [[VERIFY: SUNNYHILL: do you offer non-QM loans? Keep this page as a draft until the answer is yes.]]'] }] },
   'dscr-investor-loans': { h1: 'DSCR loans in Nevada', lead: 'Draft. SunnyHill Financial has not confirmed that it offers DSCR loans. Not published.', sections: [{ h: 'Is this page published?', blocks: ['No. [[VERIFY: SUNNYHILL: do you offer DSCR or investor loans? Keep this page as a draft until the answer is yes.]]'] }] },
-  'reno-mortgage-loan-officer': { h1: 'Reno, NV mortgage loan officer', lead: 'Draft. Nick\'s office is in Henderson. Not published.', sections: [{ h: 'Is this page published?', blocks: ['No. [[VERIFY: NICK: do you want a Reno page? FACTS.md says to keep Reno and Sparks out of the site.]]'] }] },
+  'reno-mortgage-loan-officer': { h1: 'Reno, NV mortgage loan officer', lead: 'This older address is kept as an unlinked draft. The Reno page is at /states/nevada/reno.', sections: [{ h: 'Where is the Reno page?', blocks: ['See [Reno home loans](/states/nevada/reno).'] }] },
   'sparks-mortgage-loan-officer': { h1: 'Sparks, NV mortgage loan officer', lead: 'Draft. Nick\'s office is in Henderson. Not published.', sections: [{ h: 'Is this page published?', blocks: ['No. [[VERIFY: NICK: do you want a Sparks page? FACTS.md says to keep Reno and Sparks out of the site.]]'] }] },
 };

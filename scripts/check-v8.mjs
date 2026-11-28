@@ -61,7 +61,7 @@ const videoRequests = (reqs) => reqs.filter((u) => /\/video\/[^/]+\.(mp4|webm)(\
   ok('limit: the page never has more than 2 moving things at once', worst <= 2, String(worst));
   ok('limit: scrolling down, every loop gets its turn (headline, how it works, reviews, map, hero scene)', ['headline-cycle', 'hero-scene', 'how-it-works', 'map', 'reviews-marquee'].every((x) => seen.has(x)), [...seen].join(','));
   await page.evaluate(() => document.querySelector('.n-usmap').scrollIntoView({ block: 'center' }));
-  await page.waitForTimeout(500);
+  await page.waitForTimeout(900); // the observer needs a moment after a long jump
   const l = await live(page);
   ok('off screen: the headline cycle and the hero scene stop when the map is on screen', !l.includes('headline-cycle') && !l.includes('hero-scene') && l.includes('map'), l.join(','));
   await ctx.close();

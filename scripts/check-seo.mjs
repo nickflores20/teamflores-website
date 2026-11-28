@@ -8,7 +8,7 @@ import path from 'node:path';
 const dist = path.resolve('dist');
 const routes = JSON.parse(fs.readFileSync(path.resolve('.cache', 'routes.json'), 'utf8'));
 const MIN_WORDS = 300;
-const FAQ_PAGES = /^\/(fha-loans|va-loans|conventional-loans|jumbo-loans|refinance|rate-and-term-refinance|va-refinance|cash-out-refinance|first-time-buyer|down-payment-help|buy-a-home|states\/[a-z-]+|states\/nevada\/(henderson|las-vegas|fha-loans|va-loans|down-payment-help))$/;
+const FAQ_PAGES = /^\/(fha-loans|va-loans|conventional-loans|jumbo-loans|refinance|rate-and-term-refinance|va-refinance|cash-out-refinance|first-time-buyer|down-payment-help|buy-a-home|states\/[a-z-]+|states\/nevada\/(henderson|las-vegas|summerlin|north-las-vegas|reno|boulder-city|fha-loans|va-loans|down-payment-help))$/;
 let fail = 0;
 const ok = (name, cond, extra = '') => { if (!cond) fail++; console.log(`${cond ? 'PASS' : 'FAIL'} ${name}${cond || !extra ? '' : ` ${extra}`}`); };
 const text = (h) => h.replace(/<script[\s\S]*?<\/script>/g, ' ').replace(/<style[\s\S]*?<\/style>/g, ' ').replace(/<[^>]+>/g, ' ').replace(/&[a-z#0-9]+;/g, ' ').replace(/\s+/g, ' ').trim();
