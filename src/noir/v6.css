@@ -977,3 +977,19 @@ main > .n-section { padding-top: clamp(72px, 9vw, 128px); padding-bottom: clamp(
   .n-nick__ring { width: 296px; height: 296px; padding: 8px; }
   .n-nick__ring img { width: 280px; height: 280px; }
 }
+
+/* Commercial polish (2026-11-28). Submit a Deal: gold on navy (7.24:1), with hover, focus and press states. */
+.n-btn--deal { background: #0B1A33; color: #C9A24B; border: 1.5px solid #C9A24B; transition: background-color 160ms var(--ease-out), color 160ms var(--ease-out), transform 160ms var(--ease-out); }
+@media (hover: hover) and (pointer: fine) { .n-btn--deal:hover { background: #C9A24B; color: #0B1A33; } }
+.n-btn--deal:active { transform: scale(0.97); }
+.n-btn--deal:focus-visible { outline: 2px solid #C9A24B; outline-offset: 2px; }
+.n-nav--ll a { color: #FFFFFF; }
+/* The page flows navy from the hero down: the intro is navy too, its links gold. */
+.n-ll__intro.n-ll__dark { padding-top: clamp(40px, 5vw, 64px); padding-bottom: clamp(16px, 2vw, 24px); }
+.n-ll__intro .n-link, .n-ll__dark .n-link { color: #C9A24B; text-decoration-color: #C9A24B; }
+.n-ll__intro .n-link:hover, .n-ll__dark .n-link:hover { color: #D9B865; }
+.n-ll__intro .n-link:focus-visible, .n-ll__dark .n-link:focus-visible { outline: 2px solid #C9A24B; outline-offset: 2px; }
+.n-ll__intro p { color: #FFFFFF; }
+.n-ll__finance { padding-top: clamp(24px, 3vw, 40px); }
+.n-ll [id] { scroll-margin-top: 140px; }
+@media (prefers-reduced-motion: reduce) { .n-btn--deal { transition: none; } .n-btn--deal:active { transform: none; } }

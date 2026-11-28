@@ -62,7 +62,7 @@ export default function Commercial() {
           </div>
         </header>
 
-        <section className="n-section n-ll__intro">
+        <section className="n-section n-ll__intro n-ll__dark">
           <div className="n-wrap" style={{ maxWidth: 760 }}>
             <p><Pending>SUNNYHILL: confirm LeyLine Lending is SunnyHill Financial&apos;s commercial finance division, its legal name, how it is licensed, and approve this page before launch</Pending></p>
             <p>
@@ -72,7 +72,7 @@ export default function Commercial() {
           </div>
         </section>
 
-        <section className="n-section n-ll__dark" aria-labelledby="h-ll-finance">
+        <section className="n-section n-ll__dark n-ll__finance" id="what-we-finance" aria-labelledby="h-ll-finance">
           <div className="n-wrap">
             <h2 id="h-ll-finance">What we finance</h2>
             <ul className="n-ll__grid">
@@ -91,10 +91,10 @@ export default function Commercial() {
           </div>
         </section>
 
-        <section className="n-section" aria-labelledby="h-ll-approach">
+        <section className="n-section" aria-labelledby="our-approach">
           <div className="n-wrap n-ll__split">
             <div>
-              <h2 id="h-ll-approach">Our approach</h2>
+              <h2 id="our-approach">Our approach</h2>
               <p>
                 LeyLine works through a network of banks, private lenders, institutional capital providers and family offices to structure debt,
                 equity and structured capital for each deal. The structure follows the project, not the other way around.{' '}
@@ -107,11 +107,11 @@ export default function Commercial() {
               </ol>
               <p><Pending>SUNNYHILL: confirm these three steps describe how LeyLine Lending works</Pending></p>
 
-              <h2>Who we work with</h2>
+              <h2 id="who-we-work-with">Who we work with</h2>
               <ul className="n-list">{WHO.map((w) => <li key={w}>{w}</li>)}</ul>
               <p><Pending>SUNNYHILL: confirm the borrowers and partners LeyLine Lending works with</Pending></p>
             </div>
-            <aside className="n-ll__contact" aria-label="Your contact at LeyLine Lending">
+            <aside className="n-ll__contact" id="contact" aria-label="Your contact at LeyLine Lending">
               <p className="n-ll__eyebrow">Your contact</p>
               <picture>
                 <source type="image/avif" srcSet="/brand_assets/nick-336.avif" />
@@ -127,7 +127,7 @@ export default function Commercial() {
           </div>
         </section>
 
-        <section className="n-section n-section--rule">
+        <section className="n-section n-section--rule" id="faq">
           <div className="n-wrap" style={{ maxWidth: 760 }}>
             <QuickAnswers items={FAQS['commercial-financing']} />
           </div>

@@ -195,6 +195,25 @@ function BrandMark({ footer = false }) {
     : <Link className="n-logo n-llmark" to="/commercial-financing">{inner}</Link>;
 }
 
+// The commercial page's own main menu: each item jumps to its section.
+export const COMMERCIAL_MENU = [['what-we-finance', 'What We Finance'], ['our-approach', 'Our Approach'], ['who-we-work-with', 'Who We Work With'], ['faq', 'FAQ'], ['contact', 'Contact']];
+const DEAL_HREF = '/commercial-financing#commercial-form';
+
+// The header, menu and phone-bar button: Apply now (SunnyHill's application link) on residential pages, Submit a Deal on commercial pages.
+function PrimaryCta({ place, className = '' }) {
+  const { pathname } = useLocation();
+  if (isCommercialPath(pathname)) return <a className={`n-btn n-btn--deal ${className}`.trim()} href={DEAL_HREF}>Submit a Deal</a>;
+  return <a className={`n-btn n-btn--primary ${className}`.trim()} href={ctaUrl('startApplication', place)} rel="noopener">Apply now</a>;
+}
+
+function CommercialNav() {
+  return (
+    <nav className="n-nav n-nav--ll" aria-label="Main">
+      <div><ul>{COMMERCIAL_MENU.map(([id, label]) => <li key={id}><a href={`/commercial-financing#${id}`}>{label}</a></li>)}</ul></div>
+    </nav>
+  );
+}
+
 // Residential | Commercial: two real links (crawlable), on every page. The active one carries aria-current: SunnyHill green on the
 // residential site, LeyLine gold on the commercial page.
 export function SiteSwitch() {
@@ -286,6 +305,7 @@ function DesktopNav() {
 }
 
 function MobileMenu({ onClose }) {
+  const { pathname } = useLocation();
   const [sec, setSec] = useState(null);
   const close = useRef(null);
   useEffect(() => {
@@ -300,6 +320,12 @@ function MobileMenu({ onClose }) {
         <span className="n-brand__name">{COMPANY.name}</span>
         <button className="n-sheet__close" type="button" onClick={onClose} ref={close}>Close</button>
       </div>
+      {isCommercialPath(pathname) ? (
+        <nav className="n-sheet__nav" aria-label="Menu">
+          {COMMERCIAL_MENU.map(([id, label]) => <a key={id} className="n-acc__link" href={`/commercial-financing#${id}`} onClick={onClose}>{label}</a>)}
+          <Link className="n-acc__link" to="/" onClick={onClose}>Residential home loans</Link>
+        </nav>
+      ) : (
       <nav className="n-sheet__nav" aria-label="Menu">
         {MENUS.map((m) => (
           <div className="n-acc" key={m.key}>
@@ -325,8 +351,9 @@ function MobileMenu({ onClose }) {
           </div>
         </div>
       </nav>
+      )}
       <p className="n-sheet__actions">
-        <a className="n-btn n-btn--primary" href={ctaUrl('startApplication', 'menu')} rel="noopener">Apply now</a>
+        <PrimaryCta place="menu" />
         <a className="n-link" href={OFFICER.phoneHref}>{OFFICER.phoneDisplay}</a>
       </p>
     </div>
@@ -368,7 +395,7 @@ export function Header() {
             <p className="n-topbar__id">{OFFICER.contactName}, {OFFICER.title}, NMLS #{OFFICER.nmls}</p>
             <SiteSwitch />
             <a className="n-topbar__phone" href={OFFICER.phoneHref}><Icon name="phone" size="sm" />{OFFICER.phoneDisplay}</a>
-            <a className="n-btn n-btn--primary n-btn--sm" href={ctaUrl('startApplication', 'header')} rel="noopener">Apply now</a>
+            <PrimaryCta place="header" className="n-btn--sm" />
           </div>
         </div>
         {/* Phones hide the top bar, so the switch gets its own thin row above the menu bar (never inside the menu). */}
@@ -376,7 +403,7 @@ export function Header() {
         <div className="n-mainbar">
           <div className="n-wrap n-mainbar__in">
             <BrandMark />
-            <DesktopNav />
+            {isCommercialPath(pathname) ? <CommercialNav /> : <DesktopNav />}
             <button className="n-menu-btn" type="button" aria-expanded={menu} aria-controls="n-menu" onClick={() => setMenu(true)}>Menu</button>
           </div>
         </div>
@@ -723,7 +750,7 @@ export function StickyBar() {
   return (
     <aside className="n-bar" aria-label="Call or apply">
       <a className="n-btn n-btn--call" href={OFFICER.phoneHref}>Call</a>
-      <a className="n-btn n-btn--primary" href={ctaUrl('startApplication', 'sticky-bar')} rel="noopener">Apply now</a>
+      <PrimaryCta place="sticky-bar" />
     </aside>
   );
 }
