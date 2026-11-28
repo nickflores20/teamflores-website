@@ -116,13 +116,16 @@ export function validate(input) {
   if ([name, state, timeline, preferredContactTime, note].some((t) => SSN_LIKE.test(t) || SENSITIVE_WORDS.test(t))) {
     return { error: 'Please do not include Social Security numbers, dates of birth or financial account details.' };
   }
-  return { value: { name, email, phone, state, goal, timeline, preferredContactTime, note } };
+  // Home loan form or the commercial (LeyLine Lending) form. Anything else counts as residential.
+  const leadType = input.lead_type === 'commercial' ? 'commercial' : 'residential';
+  return { value: { name, email, phone, state, goal, timeline, preferredContactTime, note, leadType } };
 }
 
 // One structured record per lead. This is what every output receives.
 export function buildRecord(value, input, now = new Date()) {
   const utm = input.utm && typeof input.utm === 'object' ? input.utm : {};
   return {
+    lead_type: value.leadType,
     name: value.name,
     phone: value.phone,
     email: value.email,
@@ -236,8 +239,10 @@ export default async function handler(req, res) {
       from: process.env.LEAD_EMAIL_FROM,
       to,
       replyTo: record.email,
-      subject: `New website lead: ${record.name} (${record.goal}, ${record.state})`,
-      text: [`Name: ${record.name}`, `Phone: ${record.phone}`, `Email: ${record.email}`, message].join('\n'),
+      subject: record.lead_type === 'commercial'
+        ? `New commercial inquiry: ${record.name} (${record.state})`
+        : `New website lead: ${record.name} (${record.goal}, ${record.state})`,
+      text: [`Lead type: ${record.lead_type}`, `Name: ${record.name}`, `Phone: ${record.phone}`, `Email: ${record.email}`, message].join('\n'),
     });
   };
 

@@ -53,5 +53,9 @@ r = await call(good, { LEADS_MODE: 'live', LEADS_SHEET_WEBHOOK_URL: undefined, F
 ok('live mode with no output configured answers 503', r.status === 503, JSON.stringify(r));
 ok('validate() keeps the state', validate(good).value.state === 'Nevada');
 ok('the record never includes a sensitive field', !Object.keys(buildRecord(validate(good).value, good)).some((k) => /ssn|birth|income|credit|account/i.test(k)));
+ok('a home loan lead is stored as lead_type residential', buildRecord(validate(good).value, good).lead_type === 'residential');
+const commercial = { ...good, lead_type: 'commercial', goal: 'Not sure yet', note: 'COMMERCIAL INQUIRY (LeyLine Lending)' };
+ok('a commercial inquiry is stored as lead_type commercial, as its own field', buildRecord(validate(commercial).value, commercial).lead_type === 'commercial');
+ok('any other lead_type value is stored as residential', buildRecord(validate({ ...good, lead_type: 'other' }).value, good).lead_type === 'residential');
 console.log(fails ? `${fails} checks failed` : 'all lead checks passed');
 process.exit(fails ? 1 : 0);
