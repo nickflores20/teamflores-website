@@ -76,7 +76,7 @@ The hero photo has a preload, `fetchpriority="high"` and `loading="eager"` (neve
 now sits first in the head, ahead of the two font preloads, so the photo is requested first. With all nine licensed states back in the hero
 chips, the photo sits just below the first screen on phones again, and the headline text is the LCP element. SEO is 69 only because of noindex.
 
-## Part 4 and Part 5 (2026-11-28): scores and every URL on https://teamfloreslending.com
+## Part 4 and Part 5 (2026-11-28): scores and every URL on https://www.teamfloreslending.com (www is the main version)
 
 Lighthouse mobile, median of 6 runs, gzip static server of the production build.
 
@@ -98,63 +98,76 @@ tags, alt text and sizes on every image, 72 external links that load, and no rat
 
 ### Indexable pages (37, in sitemap.xml; noindex until approval)
 
-- https://teamfloreslending.com/
-- https://teamfloreslending.com/buy-a-home
-- https://teamfloreslending.com/first-time-buyer
-- https://teamfloreslending.com/down-payment-help
-- https://teamfloreslending.com/fha-loans
-- https://teamfloreslending.com/va-loans
-- https://teamfloreslending.com/refinance
-- https://teamfloreslending.com/rate-and-term-refinance
-- https://teamfloreslending.com/va-refinance
-- https://teamfloreslending.com/cash-out-refinance
-- https://teamfloreslending.com/conventional-loans
-- https://teamfloreslending.com/jumbo-loans
-- https://teamfloreslending.com/states/nevada/henderson
-- https://teamfloreslending.com/states/nevada/las-vegas
-- https://teamfloreslending.com/states/nevada/summerlin
-- https://teamfloreslending.com/states/nevada/north-las-vegas
-- https://teamfloreslending.com/states/nevada/reno
-- https://teamfloreslending.com/states/nevada/boulder-city
-- https://teamfloreslending.com/states/nevada/fha-loans
-- https://teamfloreslending.com/states/nevada/va-loans
-- https://teamfloreslending.com/states/nevada/down-payment-help
-- https://teamfloreslending.com/reviews
-- https://teamfloreslending.com/where-we-lend
-- https://teamfloreslending.com/states/nevada
-- https://teamfloreslending.com/mortgage-calculator
-- https://teamfloreslending.com/loans
-- https://teamfloreslending.com/commercial-financing
-- https://teamfloreslending.com/tools
-- https://teamfloreslending.com/learn
-- https://teamfloreslending.com/tools/document-checklist
-- https://teamfloreslending.com/tools/which-loan
-- https://teamfloreslending.com/about
-- https://teamfloreslending.com/contact
-- https://teamfloreslending.com/privacy
-- https://teamfloreslending.com/disclosures-and-licenses
-- https://teamfloreslending.com/terms
-- https://teamfloreslending.com/accessibility
+- https://www.teamfloreslending.com/
+- https://www.teamfloreslending.com/buy-a-home
+- https://www.teamfloreslending.com/first-time-buyer
+- https://www.teamfloreslending.com/down-payment-help
+- https://www.teamfloreslending.com/fha-loans
+- https://www.teamfloreslending.com/va-loans
+- https://www.teamfloreslending.com/refinance
+- https://www.teamfloreslending.com/rate-and-term-refinance
+- https://www.teamfloreslending.com/va-refinance
+- https://www.teamfloreslending.com/cash-out-refinance
+- https://www.teamfloreslending.com/conventional-loans
+- https://www.teamfloreslending.com/jumbo-loans
+- https://www.teamfloreslending.com/states/nevada/henderson
+- https://www.teamfloreslending.com/states/nevada/las-vegas
+- https://www.teamfloreslending.com/states/nevada/summerlin
+- https://www.teamfloreslending.com/states/nevada/north-las-vegas
+- https://www.teamfloreslending.com/states/nevada/reno
+- https://www.teamfloreslending.com/states/nevada/boulder-city
+- https://www.teamfloreslending.com/states/nevada/fha-loans
+- https://www.teamfloreslending.com/states/nevada/va-loans
+- https://www.teamfloreslending.com/states/nevada/down-payment-help
+- https://www.teamfloreslending.com/reviews
+- https://www.teamfloreslending.com/where-we-lend
+- https://www.teamfloreslending.com/states/nevada
+- https://www.teamfloreslending.com/mortgage-calculator
+- https://www.teamfloreslending.com/loans
+- https://www.teamfloreslending.com/commercial-financing
+- https://www.teamfloreslending.com/tools
+- https://www.teamfloreslending.com/learn
+- https://www.teamfloreslending.com/tools/document-checklist
+- https://www.teamfloreslending.com/tools/which-loan
+- https://www.teamfloreslending.com/about
+- https://www.teamfloreslending.com/contact
+- https://www.teamfloreslending.com/privacy
+- https://www.teamfloreslending.com/disclosures-and-licenses
+- https://www.teamfloreslending.com/terms
+- https://www.teamfloreslending.com/accessibility
 
 ### Pages kept as noindex drafts (15, not in the sitemap, not linked)
 
-- https://teamfloreslending.com/states/nevada/southern-highlands
-- https://teamfloreslending.com/get-started
-- https://teamfloreslending.com/states/arizona
-- https://teamfloreslending.com/states/florida
-- https://teamfloreslending.com/states/tennessee
-- https://teamfloreslending.com/states/virginia
-- https://teamfloreslending.com/states/california
-- https://teamfloreslending.com/states/oregon
-- https://teamfloreslending.com/states/texas
-- https://teamfloreslending.com/states/utah
-- https://teamfloreslending.com/states/washington
-- https://teamfloreslending.com/non-qm-loans
-- https://teamfloreslending.com/dscr-investor-loans
-- https://teamfloreslending.com/reno-mortgage-loan-officer
-- https://teamfloreslending.com/sparks-mortgage-loan-officer
+- https://www.teamfloreslending.com/states/nevada/southern-highlands
+- https://www.teamfloreslending.com/get-started
+- https://www.teamfloreslending.com/states/arizona
+- https://www.teamfloreslending.com/states/florida
+- https://www.teamfloreslending.com/states/tennessee
+- https://www.teamfloreslending.com/states/virginia
+- https://www.teamfloreslending.com/states/california
+- https://www.teamfloreslending.com/states/oregon
+- https://www.teamfloreslending.com/states/texas
+- https://www.teamfloreslending.com/states/utah
+- https://www.teamfloreslending.com/states/washington
+- https://www.teamfloreslending.com/non-qm-loans
+- https://www.teamfloreslending.com/dscr-investor-loans
+- https://www.teamfloreslending.com/reno-mortgage-loan-officer
+- https://www.teamfloreslending.com/sparks-mortgage-loan-officer
 
-Every page on www.teamfloreslending.com redirects to the same path on https://teamfloreslending.com (vercel.json).
+www is the main version. Vercel's domain settings send teamfloreslending.com to www in one hop; vercel.json has no host redirect, so there is no loop.
+
+### Re-check after the round of fixes (2026-11-28)
+
+Lighthouse mobile, median of 6 runs, production build with the www domain, the LeyLine logo, the brighter hero and the commercial menu.
+
+| Page | Performance | Accessibility | Best practices | SEO | LCP | TBT | CLS |
+|---|---|---|---|---|---|---|---|
+| Home `/` | **98** | 100 | 100 | 69 | 0.96 s | 213 ms | 0 |
+| `/commercial-financing` | **98** | 100 | 100 | 69 | 2.42 s | 67 ms | 0 |
+| `/states/nevada/henderson` | **99** | 100 | 100 | 69 | 1.39 s | 129 ms | 0 |
+
+New contrast pairs: Submit a Deal gold on navy 7.24:1 (hover navy on gold 7.24:1); hero headline over the left cream gradient, worst case
+over the photo's darkest roofs, 11.21:1; the green "Nevada" 4.67:1 to 5.14:1 (large text, needs 3:1); intro links gold on navy 7.24:1.
 
 ## Notes
 - All page text is in the prerendered HTML. With JavaScript off, every page has the same visible words as with it on, except the calculator widget itself; its explanation and an example are static text.
