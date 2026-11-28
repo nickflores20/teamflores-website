@@ -340,10 +340,10 @@ export function Home() {
             {QUICK.map((q) => (
               <li key={q.id} className="n-qcard">
                 <Link to={q.to}>
-                  <Icon name={q.icon} size="lg" />
+                  <span className="n-qcard__ic" aria-hidden="true"><Icon name={q.icon} size="lg" /></span>
                   <strong>{q.label}</strong>
                   <span>{q.line1}</span>
-                  <em>{q.cta}</em>
+                  <em>{q.cta} <span aria-hidden="true">&rarr;</span></em>
                 </Link>
               </li>
             ))}
@@ -368,6 +368,8 @@ export function Home() {
         </div>
       </section>
 
+      {/* A slim photo accent between sections, under a soft green wash. Decorative. */}
+      <div className="n-strip" aria-hidden="true"><Stock slot="aerial-pools" kind="wide" sizes="100vw" /></div>
       <section className="n-section n-bg-white" aria-labelledby="h-how">
         <HowSection />
       </section>
@@ -393,7 +395,7 @@ export function Home() {
         </div>
       </section>
 
-      <section className="n-section n-bg-warm" aria-labelledby="h-rev">
+      <section className="n-section n-deep n-dark n-revband" aria-labelledby="h-rev">
         <div className="n-wrap">
           <Eyebrow>Reviews</Eyebrow>
           <h2 id="h-rev">What do clients say?</h2>

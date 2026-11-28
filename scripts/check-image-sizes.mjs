@@ -45,7 +45,7 @@ for (const width of [1440, 1280, 375]) {
       // Sharpness: the file the browser picked must be at least 1.5 times the width it is shown at (2 times for the home hero photo).
       // The home hero portrait is the owner's choice (2026-11-28): up to 280px from the 336px headshot, never enlarged (at most 1x native).
       const need = i.nick ? i.w : (i.hero ? 2 : 1.5) * i.w;
-      if (!/brand_assets\/(sunnyhill-logo|equal-housing|leyline-logo)/.test(i.src) && !/home-golden-bg/.test(i.src) && i.file + 0.5 < need) bad.push(`${path} @${width}: ${i.src.split('/').pop()} is ${i.file}px wide but shown at ${Math.round(i.w)}px (needs ${Math.round(need)}px)`);
+      if (!/brand_assets\/(sunnyhill-logo|equal-housing|leyline-logo)/.test(i.src) && !/home-(golden|dusk)-bg/.test(i.src) && i.file + 0.5 < need) bad.push(`${path} @${width}: ${i.src.split('/').pop()} is ${i.file}px wide but shown at ${Math.round(i.w)}px (needs ${Math.round(need)}px)`);
       const logo = /brand_assets\/(sunnyhill-logo|equal-housing|leyline-logo)/.test(i.src); // logos come only at the size supplied
       if (!logo && nw && i.w > nw * (i.nick ? 1 : 0.6) + 0.5) bad.push(`${path} @${width}: ${i.src.split('/').pop()} shown ${Math.round(i.w)}px of native ${nw}px (${Math.round((i.w / nw) * 100)}%)`);
       const slot = (i.src.match(/\/stock\/(.+?)-(?:hero|wide|tile|portrait|bg|square)-\d+/) || [])[1];

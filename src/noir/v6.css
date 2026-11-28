@@ -1023,3 +1023,40 @@ main .n-qcard span, main .n-review p, main .n-ll__card p { max-width: none; }
 .n-how6__photo img { aspect-ratio: 4 / 3; object-fit: cover; box-shadow: 0 2px 6px rgba(46, 40, 20, 0.08), 0 18px 40px rgba(46, 40, 20, 0.14); }
 /* About 30 percent less vertical padding between sections. */
 main > .n-section { padding-top: clamp(48px, 6.2vw, 88px); padding-bottom: clamp(48px, 6.2vw, 88px); }
+
+/* ───────── Design pass, Part 3: residential (SunnyHill, warm and homey) ───────── */
+/* Hero: Nick's photo and name card are one unit on the right, lined up with the headline. */
+@media (min-width: 900px) {
+  .n-home--warm .n-home__grid { align-items: start; }
+  .n-nick { align-self: start; margin-top: 8px; background: rgba(255, 255, 255, 0.94); border-radius: 28px; padding: 24px 28px 20px;
+    box-shadow: 0 2px 6px rgba(16, 55, 20, 0.08), 0 24px 56px rgba(16, 55, 20, 0.18); }
+  .n-nick figcaption { background: transparent; box-shadow: none; padding: 0; }
+}
+/* Warm palette: soft cream, a pale sunny yellow, and deep green, alternating. */
+.theme-residential main > .n-section.n-bg-white { background: #FBF7EE; }
+.theme-residential main > .n-section.n-bg-warm { background: #FFF4D6; }
+.theme-residential main > .n-section.n-deep { background: #103714; }
+.theme-residential .n-home--warm { background-color: #FBF7EE; }
+/* "What do you want to do?" cards: a green icon circle, a lift on hover, a green arrow link. */
+.n-qcard__ic { display: inline-grid; place-items: center; width: 56px; height: 56px; border-radius: 50%; background: var(--green); color: #FFFFFF; margin-bottom: 8px; }
+.n-qcard__ic .n-i { color: #FFFFFF; }
+.n-qcard a { background: #FFFFFF; }
+.n-qcard em span { display: inline-block; transition: transform 200ms var(--ease-out); }
+@media (hover: hover) and (pointer: fine) { .n-qcard a:hover em span { transform: translateX(4px); } }
+/* Reviews: a deep green band, cream cards with big serif quote marks. */
+.n-revband .n-note, .n-revband .n-note a { color: #F4EBD2; }
+.n-revband .n-ragg, .n-revband .n-ragg * { color: #FFFFFF; }
+.n-home-reviews .n-review { position: relative; background: #FBF7EE; border: 0; padding: 56px 28px 28px; box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12), 0 22px 48px rgba(0, 0, 0, 0.22); }
+.n-home-reviews .n-review::before { content: "\201C"; position: absolute; left: 22px; top: 2px; font: 600 4.5rem/1 var(--serif); color: #C9A24B; }
+.n-home-reviews .n-review p { color: #2E2E2E; }
+.n-revband .n-selected, .n-revband .n-selected * { color: #2E2E2E; }
+/* A slim photo strip between sections, under a soft green wash. */
+.n-strip { position: relative; height: clamp(120px, 14vw, 200px); overflow: hidden; }
+.n-strip .n-stock, .n-strip img { display: block; width: 100%; height: 100%; object-fit: cover; border-radius: 0; }
+.n-strip::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(16, 55, 20, 0.28), rgba(16, 55, 20, 0.42)); }
+@media (prefers-reduced-motion: reduce) { .n-qcard em span { transition: none; } }
+/* The review summary on the green band: white text, gold link (the h2/strong rules above set dark ink). */
+.n-revband .n-rating, .n-revband .n-rating span, .n-revband .n-rating strong { color: #FFFFFF; }
+.n-revband .n-rating .n-link, .n-revband > .n-wrap > .n-note .n-link { color: #FAC03B; text-decoration-color: #FAC03B; }
+.n-revband .n-link:focus-visible { outline: 2px solid #FAC03B; outline-offset: 2px; }
+.theme-residential .n-meet { background: #FFF4D6; }

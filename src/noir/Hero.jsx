@@ -72,15 +72,15 @@ const Chips = ({ goal }) => (
   </ul>
 );
 
-// The golden-hour photo, on screens 900px and wider only. Phones get a warm sunset-to-cream gradient instead and download nothing, so the
+// The dusk neighborhood photo (sunset over the mountains), on screens 900px and wider only. Phones get a warm sunset-to-cream gradient instead and download nothing, so the
 // headline is the first big thing on screen. The preload in src/lib/seo.js carries the same media rule.
 const GOLDEN = [800, 1400, 2000];
 const HeroPhoto = () => (
   <picture className="n-home__bg">
     <source media="(max-width: 899px)" srcSet="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" />
-    <source type="image/avif" srcSet={GOLDEN.map((w) => `/stock/home-golden-bg-${w}.avif ${w}w`).join(', ')} sizes={HERO_SIZES} />
-    <source type="image/webp" srcSet={GOLDEN.map((w) => `/stock/home-golden-bg-${w}.webp ${w}w`).join(', ')} sizes={HERO_SIZES} />
-    <img src="/stock/home-golden-bg-1400.webp" alt="" width="2000" height="1125" loading="eager" decoding="async" fetchPriority="high" />
+    <source type="image/avif" srcSet={GOLDEN.map((w) => `/stock/home-dusk-bg-${w}.avif ${w}w`).join(', ')} sizes={HERO_SIZES} />
+    <source type="image/webp" srcSet={GOLDEN.map((w) => `/stock/home-dusk-bg-${w}.webp ${w}w`).join(', ')} sizes={HERO_SIZES} />
+    <img src="/stock/home-dusk-bg-1400.webp" alt="" width="2000" height="1125" loading="eager" decoding="async" fetchPriority="high" />
   </picture>
 );
 
