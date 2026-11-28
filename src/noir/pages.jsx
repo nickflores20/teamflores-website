@@ -1124,6 +1124,20 @@ export function CalculatorPage() {
           <h2>What does the result mean?</h2>
           <p>The result is an estimate of a monthly payment and of how a loan balance changes over time, based only on the numbers you entered. It is an educational estimate, not a quote.</p>
           <p>Real payments depend on the loan program, your finances, the property, and underwriting approval. Talk with a loan officer before you rely on any estimate.</p>
+          <h3>What does a sample result look like?</h3>
+          <p>After you enter your own numbers, the result panel shows these lines, in this order:</p>
+          {/* A sample of the result's layout, in plain HTML for readers and crawlers. No figures: a sample payment is a rate and payment claim
+              that needs compliance approval first. */}
+          <dl className="n-calcsample" aria-label="Sample result layout">
+            <div><dt>Estimated monthly payment</dt><dd>The total of the lines below, for one month.</dd></div>
+            <div><dt>Principal and interest</dt><dd>Worked out from the loan amount (home price minus down payment), the rate you typed and the term.</dd></div>
+            <div><dt>Property tax</dt><dd>Your yearly property tax estimate, divided by 12.</dd></div>
+            <div><dt>Homeowners insurance</dt><dd>Your yearly insurance estimate, divided by 12.</dd></div>
+            <div><dt>Mortgage insurance</dt><dd>Only if you entered a mortgage insurance rate. The calculator drops it partway through the loan; when real mortgage insurance ends depends on the loan program.</dd></div>
+            <div><dt>Total interest and payoff schedule</dt><dd>The interest over the whole term, and a year-by-year table and chart of how the balance goes down.</dd></div>
+          </dl>
+          <p>Every figure in a real result comes only from what you typed. When you are ready to see your own numbers, <Link className="n-link" to="/get-started">talk with Nick</Link>.</p>
+          <p><Pending>COMPLIANCE: a worked example with figures (a sample price, rate and payment) can be added here only with approved wording and the required disclosures</Pending></p>
           <h2>What does the calculator leave out?</h2>
           <p>It does not show closing costs, HOA dues, or your actual loan terms, which depend on the loan program, your finances, the property, and underwriting approval.</p>
         </div>
