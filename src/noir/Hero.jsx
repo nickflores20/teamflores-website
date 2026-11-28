@@ -8,7 +8,7 @@ import { OFFICER, COMPANY, SHOW_HEADSHOT, ZILLOW_PROFILE, NMLS_PERSON_URL } from
 import { nickStateCodes } from '../content/states';
 import { stateLink } from '../content/state-info';
 import { ZILLOW } from '../content/reviews';
-import { Stock, HERO_SIZES } from './stock';
+import { HERO_SIZES } from './stock';
 import StateOptions, { nameOf } from './StateOptions';
 import { Icon } from './icons';
 import Stars from './Stars';
@@ -72,6 +72,18 @@ const Chips = ({ goal }) => (
   </ul>
 );
 
+// The golden-hour photo, on screens 900px and wider only. Phones get a warm sunset-to-cream gradient instead and download nothing, so the
+// headline is the first big thing on screen. The preload in src/lib/seo.js carries the same media rule.
+const GOLDEN = [800, 1400, 2000];
+const HeroPhoto = () => (
+  <picture className="n-home__bg">
+    <source media="(max-width: 899px)" srcSet="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" />
+    <source type="image/avif" srcSet={GOLDEN.map((w) => `/stock/home-golden-bg-${w}.avif ${w}w`).join(', ')} sizes={HERO_SIZES} />
+    <source type="image/webp" srcSet={GOLDEN.map((w) => `/stock/home-golden-bg-${w}.webp ${w}w`).join(', ')} sizes={HERO_SIZES} />
+    <img src="/stock/home-golden-bg-1400.webp" alt="" width="2000" height="1125" loading="eager" decoding="async" fetchPriority="high" />
+  </picture>
+);
+
 // Nick, large: the 336px headshot shown at 200px (the file is 1.68 times its display size, inside the sharpness rule), in a circle with a thin gold ring.
 const NickPortrait = () => (
   <figure className="n-nick">
@@ -120,7 +132,7 @@ export default function Hero({ children }) {
   const [goal, setGoal] = useState('buy');
   return (
     <header className="n-home n-home--warm">
-      <Stock slot="home-golden" kind="bg" className="n-home__bg" eager fetchHigh sizes={HERO_SIZES} sharp={1} />
+      <HeroPhoto />
       <div className="n-wrap n-home__grid">
         <div className="n-home__text">
           <h1>Home loans in <span className="n-home__hl">Nevada</span>, explained plainly.</h1>

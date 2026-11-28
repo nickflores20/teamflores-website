@@ -956,3 +956,10 @@ main > .n-section { padding-top: clamp(72px, 9vw, 128px); padding-bottom: clamp(
 .n-home__main img, .n-home__small, .n-officer, .n-usmap__map svg .n-usmap__over.is-nick, .n-usmap__map svg .n-usmap__nickg, .n-hcard .b--typing u, .n-marq__track, .n-how6__steps li .n-how6__bar { animation: none !important; }
 .n-how6__steps li.is-on .n-how6__bar { transform: scaleY(0); }
 .n-motion { display: none !important; }
+
+/* Phones: no photo download; a warm sunset-to-cream gradient taken from the photo's colors, so the headline is the first big thing. */
+@media (max-width: 899px) {
+  .n-home--warm { background: linear-gradient(180deg, #F7DEC0 0, #FBEBD8 180px, #FBF8F1 360px); }
+  .n-home__bg { display: none; }
+  .n-home--warm::after { display: none; }
+}

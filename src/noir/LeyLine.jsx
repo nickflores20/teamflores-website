@@ -25,7 +25,7 @@ export function LeyLineBanner({ variant = 'small' }) {
               <li>CRE acquisitions and refinancing</li>
             </ul>
           </div>
-          <Link className="n-btn n-ll__btn n-ll__btn--gold" to="/commercial-financing">Learn more</Link>
+          <Link className="n-btn n-ll__btn n-ll__btn--gold" to="/commercial-financing">Learn more<span className="n-sr"> about commercial financing with LeyLine Lending</span></Link>
         </div>
       </section>
     );
@@ -34,7 +34,7 @@ export function LeyLineBanner({ variant = 'small' }) {
     <aside className="n-ll n-ll__strip" aria-label="Commercial financing">
       <div className="n-wrap n-ll__stripin">
         <p>Financing a commercial project? LeyLine Lending handles commercial real estate, construction, and data centers.</p>
-        <Link className="n-ll__more" to="/commercial-financing">Learn more</Link>
+        <Link className="n-ll__more" to="/commercial-financing">Learn more<span className="n-sr"> about LeyLine Lending</span></Link>
       </div>
     </aside>
   );

@@ -41,7 +41,7 @@ export const ARTICLES = {
         'An FHA loan is for a home you will live in. It is not meant for investment properties. [HUD defines an owner occupant](hudOwnerOcc).',
       ] },
       { h: 'How much do I need for a down payment?', blocks: [
-        'HUD says your down payment can be as low as 3.5 percent of the purchase price. Check the rule on [HUD\'s site](hudFha) before you plan around it.',
+        'HUD sets the minimum down payment for an FHA loan, and it can be lower than many buyers expect. This site does not quote the figure; read the current rule on [HUD\'s site](hudFha) before you plan around it.',
         'Most buyers need cash for more than the down payment. Closing costs, prepaid items, and moving costs add up. Ask Nick for an estimate early, so the total does not surprise you.',
       ] },
       { h: 'Do FHA loans require mortgage insurance?', blocks: [
