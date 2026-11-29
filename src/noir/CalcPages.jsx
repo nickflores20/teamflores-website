@@ -5,7 +5,7 @@ import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import Page, { PageHero, Band, rich } from './Noir';
 import { QuickAnswers } from './pages';
-import { RelatedArticles } from './Learn';
+import { RelatedArticles } from './Related';
 import { Icon } from './icons';
 import { WIDGETS } from '../calc/Calculators';
 import { CALCS, CALC_ORDER, CALC_DISCLAIMER, HELPER_GOALS, calcPath, recommend } from '../content/calculators';

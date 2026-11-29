@@ -28,7 +28,7 @@ import { stateName, nickStateCodes, companyOnlyStateCodes } from '../content/sta
 import { STATE_INFO } from '../content/state-info';
 import { FAQS, stateFaqs } from '../content/faqs';
 import { LeyLineBanner } from './LeyLine';
-import { RelatedArticles } from './Learn';
+import { RelatedArticles } from './Related';
 import { LOAN_ARTICLES } from '../content/learn';
 
 // Short sourced answers (src/content/faqs.js), always open. The FAQPage schema is built from the same list, so it only holds what is shown here.

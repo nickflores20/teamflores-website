@@ -208,8 +208,7 @@ export const CALCS = {
   },
 };
 
-export const CALC_ORDER = ['home-affordability', 'mortgage-payment', 'refinance', 'rent-vs-buy', 'amortization', 'home-equity', 'mortgage-payoff', 'down-payment', 'va-housing-allowance', 'debt-consolidation'];
-export const calcPath = (slug) => `/calculators/${slug}`;
+export { CALC_ORDER, calcPath } from './calc-meta';
 
 // "Not sure which one?" Three questions, one answer. Plain data: buying or refinancing, the main goal, military yes or no.
 export const HELPER_GOALS = {

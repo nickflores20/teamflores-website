@@ -94,8 +94,10 @@ main > .n-section:nth-of-type(even) { background: var(--warm); }
 @media (hover: hover) and (pointer: fine) { .r-nick__rating:hover span { text-decoration: underline; } }
 @media (max-width: 899px) {
   .r-hero__grid { grid-template-columns: minmax(0, 1fr); gap: 36px; }
-  .r-nick { justify-self: start; width: 240px; }
-  .r-nick img { width: 240px; }
+  /* Phones: a compact row, the photo at 120px beside his name, so the headline stays the largest thing on the first screen. */
+  .r-nick { justify-self: stretch; width: auto; display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 16px; align-items: center; }
+  .r-nick img { width: 120px; border-radius: 16px; }
+  .r-nick figcaption { margin-top: 0; }
 }
 
 /* Trust row: small gray text on white, thin dividers. */

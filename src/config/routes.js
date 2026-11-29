@@ -1,6 +1,6 @@
 import { STATE_ORDER, STATE_INFO } from '../content/state-info';
 import { stateName } from '../content/states';
-import { CALCS, CALC_ORDER, calcPath } from '../content/calculators';
+import { CALC_META as CALCS, CALC_ORDER, calcPath } from '../content/calc-meta';
 import { LEARN, LEARN_ORDER, learnPath } from '../content/learn';
 
 // Route table: single source for the router, prerender, sitemap and SEO tags.

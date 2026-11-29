@@ -213,6 +213,29 @@ Contrast (WCAG AA for all text): #141414 on white 18.42:1, on #F5F3EF 16.62:1; g
 the gold step numbers use a deeper gold (#8C6A22, 5.00:1); navy on the gold button 7.24:1; the hero note on navy 11.29:1. The small gold icons
 and divider lines (#C9A24B) are decorative. Screenshots: screenshots/design-reset/.
 
+### Round 6 (2026-11-28)
+
+Lighthouse mobile, median of 7 runs (this machine ran about 2 points slower than in the design reset: the design-reset build measured 97 on Home
+the same day, against 99 before):
+
+| Page | Performance | Accessibility | Best practices | LCP | TBT | CLS |
+|---|---|---|---|---|---|---|
+| `/` | **98** | 100 | 100 | 1.02 s | 171 ms | 0 |
+| `/calculators/mortgage-payment` | **99** | 100 | 100 | 0.92 s | 142 ms | 0 |
+| `/commercial-financing` | **91** | 100 | 100 | 2.98 s | 167 ms | 0 |
+| `/states/arizona` | **94** | 100 | 100 | 2.71 s | 155 ms | 0 |
+
+Below 95 on two pages: on /commercial-financing and the state pages the largest thing on a phone screen is now the full-bleed skyline photo
+(round 6 asked for it), so LCP waits on that image and on the first layout. Both are preloaded. The way to 95+ there is to show the photo from
+tablet width up and a solid dark hero on phones; not done without the owner's say.
+
+Fixes made while measuring: the calculator, Learn, commercial and Get started pages load as their own chunks (loaded before hydration on their
+own routes, so the prerendered HTML matches); the browser no longer rebuilds the JSON-LD on client-side moves (the prerendered page has its
+own); the calculator page text moved out of the main bundle (main JS 108 KB to 85 KB gzipped); Nick's photo is preloaded on Home and shows as
+a 120px row on phones so the headline is the largest element. axe clean on all 73 routes; no sideways scroll; tap targets 44px; the
+Residential switch on the commercial header is white (the green was 3.36:1 on deep navy). Calculators: scripts/check-calculators.mjs passes
+(normal, zero, blank, huge, junk and negative inputs on all ten). Screenshots: screenshots/round-6/.
+
 ## Notes
 - All page text is in the prerendered HTML. With JavaScript off, every page has the same visible words as with it on, except the calculator widget itself; its explanation and an example are static text.
 - Scores move a few points run to run.

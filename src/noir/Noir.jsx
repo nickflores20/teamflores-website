@@ -804,10 +804,10 @@ export function TextNick() {
   const { pathname } = useLocation();
   if (isCommercialPath(pathname)) return null;
   return (
-    <div className="n-textnick">
+    <aside className="n-textnick" aria-label="Text or call Nick">
       <a className="n-textnick__sms" href="sms:+17024976370"><Icon name="quote" size="sm" />Text Nick<span className="n-sr"> at {OFFICER.phoneDisplay}</span></a>
       <a className="n-textnick__tel" href={OFFICER.phoneHref}><Icon name="phone" size="sm" />Call Nick<span className="n-sr"> at {OFFICER.phoneDisplay}</span></a>
-    </div>
+    </aside>
   );
 }
 

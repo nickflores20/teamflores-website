@@ -1,19 +1,24 @@
 import { VIDEOS, watchUrl } from '../content/videos';
 import {
-  ALLOW_INDEXING, SITE_URL, BRAND_NAME, OFFICER, COMPANY, ZILLOW_PROFILE, LINKEDIN_URL, NMLS_PERSON_URL, NMLS_COMPANY_URL,
+  SITE_URL, BRAND_NAME, OFFICER, COMPANY, ZILLOW_PROFILE, LINKEDIN_URL, NMLS_PERSON_URL, NMLS_COMPANY_URL,
 } from '../config/site';
 import { ARTICLES } from '../content/articles';
 import { OFFICE } from '../config/office';
 import { nickStateCodes, stateName } from '../content/states';
-import { faqsFor, faqPlain } from '../content/faqs';
+import { FAQS, stateFaqs, faqPlain } from '../content/faqs';
 import LEYLINE_LOGO from '../content/leyline-logo.json';
+
+// Which questions a page's FAQPage schema uses: exactly the list the page shows.
+const faqsFor = (route) => {
+  if (route.kind === 'calc') return (CALCS[route.calc] && CALCS[route.calc].faqs) || [];
+  return route.kind === 'state' ? stateFaqs(route.code) : (['article', 'commercial'].includes(route.kind) && FAQS[route.slug]) || [];
+};
 
 const OG_IMAGE = `${SITE_URL}/assets/og-image.jpg`;
 
-export const canonicalFor = (path) => `${SITE_URL}${path === '/' ? '/' : path}`;
+import { canonicalFor, robotsContent } from './seo-lite';
 
-export const robotsContent = (route) =>
-  ALLOW_INDEXING && !route.noindexAlways ? 'index, follow' : 'noindex, nofollow';
+export { canonicalFor, robotsContent };
 
 // Where Nick works comes from the states data (never typed here).
 const areaServed = () =>
@@ -211,6 +216,8 @@ function preloadTags(route) {
   const tags = FONT_PRELOADS.map((h) => '<link rel="preload" href="' + h + '" as="font" type="font/woff2" crossorigin />');
   // The home page's largest image is the hero photo. Preload the same file the browser will choose (matches the srcset and sizes in stock.jsx),
   // first in the head, ahead of the fonts, so it is requested first.
+  // Home: Nick's headshot is the largest image in the hero.
+  if (route.path === '/') tags.unshift('<link rel="preload" as="image" type="image/avif" href="/brand_assets/nick-336.avif" fetchpriority="high" />');
   // The commercial hero photo is that page's largest image: fetched first, the same file the image tag will pick.
   if (route.path === '/commercial-financing') {
     const hero = stockManifest['sky-tx'].kinds.bg;

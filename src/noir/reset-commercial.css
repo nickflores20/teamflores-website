@@ -188,3 +188,8 @@
   .c-btn:active, .c-btn--line:hover .c-arrow { transform: none; }
   [data-fade].is-pre { opacity: 1; transform: none; }
 }
+
+/* The Residential | Commercial switch on the dark header: white text, a hairline border. */
+.theme-commercial .n-switch a.n-switch__res { color: #FFFFFF; border-color: rgba(255, 255, 255, 0.35); background: transparent; }
+.theme-commercial .n-switch a.n-switch__res:focus-visible { outline: 2px solid var(--c-gold); outline-offset: 2px; }
+.c-contact__row a { display: inline-flex; align-items: center; min-height: 44px; }
