@@ -227,7 +227,7 @@ const vis = (p, sel) => p.locator(sel).isVisible();
   await p.goto(base + '/', { waitUntil: 'networkidle' });
   await p.waitForTimeout(400);
   ok('reduced motion: no section is armed (hidden)', (await p.locator('.n-fade.is-armed').count()) === 0);
-  ok('reduced motion: the hero photo tiles have no animation', await p.locator('.r-tile img').first().evaluate((e) => getComputedStyle(e).animationName === 'none'));
+  ok('reduced motion: the hero photo has no animation', await p.locator('.r-nick img').first().evaluate((e) => getComputedStyle(e).animationName === 'none'));
   ok('reduced motion: nothing is animating', await p.evaluate(() => document.getAnimations().length === 0));
   await ctx.close();
   const c2 = await browser.newContext({ viewport: { width: 1280, height: 900 } });

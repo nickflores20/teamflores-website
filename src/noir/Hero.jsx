@@ -1,33 +1,21 @@
-// Home hero (design reset, 2026-11-28): white. Left: the headline, one line, the Get started form. Right: three rounded photo tiles that
-// overlap a little (an illustrated home, a kitchen, two people holding a key; none is a real client, home or sale). No background photo.
-// Nothing here moves on its own. The goal and state chosen in the form carry into /get-started (query string); the form is a plain GET
-// form, so it works without script too. No state is chosen until the visitor picks one.
+// Home hero (round 6, 2026-11-28): white. Left: the headline and the Get started form. Right: Nick's headshot in one large rounded
+// rectangle (300px, from the 336px source, never enlarged), his name and title, phone, and the Zillow rating under it. Nothing moves.
+// The goal and state chosen in the form carry into /get-started (query string); the form is a plain GET form, so it works without script.
+// No state is chosen until the visitor picks one.
 import { useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
-import { OFFICER, ZILLOW_PROFILE, NMLS_PERSON_URL } from '../config/site';
-import { nickStateCodes } from '../content/states';
+import { useNavigate } from 'react-router-dom';
+import { OFFICER, COMPANY, ZILLOW_PROFILE } from '../config/site';
 import { ZILLOW } from '../content/reviews';
-import { Stock } from './stock';
-import StateOptions, { nameOf } from './StateOptions';
+import StateOptions from './StateOptions';
 import Stars from './Stars';
 import { GuessLine, NickNotice } from './GuessNote';
 import { useGeoState } from '../lib/useGeoState';
-import { Pending } from './Noir';
-
-// "Arizona, California, ... and Washington": Nick's licensed states, from the data (never typed into copy), in alphabetical order.
-const licensedList = () => {
-  const names = nickStateCodes().map(nameOf).sort();
-  return names.length > 1 ? `${names.slice(0, -1).join(', ')}, and ${names[names.length - 1]}` : names.join('');
-};
 
 export const HERO_GOALS = [
   { v: 'buy', label: 'Buying' },
   { v: 'refinance', label: 'Refinancing' },
   { v: 'equity', label: 'Equity' },
 ];
-
-// Nick's experience, from his own LinkedIn About ("more than 25 years"). FACTS.md asks for his confirmation of any years.
-export const YEARS_LINE = '25+ years in mortgage lending';
 
 function GetStartedCard({ goal, setGoal }) {
   const nav = useNavigate();
@@ -69,40 +57,24 @@ function GetStartedCard({ goal, setGoal }) {
   );
 }
 
-// Three photo tiles, a little overlapped. The first is the largest and loads first.
-const HeroTiles = () => (
-  <div className="r-tiles">
-    <Stock slot="home-keys" kind="portrait" className="r-tile r-tile--a" eager fetchHigh sizes="(min-width: 900px) 300px, 46vw" />
-    <Stock slot="ai-residential-home" kind="portrait" className="r-tile r-tile--b" eager sizes="(min-width: 900px) 220px, 34vw" sharp={1} />
-    <Stock slot="kitchen" kind="square" className="r-tile r-tile--c" eager sizes="(min-width: 900px) 200px, 30vw" />
-  </div>
+// Nick, large: the 336px headshot shown at 300px (never enlarged past the source), no frame or shadow.
+const NickHero = () => (
+  <figure className="r-nick">
+    <picture>
+      <source type="image/avif" srcSet="/brand_assets/nick-336.avif" />
+      <source type="image/webp" srcSet="/brand_assets/nick-336.webp" />
+      <img src="/brand_assets/nick-336.webp" alt={`${OFFICER.name}, ${OFFICER.title} at ${COMPANY.name}`} width="300" height="379" loading="eager" decoding="async" fetchPriority="high" />
+    </picture>
+    <figcaption>
+      <span className="r-nick__name">{OFFICER.name}, {OFFICER.title}, {COMPANY.name}</span>
+      <a className="n-link" href={OFFICER.phoneHref}>{OFFICER.phoneDisplay}</a>
+      <a className="r-nick__rating" href={ZILLOW_PROFILE} target="_blank" rel="noopener noreferrer">
+        <Stars value={ZILLOW.rating} source="Zillow" />
+        <span>{ZILLOW.rating} on Zillow ({ZILLOW.count} reviews)</span>
+      </a>
+    </figcaption>
+  </figure>
 );
-
-export function TrustRow() {
-  const n = nickStateCodes().length;
-  return (
-    <ul className="n-trust" aria-label="Credentials">
-      <li>
-        <div className="n-trust__r"><Stars value={ZILLOW.rating} source="Zillow" /><strong>{ZILLOW.rating} on Zillow</strong></div>
-        <span>{ZILLOW.count} reviews. <a className="n-link" href={ZILLOW_PROFILE} target="_blank" rel="noopener noreferrer">Zillow profile</a></span>
-      </li>
-      <li>
-        <strong>NMLS #{OFFICER.nmls}</strong>
-        <span><a className="n-link" href={NMLS_PERSON_URL} target="_blank" rel="noopener noreferrer">NMLS Consumer Access</a></span>
-      </li>
-      {n > 0 && (
-        <li>
-          <strong>Licensed in {n} states</strong>
-          <span><Link className="n-link" to="/where-we-lend">See the states</Link></span>
-        </li>
-      )}
-      <li>
-        <strong>{YEARS_LINE}</strong>
-        <span><Link className="n-link" to="/about">About Nick</Link> <Pending>NICK: confirm the years (from your LinkedIn: more than 25 years). FACTS.md asks you to confirm any years</Pending></span>
-      </li>
-    </ul>
-  );
-}
 
 export default function Hero({ children }) {
   const [goal, setGoal] = useState('buy');
@@ -111,10 +83,9 @@ export default function Hero({ children }) {
       <div className="n-wrap r-hero__grid">
         <div className="r-hero__text">
           <h1>Home loans, explained plainly.</h1>
-          <p className="n-home__lead">Licensed in {licensedList()}.</p>
           <GetStartedCard goal={goal} setGoal={setGoal} />
         </div>
-        <HeroTiles />
+        <NickHero />
       </div>
       {children}
     </header>

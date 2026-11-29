@@ -81,7 +81,7 @@ const newPage = async (opts = {}) => {
   ok('headline: the H1 reads one plain sentence', /^Home loans, explained plainly\.$/.test((await h1.evaluate((e) => e.textContent)).replace(/\s+/g, ' ').trim()));
   await page.clock.runFor(2600);
   ok('headline: no word cycles in the headline (nothing moves by itself)', (await page.locator('.n-cycle__word').count()) === 0);
-  ok('headline: the lead lists the licensed states', /Licensed in Arizona, .*and Washington\./.test(await page.locator('.n-home__lead').innerText()));
+  ok('hero: Nick\'s photo with his name, phone and Zillow rating under it', (await page.locator('.r-nick img').count()) === 1 && /Division Director/.test(await page.locator('.r-nick figcaption').innerText()) && /on Zillow \(\d+ reviews\)/.test(await page.locator('.r-nick figcaption').innerText()));
   await ctx.close();
 }
 {
@@ -104,7 +104,7 @@ const newPage = async (opts = {}) => {
     armed: document.querySelectorAll('.is-armed').length,
     reveal: [...document.querySelectorAll('[data-reveal]')].filter((e) => getComputedStyle(e).opacity !== '1').length,
     headings: [...document.querySelectorAll('main h2')].filter((e) => getComputedStyle(e).clipPath !== 'none').length,
-    heroImg: getComputedStyle(document.querySelector('.r-tile img')).animationName,
+    heroImg: getComputedStyle(document.querySelector('.r-nick img')).animationName,
     tile: getComputedStyle(document.querySelector('.r-loan')).transitionDuration,
     steps: [...document.querySelectorAll('.n-how li')].filter((e) => getComputedStyle(e).opacity !== '1').length,
     chunks: performance.getEntriesByType('resource').map((x) => x.name).filter((n) => /gsap|scrolltrigger/i.test(n)).length,
@@ -125,7 +125,7 @@ const newPage = async (opts = {}) => {
 {
   const { ctx, page, errs } = await newPage();
   await page.goto(base + '/', { waitUntil: 'networkidle' });
-  ok('motion: the hero photo does not move (nothing moves by itself)', await page.evaluate(() => getComputedStyle(document.querySelector('.r-tile img')).animationName === 'none'));
+  ok('motion: the hero photo does not move (nothing moves by itself)', await page.evaluate(() => getComputedStyle(document.querySelector('.r-nick img')).animationName === 'none'));
   await page.evaluate(async () => { for (let y = 0; y < document.body.scrollHeight; y += 400) { window.scrollTo(0, y); await new Promise((r) => setTimeout(r, 60)); } });
   await page.waitForTimeout(500);
   ok('motion: no heading waits on a scroll reveal (all visible from the first paint)', await page.evaluate(() => document.querySelectorAll('main h2.is-armed, main [data-reveal]:not(.n-in)').length === 0 && [...document.querySelectorAll('main h2')].every((h) => getComputedStyle(h).clipPath === 'none' && getComputedStyle(h).opacity === '1')));

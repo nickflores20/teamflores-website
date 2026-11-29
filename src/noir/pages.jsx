@@ -13,7 +13,7 @@ import { ctaUrl } from '../lib/cta';
 import { StepList } from './visuals';
 import UsMap from './UsMap';
 import Tabs from './Tabs';
-import Hero, { TrustRow } from './Hero';
+import Hero from './Hero';
 import MiniMap from './MiniMap';
 import StateArt from './StateArt';
 import OfficeCard from './OfficeCard';
@@ -325,10 +325,6 @@ export function Home() {
   return (
     <Page>
       <Hero />
-
-      <section className="r-trustband" aria-label="Credentials">
-        <div className="n-wrap"><TrustRow /></div>
-      </section>
 
       <section className="n-section r-sec r-sec--gray" aria-labelledby="h-paths">
         <div className="n-wrap">

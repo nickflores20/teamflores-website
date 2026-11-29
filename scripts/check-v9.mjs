@@ -171,7 +171,7 @@ const newPage = async (opts = {}) => {
 {
   const { ctx, page } = await newPage();
   await page.goto(base + '/', { waitUntil: 'networkidle' });
-  ok('hero: three rounded photo tiles beside the headline', (await page.locator('.r-tiles .r-tile img').count()) === 3);
+  ok('hero: no photo tiles, no trust row, no licensed-states line', (await page.locator('.r-tiles, .r-trustband, .n-home__lead').count()) === 0);
   await page.locator('input[name="goal"][value="refinance"]').check({ force: true });
   await page.selectOption('#gs-card-state', 'AZ');
   await page.locator('.n-gs button[type="submit"]').click();

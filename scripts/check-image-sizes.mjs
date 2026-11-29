@@ -40,7 +40,7 @@ for (const width of [1440, 1280, 375]) {
     await page.goto(base + path, { waitUntil: 'networkidle' });
     await page.evaluate(async () => { for (let y = 0; y < document.body.scrollHeight; y += 600) { window.scrollTo(0, y); await new Promise((r) => setTimeout(r, 40)); } window.scrollTo(0, 0); });
     await page.waitForTimeout(400);
-    const imgs = await page.evaluate(() => [...document.querySelectorAll('img')].filter((i) => i.complete && i.naturalWidth > 0 && i.getBoundingClientRect().width > 0 && !/\.svg/.test(i.currentSrc)).map((i) => ({ src: new URL(i.currentSrc).pathname, w: i.getBoundingClientRect().width, file: Number((new URL(i.currentSrc).pathname.match(/-(\d+)\.(?:avif|webp|jpe?g|png)$/) || [])[1]) || i.naturalWidth, hero: !!i.closest('.n-home__main'), nick: !!i.closest('.n-nick, .r-meet, .c-contact'), strip: !!i.closest('.n-strip, .n-ll__band, .n-ll__bg, .n-home__bg, .n-pagehero__sky'), alt: i.alt })));
+    const imgs = await page.evaluate(() => [...document.querySelectorAll('img')].filter((i) => i.complete && i.naturalWidth > 0 && i.getBoundingClientRect().width > 0 && !/\.svg/.test(i.currentSrc)).map((i) => ({ src: new URL(i.currentSrc).pathname, w: i.getBoundingClientRect().width, file: Number((new URL(i.currentSrc).pathname.match(/-(\d+)\.(?:avif|webp|jpe?g|png)$/) || [])[1]) || i.naturalWidth, hero: !!i.closest('.n-home__main'), nick: !!i.closest('.n-nick, .r-nick, .r-meet, .c-contact'), strip: !!i.closest('.n-strip, .n-ll__band, .n-ll__bg, .n-home__bg, .n-pagehero__sky'), alt: i.alt })));
     const photos = new Map();
     for (const i of imgs) {
       const nw = await nativeWidth(i.src);
