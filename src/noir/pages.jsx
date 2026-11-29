@@ -314,12 +314,15 @@ const PATHS = [
     'A refinance does not always lower your payment. Nick will not promise that it will.',
   ] },
 ];
-// "Home loans for every goal": one card per loan page, its line taken from the first sentence of that page's summary.
+// "Home loans for every goal": one card per loan page, each with its own short line (written, not cut from the page summary).
 const LOAN_CARDS = [
-  ['/fha-loans', 'FHA loans', 'fha-loans'], ['/va-loans', 'VA loans', 'va-loans'], ['/conventional-loans', 'Conventional loans', 'conventional-loans'],
-  ['/jumbo-loans', 'Jumbo loans', 'jumbo-loans'], ['/first-time-buyer', 'First-time buyers', 'first-time-buyer'], ['/cash-out-refinance', 'Cash-out refinance', 'cash-out-refinance'],
+  ['/fha-loans', 'FHA loans', 'A mortgage insured by the Federal Housing Administration.'],
+  ['/va-loans', 'VA loans', 'A home loan backed by the U.S. Department of Veterans Affairs.'],
+  ['/conventional-loans', 'Conventional loans', 'A mortgage with no government insurance, fixed or adjustable.'],
+  ['/jumbo-loans', 'Jumbo loans', 'A mortgage for an amount above the usual loan limit.'],
+  ['/first-time-buyer', 'First-time buyers', 'The steps in order, with the questions worth asking early.'],
+  ['/cash-out-refinance', 'Cash-out refinance', 'A bigger new mortgage that pays you the difference in cash.'],
 ];
-const firstSentence = (t) => (t || '').split(/(?<=\.)\s/)[0];
 
 export function Home() {
   return (
@@ -348,12 +351,12 @@ export function Home() {
         <div className="n-wrap">
           <h2 id="h-goals" className="r-center">Home loans for every goal.</h2>
           <ul className="r-loans">
-            {LOAN_CARDS.map(([to, t, slug]) => (
+            {LOAN_CARDS.map(([to, t, line]) => (
               <li key={to}>
                 <Link to={to} className="r-loan">
                   <Icon name={PAGE_ICON[to] || 'file'} size="md" className="r-loan__ic" />
                   <strong>{t}</strong>
-                  <span>{firstSentence(ARTICLES[slug] && ARTICLES[slug].lead)}</span>
+                  <span>{line}</span>
                   <span className="r-arrow" aria-hidden="true"><Icon name="arrow-right" size="sm" /></span>
                 </Link>
               </li>

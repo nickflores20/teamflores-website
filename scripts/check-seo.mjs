@@ -23,6 +23,13 @@ for (const r of routes) {
   ok(`${r.path}: title under 60 (${title.length})`, title.length < 60, title);
   titles.set(title, [...(titles.get(title) || []), r.path]);
   ok(`${r.path}: one H1`, (html.match(/<h1[\s>]/g) || []).length === 1);
+  // No text cut off at an abbreviation ("backed by the U."): the meta description, and every card line, excerpt and lead on the page.
+  const desc = ((html.match(/<meta name="description" content="([^"]*)"/) || [])[1] || '');
+  const CUT = /(U|U\.S|Dept|Inc|Jr|Sr|St|Mr|Mrs|Ms|Dr|No|vs|etc|Co|Corp|Ltd|approx)\.$/;
+  const pieces = [desc, ...[...html.matchAll(/<(?:span|p)[^>]*class="(?:r-loan__line|r-acard__line|n-pagehero__lead|r-path__line|c-sub|k-big__l)[^"]*"[^>]*>([^<]*)</g)].map((m) => m[1]),
+    ...[...html.matchAll(/<a[^>]*class="r-loan"[^>]*>[\s\S]*?<span>([^<]*)<\/span>/g)].map((m) => m[1])].map((t) => t.trim()).filter(Boolean);
+  const cut = pieces.filter((t) => CUT.test(t));
+  ok(`${r.path}: no description, card line or excerpt cut off at an abbreviation`, cut.length === 0, cut.join(' | '));
   const main = (html.match(/<main[\s\S]*<\/main>/) || [''])[0];
   const n = text(main).split(' ').filter((w) => /[a-z]/i.test(w)).length;
   words.push([r.path, n, r.noindexAlways]);
