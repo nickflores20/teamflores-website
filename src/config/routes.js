@@ -1,5 +1,7 @@
 import { STATE_ORDER, STATE_INFO } from '../content/state-info';
 import { stateName } from '../content/states';
+import { CALCS, CALC_ORDER, calcPath } from '../content/calculators';
+import { LEARN, LEARN_ORDER, learnPath } from '../content/learn';
 
 // Route table: single source for the router, prerender, sitemap and SEO tags.
 // Titles stay under 60 characters and descriptions under 155 (the build checks this).
@@ -55,6 +57,16 @@ export const ROUTES = [
     const name = stateName(code);
     return { path: `/states/${STATE_INFO[code].slug}`, kind: 'state', code, title: placeT(`${name} Home Loans`), description: `Home loans in ${name} with Nick Flores of SunnyHill Financial: loan options, the state housing agency and regulator, and how to start.`, noindexAlways: !STATE_INFO[code].indexable };
   }),
+  // Round 6: the calculators hub and ten calculators, each on its own page.
+  { path: '/calculators', kind: 'calculators', title: T('Mortgage Calculators'), description: 'Ten free mortgage calculators: affordability, payment, refinance, rent vs. buy, payoff, equity and more. Your numbers only, no rates filled in.' },
+  ...CALC_ORDER.map((slug) => ({ path: calcPath(slug), kind: 'calc', calc: slug, title: fit(`${CALCS[slug].name.replace(/^./, (x) => x.toUpperCase())} | Nick Flores`, `${CALCS[slug].short} Calculator | Nick Flores`), description: `${CALCS[slug].line} An estimate from your own numbers, not a rate quote.` })),
+  // Round 6: the Learn center articles.
+  ...LEARN_ORDER.map((slug) => ({ path: learnPath(slug), kind: 'learn-article', learn: slug, title: T(LEARN[slug].title.replace(/\?$/, '')), description: LEARN[slug].description })),
+  // Round 6: resource pages (the article template).
+  article('buy-first-time-homebuyer', 'First-Time Homebuyer Resources', 'First-time homebuyer resources: the steps, the calculators, where down payment help comes from and free counseling. From Nick Flores, NMLS 422150.', { path: '/buy/first-time-homebuyer' }),
+  article('buy-va-military', 'VA and Military Homebuyers', 'For veterans and service members: how VA loans work, how BAH can count as income, and planning a purchase around a PCS move. From Nick Flores.', { path: '/buy/va-military' }),
+  article('refinance-debt-consolidation', 'Debt Consolidation Refinance', 'How a cash-out refinance can combine other debts, what it costs, and why your home secures the debt. Plain answers from Nick Flores.', { path: '/refinance/debt-consolidation' }),
+  article('buy-relocation', 'Moving to a New State', 'Buying a home in another state: how loan officer licensing works, the states where Nick Flores can help, and what to plan for when moving.', { path: '/buy/relocation' }),
   { path: '/mortgage-calculator', kind: 'calculator', title: T('Mortgage Payment Calculator'), description: 'Estimate a monthly mortgage payment with this educational calculator. Not a rate quote or commitment to lend. From Nick Flores' },
   { path: '/loans', kind: 'loans-index', title: T('Home Loan Options'), description: 'Every loan Nick Flores of SunnyHill Financial explains on this site: FHA, VA, conventional and jumbo loans, refinancing, and help for buyers.' },
   { path: '/commercial-financing', kind: 'commercial', slug: 'commercial-financing', title: 'Commercial Real Estate & Data Center Financing | LeyLine', description: '$250M+ commercial real estate, construction and data center financing nationwide from LeyLine Lending, SunnyHill Financial\'s commercial division.' },

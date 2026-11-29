@@ -4,6 +4,7 @@
 // loan limits, fee percentages, credit cutoffs or DTI numbers, and nothing that says a visitor qualifies or is approved.
 import { STATE_INFO } from './state-info';
 import { stateName } from './states';
+import { CALCS } from './calculators';
 
 const COUNSELOR = { q: 'Who can look at my numbers for free?', a: 'A housing counselor. HUD keeps a list of approved counseling agencies, and many offer free or low-cost help. [Find a HUD-approved counselor](hudCounselors).' };
 const ESTIMATE = { q: 'How do I compare offers from different lenders?', a: 'Ask each lender for a Loan Estimate and compare them line by line: the interest rate, the monthly payment, the cash needed at closing and the costs. [The CFPB explains each part of the form](cfpbEstimate).' };
@@ -172,7 +173,10 @@ export function stateFaqs(code) {
   ];
 }
 
-export const faqsFor = (route) => (route.kind === 'state' ? stateFaqs(route.code) : (['article', 'commercial'].includes(route.kind) && FAQS[route.slug]) || []);
+export const faqsFor = (route) => {
+  if (route.kind === 'calc') return (CALCS[route.calc] && CALCS[route.calc].faqs) || [];
+  return route.kind === 'state' ? stateFaqs(route.code) : (['article', 'commercial'].includes(route.kind) && FAQS[route.slug]) || [];
+};
 
 // The schema gets plain text: link markup becomes its words.
 export const faqPlain = (s) => String(s).replace(/\[\[[^\]]*\]\]/g, '').replace(/\[([^\]]+)\]\([^)]+\)/g, '$1').replace(/\s+/g, ' ').trim();

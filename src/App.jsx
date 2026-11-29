@@ -6,6 +6,8 @@ import { LearnPage } from './noir/Learn';
 import { DocumentChecklistPage, WhichLoanPage, ToolsIndex } from './noir/Tools';
 import { LoansIndex } from './noir/pages';
 import Commercial from './noir/Commercial';
+import { CalculatorsHub, CalcPage } from './noir/CalcPages';
+import { LearnArticle } from './noir/Learn';
 import { ROUTES, REDIRECTS, findRoute } from './config/routes';
 import { buildSchema, canonicalFor, robotsContent } from './lib/seo';
 
@@ -42,6 +44,9 @@ const elementFor = (r) => {
     case 'contact': return <Contact />;
     case 'getstarted': return <GetStarted />;
     case 'learn': return <LearnPage />;
+    case 'learn-article': return <LearnArticle slug={r.learn} />;
+    case 'calculators': return <CalculatorsHub />;
+    case 'calc': return <CalcPage slug={r.calc} />;
     case 'loans-index': return <LoansIndex />;
     case 'tools-index': return <ToolsIndex />;
     case 'commercial': return <Commercial />;

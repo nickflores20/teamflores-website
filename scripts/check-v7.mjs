@@ -207,7 +207,7 @@ const newPage = async (opts = {}) => {
   const ld = await page.evaluate(() => [...document.querySelectorAll('script[type="application/ld+json"]')].map((e) => e.textContent).join(''));
   ok('learn: VideoObject schema is there for every video, with real dates', (ld.match(/"@type":"VideoObject"/g) || []).length === 5 && /"uploadDate":"2018-09-18"/.test(ld));
   ok('learn: no rate or claim is quoted in the page text', !/low rate|no more docs|\d\.\d+\s?%/i.test(await page.locator('main').innerText()));
-  ok('learn: the about menu and the footer both link to it', (await page.locator('.n-footer a[href="/learn"]').count()) >= 1 && (await page.locator('#menu-about a[href="/learn"]').count()) === 1);
+  ok('learn: the main nav and the footer both link to it', (await page.locator('.n-footer a[href="/learn"]').count()) >= 1 && (await page.locator('.n-nav a[href="/learn"]').count()) === 1);
   await page.goto(base + '/', { waitUntil: 'networkidle' });
   // v9 removed the Learn first row from Home (the videos live on /learn).
   ok('learn: Home no longer has a Learn first row', (await page.locator('#h-learn').count()) === 0);

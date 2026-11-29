@@ -94,6 +94,13 @@ async function readBody(req) {
 }
 
 export function validate(input) {
+  // "Get updates" signup in the footer: an email address only, lead_type "updates". No name, phone or goal is asked for.
+  if (input.lead_type === 'updates') {
+    const email = clean(input.email, 150);
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return { error: 'Please enter a valid email address.' };
+    if (input.consent !== true) return { error: 'Consent is required.' };
+    return { value: { name: '', email, phone: '', state: '', goal: 'Updates', timeline: '', preferredContactTime: '', note: '', leadType: 'updates' } };
+  }
   const name = clean(input.name, 100);
   const email = clean(input.email, 150);
   const phone = clean(input.phone, 30);
@@ -116,7 +123,7 @@ export function validate(input) {
   if ([name, state, timeline, preferredContactTime, note].some((t) => SSN_LIKE.test(t) || SENSITIVE_WORDS.test(t))) {
     return { error: 'Please do not include Social Security numbers, dates of birth or financial account details.' };
   }
-  // Home loan form or the commercial (LeyLine Lending) form. Anything else counts as residential.
+  // Home loan form or the commercial (LeyLine Lending) form (the updates signup is handled above). Anything else counts as residential.
   const leadType = input.lead_type === 'commercial' ? 'commercial' : 'residential';
   return { value: { name, email, phone, state, goal, timeline, preferredContactTime, note, leadType } };
 }
@@ -188,7 +195,7 @@ export default async function handler(req, res) {
     return send(res, 503, { error: 'Lead capture is not configured yet.' });
   }
 
-  const [firstName, ...rest] = record.name.split(/\s+/);
+  const [firstName, ...rest] = (record.name || 'Website subscriber').split(/\s+/);
   const message = [
     `Goal: ${record.goal}`,
     `State: ${record.state}`,
@@ -216,8 +223,8 @@ export default async function handler(req, res) {
         firstName,
         lastName: rest.join(' ') || undefined,
         emails: [{ value: record.email }],
-        phones: [{ value: record.phone }],
-        tags: ['Website Lead', record.goal],
+        phones: record.phone ? [{ value: record.phone }] : undefined,
+        tags: record.lead_type === 'updates' ? ['Website Updates Signup'] : ['Website Lead', record.goal],
       },
       campaign: {
         source: record.utm_source || undefined,
@@ -241,7 +248,7 @@ export default async function handler(req, res) {
       replyTo: record.email,
       subject: record.lead_type === 'commercial'
         ? `New commercial inquiry: ${record.name} (${record.state})`
-        : `New website lead: ${record.name} (${record.goal}, ${record.state})`,
+        : record.lead_type === 'updates' ? `New updates signup: ${record.email}` : `New website lead: ${record.name} (${record.goal}, ${record.state})`,
       text: [`Lead type: ${record.lead_type}`, `Name: ${record.name}`, `Phone: ${record.phone}`, `Email: ${record.email}`, message].join('\n'),
     });
   };
@@ -260,8 +267,8 @@ export default async function handler(req, res) {
   });
   if (!delivered) return send(res, 502, { error: 'We could not send your message right now.' });
 
-  // Confirmation to the lead: best effort, never blocks success.
-  if (mailReady) {
+  // Confirmation to the lead: best effort, never blocks success. Updates signups get no confirmation email here.
+  if (mailReady && record.lead_type !== 'updates') {
     try {
       const c = confirmationEmail(firstName);
       await sendMail({

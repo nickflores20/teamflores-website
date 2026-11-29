@@ -63,7 +63,7 @@ const NickHero = () => (
     <picture>
       <source type="image/avif" srcSet="/brand_assets/nick-336.avif" />
       <source type="image/webp" srcSet="/brand_assets/nick-336.webp" />
-      <img src="/brand_assets/nick-336.webp" alt={`${OFFICER.name}, ${OFFICER.title} at ${COMPANY.name}`} width="300" height="379" loading="eager" decoding="async" fetchPriority="high" />
+      <img src="/brand_assets/nick-336.webp" alt={`${OFFICER.name}, ${OFFICER.title} at ${COMPANY.name}`} width="300" height="379" loading="eager" decoding="async" {...{ fetchpriority: 'high' }} />
     </picture>
     <figcaption>
       <span className="r-nick__name">{OFFICER.name}, {OFFICER.title}, {COMPANY.name}</span>

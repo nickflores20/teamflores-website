@@ -28,6 +28,8 @@ function extraNodes(route, orgId, personId) {
     // A middle crumb with no page of its own (such as "Buy") is left out of the schema.
     const crumbs = ((art && art.crumbs)
       || (route.kind === 'state' && [{ label: 'Home', to: '/' }, { label: 'Where we lend', to: '/where-we-lend' }, { label: stateName(route.code) }])
+      || (route.kind === 'calc' && [{ label: 'Home', to: '/' }, { label: 'Calculators', to: '/calculators' }, { label: CALCS[route.calc].short }])
+      || (route.kind === 'learn-article' && [{ label: 'Home', to: '/' }, { label: 'Learn', to: '/learn' }, { label: LEARN[route.learn].title }])
       || [{ label: 'Home', to: '/' }, { label: route.title.split(' | ')[0] }]).filter((c, i, all) => c.to || i === all.length - 1);
     nodes.push({
       '@type': 'BreadcrumbList',
@@ -87,6 +89,33 @@ function extraNodes(route, orgId, personId) {
       contentUrl: watchUrl(v),
       publisher: { '@id': orgId },
     }));
+  }
+  if (route.kind === 'learn-article') {
+    nodes.push({
+      '@type': 'Article',
+      '@id': `${canonicalFor(route.path)}#article`,
+      headline: LEARN[route.learn].title,
+      description: route.description,
+      articleSection: route.learn && LEARN[route.learn].category,
+      mainEntityOfPage: { '@id': `${canonicalFor(route.path)}#webpage` },
+      author: { '@id': personId },
+      publisher: { '@id': orgId },
+      image: OG_IMAGE,
+    });
+  }
+  if (route.kind === 'calc') {
+    // A free calculator that runs in the browser. No offers, prices or ratings.
+    nodes.push({
+      '@type': 'WebApplication',
+      '@id': `${canonicalFor(route.path)}#app`,
+      name: CALCS[route.calc].name,
+      description: route.description,
+      url: canonicalFor(route.path),
+      applicationCategory: 'FinanceApplication',
+      operatingSystem: 'Any (runs in a web browser)',
+      isAccessibleForFree: true,
+      provider: { '@id': orgId },
+    });
   }
   if (art && !route.noindexAlways) {
     nodes.push({
@@ -173,6 +202,8 @@ const esc = (s) =>
   String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
 import stockManifest from '../content/stock.json';
+import { CALCS } from '../content/calculators';
+import { LEARN } from '../content/learn';
 import { oversize } from '../noir/stock';
 
 const FONT_PRELOADS = ['/fonts/inter-normal-400-700.woff2'];

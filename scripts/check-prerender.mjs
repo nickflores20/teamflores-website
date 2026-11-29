@@ -6,7 +6,7 @@ import { chromium } from 'playwright-core';
 
 const base = process.argv[2] || 'http://localhost:3200';
 const ROUTES = [
-  ['/', 'Home loans in'],
+  ['/', 'explained plainly'],
   ['/fha-loans', 'mortgage insurance'],
   ['/va-loans', 'Certificate of Eligibility'],
   ['/conventional-loans', 'government agency'],

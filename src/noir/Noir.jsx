@@ -6,6 +6,7 @@ import { Link, useLocation } from 'react-router-dom';
 import './noir.css';
 import './v6.css';
 import './reset.css';
+import './round6.css';
 import './reset-commercial.css';
 import { Stock, headerKind } from './stock';
 import Stars from './Stars';
@@ -21,6 +22,9 @@ import { ctaUrl } from '../lib/cta';
 import { nickStateCodes, stateName } from '../content/states';
 import { STATE_ORDER, stateLink } from '../content/state-info';
 import LeadForm from '../components/LeadForm';
+import { postLead, LEAD_FALLBACK } from '../lib/lead';
+import { CONSENT_VERSION } from '../config/site';
+import { findRoute } from '../config/routes';
 import { Icon, IconSprite, PAGE_ICON } from './icons';
 import { ZILLOW, READ_ON, formatDate, heroReview, reviewsFor, visibleReviews } from '../content/reviews';
 
@@ -114,26 +118,45 @@ export const nickStateLinks = () => {
     .map((c) => [stateLink(c), stateName(c)]);
 };
 
+// Round 6 (2026-11-28): Buy, Refinance, Home equity, Loan options, Calculators, Learn, About. Buy, Refinance and Home equity open a mega menu
+// with three columns (Get started, Popular, Calculators). Loan options and About open a short list. Calculators and Learn are plain links.
 export const MENUS = [
   {
-    key: 'buy', label: 'Buy', states: true,
+    key: 'buy', label: 'Buy', mega: true,
+    start: ['/buy-a-home', 'Buy a home', 'The steps from the first call to closing, in plain words.'],
     popular: [
-      ['/buy-a-home', 'Buy a home'],
       ['/first-time-buyer', 'First-time buyer'],
+      ['/buy/first-time-homebuyer', 'First-time homebuyer resources'],
       ['/down-payment-help', 'Down payment help'],
+      ['/buy/va-military', 'VA and military buyers'],
+      ['/buy/relocation', 'Moving to a new state'],
       ['/where-we-lend', 'Where we lend'],
     ],
+    calcs: [['/calculators/home-affordability', 'Home affordability'], ['/calculators/mortgage-payment', 'Mortgage payment'], ['/calculators/down-payment', 'Down payment'], ['/calculators/rent-vs-buy', 'Rent vs. buy']],
   },
   {
-    key: 'refinance', label: 'Refinance',
+    key: 'refinance', label: 'Refinance', mega: true,
+    start: ['/refinance', 'Refinance', 'When a refinance can make sense, and when it does not.'],
     popular: [
-      ['/refinance', 'Refinance'],
       ['/rate-and-term-refinance', 'Rate-and-term refinance'],
       ['/va-refinance', 'VA refinance'],
       ['/cash-out-refinance', 'Cash-out refinance'],
+      ['/refinance/debt-consolidation', 'Debt consolidation'],
+      ['/learn/should-i-refinance', 'Should I refinance?'],
     ],
+    calcs: [['/calculators/refinance', 'Refinance'], ['/calculators/mortgage-payoff', 'Mortgage payoff'], ['/calculators/amortization', 'Amortization'], ['/calculators/debt-consolidation', 'Debt consolidation']],
   },
-  { key: 'equity', label: 'Home equity', popular: [['/cash-out-refinance', 'Cash-out refinance']] },
+  {
+    key: 'equity', label: 'Home equity', mega: true,
+    start: ['/cash-out-refinance', 'Cash-out refinance', 'Borrowing against your home. The risks come first.'],
+    popular: [
+      ['/refinance/debt-consolidation', 'Debt consolidation'],
+      ['/learn/how-home-equity-works', 'How home equity works'],
+      ['/learn/should-i-refinance', 'Should I refinance?'],
+      ['/rate-and-term-refinance', 'Rate-and-term refinance'],
+    ],
+    calcs: [['/calculators/home-equity', 'Home equity'], ['/calculators/debt-consolidation', 'Debt consolidation'], ['/calculators/refinance', 'Refinance']],
+  },
   {
     key: 'loans', label: 'Loan options',
     popular: [
@@ -142,29 +165,30 @@ export const MENUS = [
       ['/conventional-loans', 'Conventional loans'],
       ['/jumbo-loans', 'Jumbo loans'],
       ['/conventional-loans#fixed-or-adjustable', 'Fixed and adjustable rate'],
+      ['/tools/which-loan', 'Which loan guide'],
       ['/loans', 'All loan options'],
     ],
   },
+  { key: 'calculators', label: 'Calculators', to: '/calculators' },
+  { key: 'learn', label: 'Learn', to: '/learn' },
   {
-    key: 'tools', label: 'Tools',
-    popular: [
-      ['/mortgage-calculator', 'Mortgage calculator'],
-      ['/tools/document-checklist', 'Document checklist'],
-      ['/tools/which-loan', 'Which loan guide'],
-      ['/tools', 'All tools'],
-    ],
-  },
-  {
-    key: 'about', label: 'About',
+    key: 'about', label: 'About', right: true,
     popular: [
       ['/about', 'About Nick'],
-      ['/learn', 'Videos'],
+      ['/reviews', 'Reviews'],
+      ['/where-we-lend', 'Where we lend'],
+      ['/tools/document-checklist', 'Document checklist'],
+      ['/tools', 'All tools'],
+      ['/contact', 'Talk to Nick'],
     ],
   },
 ];
-export const PLAIN_LINKS = [['/reviews', 'Reviews'], ['/commercial-financing', 'Commercial']];
+export const PLAIN_LINKS = [];
 // Kept for tests and the footer: every page the header can reach.
-export const NAV_LINKS = [...MENUS.flatMap((m) => [...m.popular, ...(m.states ? nickStateLinks() : [])]), ...PLAIN_LINKS, ['/contact', 'Talk to Nick'], ['/get-started', 'Get started']];
+export const NAV_LINKS = [
+  ...MENUS.flatMap((m) => (m.to ? [[m.to, m.label]] : [...(m.start ? [[m.start[0], m.start[1]]] : []), ...m.popular, ...(m.calcs || [])])),
+  ['/commercial-financing', 'Commercial'], ['/get-started', 'Get started'],
+];
 
 // The company logo, as supplied by SunnyHill. Used at its natural size. Needs company brand approval (see the footer note).
 const Logo = ({ width = 160, className = '', loading = 'eager' }) => (
@@ -269,46 +293,52 @@ function DesktopNav() {
     <nav className="n-nav" aria-label="Main" ref={nav}>
       <div role="presentation" onKeyDown={onKeyDown}>
       <ul>
-        {MENUS.map((m) => (
-          <li key={m.key} data-item={m.key} onPointerEnter={enter(m.key)} onPointerLeave={leave} onBlur={onBlur}>
+        {MENUS.map((m) => (m.to ? (
+          <li key={m.key}><Link to={m.to} aria-current={pathname === m.to ? 'page' : undefined}>{m.label}</Link></li>
+        ) : (
+          <li key={m.key} data-item={m.key} className={m.right ? 'n-nav__right' : undefined} onPointerEnter={enter(m.key)} onPointerLeave={leave} onBlur={onBlur}>
             <button type="button" className="n-nav__btn" data-menu={m.key} aria-expanded={open === m.key} aria-controls={`menu-${m.key}`} onClick={() => toggle(m.key)}>
               {m.label}<span className="n-caret" aria-hidden="true" />
             </button>
-            <div className={`n-drop n-drop--mega${m.states ? ' n-drop--states' : ''}`} id={`menu-${m.key}`} hidden={open !== m.key}>
-              <div>
-                <p className="n-drop__h">Popular</p>
-                <ul>{m.popular.map(([to, label]) => <li key={to + label}><Link to={to} aria-current={pathname === to ? 'page' : undefined}><Icon name={PAGE_ICON[to] || 'file'} size="sm" />{label}</Link></li>)}</ul>
-              </div>
-              {m.states && nickStateLinks().length > 0 && (
-                <div>
-                  <p className="n-drop__h">Licensed states</p>
-                  <ul className="n-drop__cols">{nickStateLinks().map(([to, label]) => <li key={to}><Link to={to} aria-current={pathname === to ? 'page' : undefined}>{label}</Link></li>)}</ul>
+            {m.mega ? (
+              <div className="n-drop n-mega" id={`menu-${m.key}`} hidden={open !== m.key}>
+                <div className="n-mega__col">
+                  <p className="n-drop__h">Get started</p>
+                  <Link className="n-mega__start" to={m.start[0]} aria-current={pathname === m.start[0] ? 'page' : undefined}>{m.start[1]}</Link>
+                  <p className="n-mega__line">{m.start[2]}</p>
+                  <Link className="n-mega__go" to="/get-started">Answer a few questions</Link>
                 </div>
-              )}
-              <div className="n-drop__side">
-                <p>Answer a few questions and Nick will call you.</p>
-                <Link className="n-drop__go" to="/get-started">Get started</Link>
+                <div className="n-mega__col">
+                  <p className="n-drop__h">Popular</p>
+                  <ul>{m.popular.map(([to, label]) => <li key={to + label}><Link to={to} aria-current={pathname === to ? 'page' : undefined}>{label}</Link></li>)}</ul>
+                </div>
+                <div className="n-mega__col">
+                  <p className="n-drop__h">Calculators</p>
+                  <ul>{m.calcs.map(([to, label]) => <li key={to}><Link to={to} aria-current={pathname === to ? 'page' : undefined}><Icon name="calculator" size="sm" />{label}</Link></li>)}</ul>
+                  <Link className="n-mega__all" to="/calculators">All calculators</Link>
+                </div>
               </div>
-            </div>
+            ) : (
+              <div className="n-drop n-drop--list" id={`menu-${m.key}`} hidden={open !== m.key}>
+                <ul>{m.popular.map(([to, label]) => <li key={to + label}><Link to={to} aria-current={pathname === to ? 'page' : undefined}><Icon name={PAGE_ICON[to.split('#')[0]] || 'file'} size="sm" />{label}</Link></li>)}</ul>
+              </div>
+            )}
           </li>
-        ))}
-        {PLAIN_LINKS.map(([to, label]) => <li key={to}><Link to={to} aria-current={pathname === to ? 'page' : undefined}>{label}</Link></li>)}
-        <li data-item="talk" className="n-nav__talk" onPointerEnter={enter('talk')} onPointerLeave={leave} onBlur={onBlur}>
-          <button type="button" className="n-nav__btn" data-menu="talk" aria-expanded={open === 'talk'} aria-controls="menu-talk" onClick={() => toggle('talk')}>
-            Talk to Nick<span className="n-caret" aria-hidden="true" />
-          </button>
-          <div className="n-drop n-drop--talk" id="menu-talk" hidden={open !== 'talk'}>
-            <p className="n-drop__h">{OFFICER.contactName}, NMLS #{OFFICER.nmls}</p>
-            <ul>
-              <li><a href={OFFICER.phoneHref}><Icon name="phone" size="sm" />{OFFICER.phoneDisplay}</a></li>
-              <li><a href={`mailto:${OFFICER.email}`}><Icon name="mail" size="sm" />{OFFICER.email}</a></li>
-              <li><Link to="/contact"><Icon name="quote" size="sm" />Send a message</Link></li>
-            </ul>
-          </div>
-        </li>
+        )))}
       </ul>
       </div>
     </nav>
+  );
+}
+
+// The right side of the main bar on residential pages: the phone, Check Pricing (outlined) and Apply now (solid). Both open SunnyHill's tools.
+function HeaderActions() {
+  return (
+    <div className="n-hdr-cta">
+      <a className="n-hdr-phone" href={OFFICER.phoneHref}><Icon name="phone" size="sm" /><span>{OFFICER.phoneDisplay}</span></a>
+      <a className="n-btn n-btn--outline n-btn--sm" href={ctaUrl('checkPricing', 'header')} rel="noopener">Check Pricing</a>
+      <PrimaryCta place="header" className="n-btn--sm" />
+    </div>
   );
 }
 
@@ -335,34 +365,28 @@ function MobileMenu({ onClose }) {
         </nav>
       ) : (
       <nav className="n-sheet__nav" aria-label="Menu">
-        {MENUS.map((m) => (
+        {MENUS.map((m) => (m.to ? (
+          <Link key={m.key} className="n-acc__link" to={m.to} onClick={onClose}>{m.label}</Link>
+        ) : (
           <div className="n-acc" key={m.key}>
             <button type="button" className="n-acc__btn" aria-expanded={sec === m.key} aria-controls={`m-${m.key}`} onClick={() => setSec(sec === m.key ? null : m.key)}>
               {m.label}<span className="n-caret" aria-hidden="true" />
             </button>
             <div id={`m-${m.key}`} className="n-acc__panel" hidden={sec !== m.key}>
-              {m.popular.map(([to, label]) => <Link key={to + label} to={to} onClick={onClose}><Icon name={PAGE_ICON[to] || 'file'} size="sm" />{label}</Link>)}
-              {m.states && nickStateLinks().map(([to, label]) => <Link key={to} to={to} onClick={onClose}><Icon name="pin" size="sm" />{label}</Link>)}
-              <Link to="/get-started" onClick={onClose}>Get started</Link>
+              {m.start && <><p className="n-acc__h">Get started</p><Link to={m.start[0]} onClick={onClose}>{m.start[1]}</Link></>}
+              {m.mega && <p className="n-acc__h">Popular</p>}
+              {m.popular.map(([to, label]) => <Link key={to + label} to={to} onClick={onClose}><Icon name={PAGE_ICON[to.split('#')[0]] || 'file'} size="sm" />{label}</Link>)}
+              {m.calcs && <><p className="n-acc__h">Calculators</p>{m.calcs.map(([to, label]) => <Link key={to} to={to} onClick={onClose}><Icon name="calculator" size="sm" />{label}</Link>)}</>}
             </div>
           </div>
-        ))}
-        {PLAIN_LINKS.map(([to, label]) => <Link key={to} className="n-acc__link" to={to} onClick={onClose}>{label}</Link>)}
-        <div className="n-acc">
-          <button type="button" className="n-acc__btn" aria-expanded={sec === 'talk'} aria-controls="m-talk" onClick={() => setSec(sec === 'talk' ? null : 'talk')}>
-            Talk to Nick<span className="n-caret" aria-hidden="true" />
-          </button>
-          <div id="m-talk" className="n-acc__panel" hidden={sec !== 'talk'}>
-            <a href={OFFICER.phoneHref}><Icon name="phone" size="sm" />{OFFICER.phoneDisplay}</a>
-            <a href={`mailto:${OFFICER.email}`}><Icon name="mail" size="sm" />{OFFICER.email}</a>
-            <Link to="/contact" onClick={onClose}><Icon name="quote" size="sm" />Send a message</Link>
-          </div>
-        </div>
+        )))}
+        <Link className="n-acc__link" to="/commercial-financing" onClick={onClose}>Commercial</Link>
+        <a className="n-acc__link" href={OFFICER.phoneHref}>{OFFICER.phoneDisplay}</a>
       </nav>
       )}
       <p className="n-sheet__actions">
+        {!isCommercialPath(pathname) && <a className="n-btn n-btn--outline" href={ctaUrl('checkPricing', 'menu')} rel="noopener">Check Pricing</a>}
         <PrimaryCta place="menu" />
-        <a className="n-link" href={OFFICER.phoneHref}>{OFFICER.phoneDisplay}</a>
       </p>
     </div>
   );
@@ -402,8 +426,6 @@ export function Header() {
           <div className="n-wrap n-topbar__in">
             <p className="n-topbar__id">{OFFICER.contactName}, {OFFICER.title}, NMLS #{OFFICER.nmls}</p>
             <SiteSwitch />
-            <a className="n-topbar__phone" href={OFFICER.phoneHref}><Icon name="phone" size="sm" />{OFFICER.phoneDisplay}</a>
-            <PrimaryCta place="header" className="n-btn--sm" />
           </div>
         </div>
         {/* Phones hide the top bar, so the switch gets its own thin row above the menu bar (never inside the menu). */}
@@ -412,6 +434,7 @@ export function Header() {
           <div className="n-wrap n-mainbar__in">
             <BrandMark />
             {isCommercialPath(pathname) ? <CommercialNav /> : <DesktopNav />}
+            {isCommercialPath(pathname) ? <div className="n-hdr-cta"><PrimaryCta place="header" className="n-btn--sm" /></div> : <HeaderActions />}
             <button className="n-menu-btn" type="button" aria-expanded={menu} aria-controls="n-menu" onClick={() => setMenu(true)}>Menu</button>
           </div>
         </div>
@@ -689,7 +712,7 @@ export function Band({ slug, heading = 'Talk with Nick', text = 'Send a short me
 const FOOT = [
   ['Loan options', [['/fha-loans', 'FHA loans'], ['/va-loans', 'VA loans'], ['/conventional-loans', 'Conventional loans'], ['/jumbo-loans', 'Jumbo loans'], ['/cash-out-refinance', 'Cash-out refinance'], ['/commercial-financing', 'Commercial financing']]],
   ['Buy and refinance', [['/buy-a-home', 'Buy a home'], ['/first-time-buyer', 'First-time buyer'], ['/down-payment-help', 'Down payment help'], ['/refinance', 'Refinance'], ['/rate-and-term-refinance', 'Rate-and-term refinance'], ['/va-refinance', 'VA refinance']]],
-  ['SunnyHill and Nick', [['/about', 'About Nick'], ['/learn', 'Videos'], ['/reviews', 'Reviews'], ['/mortgage-calculator', 'Calculators'], ['/tools/document-checklist', 'Document checklist'], ['/tools/which-loan', 'Which loan guide'], ['/where-we-lend', 'Where we lend']]],
+  ['SunnyHill and Nick', [['/about', 'About Nick'], ['/learn', 'Learn'], ['/reviews', 'Reviews'], ['/calculators', 'Calculators'], ['/mortgage-calculator', 'Mortgage calculator'], ['/tools/document-checklist', 'Document checklist'], ['/tools/which-loan', 'Which loan guide'], ['/where-we-lend', 'Where we lend']]],
   ['Legal and support', [['/disclosures-and-licenses', 'Disclosures and licenses'], ['/privacy', 'Privacy policy'], ['/terms', 'Terms'], ['/accessibility', 'Accessibility'], ['/contact', 'Talk to us']]],
 ];
 export const FOOTER_LINKS = FOOT.flatMap(([, items]) => items);
@@ -724,6 +747,7 @@ export function Footer() {
             {nickStateLinks().map(([to, label], i) => <Fragment key={to}>{i > 0 && ', '}<Link to={to}>{label}</Link></Fragment>)}
           </p>
         )}
+        <UpdatesSignup />
         <div className="n-footer__legal">
           <p>
             {COMPANY.legalName}, NMLS #{COMPANY.nmls}. {OFFICER.name}, {OFFICER.title}, NMLS #{OFFICER.nmls}.{' '}
@@ -754,12 +778,68 @@ export function Footer() {
   );
 }
 
+// The phone bar at the bottom of the screen on phones. Loan pages show Check Pricing and Apply now; every other page shows Call and the
+// primary button (Apply now, or Submit a Deal on the commercial page).
+const LOAN_SLUGS = ['fha-loans', 'va-loans', 'conventional-loans', 'jumbo-loans', 'refinance', 'rate-and-term-refinance', 'va-refinance', 'cash-out-refinance',
+  'nevada-fha-loans', 'nevada-va-loans', 'refinance-debt-consolidation'];
 export function StickyBar() {
+  const { pathname } = useLocation();
+  const route = findRoute(pathname);
+  const loan = route.kind === 'article' && LOAN_SLUGS.includes(route.slug);
   return (
-    <aside className="n-bar" aria-label="Call or apply">
-      <a className="n-btn n-btn--call" href={OFFICER.phoneHref}>Call</a>
-      <PrimaryCta place="sticky-bar" />
+    <aside className="n-bar" aria-label={loan ? 'Check pricing or apply' : 'Call or apply'}>
+      {loan
+        ? <a className="n-btn n-btn--call" href={ctaUrl('checkPricing', `sticky-bar-${route.slug}`)} rel="noopener">Check Pricing</a>
+        : <a className="n-btn n-btn--call" href={OFFICER.phoneHref}>Call</a>}
+      <PrimaryCta place={loan ? `sticky-bar-${route.slug}` : 'sticky-bar'} />
     </aside>
+  );
+}
+
+// "Text Nick": a small button at the bottom right on residential pages. Phones get an SMS link, other screens a call link (only one shows).
+// On phones it sits above the phone bar, and the footer has room under it, so it never covers the last line of a page.
+export function TextNick() {
+  const { pathname } = useLocation();
+  if (isCommercialPath(pathname)) return null;
+  return (
+    <div className="n-textnick">
+      <a className="n-textnick__sms" href="sms:+17024976370"><Icon name="quote" size="sm" />Text Nick<span className="n-sr"> at {OFFICER.phoneDisplay}</span></a>
+      <a className="n-textnick__tel" href={OFFICER.phoneHref}><Icon name="phone" size="sm" />Call Nick<span className="n-sr"> at {OFFICER.phoneDisplay}</span></a>
+    </div>
+  );
+}
+
+// "Get updates" in the footer: an email address, sent to /api/lead as lead_type "updates". No rates are mentioned or sent.
+const UPDATES_CONSENT = 'By signing up, you agree to get emails from Nick Flores of SunnyHill Financial. You can unsubscribe at any time.';
+function UpdatesSignup() {
+  const [state, setState] = useState({ status: 'idle', message: '' });
+  const onSubmit = async (e) => {
+    e.preventDefault();
+    const form = e.currentTarget;
+    const email = form.elements.email.value.trim();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { setState({ status: 'error', message: 'Please enter a valid email address.' }); return; }
+    setState({ status: 'sending', message: '' });
+    const r = await postLead({ lead_type: 'updates', email, consent: true, consentVersion: CONSENT_VERSION, consentText: UPDATES_CONSENT, website: form.elements.website.value, page: 'footer-updates', pageUrl: window.location.href.split('#')[0] });
+    if (r.kind === 'error') { setState({ status: 'error', message: r.message }); return; }
+    setState({ status: 'done', message: r.kind === 'sent' ? 'Thanks. You are signed up.' : LEAD_FALLBACK });
+    form.reset();
+  };
+  return (
+    <section className="n-updates" aria-labelledby="n-updates-h">
+      <h3 id="n-updates-h">Get home buying tips and updates from Nick.</h3>
+      {state.status === 'done' ? <p role="status" className="n-updates__done">{state.message}</p> : (
+        <form onSubmit={onSubmit} noValidate>
+          <div aria-hidden="true" style={{ position: 'absolute', left: '-9999px', width: 1, height: 1, overflow: 'hidden' }}>
+            <label>Website<input type="text" name="website" tabIndex={-1} autoComplete="off" /></label>
+          </div>
+          <label className="n-sr" htmlFor="n-updates-email">Email address</label>
+          <input id="n-updates-email" name="email" type="email" autoComplete="email" placeholder="Email address" className="n-field" aria-invalid={state.status === 'error' ? 'true' : undefined} aria-describedby={state.status === 'error' ? 'n-updates-err' : 'n-updates-fine'} />
+          <button type="submit" className="n-btn n-btn--primary" disabled={state.status === 'sending'}>{state.status === 'sending' ? 'Signing up...' : 'Sign up'}</button>
+          {state.status === 'error' && <p id="n-updates-err" role="alert" className="n-err">{state.message}</p>}
+        </form>
+      )}
+      <p id="n-updates-fine" className="n-updates__fine">{UPDATES_CONSENT}</p>
+    </section>
   );
 }
 
@@ -788,6 +868,7 @@ export default function Page({ children }) {
       <Header />
       <main id="main">{children}</main>
       <Footer />
+      <TextNick />
       <StickyBar />
     </div>
   );

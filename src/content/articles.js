@@ -5,6 +5,8 @@
 // superlatives. No years of experience. No local facts that are not in FACTS.md: use a [[VERIFY]] tag.
 
 import { CITY_ARTICLES } from './cities';
+import { nickStateCodes, stateName } from './states';
+import { STATE_INFO } from './state-info';
 
 const DOCS = [
   'A photo ID.',
@@ -645,3 +647,164 @@ export const DRAFT_PAGES = {
   'reno-mortgage-loan-officer': { h1: 'Reno, NV mortgage loan officer', lead: 'This older address is kept as an unlinked draft. The Reno page is at /states/nevada/reno.', sections: [{ h: 'Where is the Reno page?', blocks: ['See [Reno home loans](/states/nevada/reno).'] }] },
   'sparks-mortgage-loan-officer': { h1: 'Sparks, NV mortgage loan officer', lead: 'Draft. Nick\'s office is in Henderson. Not published.', sections: [{ h: 'Is this page published?', blocks: ['No. [[VERIFY: NICK: do you want a Sparks page? FACTS.md says to keep Reno and Sparks out of the site.]]'] }] },
 };
+
+// ───────────────────────────── RESOURCE PAGES (round 6) ─────────────────────────────
+// /buy/first-time-homebuyer, /buy/va-military, /refinance/debt-consolidation, /buy/relocation. Same rules as every page above.
+const nickStateList = () => nickStateCodes().filter((c) => STATE_INFO[c]).map((c) => `[${stateName(c)}](/states/${STATE_INFO[c].slug})`);
+
+Object.assign(ARTICLES, {
+  'buy-first-time-homebuyer': {
+    h1: 'First-time homebuyer resources',
+    lead: 'Everything a first-time buyer needs in one place: the steps, the calculators, where down payment help comes from, and free counseling.',
+    crumbs: [{ label: 'Home', to: '/' }, { label: 'Buy', to: '/buy-a-home' }, { label: 'First-time homebuyer' }],
+    related: [
+      { to: '/first-time-buyer', title: 'First-time buyer guide', text: 'The steps, the paperwork, and the questions worth asking early.' },
+      { to: '/down-payment-help', title: 'Down payment help', text: 'What state housing agencies offer, and where to read the rules.' },
+      { to: '/fha-loans', title: 'FHA loans', text: 'A loan many first-time buyers compare.' },
+      { to: '/calculators', title: 'Mortgage calculators', text: 'Ten calculators that use only the numbers you enter.' },
+    ],
+    sections: [
+      { h: 'Where do I start as a first-time buyer?', blocks: [
+        'Start with your own numbers: your monthly income, the debts you already pay, and the cash you have saved. They decide the price range that will feel comfortable, before any lender looks at your file.',
+        'Then read the steps in order. [First-time homebuyer steps](/learn/first-time-homebuyer-steps) walks from your budget to the keys, and the [first-time buyer guide](/first-time-buyer) explains each step in more detail.',
+        'You do not need to know everything before you call. Nick explains each step as you reach it, and he tells you what he needs before he needs it.',
+      ] },
+      { h: 'Which calculators help first-time buyers?', blocks: [
+        'Four calculators answer the questions first-time buyers ask most. Each uses only the numbers you type in.',
+        { list: [
+          '[Home affordability](/calculators/home-affordability): your income, debts and down payment, turned into a price range.',
+          '[Mortgage payment](/calculators/mortgage-payment): a monthly estimate with taxes, insurance and HOA.',
+          '[Down payment](/calculators/down-payment): the cash a down payment and closing costs would take.',
+          '[Rent vs. buy](/calculators/rent-vs-buy): a simple comparison over the years you plan to stay.',
+        ] },
+      ] },
+      { h: 'Where can down payment help come from?', blocks: [
+        'Many states have a housing finance agency that runs homebuyer programs, and some include help with the down payment or closing costs. Local governments, employers and nonprofits sometimes offer help too.',
+        'Who qualifies, whether the help must be repaid, and which loans it works with are set by each program. This page does not state amounts or terms. Start with your state\'s agency, linked on each state page under [where we lend](/where-we-lend), and read [down payment help](/down-payment-help).',
+      ] },
+      { h: 'Who is a first-time buyer?', blocks: [
+        'Many programs count you as a first-time buyer if you have not owned a home in the past few years, not only if you have never owned one. Each program sets its own definition, so check the rules of the one you are looking at.',
+      ] },
+      { h: 'What documents should I gather?', blocks: [
+        'Nick will give you the exact list for your situation. Most lenders ask for the same kinds of things:',
+        { list: DOCS },
+        NO_SENSITIVE,
+      ] },
+      { h: 'Where can I get free help?', blocks: [
+        'A HUD-approved housing counselor can review your budget and credit with you, often for free or at low cost. [Find a counselor](hudCounselors). Some down payment programs require a homebuyer class, and a counselor can tell you where to take one.',
+        'The [CFPB\'s home buying guide](cfpbBuying) has plain explanations and worksheets for every step.',
+      ] },
+    ],
+  },
+  'buy-va-military': {
+    h1: 'VA and military homebuyers',
+    lead: 'For veterans, service members and surviving spouses: how VA loans work, how a housing allowance can count, and what to do before a move.',
+    crumbs: [{ label: 'Home', to: '/' }, { label: 'Buy', to: '/buy-a-home' }, { label: 'VA and military' }],
+    disclaimer: 'Not affiliated with or endorsed by the U.S. Department of Veterans Affairs.',
+    reviews: { chip: 'VA LOAN', name: 'VA loans' },
+    related: [
+      { to: '/va-loans', title: 'VA loans', text: 'Who they are for, what to ask, and how to get ready.' },
+      { to: '/va-refinance', title: 'VA refinance', text: 'VA refinance options and what to ask.' },
+      { to: '/calculators/va-housing-allowance', title: 'VA and military housing allowance calculator', text: 'Your BAH, other income and debts, turned into a price range.' },
+      { to: '/learn/va-loan-basics', title: 'VA loan basics', text: 'Eligibility, the COE, the funding fee and the steps.' },
+    ],
+    sections: [
+      { h: 'What can a VA loan do for a military buyer?', blocks: [
+        'A VA loan is a home loan backed by the U.S. Department of Veterans Affairs and made by a private lender. It is a benefit earned through service. Eligible borrowers may not need a down payment, and there is no monthly mortgage insurance.',
+        'There can be a one-time VA funding fee, and some borrowers, such as many with a service-connected disability, do not pay it. [VA explains the funding fee](vaFee). There are also closing costs, as with any home loan.',
+      ] },
+      { h: 'Who is eligible?', blocks: [
+        'Many veterans, active-duty service members, National Guard and Reserve members, and certain surviving spouses may be eligible. The rules depend on when and how long you served. [VA explains eligibility](vaEligibility). VA decides eligibility, not the lender.',
+        'The Certificate of Eligibility (COE) shows a lender you may be eligible. A lender can often request it for you, or you can [request it from VA](vaCoe).',
+      ] },
+      { h: 'Can my housing allowance count as income?', blocks: [
+        'If you receive a Basic Allowance for Housing (BAH), lenders often count it as income, but how it is treated depends on your situation and the loan. Nick can tell you how yours would be counted.',
+        'The [VA and military housing allowance calculator](/calculators/va-housing-allowance) turns your BAH, other income and debts into an estimated price range. VA also looks at residual income, the money left each month after major expenses.',
+      ] },
+      { h: 'What if I am about to move (PCS)?', blocks: [
+        'If you have orders to a new duty station, tell Nick early. Timing matters: when you can close, whether you will live in the home, and what documents your orders provide. A VA loan is for a home you will live in as your primary residence. [[VERIFY: VA: occupancy rules when buying ahead of a PCS move]]',
+        'Nick can help only in the states where he is licensed. See [where we lend](/where-we-lend) and [moving to a new state](/buy/relocation).',
+      ] },
+      { h: 'What documents should I gather?', blocks: [
+        'Nick will give you the exact list. Most VA buyers gather the COE (or the details to request it), a photo ID, proof of income such as Leave and Earnings Statements or pay stubs, bank statements and, for veterans, a DD-214.',
+        NO_SENSITIVE,
+      ] },
+      { h: 'Where else can I get help?', blocks: [
+        'VA\'s own [home loan pages](vaLoans) are the official source. Many states also have a veterans office with housing resources. A [HUD-approved housing counselor](hudCounselors) can review your budget for free or at low cost.',
+      ] },
+    ],
+  },
+  'refinance-debt-consolidation': {
+    h1: 'Debt consolidation with a refinance',
+    lead: 'How a cash-out refinance can combine other debts into your mortgage, what it costs, and why your home is on the line.',
+    crumbs: [{ label: 'Home', to: '/' }, { label: 'Refinance', to: '/refinance' }, { label: 'Debt consolidation' }],
+    start: '/get-started?goal=equity',
+    related: [
+      { to: '/cash-out-refinance', title: 'Cash-out refinance', text: 'The risks, and what to ask before you borrow against your home.' },
+      { to: '/calculators/debt-consolidation', title: 'Debt consolidation calculator', text: 'Your monthly payments now, compared with one combined payment.' },
+      { to: '/calculators/home-equity', title: 'Home equity calculator', text: 'What your home is worth minus what you owe.' },
+      { to: '/learn/how-home-equity-works', title: 'How home equity works', text: 'What equity is and what borrowing against it means.' },
+    ],
+    sections: [
+      { h: 'What is debt consolidation with a refinance?', blocks: [
+        'A cash-out refinance replaces your mortgage with a larger one. The extra cash can pay off other debts, such as credit cards, personal loans or a car loan. You then have one housing payment instead of several.',
+        'It can simplify your bills. It does not make the debt go away: it moves the debt into your mortgage.',
+      ] },
+      { h: 'Who is it a good fit for?', blocks: [
+        'It can fit a homeowner with enough equity, steady income, and a plan not to run the paid-off balances back up. It is not the right fit for everyone, and Nick will tell you if it does not fit you.',
+        'If the debts are short-term, or close to being paid off, rolling them into a long mortgage can cost more in total than paying them off as they are.',
+      ] },
+      { h: 'Why does the risk matter?', blocks: [
+        'Credit card debt is usually unsecured. Once it is part of your mortgage, your home secures it. If you cannot make the payments, you could lose your home. That is a real change in risk, and it comes first in this decision.',
+        'A lower monthly payment can still mean more interest in total, because the debt is spread over a longer term. Nick will not promise a lower payment or savings. He will show you the full cost both ways.',
+      ] },
+      { h: 'What does it cost?', blocks: [
+        'A cash-out refinance has closing costs, like any mortgage. Your new balance is larger, and a new term can restart the clock. Your Loan Estimate lists every cost. The [CFPB explains the form](cfpbEstimate).',
+        'The [debt consolidation calculator](/calculators/debt-consolidation) compares your current payments with one combined payment, using the numbers you enter.',
+      ] },
+      { h: 'Can I change my mind after signing?', blocks: [
+        'For many refinances of a primary home, federal law gives you a short window to cancel after signing, called the right of rescission. The [CFPB explains it](cfpbRescind). [[VERIFY: COMPLIANCE: confirm the rescission wording for refinances]]',
+      ] },
+      { h: 'What are the alternatives?', blocks: [
+        'Other options include a payment plan with your creditors, a personal debt consolidation loan, or credit counseling. A nonprofit credit counselor or a [HUD-approved housing counselor](hudCounselors) can go through them with you.',
+      ] },
+    ],
+  },
+  'buy-relocation': {
+    h1: 'Moving to a new state',
+    lead: 'Buying a home in another state? Here is how licensing works, where Nick can help, and what to plan for when you are not there yet.',
+    crumbs: [{ label: 'Home', to: '/' }, { label: 'Buy', to: '/buy-a-home' }, { label: 'Relocation' }],
+    related: [
+      { to: '/where-we-lend', title: 'Where we lend', text: 'The map of the states where Nick and SunnyHill are licensed.' },
+      { to: '/buy-a-home', title: 'Buying a home', text: 'The steps to buying, from the first call to closing.' },
+      { to: '/calculators/home-affordability', title: 'Home affordability calculator', text: 'A price range from your own numbers.' },
+      { to: '/buy/va-military', title: 'VA and military buyers', text: 'For a move with military orders.' },
+    ],
+    sections: [
+      { h: 'Can Nick help me buy in another state?', blocks: [
+        'A loan officer can only help with a home in a state where they are licensed. Nick Flores is licensed in these states, each with its own page:',
+        { list: nickStateList() },
+        'You can check every license yourself on [NMLS Consumer Access](nmls) by searching NMLS ID 422150. If you are moving somewhere not on this list, Nick can tell you, and SunnyHill may be licensed there through another loan officer. See [where we lend](/where-we-lend).',
+      ] },
+      { h: 'Does it matter where I live now?', blocks: [
+        'What matters for licensing is where the home is, not where you live today. You can work with Nick by phone, email and video while you are still in your current state.',
+      ] },
+      { h: 'What should I plan for when moving?', blocks: [
+        { list: [
+          'Your job: lenders look at your income history. If you are changing jobs with the move, tell Nick early, and have an offer letter ready if you have one.',
+          'Timing: line up the sale or lease end of your current home with the closing on the new one. Ask Nick how selling and buying at the same time would work.',
+          'Costs: property taxes, insurance and HOA dues can be very different in a new state. Use the [mortgage payment calculator](/calculators/mortgage-payment) with local numbers.',
+          'Local help: each state page links the state\'s housing finance agency and the office that licenses loan officers.',
+        ] },
+      ] },
+      { h: 'Can I buy before I see the home in person?', blocks: [
+        'Some buyers do, with video tours and a trusted local agent. It is a bigger risk. A home inspection matters even more when you cannot walk through the home yourself.',
+      ] },
+      { h: 'What documents should I gather?', blocks: [
+        'Nick will give you the exact list. Most lenders ask for the same kinds of things:',
+        { list: DOCS },
+        NO_SENSITIVE,
+      ] },
+    ],
+  },
+});
