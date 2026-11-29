@@ -220,7 +220,7 @@ function HowSection() {
         <h2 id="h-how">How does it work?</h2>
         <p>Four steps, in order. Nick tells you what he needs before he needs it.</p>
         <figure className="n-how6__photo">
-          <Stock slot="how-couple" kind="tile" sizes="(min-width: 900px) 600px, 100vw" />
+          <Stock slot="how-couple" kind="tile" sizes="(min-width: 900px) 620px, 100vw" />
         </figure>
       </div>
       <ol className="n-how6__steps" ref={list}>
