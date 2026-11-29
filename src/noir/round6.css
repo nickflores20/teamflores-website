@@ -185,3 +185,27 @@
 .n-updates__fine { font-size: 0.8125rem; color: rgba(255, 255, 255, 0.78); max-width: 40rem; }
 .n-updates__done { font-weight: 600; color: #FFFFFF; }
 .theme-commercial .n-updates { display: none; }
+
+/* ───────── Round 6, Part 3: state cards and state page heroes ───────── */
+/* Home state cards: only the skyline, the state name in white over a flat dark band at the bottom. The whole card is the link. */
+.n-statecard2 { position: relative; display: block; padding: 0; border: 0; border-radius: 18px; overflow: hidden; background: #141414; transition: transform 200ms var(--ease-out); }
+.n-statecard2__img, .n-statecard2__img img { height: 170px !important; border-radius: 0 !important; }
+.n-statecard2__name { position: absolute; left: 0; right: 0; bottom: 0; padding: 12px 16px; background: rgba(0, 0, 0, 0.55); color: #FFFFFF;
+  font: 700 1.0625rem/1.2 var(--sans); letter-spacing: -0.01em; }
+.n-statecard2:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+@media (hover: hover) and (pointer: fine) { .n-statecard2:hover { transform: translateY(-3px); } }
+@media (max-width: 599px) { .n-statecard2__img, .n-statecard2__img img { height: 130px !important; } }
+
+/* State page hero: the skyline full width, a flat black overlay (55 percent), white text. */
+.n-pagehero--skyfull { border-radius: 0 !important; position: relative; isolation: isolate; overflow: hidden; background: #141414; color: #FFFFFF; padding: clamp(64px, 9vw, 128px) 0 clamp(56px, 8vw, 112px); }
+.n-pagehero__bg { position: absolute; inset: 0; z-index: -2; margin: 0; }
+.n-pagehero__bg img { width: 100%; height: 100%; object-fit: cover; border-radius: 0; max-width: none; }
+.n-pagehero--skyfull::after { content: ""; position: absolute; inset: 0; z-index: -1; background: rgba(0, 0, 0, 0.55); }
+.theme-residential main .n-pagehero--skyfull h1 { color: #FFFFFF; }
+.n-pagehero--skyfull .n-pagehero__lead, .n-pagehero--skyfull .n-crumbs, .n-pagehero--skyfull .n-crumbs span { color: #FFFFFF; }
+.n-pagehero--skyfull .n-crumbs a, .n-pagehero--skyfull .n-actions .n-link { color: #FFFFFF; text-decoration-color: rgba(255, 255, 255, 0.8); }
+.n-pagehero--skyfull a:focus-visible { outline: 3px solid #FFFFFF; outline-offset: 3px; }
+.n-pagehero--skyfull .n-btn--primary { background: #FFFFFF; color: #141414; border-color: #FFFFFF; }
+@media (hover: hover) and (pointer: fine) { .n-pagehero--skyfull .n-btn--primary:hover { background: #F5F3EF; border-color: #F5F3EF; } }
+.n-pagehero__bg img[src*="sky-tn"] { object-position: 50% 100%; }
+@media (prefers-reduced-motion: reduce) { .n-statecard2 { transition: none; } .n-statecard2:hover { transform: none; } }

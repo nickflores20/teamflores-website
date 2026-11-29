@@ -455,12 +455,14 @@ export function CtaActions({ slug, label = 'Get started', startTo = '/get-starte
 }
 
 // Inner page hero: plain text on the page.
-export function PageHero({ crumbs, h1, lead, slug, startTo, photo, video, media }) {
+// sky: a city skyline behind the whole hero (state pages), under a flat black overlay (55 percent: white text passes AA even over a white sky).
+export function PageHero({ crumbs, h1, lead, slug, startTo, photo, video, media, sky }) {
   const vid = !media && video && videoManifest[video] ? video : '';
   const kind = !media && !vid && photo && headerKind(photo);
   const side = media || vid || kind;
   return (
-    <header className={`n-pagehero${side ? ' n-pagehero--photo' : ''}`}>
+    <header className={`n-pagehero${side ? ' n-pagehero--photo' : ''}${sky ? ' n-pagehero--skyfull' : ''}`}>
+      {sky && <Stock slot={sky} kind="bg" className="n-pagehero__bg" eager fetchHigh sizes="100vw" sharp={1} />}
       <div className={side ? 'n-wrap n-pagehero__grid' : 'n-wrap'}>
         <div className="n-pagehero__text">
           {crumbs && (

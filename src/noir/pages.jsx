@@ -283,7 +283,8 @@ const MeetPhoto = () => (
   </picture>
 );
 
-// Under the map: one card per state Nick holds a license or Temporary Authority in. Skyline, state, license, link. Nothing moves.
+// Under the map: one card per state Nick holds a license or Temporary Authority in: the skyline photo with the state name over a dark band at
+// the bottom. The whole card is the link. License numbers stay on each state page and in the footer. Nothing moves.
 function StateCards() {
   const cards = NICK_LICENSES.filter((l) => STATE_INFO[l.code]).slice().sort((a, b) => a.state.localeCompare(b.state));
   return (
@@ -291,11 +292,8 @@ function StateCards() {
       {cards.map((l) => (
         <li key={l.code}>
           <Link to={`/states/${STATE_INFO[l.code].slug}`} className="n-statecard2">
-            <Stock slot={STATE_SKY[l.code]} kind="tile" className="n-statecard2__img" sizes="(min-width: 1200px) 260px, (min-width: 600px) 45vw, 100vw" />
-            <span className="n-statecard2__body">
-              <strong>{l.state}</strong>
-              <span>{l.temporary ? 'Temporary Authority' : `Licensed: ${l.label.split(': ').slice(1).join(': ')}`}</span>
-            </span>
+            <Stock slot={STATE_SKY[l.code]} kind="tile" className="n-statecard2__img" sizes="(min-width: 1200px) 260px, (min-width: 600px) 33vw, 50vw" />
+            <span className="n-statecard2__name">{l.state}<span className="n-sr"> home loans</span></span>
           </Link>
         </li>
       ))}
@@ -867,7 +865,7 @@ export function StatePage({ code }) {
         lead={nickLit ? `Nick Flores is licensed in ${name}. Here is what he offers and where to check.` : `Nick's license in ${name} is still being checked. Call to confirm.`}
         slug={`state-${code.toLowerCase()}`}
         startTo={startHref}
-        photo={STATE_SKY[code]}
+        sky={STATE_SKY[code]}
       />
       <section className="n-section n-section--rule">
         <div className="n-wrap n-statelayout">

@@ -204,7 +204,6 @@ const esc = (s) =>
 import stockManifest from '../content/stock.json';
 import { CALCS } from '../content/calculators';
 import { LEARN } from '../content/learn';
-import { oversize } from '../noir/stock';
 
 const FONT_PRELOADS = ['/fonts/inter-normal-400-700.woff2'];
 
@@ -214,10 +213,10 @@ function preloadTags(route) {
   // first in the head, ahead of the fonts, so it is requested first.
   // The commercial hero photo is that page's largest image: fetched first, the same file the image tag will pick.
   if (route.path === '/commercial-financing') tags.unshift('<link rel="preload" as="image" type="image/avif" imagesrcset="/stock/com-twilight-bg-800.avif 800w, /stock/com-twilight-bg-1400.avif 1400w, /stock/com-twilight-bg-2000.avif 2000w" imagesizes="100vw" fetchpriority="high" />');
-  // A state page's largest image is its skyline beside the headline (slot sky-<code>, the same srcset and sizes the Stock tag uses).
+  // A state page's largest image is its skyline behind the hero (slot sky-<code>, the same srcset and sizes the Stock tag uses).
   const sky = route.kind === 'state' && route.code && stockManifest[`sky-${route.code.toLowerCase()}`];
-  const tile = sky && sky.kinds && sky.kinds.tile;
-  if (tile) tags.unshift(`<link rel="preload" as="image" type="image/avif" imagesrcset="${tile.widths.map((w) => `/stock/sky-${route.code.toLowerCase()}-tile-${w}.avif ${w}w`).join(', ')}" imagesizes="${oversize('(min-width: 1024px) 560px, 88vw')}" fetchpriority="high" />`);
+  const bg = sky && sky.kinds && sky.kinds.bg;
+  if (bg) tags.unshift(`<link rel="preload" as="image" type="image/avif" imagesrcset="${bg.widths.map((w) => `/stock/sky-${route.code.toLowerCase()}-bg-${w}.avif ${w}w`).join(', ')}" imagesizes="100vw" fetchpriority="high" />`);
   // Pages whose header is a video: the poster is the largest image, so it is fetched first.
   const poster = route.path === '/where-we-lend' ? 'aerial-sunset' : '';
   if (poster) tags.push(`<link rel="preload" as="image" type="image/avif" imagesrcset="/video/${poster}-poster-640.avif 640w, /video/${poster}-poster-960.avif 960w, /video/${poster}-poster-1280.avif 1280w" imagesizes="(min-width: 1024px) 560px, 100vw" fetchpriority="high" />`);
