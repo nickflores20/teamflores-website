@@ -1551,5 +1551,51 @@
       "date": "2026-11-28",
       "file": "com-twilight-37113660.jpeg"
     }
+  },
+  "com-power": {
+    "alt": "A high voltage transmission tower and its lines against a dusk sky",
+    "people": false,
+    "kinds": {
+      "tile": {
+        "w": 1200,
+        "h": 900,
+        "widths": [
+          480,
+          800,
+          1200
+        ]
+      }
+    },
+    "source": {
+      "url": "https://www.pexels.com/photo/high-voltage-transmission-tower-at-dusk-36145462/",
+      "photographer": "Michael Pointner",
+      "site": "Pexels",
+      "license": "Pexels License",
+      "date": "2026-11-28",
+      "file": "com-power-36145462.jpeg"
+    }
+  },
+  "com-build": {
+    "alt": "Tower cranes over a concrete high-rise under construction",
+    "people": false,
+    "kinds": {
+      "tile": {
+        "w": 1200,
+        "h": 900,
+        "widths": [
+          480,
+          800,
+          1200
+        ]
+      }
+    },
+    "source": {
+      "url": "https://www.pexels.com/photo/high-rise-construction-site-with-tower-crane-34637957/",
+      "photographer": "Valentin Ivantsov",
+      "site": "Pexels",
+      "license": "Pexels License",
+      "date": "2026-11-28",
+      "file": "com-build-34637957.jpeg"
+    }
   }
 }

@@ -205,14 +205,17 @@ import stockManifest from '../content/stock.json';
 import { CALCS } from '../content/calculators';
 import { LEARN } from '../content/learn';
 
-const FONT_PRELOADS = ['/fonts/inter-normal-400-700.woff2'];
+const FONT_PRELOADS = ['/fonts/inter-normal-200-700.woff2'];
 
 function preloadTags(route) {
   const tags = FONT_PRELOADS.map((h) => '<link rel="preload" href="' + h + '" as="font" type="font/woff2" crossorigin />');
   // The home page's largest image is the hero photo. Preload the same file the browser will choose (matches the srcset and sizes in stock.jsx),
   // first in the head, ahead of the fonts, so it is requested first.
   // The commercial hero photo is that page's largest image: fetched first, the same file the image tag will pick.
-  if (route.path === '/commercial-financing') tags.unshift('<link rel="preload" as="image" type="image/avif" imagesrcset="/stock/com-twilight-bg-800.avif 800w, /stock/com-twilight-bg-1400.avif 1400w, /stock/com-twilight-bg-2000.avif 2000w" imagesizes="100vw" fetchpriority="high" />');
+  if (route.path === '/commercial-financing') {
+    const hero = stockManifest['sky-tx'].kinds.bg;
+    tags.unshift(`<link rel="preload" as="image" type="image/avif" imagesrcset="${hero.widths.map((w) => `/stock/sky-tx-bg-${w}.avif ${w}w`).join(', ')}" imagesizes="100vw" fetchpriority="high" />`);
+  }
   // A state page's largest image is its skyline behind the hero (slot sky-<code>, the same srcset and sizes the Stock tag uses).
   const sky = route.kind === 'state' && route.code && stockManifest[`sky-${route.code.toLowerCase()}`];
   const bg = sky && sky.kinds && sky.kinds.bg;

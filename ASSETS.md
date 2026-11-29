@@ -68,6 +68,8 @@ Free-license photos, color-graded together (one light grade, no retouching) by `
 | public/stock/ai-residential-home-*.avif and .webp (bg, portrait) | An illustrated modern home at golden hour under an open sky | AI-generated with Google Gemini (no source URL) | AI-generated with Google Gemini (not a real property, client or project) | Google Gemini | AI-generated with Google Gemini | 2026-11-28 |
 | public/stock/home-keys-*.avif and .webp (portrait, square) | Two people holding up a house key | https://www.pexels.com/photo/people-holding-a-key-7579192/ | Kindel Media | Pexels | Pexels License | 2026-11-28 |
 | public/stock/com-twilight-*.avif and .webp (bg) | Office and residential towers at twilight under a dark blue sky | https://www.pexels.com/photo/modern-urban-skyline-at-twilight-37113660/ | J.D. Books | Pexels | Pexels License | 2026-11-28 |
+| public/stock/com-power-*.avif and .webp (tile) | A high voltage transmission tower and its lines against a dusk sky | https://www.pexels.com/photo/high-voltage-transmission-tower-at-dusk-36145462/ | Michael Pointner | Pexels | Pexels License | 2026-11-28 |
+| public/stock/com-build-*.avif and .webp (tile) | Tower cranes over a concrete high-rise under construction | https://www.pexels.com/photo/high-rise-construction-site-with-tower-crane-34637957/ | Valentin Ivantsov | Pexels | Pexels License | 2026-11-28 |
 <!-- stock:end -->
 
 <!-- video:start -->

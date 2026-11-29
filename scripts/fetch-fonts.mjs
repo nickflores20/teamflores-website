@@ -3,9 +3,9 @@
 import fs from 'node:fs';
 import path from 'node:path';
 
-// One sans for everything (design reset, 2026-11-28): Inter, one variable file for weights 400 to 700.
+// One sans for everything (design reset, 2026-11-28): Inter, one variable file for weights 200 to 700 (the commercial headlines use 200 and 300).
 const FAMILIES = [
-  'family=Inter:wght@400..700',
+  'family=Inter:wght@200..700',
 ];
 const UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/146.0.0.0 Safari/537.36';
 const css = await (await fetch(`https://fonts.googleapis.com/css2?${FAMILIES.join('&')}&display=swap`, { headers: { 'User-Agent': UA } })).text();

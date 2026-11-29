@@ -228,7 +228,7 @@ function BrandMark({ footer = false }) {
 }
 
 // The commercial page's own main menu: each item jumps to its section.
-export const COMMERCIAL_MENU = [['what-we-finance', 'What We Finance'], ['our-approach', 'Our Approach'], ['who-we-work-with', 'Who We Work With'], ['faq', 'FAQ'], ['contact', 'Contact']];
+export const COMMERCIAL_MENU = [['what-we-finance', 'What We Finance'], ['our-approach', 'Approach'], ['process', 'Process'], ['faq', 'FAQ'], ['contact', 'Contact']];
 const DEAL_HREF = '/commercial-financing#commercial-form';
 
 // The header, menu and phone-bar button: Apply now (SunnyHill's application link) on residential pages, Submit a Deal on commercial pages.
