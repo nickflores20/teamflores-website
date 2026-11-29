@@ -32,11 +32,6 @@ const newPage = async (opts = {}) => {
   ok('geo: the closing band dropdown is set too', (await page.inputValue('#cta-state')) === 'AZ');
   await page.selectOption('#gs-card-state', 'AL');
   ok('geo: a state Nick is not licensed in shows the standard message', /Nick is not licensed in that state/.test(await page.locator('.n-gs .n-notice').innerText()));
-  await page.goto(base + '/get-started', { waitUntil: 'networkidle' });
-  await page.waitForTimeout(1200);
-  await page.click('.n-choice >> text=Buying a home');
-  await page.waitForTimeout(350);
-  ok('geo: Get started suggests the state on its state question', (await page.inputValue('#gs-state')) === 'AZ' && /We guessed Arizona/.test(await page.locator('.n-guess').innerText()));
   ok('geo: no console errors', errs.length === 0, JSON.stringify(errs));
   await ctx.close();
 }
@@ -64,11 +59,8 @@ const newPage = async (opts = {}) => {
   const { ctx, page } = await newPage();
   await geo(page, '{"region":"TX"}');
   await page.goto(base + '/get-started?goal=buy&state=NV', { waitUntil: 'networkidle' });
-  await page.waitForTimeout(1200);
-  ok('geo: a state already chosen (in the link) is never replaced', (await page.locator('.n-progress p').innerText()).includes('Step 3 of 4'));
-  await page.click('text=Back');
-  await page.waitForTimeout(350);
-  ok('geo: it kept Nevada', (await page.inputValue('#gs-state')) === 'NV' && (await page.locator('.n-guess').count()) === 0);
+  await page.waitForTimeout(800);
+  ok('geo: a state already chosen (in the link) is the one the intake mentions', /You picked Nevada/.test(await page.locator('.q-page').innerText()));
   await ctx.close();
 }
 
@@ -116,8 +108,10 @@ const newPage = async (opts = {}) => {
   await page.goto(base + '/fha-loans', { waitUntil: 'networkidle' });
   ok('reduced motion: no read line on loan pages', (await page.evaluate(() => document.documentElement.dataset.read || '')) === '');
   await page.goto(base + '/get-started', { waitUntil: 'networkidle' });
-  await page.click('.n-choice >> text=Buying a home');
-  ok('reduced motion: Get started steps do not slide', await page.locator('.n-step').evaluate((e) => getComputedStyle(e).animationName === 'none'));
+  await page.fill('#q-zip', '89052');
+  await page.click('.q-next');
+  await page.waitForSelector('.q-tile');
+  ok('reduced motion: the intake tiles have no transition', await page.locator('.q-tile span').first().evaluate((e) => /^0s/.test(getComputedStyle(e).transitionDuration)));
   await ctx.close();
 }
 
@@ -147,13 +141,6 @@ const newPage = async (opts = {}) => {
   await page.waitForTimeout(500);
   const sx = await page.locator('.n-readbar').evaluate((e) => new DOMMatrix(getComputedStyle(e).transform).a);
   ok('motion: the read line has filled partway', sx > 0.2 && sx < 0.9, String(sx));
-  // Get started slide direction
-  await page.goto(base + '/get-started', { waitUntil: 'networkidle' });
-  await page.click('.n-choice >> text=Buying a home');
-  ok('motion: Get started slides forward', await page.locator('.n-step').evaluate((e) => e.classList.contains('n-step--fwd')));
-  await page.waitForTimeout(350);
-  await page.click('button:has-text("Back")');
-  ok('motion: Back slides the other way', await page.locator('.n-step').evaluate((e) => e.classList.contains('n-step--back')));
   ok('motion: no console errors', errs.length === 0, JSON.stringify(errs));
   await ctx.close();
 }

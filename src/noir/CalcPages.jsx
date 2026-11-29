@@ -117,7 +117,7 @@ export function CalcPage({ slug }) {
             {c.how.map((t) => <p key={t}>{rich(t)}</p>)}
             <p className="n-note n-disclaimer">{CALC_DISCLAIMER}</p>
             <p className="r-calcinfo__cta">
-              <Link className="r-btn r-btn--primary" to="/contact">Talk to Nick</Link>
+              <Link className="r-btn r-btn--primary" to="/get-started">Talk to Nick</Link>
               <a className="n-link" href={OFFICER.phoneHref}>{OFFICER.phoneDisplay}</a>
             </p>
             <p className="n-note">Read more: {c.loans.map(([to, l], i) => <span key={to}>{i > 0 && ', '}<Link className="n-link" to={to}>{l}</Link></span>)}, or see <Link className="n-link" to="/calculators">all calculators</Link>.</p>

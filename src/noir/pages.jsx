@@ -402,7 +402,7 @@ export function Home() {
               <a className="n-link" href={`mailto:${OFFICER.email}`}>{OFFICER.email}</a><br />
               Nick Flores, NMLS #{OFFICER.nmls}. {COMPANY.legalName}, NMLS #{COMPANY.nmls}.
             </p>
-            <p><Link className="r-btn r-btn--primary" to="/contact">Talk to Nick</Link></p>
+            <p><Link className="r-btn r-btn--primary" to="/get-started">Talk to Nick</Link></p>
           </div>
         </div>
       </section>

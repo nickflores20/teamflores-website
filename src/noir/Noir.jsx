@@ -179,7 +179,8 @@ export const MENUS = [
       ['/where-we-lend', 'Where we lend'],
       ['/tools/document-checklist', 'Document checklist'],
       ['/tools', 'All tools'],
-      ['/contact', 'Talk to Nick'],
+      ['/get-started', 'Talk to Nick'],
+      ['/contact', 'Contact'],
     ],
   },
 ];

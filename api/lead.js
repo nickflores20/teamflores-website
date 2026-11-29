@@ -16,6 +16,8 @@
 // No texts are sent. The form never asks for a Social Security number, date of birth, income, credit or account numbers, and the
 // handler rejects anything that looks like one. It never tells anyone they are approved or qualified.
 
+import { ANSWER_OPTIONS, labelOf, validZip } from '../src/content/intake.js';
+
 export const GOALS = ['Buy a home', 'Refinance my home', 'Access my equity', 'Buy an investment property', 'Not sure yet'];
 const SSN_LIKE = /\b\d{3}[- ]?\d{2}[- ]?\d{4}\b/;
 const SENSITIVE_WORDS = /\b(ssn|social security|date of birth|card number|routing number|account number)\b/i;
@@ -125,7 +127,28 @@ export function validate(input) {
   }
   // Home loan form or the commercial (LeyLine Lending) form (the updates signup is handled above). Anything else counts as residential.
   const leadType = input.lead_type === 'commercial' ? 'commercial' : 'residential';
-  return { value: { name, email, phone, state, goal, timeline, preferredContactTime, note, leadType } };
+  // The residential intake (/get-started): each answer is checked against its own option list and kept as its own field, by its label.
+  const answers = {};
+  if (leadType === 'residential' && input.answers && typeof input.answers === 'object') {
+    for (const [key, ids] of Object.entries(ANSWER_OPTIONS)) {
+      const v = input.answers[key];
+      if (v === undefined || v === null || v === '') continue;
+      if (!ids.includes(v)) return { error: 'Please choose one of the listed answers.' };
+      answers[key] = labelOf(key, v);
+    }
+    if (input.answers.zip !== undefined && input.answers.zip !== '') {
+      if (!validZip(input.answers.zip)) return { error: 'Please enter a 5-digit zip code.' };
+      answers.zip = String(input.answers.zip).trim();
+    }
+    const firstName = clean(input.answers.firstName, 60);
+    const lastName = clean(input.answers.lastName, 60);
+    if (firstName) answers.firstName = firstName;
+    if (lastName) answers.lastName = lastName;
+    if ([firstName, lastName].some((t) => SSN_LIKE.test(t) || SENSITIVE_WORDS.test(t))) {
+      return { error: 'Please do not include Social Security numbers, dates of birth or financial account details.' };
+    }
+  }
+  return { value: { name, email, phone, state, goal, timeline, preferredContactTime, note, leadType, answers } };
 }
 
 // One structured record per lead. This is what every output receives.
@@ -133,6 +156,8 @@ export function buildRecord(value, input, now = new Date()) {
   const utm = input.utm && typeof input.utm === 'object' ? input.utm : {};
   return {
     lead_type: value.leadType,
+    // The intake's answers, each as its own field (empty for the other forms).
+    ...(value.answers || {}),
     name: value.name,
     phone: value.phone,
     email: value.email,
@@ -155,6 +180,14 @@ export function buildRecord(value, input, now = new Date()) {
     consentText: clean(input.consentText, 600),
   };
 }
+
+// How each intake answer is named in the notification and the CRM note.
+const INTAKE_LABELS = {
+  zip: 'Zip code', loanType: 'Loan type', propertyType: 'Property type', creditScore: 'Credit score (self-estimate)', firstPurchase: 'First purchase',
+  purchaseStage: 'Purchase stage', propertyUse: 'Property use', priceRange: 'Price range', downPayment: 'Down payment', rateType: 'Rate type',
+  householdIncome: 'Household income', employment: 'Employment', bankruptcy: 'Bankruptcy, short sale or foreclosure (3 years)',
+  proofOfIncome: 'Can show proof of income', realEstateAgent: 'Working with an agent', heardAbout: 'Heard about us', firstName: 'First name', lastName: 'Last name',
+};
 
 const modeOf = () => (process.env.LEADS_MODE === 'live' ? 'live' : 'mock');
 
@@ -202,6 +235,7 @@ export default async function handler(req, res) {
     record.timeline ? `Timeline: ${record.timeline}` : null,
     record.preferredContactTime ? `Best time to call: ${record.preferredContactTime}` : null,
     record.note ? `Note: ${record.note}` : null,
+    ...Object.entries(value.answers || {}).map(([k, v]) => `${INTAKE_LABELS[k] || k}: ${v}`),
     `Consent to be contacted: yes (${record.consentVersion})`,
     `Submitted from: ${record.page}`,
   ].filter(Boolean).join('\n');

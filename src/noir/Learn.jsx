@@ -128,7 +128,7 @@ export function LearnArticle({ slug }) {
             <p><Link className="n-link" to={calcPath(a.calc)}>{calc.name}</Link>: {calc.line}</p>
             <h2 className="r-aside__h">Read the loan page</h2>
             <p><Link className="n-link" to={a.loan[0]}>{a.loan[1]}</Link></p>
-            <p><Link className="r-btn r-btn--primary" to="/contact">Talk to Nick</Link></p>
+            <p><Link className="r-btn r-btn--primary" to="/get-started">Talk to Nick</Link></p>
           </aside>
         </div>
       </section>

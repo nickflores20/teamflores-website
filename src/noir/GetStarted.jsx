@@ -1,250 +1,273 @@
-// Guided "Get started" flow: one question per screen, a progress bar, a back button, big tap targets.
-// Answers live in memory only (React state). No tracking pixels. It never asks for a Social Security number, date of birth,
-// income, credit or account numbers, and it never says anyone is approved or qualified.
-// It submits through the existing /api/lead handler (the same one the contact form uses).
+// /get-started: the residential lead intake. One question per screen, the old quote form's questions, options, order and branches
+// (src/content/intake.js, INTAKE.md). White full-page view, large tiles, a thin progress bar with "Step X of N".
+// - Tiles are real radio buttons: arrow keys move between them, Enter or Next goes on, a tap or click goes on by itself.
+// - Focus moves to each new question, and the step is announced to screen readers.
+// - Progress is kept in sessionStorage (wrapped in try/catch) so a refresh keeps the answers; it is cleared after a successful submit.
+// - A zip code outside Nick's licensed states ends the flow with a polite message. No contact details are asked for there.
+// - Submits to /api/lead with lead_type "residential" and every answer as its own field. If the lead is not delivered, the visitor is
+//   told to call or email Nick (src/lib/lead.js). No rates, payments or approval promises anywhere.
 import { useEffect, useRef, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import Page, { Pending } from './Noir';
-import { Icon } from './icons';
-import { Stock } from './stock';
-import { GuessLine } from './GuessNote';
-import { useGeoState } from '../lib/useGeoState';
-import { OFFICER, COMPANY, CONSENT_TEXT, CONSENT_VERSION, CALENDLY_URL } from '../config/site';
-import { nickStateCodes, companyOnlyStateCodes } from '../content/states';
-import { US_STATES as MAP_STATES } from '../content/us-state-names.generated';
+import { OFFICER, COMPANY, CONSENT_TEXT, CONSENT_VERSION, NICK_LICENSES } from '../config/site';
+import { stateName } from '../content/states';
+import { STEPS, CONTACT_FIELDS, stepsFor, goalFor, validZip, stateOfZip } from '../content/intake';
 import { postLead, LEAD_FALLBACK } from '../lib/lead';
+import { ctaUrl } from '../lib/cta';
 
-const GOALS = [
-  { v: 'Buy a home', icon: 'house', label: 'Buying a home', text: 'You want to buy, or you are looking.' },
-  { v: 'Refinance my home', icon: 'refresh', label: 'Refinancing', text: 'You own a home and want a new loan to replace your current one.' },
-  { v: 'Access my equity', icon: 'wallet', label: 'Access my equity', text: 'You own a home and want to look at borrowing against it.' },
-];
-const TIMING = ['As soon as possible', 'In the next few months', 'In six months or more', 'I am just researching'];
-const BEST = ['Morning', 'Afternoon', 'Evening', 'Any time'];
+const KEY = 'nf-intake-v1';
+const SUNNYHILL_SITE = 'https://www.sunnyhillfinancial.com/';
 const SSN_LIKE = /\b\d{3}[- ]?\d{2}[- ]?\d{4}\b/;
+const LICENSED = NICK_LICENSES.map((l) => l.code);
+const GOAL_TO_LOAN = { buy: 'purchase', refinance: 'refinance', equity: 'heloc' };
 
-const TOTAL = 4;
-// A state page or the home hero card sends people here with ?state=NV and ?goal=buy|refinance|equity, so those answers are already chosen.
-// They can still go back and change them.
-const GOAL_FROM_QUERY = { buy: 'Buy a home', refinance: 'Refinance my home', equity: 'Access my equity' };
-const preset = () => {
-  if (typeof window === 'undefined') return { goal: '', state: '' };
-  const p = new URLSearchParams(window.location.search);
-  const q = (p.get('state') || '').toUpperCase();
-  return { goal: GOAL_FROM_QUERY[p.get('goal')] || '', state: MAP_STATES.some((s) => s.code === q) ? q : '' };
+const load = () => {
+  try { return JSON.parse(window.sessionStorage.getItem(KEY) || 'null'); } catch { return null; }
+};
+const save = (v) => {
+  try { window.sessionStorage.setItem(KEY, JSON.stringify(v)); } catch { /* storage blocked: the flow still works for this visit */ }
+};
+const clear = () => {
+  try { window.sessionStorage.removeItem(KEY); } catch { /* nothing to clear */ }
 };
 
+const formatPhone = (raw) => {
+  const d = raw.replace(/\D/g, '').slice(0, 10);
+  if (d.length < 4) return d;
+  if (d.length < 7) return `(${d.slice(0, 3)}) ${d.slice(3)}`;
+  return `(${d.slice(0, 3)}) ${d.slice(3, 6)}-${d.slice(6)}`;
+};
+const fieldError = (key, v) => {
+  const t = String(v || '').trim();
+  if (key === 'firstName' || key === 'lastName') return t.length < 1 ? 'Please enter your name.' : SSN_LIKE.test(t) ? 'Please do not enter sensitive numbers.' : '';
+  if (key === 'email') return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(t) ? '' : 'Please enter a valid email address.';
+  if (key === 'phone') return t.replace(/\D/g, '').length === 10 ? '' : 'Please enter a 10-digit phone number.';
+  return '';
+};
+
+// A short note at the top of the step after certain answers (kept from the old form, without its claims).
+const noteFor = (prevKey, answers) => {
+  if (prevKey === 'loanType' && answers.loanType === 'va') return 'Thank you for your service. You are in the right place.';
+  if (prevKey === 'loanType' && answers.loanType === 'heloc') return 'Nick will walk you through the ways to use your equity, such as a cash-out refinance. Your home secures any loan against it.';
+  if (prevKey === 'creditScore' && answers.creditScore === 'below_600') return 'Thanks for being upfront. Nick will go over your options with you.';
+  return '';
+};
+
+const NickPhoto = ({ size = 120 }) => (
+  <picture>
+    <source type="image/avif" srcSet="/brand_assets/nick-336.avif" />
+    <source type="image/webp" srcSet="/brand_assets/nick-336.webp" />
+    <img className="q-nick" src="/brand_assets/nick-336.webp" alt={`${OFFICER.name}, ${OFFICER.title} at ${COMPANY.name}`} width={size} height={Math.round((size * 424) / 336)} loading="lazy" decoding="async" />
+  </picture>
+);
+
 export default function GetStarted() {
-  // The step and the slide direction travel together: forward when the number goes up, back when it goes down.
-  const [nav, setNav] = useState({ step: 1, dir: 'fwd' });
-  const { step, dir } = nav;
-  const setStep = (v) => setNav((n) => { const next = typeof v === 'function' ? v(n.step) : v; return { step: next, dir: next >= n.step ? 'fwd' : 'back' }; });
-  const [a, setA] = useState(() => ({ goal: '', state: '', timing: '', name: '', phone: '', email: '', best: 'Any time', consent: false }));
-  const [errors, setErrors] = useState({});
-  const [status, setStatus] = useState('idle'); // idle | sending | done | error
-  const [message, setMessage] = useState('');
-  const [mock, setMock] = useState(false);
+  const { search } = useLocation();
+  // The first render matches the prerendered page (step 1, empty). Saved progress, or the goal and state chosen on the home page, are
+  // applied right after, in the browser.
+  const [st, setSt] = useState({ i: 0, sub: 0, answers: {}, contact: {}, picked: '', done: null, outside: false, ready: false });
+  useEffect(() => {
+    const saved = load();
+    const q = new URLSearchParams(search);
+    const fresh = { answers: { loanType: GOAL_TO_LOAN[q.get('goal')] || '' }, picked: q.get('state') || '' };
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- restoring browser-only state once, after hydration
+    setSt((p) => ({ ...p, ...(saved && saved.answers ? { i: saved.i || 0, sub: saved.sub || 0, answers: saved.answers, contact: saved.contact || {}, picked: saved.picked || '', outside: Boolean(saved.outside) } : fresh), ready: true }));
+  }, [search]);
+  const [error, setError] = useState('');
+  const [consent, setConsent] = useState(false);
+  const [sending, setSending] = useState(false);
   const head = useRef(null);
-  const first = useRef(true);
-  const nick = nickStateCodes();
-  const others = companyOnlyStateCodes();
-  const stateName = (MAP_STATES.find((s) => s.code === a.state) || {}).name || '';
-  const notLicensed = a.state && !nick.includes(a.state);
+  const pointer = useRef(false);
+  const moved = useRef(false);
 
-  // Apply ?goal and ?state after the first render (the static page has no query, so hydration must match it).
-  // With a goal chosen the first question is already answered; with a state too, the second is.
+  const path = stepsFor(st.answers.loanType);
+  const i = Math.min(st.i, path.length - 1);
+  const step = path[i];
+  const owner = ['refinance', 'heloc', 'reverse'].includes(st.answers.loanType);
+
+  useEffect(() => { if (st.ready && !st.done) save({ i: st.i, sub: st.sub, answers: st.answers, contact: st.contact, picked: st.picked, outside: st.outside }); }, [st]);
+  // Focus the new question after every move (not on the first view, so the page does not jump on load).
   useEffect(() => {
-    const pre = preset();
-    if (!pre.goal && !pre.state) return;
-    /* eslint-disable react-hooks/set-state-in-effect -- the query is only known on the client, after hydration */
-    setA((p) => ({ ...p, goal: pre.goal || p.goal, state: pre.state || p.state }));
-    if (pre.goal) setStep(pre.state ? 3 : 2);
-    /* eslint-enable react-hooks/set-state-in-effect */
-  }, []);
+    if (moved.current && head.current) head.current.focus();
+  }, [st.i, st.sub, st.outside, st.done]);
 
-  // Move focus to the new question when the screen changes, so keyboard and screen reader users land on it.
-  useEffect(() => {
-    if (first.current) { first.current = false; return; }
-    if (head.current) head.current.focus();
-  }, [step]);
+  const go = (patch) => { moved.current = true; setError(''); setSt((p) => ({ ...p, ...patch })); };
+  const next = () => {
+    if (step.kind === 'zip') {
+      const z = String(st.answers.zip || '').trim();
+      if (!validZip(z)) { setError('Please enter a 5-digit zip code.'); return; }
+      const s = stateOfZip(z);
+      if (!LICENSED.includes(s)) { go({ outside: true }); return; }
+    } else if (step.options && !st.answers[step.key]) { setError('Please choose one.'); return; }
+    go({ i: i + 1, sub: 0 });
+  };
+  const back = () => {
+    if (st.outside) { go({ outside: false }); return; }
+    if (step.kind === 'contact' && st.sub > 0) { go({ sub: st.sub - 1 }); return; }
+    if (i > 0) go({ i: i - 1, sub: 0 });
+  };
+  const skip = () => { go({ i: i + 1, sub: 0, answers: { ...st.answers, [step.key]: '' } }); };
+  const choose = (key, v) => {
+    setError('');
+    setSt((p) => ({ ...p, answers: { ...p.answers, [key]: v } }));
+    // A tap or a click goes on by itself; arrow keys only move the choice (Enter or Next goes on).
+    if (pointer.current) {
+      pointer.current = false;
+      moved.current = true;
+      window.setTimeout(() => setSt((p) => ({ ...p, i: Math.min(p.i + 1, stepsFor(p.answers.loanType).length - 1), sub: 0 })), 160);
+    }
+  };
 
-  const set = (k, v) => setA((p) => ({ ...p, [k]: v }));
-  const { guess, pick } = useGeoState(a.state, (code) => set('state', code));
-  const choose = (k, v) => { set(k, v); setStep((s) => s + 1); };
-
-  const submit = async (e) => {
-    e.preventDefault();
-    const next = {};
-    if (a.name.trim().length < 2) next.name = 'Please enter your name.';
-    if (!/^\+?[\d\s().-]{10,}$/.test(a.phone)) next.phone = 'Please enter a valid phone number.';
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(a.email)) next.email = 'Please enter a valid email address.';
-    if (SSN_LIKE.test(`${a.name} ${a.email}`)) next.name = 'Please do not enter a Social Security number or other sensitive numbers.';
-    if (!a.consent) next.consent = 'Please check the box to continue.';
-    setErrors(next);
-    if (Object.keys(next).length) return;
-    setStatus('sending');
-    setMessage('');
+  const submit = async () => {
+    const f = CONTACT_FIELDS[st.sub];
+    const err = fieldError(f.key, st.contact[f.key]);
+    if (err) { setError(err); return; }
+    if (st.sub < CONTACT_FIELDS.length - 1) { go({ sub: st.sub + 1 }); return; }
+    if (!consent) { setError('Please check the box to agree to be contacted.'); return; }
+    setSending(true);
+    const zipState = stateOfZip(st.answers.zip);
     const params = new URLSearchParams(window.location.search);
     const utm = {};
     ['utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content'].forEach((k) => { if (params.get(k)) utm[k] = params.get(k); });
-    const note = notLicensed ? 'Nick is not licensed in this state. Point the visitor to the right person.' : '';
-    const r = await postLead({ name: a.name, email: a.email, phone: a.phone, state: stateName, goal: a.goal, timeline: a.timing, preferredContactTime: a.best, note, consent: true, consentVersion: CONSENT_VERSION, consentText: CONSENT_TEXT, page: 'get-started', pageUrl: window.location.href.split('#')[0], utm });
-    if (r.kind === 'error') {
-      setStatus('error');
-      setMessage(`${r.message} You can also call ${OFFICER.name} directly at ${OFFICER.phoneDisplay}.`);
-      return;
-    }
-    setMock(r.kind === 'fallback');
-    setStatus('done');
-    setStep(5);
+    const answers = { ...st.answers, firstName: st.contact.firstName.trim(), lastName: st.contact.lastName.trim() };
+    const r = await postLead({
+      lead_type: 'residential',
+      name: `${answers.firstName} ${answers.lastName}`.trim(),
+      email: st.contact.email.trim(),
+      phone: st.contact.phone.trim(),
+      state: `${stateName(zipState)} ${answers.zip}`,
+      goal: goalFor(answers.loanType),
+      answers,
+      consent: true, consentVersion: CONSENT_VERSION, consentText: CONSENT_TEXT,
+      page: 'get-started', pageUrl: window.location.href.split('#')[0], utm,
+    });
+    setSending(false);
+    if (r.kind === 'error') { setError(`${r.message} You can also call ${OFFICER.name} at ${OFFICER.phoneDisplay}.`); return; }
+    clear();
+    moved.current = true;
+    setSt((p) => ({ ...p, done: r.kind }));
   };
 
-  const err = (k) => (errors[k] ? <p id={`gs-${k}-err`} role="alert" className="n-err n-err--light">{errors[k]}</p> : null);
-  const inv = (k) => ({ 'aria-invalid': errors[k] ? 'true' : undefined, 'aria-describedby': errors[k] ? `gs-${k}-err` : undefined });
-  const done = step === 5;
-  const q = (children) => <h2 className="n-flow__q" tabIndex={-1} ref={head}>{children}</h2>;
+  const errId = error ? 'q-err' : undefined;
+  const headingId = 'q-h';
+  const count = (
+    <div className="q-progress">
+      <p className="q-count" aria-live="polite">Step {i + 1} of {path.length}</p>
+      <div className="q-bar" aria-hidden="true"><span style={{ width: `${((i + 1) / path.length) * 100}%` }} /></div>
+    </div>
+  );
+
+  // ── after submit ──
+  if (st.done) {
+    return (
+      <Page>
+        <section className="q-page" aria-labelledby={headingId}>
+          <div className="q-wrap q-done">
+            <NickPhoto size={160} />
+            <h1 id={headingId} ref={head} tabIndex={-1}>{st.done === 'sent' ? 'Thanks. Nick will reach out soon.' : LEAD_FALLBACK}</h1>
+            <p>Questions before then? Call Nick at <a className="n-link" href={OFFICER.phoneHref}>{OFFICER.phoneDisplay}</a>.</p>
+            <p className="q-actions">
+              <a className="r-btn r-btn--primary" href={ctaUrl('checkPricing', 'get-started-done')} rel="noopener">Check Pricing</a>
+              <Link className="r-btn r-btn--outline" to="/calculators">Explore calculators</Link>
+            </p>
+            <p className="q-fine">This was not a loan application and is not a commitment to lend. {COMPANY.legalName}, NMLS #{COMPANY.nmls}. {OFFICER.name}, NMLS #{OFFICER.nmls}.</p>
+          </div>
+        </section>
+      </Page>
+    );
+  }
+
+  // ── zip outside Nick's states ──
+  if (st.outside) {
+    return (
+      <Page>
+        <section className="q-page" aria-labelledby={headingId}>
+          <div className="q-wrap">
+            <h1 id={headingId} ref={head} tabIndex={-1}>Nick isn&apos;t licensed in your state yet. Here&apos;s what you can do.</h1>
+            <p className="q-lead">A loan officer can only help with a home in a state where they are licensed. Zip code {st.answers.zip} is outside the states Nick serves.</p>
+            <ul className="q-list">
+              <li><a className="n-link" href={SUNNYHILL_SITE} target="_blank" rel="noopener noreferrer">Visit SunnyHill Financial&apos;s main site</a> to find a loan officer licensed where the home is.</li>
+              <li>See <Link className="n-link" to="/where-we-lend">the states where Nick lends</Link>.</li>
+              <li>Moving to one of those states? Read <Link className="n-link" to="/buy/relocation">moving to a new state</Link>.</li>
+            </ul>
+            <p className="q-nav"><button type="button" className="q-back" onClick={back}>Back: change the zip code</button></p>
+          </div>
+        </section>
+      </Page>
+    );
+  }
+
+  const prev = i > 0 ? path[i - 1].key : '';
+  const note = noteFor(prev, st.answers);
+  const q = owner && step.ownerQ ? step.ownerQ : step.q;
 
   return (
     <Page>
-      <section className="n-flow" aria-labelledby="gs-h1">
-        <div className="n-wrap n-flow__in">
-          <h1 id="gs-h1" className="n-flow__h1">Get started</h1>
-          {!done && (
-            <div className="n-progress" role="progressbar" aria-label="Progress" aria-valuemin={1} aria-valuemax={TOTAL} aria-valuenow={step} aria-valuetext={`Step ${step} of ${TOTAL}`}>
-              <div className="n-progress__track"><span style={{ transform: `scaleX(${step / TOTAL})` }} /></div>
-              <p>Step {step} of {TOTAL}</p>
+      <section className="q-page" aria-labelledby={headingId}>
+        <div className="q-wrap">
+          {count}
+          {note && <p className="q-note" role="status">{note}</p>}
+          <form noValidate onSubmit={(e) => { e.preventDefault(); if (step.kind === 'contact') submit(); else next(); }}>
+            {step.kind === 'zip' && (
+              <>
+                <h1 id={headingId} ref={head} tabIndex={-1}><label htmlFor="q-zip">{q}</label></h1>
+                <p className="q-lead" id="q-zip-hint">{step.hint}{st.picked && LICENSED.includes(st.picked) ? ` You picked ${stateName(st.picked)}.` : ''}</p>
+                <input id="q-zip" className="q-input" inputMode="numeric" autoComplete="postal-code" maxLength={5} value={st.answers.zip || ''}
+                  aria-describedby={['q-zip-hint', errId].filter(Boolean).join(' ')} aria-invalid={error ? 'true' : undefined}
+                  onChange={(e) => { setError(''); const v = e.target.value.replace(/\D/g, '').slice(0, 5); setSt((p) => ({ ...p, answers: { ...p.answers, zip: v } })); }} />
+              </>
+            )}
+            {step.options && (
+              <fieldset className="q-fieldset" aria-labelledby={headingId} aria-describedby={errId}>
+                <h1 id={headingId} ref={head} tabIndex={-1}>{q}</h1>
+                {step.hint && <p className="q-lead">{step.hint}</p>}
+                <div className={`q-tiles q-tiles--${step.cols || 2}`}>
+                  {step.options.map(([v, label]) => (
+                    <label key={v} className="q-tile" onPointerDown={() => { pointer.current = true; }}>
+                      <input type="radio" name={step.key} value={v} checked={st.answers[step.key] === v} onChange={() => choose(step.key, v)} />
+                      <span>{label}</span>
+                    </label>
+                  ))}
+                </div>
+              </fieldset>
+            )}
+            {step.kind === 'contact' && (() => {
+              const f = CONTACT_FIELDS[st.sub];
+              return (
+                <>
+                  <h1 id={headingId} ref={head} tabIndex={-1}>{q}</h1>
+                  <p className="q-lead">{st.sub + 1} of {CONTACT_FIELDS.length}: {f.label.toLowerCase()}. We never ask for your Social Security number here.</p>
+                  <label className="q-label" htmlFor={`q-${f.key}`}>{f.label}</label>
+                  <input id={`q-${f.key}`} key={f.key} className="q-input" type={f.type} autoComplete={f.autoComplete} inputMode={f.type === 'tel' ? 'tel' : undefined}
+                    value={st.contact[f.key] || ''} aria-invalid={error ? 'true' : undefined} aria-describedby={errId}
+                    onChange={(e) => { setError(''); const v = f.type === 'tel' ? formatPhone(e.target.value) : e.target.value; setSt((p) => ({ ...p, contact: { ...p.contact, [f.key]: v } })); }} />
+                  {st.sub === CONTACT_FIELDS.length - 1 && (
+                    <div className="q-consent">
+                      <label>
+                        <input type="checkbox" checked={consent} onChange={(e) => { setError(''); setConsent(e.target.checked); }} required aria-describedby="q-privacy" />
+                        <span>{CONSENT_TEXT}</span>
+                      </label>
+                      <p id="q-privacy" className="q-fine">See our <Link className="n-link" to="/privacy">Privacy Policy</Link>. This is not a loan application and not a commitment to lend.</p>
+                    </div>
+                  )}
+                </>
+              );
+            })()}
+            {error && <p id="q-err" className="q-err" role="alert">{error}</p>}
+            <div className="q-nav">
+              {(i > 0 || st.sub > 0) && <button type="button" className="q-back" onClick={back}>Back</button>}
+              {step.optional && <button type="button" className="q-skip" onClick={skip}>Skip</button>}
+              <button type="submit" className="r-btn r-btn--primary q-next" disabled={sending}>
+                {step.kind === 'contact' && st.sub === CONTACT_FIELDS.length - 1 ? (sending ? 'Sending...' : 'Send to Nick') : 'Next'}
+              </button>
             </div>
-          )}
-
-          <div key={step} className={`n-step n-step--${dir}`}>
-          {step === 1 && (
-            <div>
-              {q(<>What do you want to do?</>)}
-              <div className="n-choices">
-                {GOALS.map((g) => (
-                  <button key={g.v} type="button" className="n-choice" onClick={() => choose('goal', g.v)}>
-                    <span className="t"><Icon name={g.icon} size="md" className="n-i--accent" />{g.label}</span><span className="d">{g.text}</span>
-                  </button>
-                ))}
-              </div>
-            </div>
-          )}
-
-          {step === 2 && (
-            <form onSubmit={(e) => { e.preventDefault(); if (a.state) setStep(3); }}>
-              {q(<>Which state is the home in?</>)}
-              <label className="n-label" htmlFor="gs-state"><Icon name="pin" size="sm" /> State</label>
-              <GuessLine guess={guess} selectId="gs-state" />
-              <select id="gs-state" className="n-field n-field--big" value={a.state} onChange={(e) => { pick(); set('state', e.target.value); }} required>
-                <option value="">Choose a state</option>
-                {nick.length > 0 && (
-                  <optgroup label="Nick Flores is licensed in">
-                    {nick.map((c) => <option key={`n-${c}`} value={c}>{MAP_STATES.find((s) => s.code === c)?.name}</option>)}
-                  </optgroup>
-                )}
-                {others.length > 0 && (
-                  <optgroup label={`${COMPANY.name} is also licensed in`}>
-                    {others.map((c) => <option key={`c-${c}`} value={c}>{MAP_STATES.find((s) => s.code === c)?.name}</option>)}
-                  </optgroup>
-                )}
-                <optgroup label={nick.length + others.length ? 'All other states' : 'All states'}>
-                  {MAP_STATES.filter((s) => !nick.includes(s.code) && !others.includes(s.code)).map((s) => <option key={s.code} value={s.code}>{s.name}</option>)}
-                </optgroup>
-              </select>
-              {notLicensed && (
-                <p className="n-notice" role="status">
-                  Nick is not licensed in that state. <a className="n-link" href={OFFICER.phoneHref}>Call us</a> and we will point you to the right person. You can still continue.
-                </p>
-              )}
-              <div className="n-flow__nav">
-                <button type="button" className="n-btn n-btn--outline" onClick={() => setStep(1)}>Back</button>
-                <button type="submit" className="n-btn n-btn--primary" disabled={!a.state}>Continue</button>
-              </div>
-            </form>
-          )}
-
-          {step === 3 && (
-            <div>
-              {q(<>When do you want to move forward?</>)}
-              <div className="n-choices">
-                {TIMING.map((t) => <button key={t} type="button" className="n-choice" onClick={() => choose('timing', t)}><span className="t"><Icon name="calendar" size="md" className="n-i--accent" />{t}</span></button>)}
-              </div>
-              <div className="n-flow__nav"><button type="button" className="n-btn n-btn--outline" onClick={() => setStep(2)}>Back</button></div>
-            </div>
-          )}
-
-          {step === 4 && (
-            <form onSubmit={submit} noValidate>
-              {q(<>How can Nick reach you?</>)}
-              {notLicensed && (
-                <p className="n-notice" role="status">
-                  Nick is not licensed in {stateName}. <a className="n-link" href={OFFICER.phoneHref}>Call us</a> and we will point you to the right person. You can still send this.
-                </p>
-              )}
-              <div className="n-form__grid">
-                <div>
-                  <label className="n-label" htmlFor="gs-name"><Icon name="user" size="sm" /> Full name</label>
-                  <input id="gs-name" className="n-field n-field--big" autoComplete="name" value={a.name} onChange={(e) => set('name', e.target.value)} {...inv('name')} />
-                  {err('name')}
-                </div>
-                <div>
-                  <label className="n-label" htmlFor="gs-phone"><Icon name="phone" size="sm" /> Phone</label>
-                  <input id="gs-phone" type="tel" inputMode="tel" className="n-field n-field--big" autoComplete="tel" value={a.phone} onChange={(e) => set('phone', e.target.value)} {...inv('phone')} />
-                  {err('phone')}
-                </div>
-                <div>
-                  <label className="n-label" htmlFor="gs-email"><Icon name="mail" size="sm" /> Email</label>
-                  <input id="gs-email" type="email" className="n-field n-field--big" autoComplete="email" value={a.email} onChange={(e) => set('email', e.target.value)} {...inv('email')} />
-                  {err('email')}
-                </div>
-                <div>
-                  <label className="n-label" htmlFor="gs-best"><Icon name="clock" size="sm" /> Best time to call</label>
-                  <select id="gs-best" className="n-field n-field--big" value={a.best} onChange={(e) => set('best', e.target.value)}>
-                    {BEST.map((b) => <option key={b}>{b}</option>)}
-                  </select>
-                </div>
-                <div>
-                  <label className="n-consent n-consent--light">
-                    <input type="checkbox" checked={a.consent} onChange={(e) => set('consent', e.target.checked)} aria-invalid={errors.consent ? 'true' : undefined} />
-                    <span>{CONSENT_TEXT} <Pending>COMPLIANCE: VERIFY COMPLIANCE: approve this consent wording</Pending></span>
-                  </label>
-                  {err('consent')}
-                </div>
-              </div>
-              <p className="n-note" style={{ marginTop: 16 }}>This is not a loan application. We never ask for your Social Security number, date of birth, income, credit or account numbers here.</p>
-              {status === 'error' && <p role="alert" className="n-err n-err--light" style={{ marginTop: 12 }}>{message}</p>}
-              <div className="n-flow__nav">
-                <button type="button" className="n-btn n-btn--outline" onClick={() => setStep(3)}>Back</button>
-                <button type="submit" className="n-btn n-btn--primary" disabled={status === 'sending'}>{status === 'sending' ? 'Sending' : 'Send to Nick'}</button>
-              </div>
-            </form>
-          )}
-
-          {done && (
-            <div>
-              {mock ? q(LEAD_FALLBACK) : q(<>Thanks{a.name ? `, ${a.name.trim().split(' ')[0]}` : ''}. Nick will be in touch.</>)}
-              {!mock && <p>
-                Nick, or someone on his team at {COMPANY.name}, will call you at the number you gave. You said {a.best.toLowerCase()} is best. If you would rather talk now,
-                call <a className="n-link" href={OFFICER.phoneHref}>{OFFICER.phoneDisplay}</a>.{' '}
-                <Pending>NICK: say who will contact the visitor and how soon, in your own words. No time is promised here until you give a real one</Pending>
-              </p>}
-              {CALENDLY_URL ? <p><a className="n-link" href={CALENDLY_URL} target="_blank" rel="noopener noreferrer">Book a time to talk</a></p> : null}
-              <p><Pending>NICK: Calendly link: set VITE_CALENDLY_URL to your real booking link and it shows here and on the contact page</Pending></p>
-              {notLicensed && <p className="n-notice" role="status">Nick is not licensed in {stateName}. Call us and we will point you to the right person.</p>}
-              <Stock slot="people-handoff" kind="tile" className="n-stock--inline" sizes="(min-width: 700px) 640px, 100vw" />
-              <h3 className="n-flow__h3">What happens next</h3>
-              <ol className="n-steps">
-                <li><strong>A short call.</strong> You tell Nick what you want. He listens.</li>
-                <li><strong>A plan.</strong> You look at your options together.</li>
-                <li><strong>Your choice.</strong> You decide whether to go further. A pre-approval, if you want one, is a lender&apos;s review of your information and is not a commitment to lend.</li>
-              </ol>
-              <p style={{ marginTop: 24 }}><Link className="n-link" to="/">Back to the home page</Link></p>
-            </div>
-          )}
-          </div>
-          {!done && <p className="n-flow__call">Prefer to talk? Call <a className="n-link" href={OFFICER.phoneHref}>{OFFICER.phoneDisplay}</a>. Not a commitment to lend.</p>}
+          </form>
+          <p className="q-fine q-foot">No rates or payments are quoted here, and nothing here is an offer or a commitment to lend. <Pending>COMPLIANCE: the intake keeps the old form&apos;s self-estimate options, including credit score ranges and down payment shares (INTAKE.md). Confirm they can stay</Pending></p>
         </div>
       </section>
     </Page>
   );
 }
+
+// Kept for tests: the number of steps on the purchase path.
+export const PURCHASE_STEPS = STEPS.length;
