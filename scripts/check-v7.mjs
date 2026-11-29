@@ -22,8 +22,12 @@ const newPage = async (opts = {}) => {
   await geo(page, '{"region":"AZ"}');
   await page.goto(base + '/', { waitUntil: 'networkidle' });
   await page.waitForTimeout(1200);
-  ok('geo: the hero card starts on Nevada (the default), even when a guess is shown', (await page.inputValue('#gs-card-state')) === 'NV');
-  ok('geo: the hero card shows no guess note while Nevada is already chosen', (await page.locator('.n-gs .n-guess').count()) === 0);
+  ok('geo: the hero card dropdown is set to the guessed state', (await page.inputValue('#gs-card-state')) === 'AZ');
+  ok('geo: it says "We guessed Arizona. Change."', /We guessed Arizona\. Change/.test(await page.locator('.n-gs .n-guess').innerText()));
+  await page.locator('.n-gs .n-guess__change').click();
+  ok('geo: Change moves focus to the dropdown', await page.evaluate(() => document.activeElement && document.activeElement.id === 'gs-card-state'));
+  await page.selectOption('#gs-card-state', 'NV');
+  ok('geo: choosing a state removes the note', (await page.locator('.n-gs .n-guess').count()) === 0);
   await page.locator('#cta-state').scrollIntoViewIfNeeded();
   ok('geo: the closing band dropdown is set too', (await page.inputValue('#cta-state')) === 'AZ');
   await page.selectOption('#gs-card-state', 'AL');
@@ -41,7 +45,7 @@ const newPage = async (opts = {}) => {
   await geo(page, '{"region":"ZZ"}');
   await page.goto(base + '/', { waitUntil: 'networkidle' });
   await page.waitForTimeout(1000);
-  ok('geo: a code that is not a state is ignored', (await page.inputValue('#gs-card-state')) === 'NV' && (await page.locator('.n-guess').count()) === 0);
+  ok('geo: a code that is not a state is ignored', (await page.inputValue('#gs-card-state')) === '' && (await page.locator('.n-guess').count()) === 0);
   await ctx.close();
 }
 {
@@ -49,7 +53,7 @@ const newPage = async (opts = {}) => {
   await geo(page, 'nope', 500);
   await page.goto(base + '/', { waitUntil: 'networkidle' });
   await page.waitForTimeout(1000);
-  ok('geo: an error falls back silently', (await page.inputValue('#gs-card-state')) === 'NV' && (await page.locator('.n-guess').count()) === 0);
+  ok('geo: an error falls back silently', (await page.inputValue('#gs-card-state')) === '' && (await page.locator('.n-guess').count()) === 0);
   await page.selectOption('#gs-card-state', 'TX');
   await page.click('.n-gs button[type="submit"]');
   await page.waitForURL(/get-started/);
@@ -74,10 +78,10 @@ const newPage = async (opts = {}) => {
   await page.clock.install();
   await page.goto(base + '/', { waitUntil: 'networkidle' });
   const h1 = page.locator('.n-home h1');
-  ok('headline: the H1 reads one plain sentence about Nevada', /^Home loans in Nevada, explained plainly\.$/.test((await h1.evaluate((e) => e.textContent)).replace(/\s+/g, ' ').trim()));
+  ok('headline: the H1 reads one plain sentence', /^Home loans, explained plainly\.$/.test((await h1.evaluate((e) => e.textContent)).replace(/\s+/g, ' ').trim()));
   await page.clock.runFor(2600);
   ok('headline: no word cycles in the headline (nothing moves by itself)', (await page.locator('.n-cycle__word').count()) === 0);
-  ok('headline: the Nevada name is plain text in the H1', /Nevada/.test(await h1.evaluate((e) => e.textContent)));
+  ok('headline: the lead lists the licensed states', /Licensed in Arizona, .*and Washington\./.test(await page.locator('.n-home__lead').innerText()));
   await ctx.close();
 }
 {

@@ -1,7 +1,7 @@
 // Home hero: a big, plain headline and the Get started card on the left, Nick front and center on the right (his headshot in a circle with a
 // thin gold ring), over a warm golden-hour photo of a Las Vegas valley neighborhood under a light cream overlay. Then the trust bar.
 // Nothing here moves on its own. The goal and state chosen in the card carry into /get-started (query string); the form is a plain GET
-// form, so it works without script too. Nevada is chosen by default.
+// form, so it works without script too. No state is chosen until the visitor picks one.
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { OFFICER, COMPANY, SHOW_HEADSHOT, ZILLOW_PROFILE, NMLS_PERSON_URL } from '../config/site';
@@ -16,6 +16,12 @@ import { GuessLine, NickNotice } from './GuessNote';
 import { useGeoState } from '../lib/useGeoState';
 import { Pending } from './Noir';
 
+// "Arizona, California, ... and Washington": Nick's licensed states, from the data (never typed into copy), in alphabetical order.
+const licensedList = () => {
+  const names = nickStateCodes().map(nameOf).sort();
+  return names.length > 1 ? `${names.slice(0, -1).join(', ')}, and ${names[names.length - 1]}` : names.join('');
+};
+
 export const HERO_GOALS = [
   { v: 'buy', label: 'Buying' },
   { v: 'refinance', label: 'Refinancing' },
@@ -27,7 +33,7 @@ export const YEARS_LINE = '25+ years in mortgage lending';
 
 function GetStartedCard({ goal, setGoal }) {
   const nav = useNavigate();
-  const [state, setState] = useState('NV');
+  const [state, setState] = useState('');
   const { guess, pick } = useGeoState(state, setState);
   const go = (e) => {
     e.preventDefault();
@@ -136,8 +142,8 @@ export default function Hero({ children }) {
       <HeroPhoto />
       <div className="n-wrap n-home__grid">
         <div className="n-home__text">
-          <h1>Home loans in <span className="n-home__hl">Nevada</span>, explained plainly.</h1>
-          <p className="n-home__lead">Pick your state and a goal. Nick Flores takes it from there.</p>
+          <h1>Home loans, <span className="n-home__hl">explained plainly.</span></h1>
+          <p className="n-home__lead">Licensed in {licensedList()}.</p>
           <GetStartedCard goal={goal} setGoal={setGoal} />
           <Chips goal={goal} />
         </div>

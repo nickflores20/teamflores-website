@@ -19,7 +19,7 @@ const loan = (slug, name, description) => ({ path: `/${slug}`, kind: 'article', 
 const place = (slug, loc, title, description, extra = {}) => ({ path: `/states/nevada/${loc}`, kind: 'article', slug, title, description, ...extra });
 
 export const ROUTES = [
-  { path: '/', kind: 'home', title: 'Home Loans by State | Nick Flores, SunnyHill Financial', description: 'Nick Flores, Division Director at SunnyHill Financial, helps buyers and homeowners in the states where he is licensed with FHA, VA and other loans.' },
+  { path: '/', kind: 'home', title: 'Home Loans in Your State | Nick Flores, SunnyHill Financial', description: 'FHA, VA, conventional and jumbo loans in Arizona, California, Florida, Nevada, Oregon, Tennessee, Texas, Virginia and Washington. Nick Flores, NMLS 422150.' },
 
   article('buy-a-home', 'Buying a Home', 'The steps to buying a home, from the first call to closing, and which loan to look at. Plain answers from Nick Flores of SunnyHill Financial.'),
   article('first-time-buyer', 'First-Time Home Buyer', 'Buying your first home? See the steps, the paperwork and the down payment help to ask about. Talk with Nick Flores.'),

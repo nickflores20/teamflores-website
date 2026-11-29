@@ -50,7 +50,7 @@ export const ARTICLES = {
         'One question matters a lot: how long does the monthly insurance last, and can you ever remove it? Ask Nick. [[VERIFY: HUD: current rules for how long it lasts and when it can end]]',
       ] },
       { h: 'What are the FHA loan limits?', blocks: [
-        'HUD sets a maximum FHA loan amount for each county, and the limits change. This page does not list a number here. You can look up Clark County on [HUD\'s limit lookup](hudLimits).',
+        'HUD sets a maximum FHA loan amount for each county, and the limits change. This page does not list a number here. Look up your county on [HUD\'s limit lookup](hudLimits).',
         'If the loan you need is above the limit, a different loan type may fit better. A [jumbo loan](/jumbo-loans) is one example.',
       ] },
       { h: 'Does the home have to meet FHA standards?', blocks: [
@@ -77,7 +77,7 @@ export const ARTICLES = {
       ] },
       { h: 'What are the current FHA numbers and rules?', blocks: [
         'These change, so they are not stated here until they are confirmed against the official source.',
-        { list: ['[[VERIFY: HUD: FHA loan limits for Clark County]]', '[[VERIFY: HUD: minimum down payment and credit score guidelines]]', '[[VERIFY: HUD: mortgage insurance amounts and how long they last]]', '[[VERIFY: SUNNYHILL: any lender rules on top of HUD\'s]]'] },
+        { list: ['[[VERIFY: HUD: FHA loan limits for each county in the states Nick serves]]', '[[VERIFY: HUD: minimum down payment and credit score guidelines]]', '[[VERIFY: HUD: mortgage insurance amounts and how long they last]]', '[[VERIFY: SUNNYHILL: any lender rules on top of HUD\'s]]'] },
       ] },
     ],
   },
@@ -136,7 +136,7 @@ export const ARTICLES = {
       ] },
       { h: 'What are the current VA numbers and rules?', blocks: [
         'These change, so they are not stated here until they are confirmed against the official source.',
-        { list: ['[[VERIFY: VA: loan limits and entitlement rules for Clark County]]', '[[VERIFY: VA: funding fee amounts and exemptions]]', '[[VERIFY: SUNNYHILL: credit and income rules used for VA loans]]'] },
+        { list: ['[[VERIFY: VA: loan limits and entitlement rules by county]]', '[[VERIFY: VA: funding fee amounts and exemptions]]', '[[VERIFY: SUNNYHILL: credit and income rules used for VA loans]]'] },
       ] },
     ],
   },
@@ -389,7 +389,7 @@ export const ARTICLES = {
         'The rules can differ for each kind of home. [[VERIFY: SUNNYHILL: which occupancy types you offer for conventional loans]]',
       ] },
       { h: 'What is the loan limit?', blocks: [
-        'A federal agency sets a limit each year for the loans Fannie Mae and Freddie Mac can buy, and it varies by county. This page does not list a number. [[VERIFY: SUNNYHILL: current Clark County limit and the official source]]',
+        'A federal agency sets a limit each year for the loans Fannie Mae and Freddie Mac can buy, and it varies by county. This page does not list a number. [[VERIFY: SUNNYHILL: current county limits and the official source]]',
         'If your loan is above the limit, see the [jumbo loan page](/jumbo-loans).',
       ] },
       { h: 'What documents should I gather?', blocks: [
@@ -417,7 +417,7 @@ export const ARTICLES = {
         'SunnyHill Financial offers jumbo loans, fixed and adjustable. [[VERIFY: SUNNYHILL: current jumbo products]]',
       ] },
       { h: 'How do I know if I need a jumbo loan?', blocks: [
-        'Compare your loan amount with the limit for the county where the home is. If your loan is above it, you may need a jumbo loan. This page does not list the limit. [[VERIFY: SUNNYHILL: current Clark County limit and the official source]]',
+        'Compare your loan amount with the limit for the county where the home is. If your loan is above it, you may need a jumbo loan. This page does not list the limit. [[VERIFY: SUNNYHILL: current county limits and the official source]]',
         'FHA and VA have their own limits, which are separate. See the [FHA page](/fha-loans).',
       ] },
       { h: 'Are jumbo loans harder to get?', blocks: [

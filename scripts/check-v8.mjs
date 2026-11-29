@@ -45,7 +45,7 @@ const videoRequests = (reqs) => reqs.filter((u) => /\/video\/[^/]+\.(mp4|webm)(\
   ok('how it works: it stays on step 1 until the visitor picks a step', /Talk/.test(await page.locator('.n-how6__steps li.is-on h3').innerText()));
   await page.locator('.n-how6__steps li').nth(2).locator('button').click();
   ok('how it works: picking a step shows it', /Find your home/.test(await page.locator('.n-how6__steps li.is-on h3').innerText()));
-  ok('home: the headline is one static sentence about Nevada', (await page.locator('h1').innerText()).replace(/\s+/g, ' ').trim() === 'Home loans in Nevada, explained plainly.');
+  ok('home: the headline is one static sentence', (await page.locator('h1').innerText()).replace(/\s+/g, ' ').trim() === 'Home loans, explained plainly.');
   ok('home: the reviews are a still row (no marquee)', (await page.locator('.n-marq').count()) === 0 && (await page.locator('.n-home-reviews .n-review').count()) === 3);
   await ctx.close();
 }
