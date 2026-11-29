@@ -1,0 +1,94 @@
+/* ───────── Mobile fixes (2026-11-29, MOBILE-BUGS.md). Loaded last. ───────── */
+
+/* One green across the site: the lime (#73C13F) is gone everywhere; on dark backgrounds links hover to white. */
+:root { --green-bright: #1E771E; }
+::selection { background: #CFE3CF; color: #141414; }
+.n-dark .n-btn--primary { background: var(--green-btn); color: #FFFFFF; border-color: var(--green-btn); }
+.n-dark .n-link, .n-band .n-link, .n-footer .n-link { text-decoration-color: rgba(255, 255, 255, 0.6); }
+@media (hover: hover) and (pointer: fine) {
+  .n-dark .n-link:hover, .n-band .n-link:hover, .n-footer .n-link:hover, .n-footer li a:hover { color: #FFFFFF; text-decoration-color: #FFFFFF; }
+}
+.n-consent input { accent-color: var(--green); }
+.n-dark .n-i--accent, .n-footer .n-i--accent { color: #FFFFFF; }
+.r-path li .n-i { color: #FFFFFF; }
+.n-updates .n-field:focus-visible { outline-color: #FFFFFF; }
+.n-footer .n-pending, .n-dark .n-pending { border-color: #FFFFFF; }
+.n-footer .n-pending::before, .n-dark .n-pending::before { color: #FFFFFF; }
+
+/* ── Mobile menu, residential: white, near-black text, hairline dividers, the dark green Apply now pill ── */
+.n-sheet { background: #FFFFFF; color: var(--ink); padding: 16px 20px 28px; }
+.n-sheet__top { min-height: 56px; padding-bottom: 12px; border-bottom: 1px solid var(--line); }
+.n-sheet__top img { display: block; height: auto; }
+.n-sheet__close { border-color: var(--ink); color: var(--ink); }
+.n-sheet__close:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+.n-sheet .n-acc__btn, .n-sheet .n-acc__link { color: var(--ink); border-bottom: 1px solid var(--line); font: 600 1.25rem/1.2 var(--sans) !important; letter-spacing: -0.01em; min-height: 56px; padding: 12px 0; }
+.n-sheet .n-acc__btn:focus-visible, .n-sheet .n-acc__link:focus-visible, .n-sheet .n-acc__panel a:focus-visible { outline: 3px solid var(--ink); outline-offset: -3px; }
+.n-sheet .n-caret { border-color: var(--ink); }
+.n-sheet .n-acc__panel { border-bottom: 1px solid var(--line); padding: 4px 0 12px 2px; }
+.n-sheet .n-acc__panel a { color: var(--ink); font-size: 1.0625rem; gap: 10px; }
+.n-sheet .n-acc__panel a:last-child { color: var(--ink); font-weight: 400; }
+.n-sheet .n-acc__panel .n-i { color: var(--green); }
+.n-sheet .n-acc__h { color: var(--muted); opacity: 1; }
+.n-sheet .n-sheet__actions .n-btn { min-height: 52px; flex: 1 1 140px; }
+.n-sheet .n-sheet__actions .n-btn--primary { background: var(--green-btn); color: #FFFFFF; border-color: var(--green-btn); }
+.n-sheet .n-sheet__actions .n-btn--outline { border-color: var(--ink); color: var(--ink); }
+
+/* ── Mobile menu, commercial: deep navy, the LL mark and LEYLINE LENDING, white links, hairlines, gold Submit a Deal ── */
+.n-sheet--ll { background: #07101F; color: #FFFFFF; }
+.n-sheet--ll .n-sheet__top { border-bottom-color: rgba(255, 255, 255, 0.12); }
+.n-sheet__brand { display: inline-flex; align-items: center; gap: 10px; color: #FFFFFF; font: 500 1rem/1 var(--sans); letter-spacing: 0.22em; text-transform: uppercase; }
+.n-sheet__brand img { height: 36px; width: auto; }
+.n-sheet--ll .n-sheet__close { border-color: rgba(255, 255, 255, 0.6); color: #FFFFFF; }
+.n-sheet--ll .n-sheet__close:focus-visible, .n-sheet--ll .n-acc__link:focus-visible { outline-color: #C9A24B; }
+.n-sheet--ll .n-acc__link { color: #FFFFFF; border-bottom-color: rgba(255, 255, 255, 0.12); font-weight: 400 !important; }
+.n-sheet--ll .n-sheet__actions .n-btn--deal { background: #C9A24B; color: #07101F; border-color: #C9A24B; border-radius: 999px; flex: 1 1 100%; }
+
+/* ── Commercial top bar on phones: deep navy; Residential outlined in white, Commercial filled gold ── */
+.theme-commercial .n-switchbar { background: #07101F; border-bottom: 1px solid rgba(255, 255, 255, 0.1); }
+.theme-commercial .n-switch a.n-switch__res { color: #FFFFFF; border: 1px solid rgba(255, 255, 255, 0.75); background: transparent; }
+.theme-commercial .n-switch a.n-switch__com, .theme-commercial .n-switch a[aria-current].n-switch__com { background: #C9A24B; border-color: #C9A24B; color: #07101F; }
+.theme-commercial .n-switch a:focus-visible { outline: 2px solid #C9A24B; outline-offset: 2px; }
+
+/* ── Commercial header on phones: the LL mark and LEYLINE LENDING only, inside the padding, on one row; Submit a Deal is in the bottom bar ── */
+@media (max-width: 599px) {
+  .theme-commercial .n-hdr-cta { display: none; }
+  .theme-commercial .n-mainbar__in { min-height: 64px; gap: 12px; }
+  .theme-commercial .n-header .n-llmark { min-width: 0; padding: 0; gap: 10px !important; overflow: visible; }
+  .theme-commercial .n-header .n-llmark__img--mark { height: 36px !important; width: auto !important; margin: 0; flex: none; }
+  .theme-commercial .n-header .n-llmark__txt { min-width: 0; }
+  .theme-commercial .n-header .n-llmark__name { font: 500 0.9375rem/1.2 var(--sans) !important; letter-spacing: 0.18em !important; white-space: nowrap; }
+}
+@media (max-width: 479px) { .theme-commercial .n-header .n-llmark__sub { display: none; } }
+@media (max-width: 374px) { .theme-commercial .n-header .n-llmark__name { letter-spacing: 0.12em !important; } }
+
+/* ── Commercial stats: short values on one line at every width; a 2x2 grid on phones ── */
+.c-statlist strong { white-space: nowrap; font-size: clamp(1.75rem, 3.4vw, 3rem); }
+.c-statlist span { line-height: 1.45; }
+@media (max-width: 899px) { .c-statlist strong { font-size: clamp(1.375rem, 6vw, 2.5rem); } .c-statlist { column-gap: 20px; } }
+
+/* ── Commercial focus rows: on phones always the photo, then the label, headline, text and button ── */
+@media (max-width: 899px) {
+  .c-row, .c-row--flip { display: flex; flex-direction: column; align-items: stretch; gap: 24px; }
+  .c-row .c-row__img, .c-row--flip .c-row__img { order: 0; }
+  .c-row .c-row__text { order: 1; }
+}
+
+/* ── Who we work with: one column on phones, the icon left and the text right ── */
+@media (max-width: 599px) {
+  .c-who { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .c-who li { grid-template-columns: 28px minmax(0, 1fr); display: grid; align-items: center; gap: 16px; padding: 18px 0; }
+}
+
+/* ── The floating Call Nick button: desktop only, and only where it fits in the side margin (never over content) ── */
+.n-textnick { display: none; }
+@media (min-width: 1440px) and (hover: hover) and (pointer: fine) {
+  .n-textnick { display: block; right: 10px; bottom: 24px; }
+  .n-textnick a { width: 48px; min-height: 48px; height: 48px; padding: 0; justify-content: center; border-radius: 50%; gap: 0; font-size: 0; }
+  .n-textnick a .n-i { width: 20px; height: 20px; }
+}
+
+/* ── Tap targets: every link and button is at least 44px tall (links set in a line of text keep their own height) ── */
+.n-crumbs a, .n-actions .n-link, .r-nick a, .n-contact__row a, .c-contact__row a, .r-calcinfo__cta .n-link, .n-rating .n-link, .n-table th a,
+.n-guess__change, .r-nick__rating { display: inline-flex; align-items: center; min-height: 44px; }
+.n-crumbs { line-height: 1.2; }
+.n-office__line a { display: inline-flex; align-items: center; min-height: 44px; }

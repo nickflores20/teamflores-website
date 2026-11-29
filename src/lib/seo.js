@@ -220,13 +220,16 @@ function preloadTags(route) {
   if (route.path === '/') tags.unshift('<link rel="preload" as="image" type="image/avif" href="/brand_assets/nick-336.avif" fetchpriority="high" />');
   // The commercial hero photo is that page's largest image: fetched first, the same file the image tag will pick.
   if (route.path === '/commercial-financing') {
-    const hero = stockManifest['sky-tx'].kinds.bg;
-    tags.unshift(`<link rel="preload" as="image" type="image/avif" imagesrcset="${hero.widths.map((w) => `/stock/sky-tx-bg-${w}.avif ${w}w`).join(', ')}" imagesizes="100vw" fetchpriority="high" />`);
+    const hero = stockManifest['com-houston'].kinds.bg;
+    tags.unshift(`<link rel="preload" as="image" type="image/avif" media="(min-width: 768px)" imagesrcset="${hero.widths.map((w) => `/stock/com-houston-bg-${w}.avif ${w}w`).join(', ')}" imagesizes="100vw" fetchpriority="high" />`);
   }
   // A state page's largest image is its skyline behind the hero (slot sky-<code>, the same srcset and sizes the Stock tag uses).
   const sky = route.kind === 'state' && route.code && stockManifest[`sky-${route.code.toLowerCase()}`];
   const bg = sky && sky.kinds && sky.kinds.bg;
-  if (bg) tags.unshift(`<link rel="preload" as="image" type="image/avif" imagesrcset="${bg.widths.map((w) => `/stock/sky-${route.code.toLowerCase()}-bg-${w}.avif ${w}w`).join(', ')}" imagesizes="100vw" fetchpriority="high" />`);
+  const sq = sky && sky.kinds && sky.kinds.square;
+  const code = route.code && route.code.toLowerCase();
+  if (sq) tags.unshift(`<link rel="preload" as="image" type="image/avif" media="(max-width: 599px)" imagesrcset="${sq.widths.map((w) => `/stock/sky-${code}-square-${w}.avif ${w}w`).join(', ')}" imagesizes="100vw" fetchpriority="high" />`);
+  if (bg) tags.unshift(`<link rel="preload" as="image" type="image/avif"${sq ? ' media="(min-width: 600px)"' : ''} imagesrcset="${bg.widths.map((w) => `/stock/sky-${code}-bg-${w}.avif ${w}w`).join(', ')}" imagesizes="100vw" fetchpriority="high" />`);
   // Pages whose header is a video: the poster is the largest image, so it is fetched first.
   const poster = route.path === '/where-we-lend' ? 'aerial-sunset' : '';
   if (poster) tags.push(`<link rel="preload" as="image" type="image/avif" imagesrcset="/video/${poster}-poster-640.avif 640w, /video/${poster}-poster-960.avif 960w, /video/${poster}-poster-1280.avif 1280w" imagesizes="(min-width: 1024px) 560px, 100vw" fetchpriority="high" />`);

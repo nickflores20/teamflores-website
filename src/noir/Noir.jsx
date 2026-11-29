@@ -8,7 +8,10 @@ import './v6.css';
 import './reset.css';
 import './round6.css';
 import './reset-commercial.css';
+import './mobile.css';
+import './round7.css';
 import { Stock, headerKind } from './stock';
+import stockManifest from '../content/stock.json';
 import Stars from './Stars';
 import { OFFICE } from '../config/office';
 import LEYLINE_LOGO from '../content/leyline-logo.json';
@@ -354,9 +357,14 @@ function MobileMenu({ onClose }) {
     return () => document.removeEventListener('keydown', esc);
   }, [onClose]);
   return (
-    <div className="n-sheet n-dark" id="n-menu" role="dialog" aria-modal="true" aria-label="Menu">
+    <div className={`n-sheet${isCommercialPath(pathname) ? ' n-sheet--ll' : ''}`} id="n-menu" role="dialog" aria-modal="true" aria-label="Menu">
       <div className="n-sheet__top">
-        <span className="n-brand__name">{COMPANY.name}</span>
+        {isCommercialPath(pathname) ? (
+          <span className="n-sheet__brand">
+            {LEYLINE_LOGO.mark && <img src={LEYLINE_LOGO.mark.src} alt="" width={Math.round((36 * LEYLINE_LOGO.mark.width) / LEYLINE_LOGO.mark.height)} height="36" />}
+            <span>LeyLine Lending</span>
+          </span>
+        ) : <Logo width={140} loading="lazy" />}
         <button className="n-sheet__close" type="button" onClick={onClose} ref={close}>Close</button>
       </div>
       {isCommercialPath(pathname) ? (
@@ -455,6 +463,23 @@ export function CtaActions({ slug, label = 'Get started', startTo = '/get-starte
   );
 }
 
+// The state page skyline: the square crop on phones (smaller file), the wide crop from 600px up. Same photo.
+function SkyPicture({ slot }) {
+  const m = stockManifest[slot];
+  if (!m || !m.kinds.bg) return null;
+  const set = (kind, ext) => (m.kinds[kind] ? m.kinds[kind].widths.map((w) => `/stock/${slot}-${kind}-${w}.${ext} ${w}w`).join(', ') : '');
+  const bg = m.kinds.bg;
+  return (
+    <picture className="n-stock n-pagehero__bg">
+      {m.kinds.square && <source media="(max-width: 599px)" type="image/avif" srcSet={set('square', 'avif')} sizes="100vw" />}
+      {m.kinds.square && <source media="(max-width: 599px)" type="image/webp" srcSet={set('square', 'webp')} sizes="100vw" />}
+      <source type="image/avif" srcSet={set('bg', 'avif')} sizes="100vw" />
+      <source type="image/webp" srcSet={set('bg', 'webp')} sizes="100vw" />
+      <img src={`/stock/${slot}-bg-${bg.widths[bg.widths.length - 1]}.webp`} alt={m.alt} width={bg.w} height={bg.h} loading="eager" decoding="async" {...{ fetchpriority: 'high' }} />
+    </picture>
+  );
+}
+
 // Inner page hero: plain text on the page.
 // sky: a city skyline behind the whole hero (state pages), under a flat black overlay (55 percent: white text passes AA even over a white sky).
 export function PageHero({ crumbs, h1, lead, slug, startTo, photo, video, media, sky }) {
@@ -463,7 +488,7 @@ export function PageHero({ crumbs, h1, lead, slug, startTo, photo, video, media,
   const side = media || vid || kind;
   return (
     <header className={`n-pagehero${side ? ' n-pagehero--photo' : ''}${sky ? ' n-pagehero--skyfull' : ''}`}>
-      {sky && <Stock slot={sky} kind="bg" className="n-pagehero__bg" eager fetchHigh sizes="100vw" sharp={1} />}
+      {sky && <SkyPicture slot={sky} />}
       <div className={side ? 'n-wrap n-pagehero__grid' : 'n-wrap'}>
         <div className="n-pagehero__text">
           {crumbs && (

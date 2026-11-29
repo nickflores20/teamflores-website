@@ -317,7 +317,7 @@ const PATHS = [
 // "Home loans for every goal": one card per loan page, each with its own short line (written, not cut from the page summary).
 const LOAN_CARDS = [
   ['/fha-loans', 'FHA loans', 'A mortgage insured by the Federal Housing Administration.'],
-  ['/va-loans', 'VA loans', 'A home loan backed by the U.S. Department of Veterans Affairs.'],
+  ['/va-loans', 'VA loans', 'A home loan backed by the U.S. Department of Veterans Affairs for eligible service members and veterans.'],
   ['/conventional-loans', 'Conventional loans', 'A mortgage with no government insurance, fixed or adjustable.'],
   ['/jumbo-loans', 'Jumbo loans', 'A mortgage for an amount above the usual loan limit.'],
   ['/first-time-buyer', 'First-time buyers', 'The steps in order, with the questions worth asking early.'],

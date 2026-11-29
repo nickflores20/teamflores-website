@@ -11,6 +11,9 @@ import Page, { Pending } from './Noir';
 import { QuickAnswers } from './pages';
 import { Icon } from './icons';
 import { Stock } from './stock';
+import stockManifest from '../content/stock.json';
+
+const HOUSTON = stockManifest['com-houston'].kinds.bg;
 import CommercialForm from '../components/CommercialForm';
 import { FAQS } from '../content/faqs';
 import { LEYLINE, LEYLINE_SIZE, LEYLINE_SIZE_DISCLAIMER } from './LeyLine';
@@ -79,7 +82,13 @@ export default function Commercial() {
     <Page>
       <div className="c-page" ref={root}>
         <header className="c-hero c-grid">
-          <Stock slot="sky-tx" kind="bg" className="c-hero__bg" eager fetchHigh sizes="100vw" sharp={1} />
+          {/* Phones: deep navy and the fine grid, no photo (fast). From 768px up: the Houston skyline at night. */}
+          <picture className="n-stock c-hero__bg">
+            <source media="(max-width: 767px)" srcSet="/blank.gif" />
+            <source type="image/avif" srcSet={HOUSTON.widths.map((w) => `/stock/com-houston-bg-${w}.avif ${w}w`).join(', ')} sizes="100vw" />
+            <source type="image/webp" srcSet={HOUSTON.widths.map((w) => `/stock/com-houston-bg-${w}.webp ${w}w`).join(', ')} sizes="100vw" />
+            <img src={`/stock/com-houston-bg-${HOUSTON.widths[HOUSTON.widths.length - 1]}.webp`} alt="" width={HOUSTON.w} height={HOUSTON.h} loading="eager" decoding="async" {...{ fetchpriority: 'high' }} />
+          </picture>
           <div className="n-wrap c-hero__text">
             <nav className="n-crumbs c-crumbs" aria-label="Breadcrumb"><span><Link to="/">Home</Link></span><span> / Commercial financing</span></nav>
             <h1>{LEYLINE.tagline.replace('Complex Transactions', 'complex transactions')}</h1>
@@ -96,10 +105,10 @@ export default function Commercial() {
         <section className="c-stats" aria-label="LeyLine Lending at a glance">
           <div className="n-wrap">
             <ul className="c-statlist">
-              <li><strong>$250M+</strong><span>typical institutional starting point</span></li>
-              <li><strong>No maximum</strong><span>predetermined transaction size</span></li>
-              <li><strong>Nationwide</strong></li>
-              <li><strong>Debt, equity,</strong><span>structured capital</span></li>
+              <li><strong>$250M+</strong><span>Typical institutional starting point</span></li>
+              <li><strong>No max</strong><span>No predetermined maximum transaction size</span></li>
+              <li><strong>Nationwide</strong><span>Projects across the United States</span></li>
+              <li><strong>Debt + Equity</strong><span>Debt, equity, and structured capital</span></li>
             </ul>
             <p className="c-statnote">{LEYLINE_SIZE_DISCLAIMER}</p>
           </div>

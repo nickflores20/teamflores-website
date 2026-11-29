@@ -136,12 +136,7 @@ export default function UsMap({ compact = false }) {
           {detail || <p className="n-usmap__hint">Pick a state on the map to see who is licensed there, its state page and its housing agency.</p>}
         </div>
       </div>
-      {compact ? (
-        <details className="n-usmap__details">
-          <summary>See the lists of states</summary>
-          {lists}
-        </details>
-      ) : lists}
+      {compact ? null : lists}
     </div>
   );
 }

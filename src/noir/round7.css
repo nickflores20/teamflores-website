@@ -1,0 +1,57 @@
+/* Round 7 (2026-11-29): state heroes and cards, the home hero, the commercial hero. Loaded after mobile.css. */
+/* ───────── Round 7 ───────── */
+/* State page hero: the skyline full width right under the nav, about 64 percent of the screen on desktop and half on phones. A soft dark
+   gradient only at the bottom and the left, behind the text (black about 55 percent at the corner, fading to 0), so most of the photo stays
+   bright. The text sits at the bottom left. */
+.n-pagehero--skyfull { display: flex; align-items: flex-end; min-height: 64vh; min-height: 64svh; padding: 48px 0 56px; }
+.n-pagehero--skyfull > .n-wrap { width: 100%; }
+.n-pagehero--skyfull .n-pagehero__text { max-width: 40rem; }
+.n-pagehero--skyfull::after { background:
+  linear-gradient(to top, rgba(0, 0, 0, 0.58) 0%, rgba(0, 0, 0, 0.32) 32%, rgba(0, 0, 0, 0) 62%),
+  linear-gradient(to right, rgba(0, 0, 0, 0.5) 0%, rgba(0, 0, 0, 0.22) 38%, rgba(0, 0, 0, 0) 62%); }
+.n-pagehero--skyfull h1, .n-pagehero--skyfull .n-pagehero__lead, .n-pagehero--skyfull .n-crumbs { text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35); }
+.n-pagehero__bg img { object-position: 50% 55%; }
+@media (max-width: 599px) {
+  .n-pagehero--skyfull { min-height: 50vh; min-height: 50svh; padding: 28px 0 28px; }
+  .n-pagehero--skyfull::after { background: linear-gradient(to top, rgba(0, 0, 0, 0.66) 0%, rgba(0, 0, 0, 0.38) 45%, rgba(0, 0, 0, 0) 80%); }
+  .n-pagehero__bg img { object-position: 50% 50%; }
+}
+
+/* Home state cards: the skyline and the state name over a soft bottom gradient. */
+.n-statecard2__name { background: linear-gradient(to top, rgba(0, 0, 0, 0.7) 0%, rgba(0, 0, 0, 0.42) 55%, rgba(0, 0, 0, 0) 100%); padding: 36px 16px 12px; text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35); }
+.n-statecard2__img img[src*="sky-tn"] { object-position: 30% 50%; }
+
+/* Home hero: tighter, the headline, form and button higher and closer; the top of Nick's photo lines up with the top of the headline. */
+.r-hero { padding: clamp(20px, 3.2vw, 44px) 0 clamp(28px, 3.6vw, 52px); }
+.r-hero__grid { align-items: start; }
+.r-hero h1 { margin-top: 0; }
+.r-hero .n-gs { margin-top: 20px; gap: 10px; }
+.r-nick { margin-top: 6px; }
+@media (max-width: 899px) { .r-hero__grid { gap: 24px; } .r-hero .n-gs { margin-top: 16px; } .r-nick { margin-top: 0; } }
+
+/* Commercial hero: the navy tint about 20 percent lighter, so the skyline lights show. Phones get deep navy and the grid, no photo. */
+.c-hero::after { background: rgba(7, 16, 31, 0.58); }
+@media (max-width: 767px) { .c-hero { background: #07101F; } .c-hero::after { background: transparent; } }
+.n-pagehero--skyfull .n-pagehero__bg, .n-pagehero--skyfull .n-pagehero__bg img { border-radius: 0 !important; }
+.c-hero__bg, .c-hero__bg img { background: transparent !important; }
+
+/* State hero, desktop: a slightly stronger left gradient behind the breadcrumb and lead (AA measured by scripts/check-hero-contrast.mjs). */
+@media (min-width: 600px) {
+  .n-pagehero--skyfull::after { background:
+    linear-gradient(to top, rgba(0, 0, 0, 0.6) 0%, rgba(0, 0, 0, 0.34) 34%, rgba(0, 0, 0, 0) 64%),
+    linear-gradient(to right, rgba(0, 0, 0, 0.62) 0%, rgba(0, 0, 0, 0.42) 30%, rgba(0, 0, 0, 0.12) 48%, rgba(0, 0, 0, 0) 62%); }
+}
+/* State hero, phones: the skyline at the top, about half the screen, fully bright; the headline, lead and buttons just under it on near-black
+   (a gradient over a half-height photo could not keep both the photo bright and every line of text AA). */
+@media (max-width: 599px) {
+  .n-pagehero--skyfull { display: block; min-height: 0; padding: 0 0 28px; background: #141414; }
+  .n-pagehero--skyfull::after { content: none; }
+  .n-pagehero--skyfull .n-pagehero__bg { position: relative !important; inset: auto !important; display: block; height: 46vh; height: 46svh; z-index: 0; }
+  .n-pagehero--skyfull .n-pagehero__bg::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 28%; background: linear-gradient(to top, #141414 0%, rgba(20, 20, 20, 0) 100%); }
+  .n-pagehero--skyfull .n-pagehero__bg img { height: 100%; }
+  .n-pagehero--skyfull > .n-wrap { padding-top: 4px; }
+  .n-pagehero--skyfull h1, .n-pagehero--skyfull .n-pagehero__lead, .n-pagehero--skyfull .n-crumbs { text-shadow: none; }
+}
+
+/* Home hero on phones: the Zillow rating wraps under the stars instead of squeezing into a narrow column. */
+@media (max-width: 899px) { .r-nick__rating { flex-wrap: wrap; row-gap: 2px; } .r-nick__rating span { white-space: nowrap; } }
