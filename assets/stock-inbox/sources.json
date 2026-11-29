@@ -457,114 +457,109 @@
     "position": "centre"
   },
   "sky-nv": {
-    "file": "sky-nv-las-vegas-17157385.jpeg",
-    "alt": "Las Vegas, Nevada skyline with the mountains behind at golden hour",
-    "url": "https://www.pexels.com/photo/las-vegas-cityscape-with-the-strat-17157385/",
-    "photographer": "Roberto Lee Cortes",
+    "file": "sky-nv-las-vegas-37058999.jpeg",
+    "alt": "The Las Vegas Strip at daybreak with the mountains behind",
+    "url": "https://www.pexels.com/photo/spectacular-aerial-view-of-las-vegas-skyline-37058999/",
+    "photographer": "Perry Z",
     "site": "Pexels",
     "license": "Pexels License",
-    "date": "2026-11-28",
+    "date": "2026-11-29",
     "kinds": [
       "bg",
-      "tile"
+      "tile",
+      "square"
     ],
     "position": "centre"
   },
   "sky-az": {
-    "file": "sky-az-phoenix-36181792.jpeg",
-    "alt": "Phoenix, Arizona office towers at sunset",
-    "url": "https://www.pexels.com/photo/modern-skyscrapers-in-phoenix-at-sunset-36181792/",
-    "photographer": "Roy Serafin",
+    "file": "sky-az-phoenix-32371655.jpeg",
+    "alt": "Phoenix, Arizona and the desert mountains at sunset",
+    "url": "https://www.pexels.com/photo/sunset-over-phoenix-arizona-desert-landscape-32371655/",
+    "photographer": "Nicole Seidl",
     "site": "Pexels",
     "license": "Pexels License",
-    "date": "2026-11-28",
+    "date": "2026-11-29",
     "kinds": [
       "bg",
-      "tile"
+      "tile",
+      "square"
     ],
-    "position": "centre",
-    "crop": {
-      "right": 0.14
-    }
+    "position": "centre"
   },
   "sky-ca": {
-    "file": "sky-ca-san-diego-18558647.jpeg",
-    "alt": "San Diego, California skyline at dusk across the marina",
-    "url": "https://www.pexels.com/photo/panoramic-view-of-san-diego-california-usa-18558647/",
-    "photographer": "Stephen Leonardi",
+    "file": "sky-ca-san-francisco-19750364.jpeg",
+    "alt": "The San Francisco skyline with the Transamerica Pyramid across the bay",
+    "url": "https://www.pexels.com/photo/panoramic-view-of-san-francisco-california-usa-19750364/",
+    "photographer": "Robert So",
     "site": "Pexels",
     "license": "Pexels License",
-    "date": "2026-11-28",
+    "date": "2026-11-29",
     "kinds": [
       "bg",
-      "tile"
+      "tile",
+      "square"
     ],
-    "position": "centre",
-    "crop": {
-      "right": 0.1
-    }
+    "position": "centre"
   },
   "sky-fl": {
-    "file": "sky-fl-miami-19705160.jpeg",
-    "alt": "Miami, Florida skyline lit up at night across the water",
-    "url": "https://www.pexels.com/photo/illuminated-skyline-of-miami-at-night-19705160/",
-    "photographer": "Alain Garcia",
+    "file": "sky-fl-miami-13356920.jpeg",
+    "alt": "Downtown Miami towers over Biscayne Bay on a clear day",
+    "url": "https://www.pexels.com/photo/skyscrapers-in-the-dowtown-13356920/",
+    "photographer": "David Iglesias",
     "site": "Pexels",
     "license": "Pexels License",
-    "date": "2026-11-28",
+    "date": "2026-11-29",
     "kinds": [
       "bg",
-      "tile"
+      "tile",
+      "square"
     ],
     "position": "centre"
   },
   "sky-or": {
-    "file": "sky-or-portland-38661701.jpeg",
-    "alt": "Portland, Oregon skyline and the Hawthorne Bridge across the river",
-    "url": "https://www.pexels.com/photo/portland-skyline-with-hawthorne-bridge-38661701/",
-    "photographer": "William Jacobs",
+    "file": "sky-or-portland-16094718.jpeg",
+    "alt": "Portland, Oregon at sunset with Mount Hood behind the city",
+    "url": "https://www.pexels.com/photo/view-of-illuminated-buildings-in-portland-and-mountains-in-the-background-at-sunset-16094718/",
+    "photographer": "Michael McGarry",
     "site": "Pexels",
     "license": "Pexels License",
-    "date": "2026-11-28",
+    "date": "2026-11-29",
     "kinds": [
       "bg",
-      "tile"
+      "tile",
+      "square"
     ],
     "position": "centre"
   },
   "sky-tn": {
-    "file": "sky-tn-nashville-2898211.jpeg",
-    "alt": "Nashville, Tennessee skyline at sunset",
-    "url": "https://www.pexels.com/photo/city-buildings-in-front-of-body-of-water-2898211/",
-    "photographer": "K",
+    "file": "sky-tn-nashville-28981891.jpeg",
+    "alt": "The Nashville skyline across the Cumberland River at sunrise",
+    "url": "https://www.pexels.com/photo/nashville-skyline-with-pedestrian-bridge-at-sunrise-28981891/",
+    "photographer": "Colon Freld",
     "site": "Pexels",
     "license": "Pexels License",
-    "date": "2026-11-28",
+    "date": "2026-11-29",
     "kinds": [
       "bg",
-      "tile"
+      "tile",
+      "square"
     ],
-    "position": "centre",
-    "crop": {
-      "bottom": 0.42
-    }
+    "position": "left"
   },
   "sky-tx": {
-    "file": "sky-tx-houston-15353653.jpeg",
-    "alt": "Downtown Houston, Texas at night",
-    "url": "https://www.pexels.com/photo/aerial-view-of-downtown-houston-texas-at-night-15353653/",
-    "photographer": "juan mendez",
+    "file": "sky-tx-dallas-822321.jpeg",
+    "alt": "The Dallas skyline with Reunion Tower at sunset",
+    "url": "https://www.pexels.com/photo/bird-s-eye-view-of-city-during-sunset-822321/",
+    "photographer": "Orlando Vera",
     "site": "Pexels",
     "license": "Pexels License",
-    "date": "2026-11-28",
+    "date": "2026-11-29",
     "kinds": [
       "bg",
-      "tile"
+      "tile",
+      "square"
     ],
-    "position": "centre",
-    "crop": {
-      "bottom": 0.46
-    }
+    "position": "centre"
   },
   "sky-tx-dallas": {
     "file": "sky-tx-dallas-11926780.jpeg",
@@ -581,49 +576,49 @@
     "position": "centre"
   },
   "sky-va": {
-    "file": "sky-va-richmond-34586187.jpeg",
-    "alt": "Richmond, Virginia skyline over the James River at sunset",
-    "url": "https://www.pexels.com/photo/richmond-virginia-skyline-at-sunset-34586187/",
+    "file": "sky-va-richmond-34586197.jpeg",
+    "alt": "Downtown Richmond, Virginia along the James River at golden hour",
+    "url": "https://www.pexels.com/photo/aerial-view-of-downtown-richmond-skyline-34586197/",
     "photographer": "K",
     "site": "Pexels",
     "license": "Pexels License",
-    "date": "2026-11-28",
+    "date": "2026-11-29",
     "kinds": [
       "bg",
-      "tile"
+      "tile",
+      "square"
     ],
     "position": "centre"
   },
   "sky-wa": {
-    "file": "sky-wa-seattle-29123790.jpeg",
-    "alt": "Seattle, Washington at twilight from above",
-    "url": "https://www.pexels.com/photo/stunning-aerial-cityscape-of-seattle-at-twilight-29123790/",
-    "photographer": "dumitru bumbu",
+    "file": "sky-wa-seattle-6110611.jpeg",
+    "alt": "The Seattle skyline and the Space Needle with Mount Rainier behind",
+    "url": "https://www.pexels.com/photo/aerial-view-of-city-buildings-6110611/",
+    "photographer": "Fernando Reyes",
     "site": "Pexels",
     "license": "Pexels License",
-    "date": "2026-11-28",
+    "date": "2026-11-29",
     "kinds": [
       "bg",
-      "tile"
+      "tile",
+      "square"
     ],
     "position": "centre"
   },
   "sky-ut": {
-    "file": "sky-ut-salt-lake-30255750.jpeg",
-    "alt": "Salt Lake City, Utah with snow-capped mountains behind downtown",
-    "url": "https://www.pexels.com/photo/snow-capped-mountains-and-salt-lake-city-skyline-30255750/",
-    "photographer": "Quang Vuong",
+    "file": "sky-ut-salt-lake-city-5972941.jpeg",
+    "alt": "Salt Lake City below the snowy Wasatch Range",
+    "url": "https://www.pexels.com/photo/aerial-view-of-a-city-by-the-snowy-mountains-5972941/",
+    "photographer": "Samuel Sweet",
     "site": "Pexels",
     "license": "Pexels License",
-    "date": "2026-11-28",
+    "date": "2026-11-29",
     "kinds": [
       "bg",
-      "tile"
+      "tile",
+      "square"
     ],
-    "position": "centre",
-    "crop": {
-      "left": 0.33
-    }
+    "position": "centre"
   },
   "ai-commercial-lines": {
     "file": "commercial-bg-lines.jpeg",
@@ -737,5 +732,21 @@
       "tile"
     ],
     "position": "top"
+  },
+  "com-houston": {
+    "file": "sky-tx-houston-15353653.jpeg",
+    "alt": "Downtown Houston, Texas at night",
+    "url": "https://www.pexels.com/photo/aerial-view-of-downtown-houston-texas-at-night-15353653/",
+    "photographer": "juan mendez",
+    "site": "Pexels",
+    "license": "Pexels License",
+    "date": "2026-11-28",
+    "kinds": [
+      "bg"
+    ],
+    "position": "centre",
+    "crop": {
+      "bottom": 0.46
+    }
   }
 }
