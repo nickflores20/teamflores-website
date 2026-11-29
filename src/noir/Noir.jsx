@@ -186,7 +186,9 @@ function BrandMark({ footer = false }) {
   }
   const inner = (
     <>
-      {LEYLINE_LOGO.src && <img className="n-llmark__img" src={LEYLINE_LOGO.src} srcSet={LEYLINE_LOGO.srcSet || undefined} sizes="48px" alt="LeyLine Lending logo" width="48" height="48" loading={footer ? 'lazy' : 'eager'} decoding="async" />}
+      {LEYLINE_LOGO.mark
+        ? <img className="n-llmark__img n-llmark__img--mark" src={LEYLINE_LOGO.mark.src} alt="LeyLine Lending logo" width={Math.round((44 * LEYLINE_LOGO.mark.width) / LEYLINE_LOGO.mark.height)} height="44" loading={footer ? 'lazy' : 'eager'} decoding="async" />
+        : LEYLINE_LOGO.src && <img className="n-llmark__img" src={LEYLINE_LOGO.src} srcSet={LEYLINE_LOGO.srcSet || undefined} sizes="48px" alt="LeyLine Lending logo" width="48" height="48" loading={footer ? 'lazy' : 'eager'} decoding="async" />}
       <span className="n-llmark__txt">
         <span className="n-llmark__name">LeyLine Lending</span>
         <span className="n-llmark__sub">A division of SunnyHill Financial</span>

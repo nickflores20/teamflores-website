@@ -26,3 +26,33 @@ fs.writeFileSync('src/content/leyline-logo.json', `${JSON.stringify({
   width: 160, height, source: path.basename(src),
 }, null, 2)}\n`);
 console.log(`LeyLine logo: ${widths.join(', ')} px WebP from ${path.basename(src)} (${meta.width}x${meta.height}).`);
+
+// The mark alone (the gold and white "LL", without the name, the tagline or the navy square), for the header and footer. Found from the
+// supplied file itself: the rows and columns of bright pixels above the name. The navy background is keyed out to transparency (pixels
+// close to the corner color fade out); the mark's own pixels are not changed.
+{
+  const { data, info } = await sharp(src).removeAlpha().raw().toBuffer({ resolveWithObject: true });
+  const W = info.width; const H = info.height;
+  const lum = (x, y) => { const i = (y * W + x) * 3; return data[i] + data[i + 1] + data[i + 2]; };
+  const rowBright = (y) => { let c = 0; for (let x = 0; x < W; x++) if (lum(x, y) > 250) c++; return c; };
+  let top = 0; while (top < H && rowBright(top) === 0) top++;
+  let bottom = top; while (bottom < H && rowBright(bottom) > 0) bottom++; // the mark ends at the first empty row
+  let left = W; let right = 0;
+  for (let y = top; y < bottom; y++) for (let x = 0; x < W; x++) if (lum(x, y) > 120) { left = Math.min(left, x); right = Math.max(right, x); }
+  const pad = 3;
+  const box = { left: Math.max(0, left - pad), top: Math.max(0, top - pad), width: Math.min(W, right + pad + 1) - Math.max(0, left - pad), height: Math.min(H, bottom + pad) - Math.max(0, top - pad) };
+  const bg = [data[0], data[1], data[2]];
+  const crop = await sharp(src).removeAlpha().extract(box).raw().toBuffer({ resolveWithObject: true });
+  const out = Buffer.alloc(crop.info.width * crop.info.height * 4);
+  for (let i = 0, j = 0; i < crop.data.length; i += 3, j += 4) {
+    const d = Math.abs(crop.data[i] - bg[0]) + Math.abs(crop.data[i + 1] - bg[1]) + Math.abs(crop.data[i + 2] - bg[2]);
+    out[j] = crop.data[i]; out[j + 1] = crop.data[i + 1]; out[j + 2] = crop.data[i + 2];
+    out[j + 3] = Math.max(0, Math.min(255, Math.round((d - 24) * 3))); // background to clear, soft edge
+  }
+  const mark = sharp(out, { raw: { width: crop.info.width, height: crop.info.height, channels: 4 } });
+  await mark.clone().webp({ quality: 92, alphaQuality: 100 }).toFile('public/brand_assets/leyline-mark.webp');
+  const m = JSON.parse(fs.readFileSync('src/content/leyline-logo.json', 'utf8'));
+  m.mark = { src: '/brand_assets/leyline-mark.webp', width: crop.info.width, height: crop.info.height };
+  fs.writeFileSync('src/content/leyline-logo.json', `${JSON.stringify(m, null, 2)}\n`);
+  console.log(`LeyLine mark: ${crop.info.width} x ${crop.info.height} px, background keyed out.`);
+}

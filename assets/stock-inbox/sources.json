@@ -437,5 +437,21 @@
       "tile"
     ],
     "position": "right"
+  },
+  "com-crane": {
+    "file": "pexels-ibrahim-almaazmi-12337116.jpeg",
+    "alt": "A construction crane in silhouette against an orange sunset, the sun low on the horizon",
+    "url": "https://www.pexels.com/photo/silhouette-of-crane-during-sunset-12337116/",
+    "photographer": "Ibrahim Almaazmi",
+    "site": "Pexels",
+    "license": "Pexels License",
+    "date": "2026-11-28",
+    "kinds": [
+      "wide"
+    ],
+    "crop": {
+      "top": 0.36
+    },
+    "position": "centre"
   }
 }

@@ -1006,5 +1006,29 @@
       "date": "2026-11-28",
       "file": "pexels-17489163.jpeg"
     }
+  },
+  "com-crane": {
+    "alt": "A construction crane in silhouette against an orange sunset, the sun low on the horizon",
+    "people": false,
+    "kinds": {
+      "wide": {
+        "w": 2000,
+        "h": 857,
+        "widths": [
+          640,
+          1000,
+          1400,
+          2000
+        ]
+      }
+    },
+    "source": {
+      "url": "https://www.pexels.com/photo/silhouette-of-crane-during-sunset-12337116/",
+      "photographer": "Ibrahim Almaazmi",
+      "site": "Pexels",
+      "license": "Pexels License",
+      "date": "2026-11-28",
+      "file": "pexels-ibrahim-almaazmi-12337116.jpeg"
+    }
   }
 }

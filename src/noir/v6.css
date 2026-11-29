@@ -1175,3 +1175,24 @@ main > .n-section { padding-top: clamp(48px, 6.2vw, 88px); padding-bottom: clamp
 .n-how6__btn { color: #103714; }
 .n-how6__photo > *, .n-how6__photo picture { width: 100% !important; max-width: none !important; }
 .n-how6__photo img { width: 100% !important; max-width: none !important; }
+
+/* ───────── Design round 2, Part 3: commercial ───────── */
+/* Header: the LeyLine mark alone, 44px tall, no square behind it. */
+.n-llmark__img--mark { height: 44px !important; width: auto !important; border-radius: 0 !important; background: transparent; }
+/* Hero text lines up with the left edge of the logo and nav. */
+.n-ll__herotext { max-width: none; }
+/* All nine cards the same height. */
+.n-ll__grid { grid-auto-rows: 1fr; }
+/* A thin data center band under the grid, under a navy wash. */
+.n-ll__thin { position: relative; margin-top: 24px; height: clamp(96px, 11vw, 150px); border-radius: 20px; overflow: hidden; border: 1px solid rgba(201, 162, 75, 0.35); }
+.n-ll__thin .n-stock, .n-ll__thin img { display: block; width: 100% !important; max-width: none !important; height: 100% !important; object-fit: cover; object-position: 70% 50%; border-radius: 0; }
+.n-ll__thin::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(11, 26, 51, 0.82), rgba(11, 26, 51, 0.35)); }
+/* More room between the Our approach paragraph and How it works (and Who we work with). */
+.n-ll__split .n-eyebrow:not(:first-child) { margin-top: 72px; }
+.n-ll__split .n-eyebrow + h2 { margin-top: 0 !important; }
+/* The crane photo shows clearly: navy only behind the line of text on the left. */
+.n-ll__band::after { background: linear-gradient(90deg, rgba(11, 26, 51, 0.92) 0%, rgba(11, 26, 51, 0.78) 34%, rgba(11, 26, 51, 0.2) 62%, rgba(11, 26, 51, 0.05) 100%); }
+.n-ll__bandimg img { object-position: 50% 70%; }
+.n-ll__bandtext { width: 100%; box-sizing: border-box; }
+.n-ll__band::after { background: linear-gradient(90deg, rgba(11, 26, 51, 0.92) 0%, rgba(11, 26, 51, 0.72) 30%, rgba(11, 26, 51, 0.12) 46%, rgba(11, 26, 51, 0) 100%); }
+@media (max-width: 899px) { .n-ll__band::after { background: linear-gradient(90deg, rgba(11, 26, 51, 0.86), rgba(11, 26, 51, 0.6)); } }

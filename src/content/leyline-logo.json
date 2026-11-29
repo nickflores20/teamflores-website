@@ -3,5 +3,10 @@
   "srcSet": "/brand_assets/leyline-logo-160.webp 160w, /brand_assets/leyline-logo-200.webp 200w",
   "width": 160,
   "height": 160,
-  "source": "leyline-logo.png"
+  "source": "leyline-logo.png",
+  "mark": {
+    "src": "/brand_assets/leyline-mark.webp",
+    "width": 72,
+    "height": 80
+  }
 }

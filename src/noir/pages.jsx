@@ -35,7 +35,7 @@ export function QuickAnswers({ items }) {
   if (!items || !items.length) return null;
   return (
     <section className="n-qa" aria-labelledby="h-qa">
-      <Eyebrow>FAQ</Eyebrow>
+      <Eyebrow>Good to know</Eyebrow>
       <h2 id="h-qa">Common questions</h2>
       <dl>
         {items.map((f) => (
@@ -216,7 +216,7 @@ function HowSection() {
       onBlur={() => setStill(false)}
     >
       <div className="n-how6__side">
-        <Eyebrow>How it works</Eyebrow>
+        <Eyebrow>Four steps</Eyebrow>
         <h2 id="h-how">How does it work?</h2>
         <p>Four steps, in order. Nick tells you what he needs before he needs it.</p>
         <figure className="n-how6__photo">

@@ -77,18 +77,19 @@ export default function Commercial() {
 
         <section className="n-section n-ll__sec n-ll__finance" id="what-we-finance" aria-labelledby="h-ll-finance">
           <div className="n-wrap">
-            <Eyebrow>What we finance</Eyebrow>
+            <Eyebrow>Deal types</Eyebrow>
             <h2 id="h-ll-finance">What we finance</h2>
             <ul className="n-ll__grid">
               {FINANCE.map(([icon, t, d]) => (
-                <li key={t} className={`n-ll__card${icon === 'server' ? ' n-ll__card--photo' : ''}`}>
-                  {icon === 'server' && <Stock slot="com-datacenter" kind="tile" className="n-ll__cardimg" sizes="(min-width: 1024px) 360px, (min-width: 600px) 50vw, 100vw" />}
+                <li key={t} className="n-ll__card">
                   <Icon name={icon} size="lg" className="n-ll__icon" />
                   <h3>{t}</h3>
                   <p>{d}</p>
                 </li>
               ))}
             </ul>
+            {/* A thin image band under the grid: servers in a data center, under a navy wash. Decorative. */}
+            <div className="n-ll__thin" aria-hidden="true"><Stock slot="com-datacenter" kind="wide" sizes="(min-width: 1200px) 1104px, 100vw" /></div>
             <p className="n-ll__note">
               Each program sets its own minimum and maximum deal size and its own rules for the property and the borrower. This page does not list
               amounts, because they change. <Pending>SUNNYHILL: dollar minimums (and maximums) for each program. They stay off the page until confirmed. Also confirm that equity, JV capital and structured debt are offered, and how they are licensed</Pending>
@@ -98,14 +99,14 @@ export default function Commercial() {
 
         {/* One image section: cranes at sunset under a navy wash, with one line. */}
         <section className="n-ll__band" aria-label="Debt, equity, and structured capital for complex projects">
-          <Stock slot="com-cranes" kind="wide" className="n-ll__bandimg" sizes="100vw" />
+          <Stock slot="com-crane" kind="wide" className="n-ll__bandimg" sizes="100vw" />
           <div className="n-wrap n-ll__bandtext"><p>Debt, equity, and structured capital for complex projects.</p></div>
         </section>
 
         <section className="n-section n-ll__sec n-ll__sec--2" aria-labelledby="our-approach">
           <div className="n-wrap n-ll__split">
             <div>
-              <Eyebrow>Our approach</Eyebrow>
+              <Eyebrow>How we structure deals</Eyebrow>
               <h2 id="our-approach">Our approach</h2>
               <p>
                 LeyLine works through a network of banks, private lenders, institutional capital providers and family offices to structure debt,
@@ -113,14 +114,14 @@ export default function Commercial() {
                 <Pending>SUNNYHILL: confirm the capital sources LeyLine Lending works with</Pending>
               </p>
 
-              <Eyebrow>How it works</Eyebrow>
+              <Eyebrow>Three steps</Eyebrow>
               <h2>How it works</h2>
               <ol className="n-steps3 n-steps3--gold">
                 {STEPS.map(([t, d], i) => <li key={t}><span className="n-steps3__n" aria-hidden="true">{i + 1}</span><div><h3>{t}</h3><p>{d}</p></div></li>)}
               </ol>
               <p><Pending>SUNNYHILL: confirm these three steps describe how LeyLine Lending works</Pending></p>
 
-              <Eyebrow>Who we work with</Eyebrow>
+              <Eyebrow>Our clients</Eyebrow>
               <h2 id="who-we-work-with">Who we work with</h2>
               <ul className="n-ll__who">{WHO.map((w, i) => <li key={w}><Icon name={WHO_ICONS[i]} size="lg" className="n-ll__icon" /><span>{w}</span></li>)}</ul>
               <p><Pending>SUNNYHILL: confirm the borrowers and partners LeyLine Lending works with</Pending></p>
@@ -166,7 +167,7 @@ export default function Commercial() {
 
         <section className="n-section n-ll__sec n-ll__sec--2">
           <div className="n-wrap" style={{ maxWidth: 760 }}>
-            <Eyebrow>Disclosures</Eyebrow>
+            <Eyebrow>The fine print</Eyebrow>
             <h2>Disclaimer</h2>
             <p className="n-note n-disclaimer">
               Commercial financing is for business purposes only, not for personal, family or household use. Information on this page is general.
