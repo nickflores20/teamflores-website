@@ -724,6 +724,7 @@ export function Footer() {
   return (
     <footer className="n-footer">
       <div className="n-wrap">
+        <h2 className="n-sr">Site links, licenses and disclosures</h2>
         <div className="n-footer__grid">
           <div className="n-footer__id">
             <BrandMark footer />
@@ -789,6 +790,8 @@ export function StickyBar() {
   const { pathname } = useLocation();
   const route = findRoute(pathname);
   const loan = route.kind === 'article' && LOAN_SLUGS.includes(route.slug);
+  // The intake has its own buttons at the bottom of each step; the bar would cover them on a phone.
+  if (route.kind === 'getstarted') return null;
   return (
     <aside className="n-bar" aria-label={loan ? 'Check pricing or apply' : 'Call or apply'}>
       {loan
@@ -803,7 +806,7 @@ export function StickyBar() {
 // On phones it sits above the phone bar, and the footer has room under it, so it never covers the last line of a page.
 export function TextNick() {
   const { pathname } = useLocation();
-  if (isCommercialPath(pathname)) return null;
+  if (isCommercialPath(pathname) || pathname.startsWith('/get-started')) return null;
   return (
     <aside className="n-textnick" aria-label="Text or call Nick">
       <a className="n-textnick__sms" href="sms:+17024976370"><Icon name="quote" size="sm" />Text Nick<span className="n-sr"> at {OFFICER.phoneDisplay}</span></a>

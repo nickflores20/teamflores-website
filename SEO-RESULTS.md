@@ -236,6 +236,15 @@ a 120px row on phones so the headline is the largest element. axe clean on all 7
 Residential switch on the commercial header is white (the green was 3.36:1 on deep navy). Calculators: scripts/check-calculators.mjs passes
 (normal, zero, blank, huge, junk and negative inputs on all ten). Screenshots: screenshots/round-6/.
 
+### Residential intake (2026-11-29)
+
+`/get-started` (the 17-step intake), Lighthouse mobile, median of 5 runs: performance **100**, accessibility 100, best practices 100,
+LCP 0.91 s, TBT 47 ms, CLS 0. axe clean on all 73 routes. scripts/check-intake.mjs passes (every branch: purchase, refinance, VA, HELOC,
+reverse, not sure and new build with every optional step skipped; an out-of-state zip; keyboard; refresh; the delivered and fallback
+outcomes; /api/lead intercepted so no lead is sent). The footer now has a visually hidden h2 so its column headings follow the page's
+heading order. The phone bar and Text Nick are hidden on /get-started (the intake has its own buttons at the bottom of each step).
+Screenshots: screenshots/intake/.
+
 ## Notes
 - All page text is in the prerendered HTML. With JavaScript off, every page has the same visible words as with it on, except the calculator widget itself; its explanation and an example are static text.
 - Scores move a few points run to run.
