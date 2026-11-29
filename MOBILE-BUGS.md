@@ -1,0 +1,27 @@
+# Mobile bugs (2026-11-29)
+
+Found with `scripts/mobile-sweep.mjs` on the live site (real mobile emulation: touch, device pixel ratio 3, at 360x780, 390x844, 430x932 and
+768x1024) on `/`, `/commercial-financing`, `/get-started`, `/calculators`, `/calculators/mortgage-payment`, `/learn`, `/states/arizona` and
+`/states/nevada/henderson`, with both mobile menus and every accordion open. Every section of every page is in `screenshots/mobile/before/`
+(live, before) and `screenshots/mobile/after/` (the fixed build). The before and after pair for each item is in `screenshots/mobile/bugs/`.
+
+| # | Bug | Where | Before | Fix | After | Status |
+|---|---|---|---|---|---|---|
+| 1 | Inactive "Residential" tab invisible (white on the white top bar) | Commercial, phones | 01-02-commercial-header-before.png | Top bar deep navy; Residential outlined in white, Commercial filled gold | 01-02-commercial-header-after.png | Fixed |
+| 2 | Header broken at 390: LEYLINE LENDING clipped, the division line behind Submit a Deal, the mark cut off at the left | Commercial, phones | 01-02-commercial-header-before.png | The LL mark and LEYLINE LENDING only, inside the padding, one row from 360px; the division line hidden under 480px; Submit a Deal only in the bottom bar | 01-02-commercial-header-after.png | Fixed |
+| 3 | Stat values wrap ("No maximum", "Debt, equity,") | Commercial | 03-commercial-stats-before.png | Short values ($250M+, No max, Nationwide, Debt + Equity), longer text in the label, 2x2 on phones, sized to stay on one line | 03-commercial-stats-after.png | Fixed |
+| 4 | Commercial menu plain black, says SunnyHill Financial | Commercial menu | 04-commercial-menu-before.png | Deep navy, the LL mark and LEYLINE LENDING, white links, hairlines, gold Submit a Deal | 04-commercial-menu-after.png | Fixed |
+| 5 | Focus rows: order not locked | Commercial, phones and tablet | 05-focus-rows-before.png | Always photo, then label, headline, text, button (the live 390 layout was already photo first; the order is now fixed at every width below 900px) | 05-focus-rows-after.png | Fixed |
+| 6 | Who we work with in two columns | Commercial, phones | 06-who-before.png | One column, the icon left and the text right | 06-who-after.png | Fixed |
+| 7 | The floating Text / Call Nick pill overlaps content and the bottom bar | Every residential page, phones and tablet | 07-text-nick-overlap-before.png | Hidden on phones and tablets (the bottom bar has Call and Apply now); on desktop only at 1440px and up, as a 48px circle in the side margin, so it never covers content | 07-text-nick-overlap-after.png | Fixed |
+| 8 | Residential menu black with a lime button | Residential menu | 08-residential-menu-before.png | White, near-black text, hairlines, the dark green Apply now; the lime is gone from the whole site | 08-residential-menu-after.png | Fixed |
+| 9 | VA card cut at "backed by the U.S." | Home | 09-va-card-before.png | Written one-line descriptions per card; check-seo fails any text cut at an abbreviation | 09-va-card-after.png | Fixed |
+| 10 | Tap targets under 44px: breadcrumb links, phone and email links in action rows and contact blocks, the "Change" link in the state guess, the Zillow links, the comparison table's loan links (768) | Many pages | 10-tap-targets-768-before.png | 44px minimum height on each | 10-tap-targets-768-after.png | Fixed |
+| 11 | Commercial hero light gray on phones (found while fixing Part 6) | Commercial, phones | (new build only) | The no-photo placeholder showed the stock gray; it is transparent now and the hero is deep navy with the grid | screenshots/round-7/commercial-390.png | Fixed |
+| 12 | A 404 on the commercial page (found while fixing): a cleanup removed the Dallas photo used in the focus rows | Commercial | (new build only) | Regenerated; every image a page refers to is checked to exist | | Fixed |
+| 13 | State hero text over bright sky on phones would fail AA with any gradient light enough to keep the photo bright | State pages, phones | (new build only) | On phones the photo takes the top half, fully bright, and the text sits on near-black under it; desktop keeps text over the photo. scripts/check-hero-contrast.mjs measures every line: all pass | screenshots/round-7/california-390.png | Fixed |
+| 14 | Map states too small to tap on phones (for example Alabama, 22x36) | Home map, 360 and 390 | screenshots/mobile/before/home-390-*.png | Not changed: the map is a picture of the US; every state Nick serves is also a full-size card under it, and every state is a list on Where we lend | | Not fixed (by design) |
+
+Checked and clean at every size after the fixes: no sideways scroll, no input under 16px (no iPhone zoom), nothing left invisible by a fade-in,
+no stretched images, the fixed bars cover no button or field at the bottom of any page, and axe finds no low-contrast text.
+The header phone number at 768 is a visually hidden label next to the phone icon (by design, not clipped text).
