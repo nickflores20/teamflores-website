@@ -59,7 +59,7 @@ const newPage = async (opts = {}) => {
   const res = await page.goto(base + '/this-page-does-not-exist', { waitUntil: 'networkidle' });
   ok('404: the status is 404', res.status() === 404, String(res.status()));
   ok('404: it has the site header, footer and a plain heading', (await page.locator('header').count()) >= 1 && (await page.locator('footer').count()) >= 1 && /could not find/i.test(await page.locator('h1').innerText()));
-  ok('404: the heading uses the serif heading font, not a browser default', /Fraunces/.test(await page.locator('h1').evaluate((e) => getComputedStyle(e).fontFamily)));
+  ok('404: the heading uses the site font (Inter), not a browser default', /Inter/.test(await page.locator('h1').evaluate((e) => getComputedStyle(e).fontFamily)));
   ok('404: it offers ways forward', (await page.locator('main a').count()) >= 3);
   await ctx.close();
 }
@@ -126,23 +126,15 @@ const newPage = async (opts = {}) => {
   await ctx.close();
 }
 
-// ── the sun and hill motif: rises once, never under reduced motion (there is no Pause button since 2026-11-28) ──
-{
-  const { ctx, page } = await newPage({ reducedMotion: 'reduce' });
-  await page.goto(base + '/', { waitUntil: 'networkidle' });
-  await page.locator('.n-hill__sun').first().scrollIntoViewIfNeeded();
-  await page.waitForTimeout(400);
-  const st = await page.locator('.n-hill__sun').first().evaluate((e) => ({ o: getComputedStyle(e).opacity, t: getComputedStyle(e).transitionDuration }));
-  ok('motif: under reduced motion the hill sun is shown, with no transition', st.o === '1' && /^0s/.test(st.t), JSON.stringify(st));
-  await ctx.close();
-}
+// ── design reset: no hill dividers, no eyebrow labels, no background illustrations ──
 {
   const { ctx, page } = await newPage();
   await page.goto(base + '/', { waitUntil: 'networkidle' });
-  const sun = page.locator('.n-hill__sun').first();
-  await sun.scrollIntoViewIfNeeded();
-  await page.waitForTimeout(1400);
-  ok('motif: with motion on, the hill sun rises once and settles', (await sun.evaluate((e) => getComputedStyle(e).opacity)) === '1');
+  ok('reset: no hill dividers or sun on the home page', (await page.locator('.n-hill, .n-hill__sun').count()) === 0);
+  ok('reset: no eyebrow labels above section titles', (await page.locator('.n-eyebrow').count()) === 0);
+  ok('reset: no background illustration on the home page', await page.evaluate(() => ![...document.querySelectorAll('main *')].some((e) => /ai-residential-hills|ai-commercial/.test(getComputedStyle(e).backgroundImage + getComputedStyle(e, '::before').backgroundImage))));
+  await page.goto(base + '/commercial-financing', { waitUntil: 'networkidle' });
+  ok('reset: no gold lines or contour illustrations on the commercial page', (await page.locator('img[src*="ai-commercial"], source[srcset*="ai-commercial"]').count()) === 0);
   await ctx.close();
 }
 
@@ -175,14 +167,16 @@ const newPage = async (opts = {}) => {
   await ctx.close();
 }
 
-// ── the hero chips carry the goal ──
+// ── the hero: three photo tiles, and the form carries the goal ──
 {
   const { ctx, page } = await newPage();
   await page.goto(base + '/', { waitUntil: 'networkidle' });
-  const before = await page.locator('a.n-chip').evaluateAll((as) => as.map((a) => a.getAttribute('href')));
+  ok('hero: three rounded photo tiles beside the headline', (await page.locator('.r-tiles .r-tile img').count()) === 3);
   await page.locator('input[name="goal"][value="refinance"]').check({ force: true });
-  const hrefs = await page.locator('a.n-chip').evaluateAll((as) => as.map((a) => a.getAttribute('href')));
-  ok('hero: the state chips carry the chosen goal', before.length > 0 && before.every((h) => /\?goal=buy$/.test(h)) && hrefs.every((h) => /\?goal=refinance$/.test(h)), hrefs.join(','));
+  await page.selectOption('#gs-card-state', 'AZ');
+  await page.locator('.n-gs button[type="submit"]').click();
+  await page.waitForURL(/get-started/);
+  ok('hero: the form carries the goal and state to Get started', /goal=refinance/.test(page.url()) && /state=AZ/.test(page.url()), page.url());
   await ctx.close();
 }
 

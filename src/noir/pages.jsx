@@ -13,7 +13,7 @@ import { ctaUrl } from '../lib/cta';
 import { StepList } from './visuals';
 import UsMap from './UsMap';
 import Tabs from './Tabs';
-import Hero from './Hero';
+import Hero, { TrustRow } from './Hero';
 import MiniMap from './MiniMap';
 import StateArt from './StateArt';
 import OfficeCard from './OfficeCard';
@@ -21,7 +21,6 @@ import StateOptions from './StateOptions';
 import { GuessLine, NickNotice } from './GuessNote';
 import { useGeoState } from '../lib/useGeoState';
 import { Stock, PAGE_STOCK } from './stock';
-import { useReveal } from './useReveal';
 import { Icon, PAGE_ICON } from './icons';
 import { ARTICLES, DRAFT_PAGES } from '../content/articles';
 import { BANKRATE_PAGE, BANKRATE } from '../content/reviews';
@@ -114,56 +113,11 @@ function AboutLicenses() {
   );
 }
 
-// A hill between two home sections, in the colour of the next one, with a small sun that rises into place once (the brand motif: the sun over a
-// green hill). Drawn in code, not taken from the logo, and not animated after that one rise.
-const HillDivider = ({ from, to, flip = false }) => (
-  <div className={`n-hill${flip ? ' n-hill--flip' : ''}`} style={{ '--from': from, '--to': to }} aria-hidden="true">
-    <svg viewBox="0 0 1440 120" preserveAspectRatio="none" focusable="false">
-      <path d={flip ? 'M0 120 L0 84 C 360 40, 900 30, 1440 82 L1440 120 Z' : 'M0 120 L0 82 C 540 30, 1080 40, 1440 84 L1440 120 Z'} />
-    </svg>
-    <span className="n-hill__sun" />
-  </div>
-);
-
 // ───────────────────────── Home ─────────────────────────
 // Order: hero, path chooser, "which loan fits" tables, calculators, reviews, meet Nick. Then the footer (in <Page>).
-const QUICK = [
-  { id: 'buying', slot: 'front-door', icon: 'house', label: 'Buying', line1: 'The steps in order, and the questions worth asking early.', line2: 'You work with your real estate agent. Nick stays in touch with both of you.', to: '/first-time-buyer', cta: 'Buying a home' },
-  { id: 'refinancing', slot: 'kitchen', icon: 'refresh', label: 'Refinancing', line1: 'A new loan to replace your current one. When it makes sense and when it does not.', line2: 'A refinance does not always lower your payment. Nick will not promise that it will.', to: '/refinance', cta: 'Refinancing' },
-  { id: 'equity', slot: 'living-room', icon: 'wallet', label: 'Access my equity', line1: 'Borrowing against your home. The risks come first.', line2: 'Your home secures the loan, so the reason you borrow matters.', to: '/cash-out-refinance', cta: 'Cash-out refinance' },
-];
 const ALSO = [
   ['/va-loans', 'VA loans'], ['/first-time-buyer', 'First-time buyers'], ['/down-payment-help', 'Down payment help'], ['/mortgage-calculator', 'Calculators'],
 ];
-
-// A calculator-style picture drawn in code: two sliders and three bars. When it scrolls into view the knobs slide and the bars grow, once.
-// It holds no numbers, dollar signs or percentages: it is a picture of adjusting, not a result.
-const CalcIllustration = () => {
-  const ref = useRef(null);
-  useReveal(ref);
-  return (
-    <svg ref={ref} className="n-calcart" viewBox="0 0 320 260" aria-hidden="true" focusable="false">
-      <rect className="bg" width="320" height="260" rx="28" />
-      <circle className="sun" cx="262" cy="70" r="34" />
-      <path className="hill2" d="M0 214 C 80 184, 200 182, 320 206 L 320 260 L 0 260 Z" />
-      <path className="hill" d="M0 236 C 100 210, 220 212, 320 230 L 320 260 L 0 260 Z" />
-      <rect className="shadow" x="44" y="40" width="190" height="186" rx="20" />
-      <rect className="panel" x="38" y="30" width="190" height="186" rx="20" />
-      <rect className="head" x="38" y="30" width="190" height="40" rx="20" />
-      <rect className="head" x="38" y="50" width="190" height="20" />
-      <circle className="dot" cx="60" cy="50" r="5" /><rect className="pill" x="74" y="45" width="76" height="10" rx="5" />
-      <line className="track" x1="58" y1="96" x2="208" y2="96" />
-      <line className="fill" x1="58" y1="96" x2="150" y2="96" />
-      <circle className="knob" cx="58" cy="96" r="9" style={{ '--x': '92px' }} />
-      <line className="track" x1="58" y1="126" x2="208" y2="126" />
-      <line className="fill" x1="58" y1="126" x2="112" y2="126" />
-      <circle className="knob" cx="58" cy="126" r="9" style={{ '--x': '54px' }} />
-      <rect className="bar b1" x="66" y="146" width="34" height="54" rx="8" style={{ '--d': '0ms' }} />
-      <rect className="bar b2" x="116" y="160" width="34" height="40" rx="8" style={{ '--d': '90ms' }} />
-      <rect className="bar b3" x="166" y="152" width="34" height="48" rx="8" style={{ '--d': '180ms' }} />
-    </svg>
-  );
-};
 
 // Four steps joined by a line that draws as each step comes into view. No day counts.
 const HOW = [
@@ -347,37 +301,74 @@ function StateCards() {
   );
 }
 
+// Two big cards under the trust row: buying, and refinancing or using equity. Plain words from the matching pages.
+const PATHS = [
+  { id: 'buy', tone: 'green', h: 'Buy a home', to: '/first-time-buyer', cta: 'See the steps to buy', bullets: [
+    'The steps in order, and the questions worth asking early.',
+    'FHA, VA, conventional and jumbo loans, compared in plain words.',
+    'You work with your real estate agent. Nick stays in touch with both of you.',
+  ] },
+  { id: 'refi', tone: 'navy', h: 'Refinance or use your equity', to: '/refinance', cta: 'See refinancing', bullets: [
+    'A new loan to replace your current one. When it makes sense and when it does not.',
+    'A cash-out refinance borrows against your home. The risks come first.',
+    'A refinance does not always lower your payment. Nick will not promise that it will.',
+  ] },
+];
+// "Home loans for every goal": one card per loan page, its line taken from the first sentence of that page's summary.
+const LOAN_CARDS = [
+  ['/fha-loans', 'FHA loans', 'fha-loans'], ['/va-loans', 'VA loans', 'va-loans'], ['/conventional-loans', 'Conventional loans', 'conventional-loans'],
+  ['/jumbo-loans', 'Jumbo loans', 'jumbo-loans'], ['/first-time-buyer', 'First-time buyers', 'first-time-buyer'], ['/cash-out-refinance', 'Cash-out refinance', 'cash-out-refinance'],
+];
+const firstSentence = (t) => (t || '').split(/(?<=\.)\s/)[0];
+
 export function Home() {
   return (
     <Page>
       <Hero />
 
-      <section className="n-section n-bg-white n-hills" aria-labelledby="h-paths">
+      <section className="r-trustband" aria-label="Credentials">
+        <div className="n-wrap"><TrustRow /></div>
+      </section>
+
+      <section className="n-section r-sec r-sec--gray" aria-labelledby="h-paths">
         <div className="n-wrap">
-          <Eyebrow>Get started</Eyebrow>
-          <h2 id="h-paths">What do you want to do?</h2>
-          <ul className="n-qcards">
-            {QUICK.map((q) => (
-              <li key={q.id} className="n-qcard">
-                <Link to={q.to}>
-                  <span className="n-qcard__ic" aria-hidden="true"><Icon name={q.icon} size="lg" /></span>
-                  <strong>{q.label}</strong>
-                  <span>{q.line1}</span>
-                  <em>{q.cta} <span aria-hidden="true">&rarr;</span></em>
-                </Link>
+          <h2 id="h-paths" className="r-center">What do you want to do?</h2>
+          <ul className="r-paths">
+            {PATHS.map((c) => (
+              <li key={c.id} className={`r-path r-path--${c.tone}`}>
+                <h3>{c.h}</h3>
+                <ul>{c.bullets.map((b) => <li key={b}><Icon name="check" size="sm" />{b}</li>)}</ul>
+                <Link className="r-btn r-btn--onDark" to={c.to}>{c.cta}</Link>
               </li>
             ))}
           </ul>
-          <p className="n-also">Also see{' '}
+          <p className="n-also r-center">Also see{' '}
             {ALSO.map(([to, label], i) => <Fragment key={to}>{i > 0 && ', '}<Link className="n-link" to={to}>{label}</Link></Fragment>)}.
           </p>
         </div>
       </section>
 
-      <section className="n-section n-bg-warm" aria-labelledby="h-fit">
+      <section className="n-section r-sec" aria-labelledby="h-goals">
+        <div className="n-wrap">
+          <h2 id="h-goals" className="r-center">Home loans for every goal.</h2>
+          <ul className="r-loans">
+            {LOAN_CARDS.map(([to, t, slug]) => (
+              <li key={to}>
+                <Link to={to} className="r-loan">
+                  <Icon name={PAGE_ICON[to] || 'file'} size="md" className="r-loan__ic" />
+                  <strong>{t}</strong>
+                  <span>{firstSentence(ARTICLES[slug] && ARTICLES[slug].lead)}</span>
+                  <span className="r-arrow" aria-hidden="true"><Icon name="arrow-right" size="sm" /></span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <section className="n-section r-sec r-sec--gray" aria-labelledby="h-fit">
         <div className="n-wrap">
           <div className="n-head2">
-            <Eyebrow>Compare loans</Eyebrow>
             <h2 id="h-fit">See the difference. Find your fit.</h2>
             <p className="n-note">Plain comparisons, not quotes. Each loan has its own page with the details and the official sources.</p>
           </div>
@@ -388,37 +379,40 @@ export function Home() {
         </div>
       </section>
 
-      {/* A slim photo accent between sections, under a soft green wash. Decorative. */}
-      <div className="n-strip" aria-hidden="true"><Stock slot="aerial-pools" kind="wide" sizes="100vw" /></div>
-      <section className="n-section n-bg-white" aria-labelledby="h-how">
+      <section className="n-section r-sec" aria-labelledby="h-how">
         <HowSection />
       </section>
 
-      <HillDivider from="var(--white)" to="var(--green-deep)" />
-      <section className="n-section n-deep n-dark" aria-labelledby="h-where">
-        <div className="n-wrap">
-          <Eyebrow>Licensed states</Eyebrow>
-          <h2 id="h-where">Where we lend</h2>
-          <UsMap compact />
-          <StateCards />
-        </div>
-      </section>
-
-      <section className="n-section n-bg-white" aria-labelledby="h-calc">
-        <div className="n-wrap n-calcblock">
-          <CalcIllustration />
-          <div>
-            <Eyebrow>Tools</Eyebrow>
-            <h2 id="h-calc">Calculators</h2>
-            <p style={{ marginTop: 16 }}>An educational estimate you run with your own numbers. It is not a rate quote, an offer, or a commitment to lend.</p>
-            <p style={{ marginTop: 28 }}><Link className="n-btn n-btn--outline" to="/mortgage-calculator">Open the mortgage calculator</Link></p>
+      <section className="n-section r-sec r-sec--gray" aria-labelledby="h-meet">
+        <div className="n-wrap r-meet">
+          <MeetPhoto />
+          <div className="r-meet__text">
+            <h2 id="h-meet">Meet Nick</h2>
+            <p>
+              Nick Flores is a {OFFICER.title} at {COMPANY.name}, working from Henderson and licensed in {nickStateCodes().length} states. He is
+              committed to giving every client the highest level of service on a home loan, and he handles commercial financing too, through
+              {' '}<Link className="n-link" to="/commercial-financing">LeyLine Lending</Link>.
+            </p>
+            <p>
+              Nick&apos;s goal is to create lasting relationships with each of his clients so that he may continue providing excellent
+              service for many years to come. <Link className="n-link" to="/about">More about Nick</Link>.
+            </p>
+            <blockquote className="n-motto">
+              <p>&ldquo;You can&apos;t have a positive life with a negative mind.&rdquo;</p>
+              <footer>A line Nick lives by. <Pending>NICK: confirm you want this line on the site. It is widely credited to Joyce Meyer, so it is shown as a line Nick lives by, not as his own words</Pending></footer>
+            </blockquote>
+            <p className="r-meet__fine">
+              <a className="n-link" href={OFFICER.phoneHref}>{OFFICER.phoneDisplay}</a>,{' '}
+              <a className="n-link" href={`mailto:${OFFICER.email}`}>{OFFICER.email}</a><br />
+              Nick Flores, NMLS #{OFFICER.nmls}. {COMPANY.legalName}, NMLS #{COMPANY.nmls}.
+            </p>
+            <p><Link className="r-btn r-btn--primary" to="/contact">Talk to Nick</Link></p>
           </div>
         </div>
       </section>
 
-      <section className="n-section n-bg-white n-hills" aria-labelledby="h-rev">
+      <section className="n-section r-sec" aria-labelledby="h-rev">
         <div className="n-wrap">
-          <Eyebrow>Reviews</Eyebrow>
           <h2 id="h-rev">What do clients say?</h2>
           <div style={{ marginTop: 16 }}><ReviewAggregate /></div>
           <div className="n-home-reviews"><ReviewList reviews={visibleReviews().slice(0, 3)} /></div>
@@ -426,40 +420,26 @@ export function Home() {
         </div>
       </section>
 
-      <section className="n-section n-bg-white" aria-labelledby="h-meet">
+      <section className="n-section r-sec r-sec--line r-where" aria-labelledby="h-where">
         <div className="n-wrap">
-          <div className="n-meet">
-            <MeetPhoto />
-            <div className="n-statement">
-              <Eyebrow>Your loan officer</Eyebrow>
-              <h2 id="h-meet">Meet Nick</h2>
-              <p style={{ marginTop: 16 }}>
-                Nick Flores is a {OFFICER.title} at {COMPANY.name}, working from Henderson and licensed in {nickStateCodes().length} states. He is
-                committed to giving every client the highest level of service on a home loan, and he handles commercial financing too, through
-                {' '}<Link className="n-link" to="/commercial-financing">LeyLine Lending</Link>.
-              </p>
-              <p>
-                Nick&apos;s goal is to create lasting relationships with each of his clients so that he may continue providing excellent
-                service for many years to come. <Link className="n-link" to="/about">More about Nick</Link>.
-              </p>
-              <blockquote className="n-motto">
-                <p>&ldquo;You can&apos;t have a positive life with a negative mind.&rdquo;</p>
-                <footer>A line Nick lives by. <Pending>NICK: confirm you want this line on the site. It is widely credited to Joyce Meyer, so it is shown as a line Nick lives by, not as his own words</Pending></footer>
-              </blockquote>
-              <p>
-                <a className="n-link" href={OFFICER.phoneHref}>{OFFICER.phoneDisplay}</a>,{' '}
-                <a className="n-link" href={`mailto:${OFFICER.email}`}>{OFFICER.email}</a><br />
-                Nick Flores, NMLS #{OFFICER.nmls}. {COMPANY.legalName}, NMLS #{COMPANY.nmls}.
-              </p>
-            </div>
-          </div>
+          <h2 id="h-where">Where we lend</h2>
+          <UsMap compact />
+          <StateCards />
         </div>
       </section>
 
-      <HillDivider from="var(--white)" to="var(--green)" flip />
-      <section className="n-section n-cta" aria-labelledby="h-cta">
-        <div className="n-wrap n-cta__in">
-          <Eyebrow>Start here</Eyebrow>
+      <section className="n-section r-sec r-sec--gray" aria-labelledby="h-calc">
+        <div className="n-wrap r-calc">
+          <div>
+            <h2 id="h-calc">Calculators</h2>
+            <p>An educational estimate you run with your own numbers. It is not a rate quote, an offer, or a commitment to lend.</p>
+          </div>
+          <p><Link className="r-btn r-btn--outline" to="/mortgage-calculator">Open the mortgage calculator</Link></p>
+        </div>
+      </section>
+
+      <section className="n-section r-sec r-start" aria-labelledby="h-cta">
+        <div className="n-wrap r-start__in">
           <h2 id="h-cta">Start with your state.</h2>
           <p>A few short questions, and Nick follows up. Not a commitment to lend.</p>
           <CtaStart />
@@ -888,7 +868,7 @@ export function StatePage({ code }) {
         lead={nickLit ? `Nick Flores is licensed in ${name}. Here is what he offers and where to check.` : `Nick's license in ${name} is still being checked. Call to confirm.`}
         slug={`state-${code.toLowerCase()}`}
         startTo={startHref}
-        sky={STATE_SKY[code]}
+        photo={STATE_SKY[code]}
       />
       <section className="n-section n-section--rule">
         <div className="n-wrap n-statelayout">

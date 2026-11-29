@@ -5,7 +5,7 @@ import { createElement } from 'react';
 import {
   Phone, Mail, MapPin, Clock, House, RefreshCw, Wallet, Calculator, ShieldCheck, Building2, FileText, Landmark, SlidersHorizontal,
   Target, Settings2, Receipt, MessageSquareText, User, CalendarClock, Users, ClipboardList, HandCoins, BookOpen, Key, Pause, Play,
-  Hammer, ArrowRightLeft, Server, Zap, Hotel, Layers, Handshake,
+  Hammer, ArrowRightLeft, Server, Zap, Hotel, Layers, Handshake, Check, ArrowRight,
 } from 'lucide';
 
 const NODES = {
@@ -15,6 +15,8 @@ const NODES = {
   book: BookOpen, key: Key, pause: Pause, play: Play,
   // LeyLine Lending: what it finances
   hammer: Hammer, bridge: ArrowRightLeft, server: Server, zap: Zap, hotel: Hotel, layers: Layers, handshake: Handshake,
+  // design reset: list ticks and the round arrow on cards
+  check: Check, 'arrow-right': ArrowRight,
 };
 
 export function IconSprite() {

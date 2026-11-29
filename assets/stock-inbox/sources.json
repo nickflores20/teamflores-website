@@ -53,7 +53,8 @@
     "kinds": [
       "tile",
       "wide",
-      "portrait"
+      "portrait",
+      "square"
     ]
   },
   "living-room": {
@@ -447,7 +448,8 @@
     "license": "Pexels License",
     "date": "2026-11-28",
     "kinds": [
-      "wide"
+      "wide",
+      "portrait"
     ],
     "crop": {
       "top": 0.36
@@ -486,10 +488,10 @@
     }
   },
   "sky-ca": {
-    "file": "sky-ca-los-angeles-28738232.jpeg",
-    "alt": "Los Angeles, California skyline at sunset",
-    "url": "https://www.pexels.com/photo/stunning-los-angeles-skyline-at-sunset-28738232/",
-    "photographer": "Simon Steiner",
+    "file": "sky-ca-san-diego-18558647.jpeg",
+    "alt": "San Diego, California skyline at dusk across the marina",
+    "url": "https://www.pexels.com/photo/panoramic-view-of-san-diego-california-usa-18558647/",
+    "photographer": "Stephen Leonardi",
     "site": "Pexels",
     "license": "Pexels License",
     "date": "2026-11-28",
@@ -499,7 +501,7 @@
     ],
     "position": "centre",
     "crop": {
-      "right": 0.47
+      "right": 0.1
     }
   },
   "sky-fl": {
@@ -674,9 +676,40 @@
     "license": "AI-generated with Google Gemini",
     "date": "2026-11-28",
     "kinds": [
-      "bg"
+      "bg",
+      "portrait"
     ],
     "position": "centre",
     "ai": true
+  },
+  "home-keys": {
+    "file": "home-keys-7579192.jpeg",
+    "alt": "Two people holding up a house key",
+    "url": "https://www.pexels.com/photo/people-holding-a-key-7579192/",
+    "photographer": "Kindel Media",
+    "site": "Pexels",
+    "license": "Pexels License",
+    "date": "2026-11-28",
+    "kinds": [
+      "portrait",
+      "square"
+    ],
+    "position": "centre"
+  },
+  "com-twilight": {
+    "file": "com-twilight-37113660.jpeg",
+    "alt": "Office and residential towers at twilight under a dark blue sky",
+    "url": "https://www.pexels.com/photo/modern-urban-skyline-at-twilight-37113660/",
+    "photographer": "J.D. Books",
+    "site": "Pexels",
+    "license": "Pexels License",
+    "date": "2026-11-28",
+    "kinds": [
+      "bg"
+    ],
+    "position": "centre",
+    "crop": {
+      "right": 0.38
+    }
   }
 }

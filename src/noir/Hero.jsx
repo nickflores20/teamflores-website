@@ -1,16 +1,14 @@
-// Home hero: a big, plain headline and the Get started card on the left, Nick front and center on the right (his headshot in a circle with a
-// thin gold ring), over a warm golden-hour photo of a Las Vegas valley neighborhood under a light cream overlay. Then the trust bar.
-// Nothing here moves on its own. The goal and state chosen in the card carry into /get-started (query string); the form is a plain GET
+// Home hero (design reset, 2026-11-28): white. Left: the headline, one line, the Get started form. Right: three rounded photo tiles that
+// overlap a little (an illustrated home, a kitchen, two people holding a key; none is a real client, home or sale). No background photo.
+// Nothing here moves on its own. The goal and state chosen in the form carry into /get-started (query string); the form is a plain GET
 // form, so it works without script too. No state is chosen until the visitor picks one.
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { OFFICER, COMPANY, SHOW_HEADSHOT, ZILLOW_PROFILE, NMLS_PERSON_URL } from '../config/site';
+import { OFFICER, ZILLOW_PROFILE, NMLS_PERSON_URL } from '../config/site';
 import { nickStateCodes } from '../content/states';
-import { stateLink } from '../content/state-info';
 import { ZILLOW } from '../content/reviews';
-import { HERO_SIZES } from './stock';
+import { Stock } from './stock';
 import StateOptions, { nameOf } from './StateOptions';
-import { Icon } from './icons';
 import Stars from './Stars';
 import { GuessLine, NickNotice } from './GuessNote';
 import { useGeoState } from '../lib/useGeoState';
@@ -43,7 +41,7 @@ function GetStartedCard({ goal, setGoal }) {
   };
   return (
     <form className="n-gs" action="/get-started" method="get" onSubmit={go} aria-labelledby="gs-card-h">
-      <h2 id="gs-card-h" className="n-gs__h">Get started</h2>
+      <span id="gs-card-h" className="n-sr">Get started</span>
       <fieldset className="n-seg">
         <legend className="n-sr">What do you want to do?</legend>
         {HERO_GOALS.map((g) => (
@@ -71,42 +69,13 @@ function GetStartedCard({ goal, setGoal }) {
   );
 }
 
-// Each chip carries the goal chosen in the card, so the state page (and its Get started button) keeps it.
-const Chips = ({ goal }) => (
-  <ul className="n-chips" aria-label="States where Nick Flores is licensed">
-    {nickStateCodes().map((c) => (stateLink(c) ? <li key={c}><Link className="n-chip" to={`${stateLink(c)}?goal=${goal}`}>{nameOf(c)}</Link></li> : null))}
-  </ul>
-);
-
-// The dusk neighborhood photo (sunset over the mountains), on screens 900px and wider only. Phones get a warm sunset-to-cream gradient instead and download nothing, so the
-// headline is the first big thing on screen. The preload in src/lib/seo.js carries the same media rule.
-// The home at golden hour (an illustration made with Google Gemini, ASSETS.md; never shown as a real home, client or sale).
-const GOLDEN = [800, 1365];
-const HeroPhoto = () => (
-  <picture className="n-home__bg">
-    <source media="(max-width: 899px)" srcSet="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" />
-    <source type="image/avif" srcSet={GOLDEN.map((w) => `/stock/ai-residential-home-bg-${w}.avif ${w}w`).join(', ')} sizes={HERO_SIZES} />
-    <source type="image/webp" srcSet={GOLDEN.map((w) => `/stock/ai-residential-home-bg-${w}.webp ${w}w`).join(', ')} sizes={HERO_SIZES} />
-    <img src="/stock/ai-residential-home-bg-1365.webp" alt="" width="1365" height="768" loading="eager" decoding="async" fetchPriority="high" />
-  </picture>
-);
-
-// Nick, large: the 336px headshot shown at up to 280px on desktop: never enlarged at standard pixel density (a sharper retina view needs a larger original), in a circle with a thin gold ring.
-const NickPortrait = () => (
-  <figure className="n-nick">
-    <div className="n-nick__ring">
-      <picture>
-        <source type="image/avif" srcSet="/brand_assets/nick-336.avif" />
-        <source type="image/webp" srcSet="/brand_assets/nick-336.webp" />
-        <img src="/brand_assets/nick-336.webp" alt={`${OFFICER.name}, ${OFFICER.title} at ${COMPANY.name}`} width="280" height="280" loading="eager" decoding="async" />
-      </picture>
-    </div>
-    <figcaption>
-      <span className="n-nick__n">{OFFICER.name}</span>
-      <span className="n-nick__m">{OFFICER.title}, {COMPANY.name}<br />NMLS #{OFFICER.nmls}</span>
-      <a className="n-link n-nick__p" href={OFFICER.phoneHref}><Icon name="phone" size="sm" />{OFFICER.phoneDisplay}</a>
-    </figcaption>
-  </figure>
+// Three photo tiles, a little overlapped. The first is the largest and loads first.
+const HeroTiles = () => (
+  <div className="r-tiles">
+    <Stock slot="home-keys" kind="portrait" className="r-tile r-tile--a" eager fetchHigh sizes="(min-width: 900px) 300px, 46vw" />
+    <Stock slot="ai-residential-home" kind="portrait" className="r-tile r-tile--b" eager sizes="(min-width: 900px) 220px, 34vw" sharp={1} />
+    <Stock slot="kitchen" kind="square" className="r-tile r-tile--c" eager sizes="(min-width: 900px) 200px, 30vw" />
+  </div>
 );
 
 export function TrustRow() {
@@ -138,21 +107,16 @@ export function TrustRow() {
 export default function Hero({ children }) {
   const [goal, setGoal] = useState('buy');
   return (
-    <header className="n-home n-home--warm">
-      <HeroPhoto />
-      <div className="n-wrap n-home__grid">
-        <div className="n-home__text">
-          <h1>Home loans, <span className="n-home__hl">explained plainly.</span></h1>
+    <header className="n-home r-hero">
+      <div className="n-wrap r-hero__grid">
+        <div className="r-hero__text">
+          <h1>Home loans, explained plainly.</h1>
           <p className="n-home__lead">Licensed in {licensedList()}.</p>
           <GetStartedCard goal={goal} setGoal={setGoal} />
-          <Chips goal={goal} />
         </div>
-        {SHOW_HEADSHOT && <NickPortrait />}
+        <HeroTiles />
       </div>
-      <div className="n-wrap n-home__foot">
-        <TrustRow />
-        {children}
-      </div>
+      {children}
     </header>
   );
 }

@@ -22,7 +22,6 @@ export function LeyLineBanner({ variant = 'small' }) {
         <div className="n-wrap n-ll__bandin">
           <div>
             <LeyLineLogo className="n-ll__logo n-ll__logo--sm" />
-            <p className="n-eyebrow" aria-hidden="true">Commercial</p>
             <h2 id="h-ll-band">Commercial &amp; Institutional Financing through LeyLine Lending</h2>
             <ul className="n-ll__bullets">
               <li>Data centers and infrastructure</li>

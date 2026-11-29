@@ -148,6 +148,16 @@
           900,
           1200
         ]
+      },
+      "square": {
+        "w": 960,
+        "h": 960,
+        "widths": [
+          320,
+          480,
+          640,
+          960
+        ]
       }
     },
     "source": {
@@ -1020,6 +1030,15 @@
           1400,
           2000
         ]
+      },
+      "portrait": {
+        "w": 1200,
+        "h": 1500,
+        "widths": [
+          560,
+          900,
+          1200
+        ]
       }
     },
     "source": {
@@ -1096,7 +1115,7 @@
     }
   },
   "sky-ca": {
-    "alt": "Los Angeles, California skyline at sunset",
+    "alt": "San Diego, California skyline at dusk across the marina",
     "people": false,
     "kinds": {
       "bg": {
@@ -1119,12 +1138,12 @@
       }
     },
     "source": {
-      "url": "https://www.pexels.com/photo/stunning-los-angeles-skyline-at-sunset-28738232/",
-      "photographer": "Simon Steiner",
+      "url": "https://www.pexels.com/photo/panoramic-view-of-san-diego-california-usa-18558647/",
+      "photographer": "Stephen Leonardi",
       "site": "Pexels",
       "license": "Pexels License",
       "date": "2026-11-28",
-      "file": "sky-ca-los-angeles-28738232.jpeg"
+      "file": "sky-ca-san-diego-18558647.jpeg"
     }
   },
   "sky-fl": {
@@ -1459,6 +1478,13 @@
           800,
           1365
         ]
+      },
+      "portrait": {
+        "w": 560,
+        "h": 700,
+        "widths": [
+          560
+        ]
       }
     },
     "source": {
@@ -1468,6 +1494,62 @@
       "license": "AI-generated with Google Gemini",
       "date": "2026-11-28",
       "file": "residential-hero-home.jpeg"
+    }
+  },
+  "home-keys": {
+    "alt": "Two people holding up a house key",
+    "people": false,
+    "kinds": {
+      "portrait": {
+        "w": 1200,
+        "h": 1500,
+        "widths": [
+          560,
+          900,
+          1200
+        ]
+      },
+      "square": {
+        "w": 960,
+        "h": 960,
+        "widths": [
+          320,
+          480,
+          640,
+          960
+        ]
+      }
+    },
+    "source": {
+      "url": "https://www.pexels.com/photo/people-holding-a-key-7579192/",
+      "photographer": "Kindel Media",
+      "site": "Pexels",
+      "license": "Pexels License",
+      "date": "2026-11-28",
+      "file": "home-keys-7579192.jpeg"
+    }
+  },
+  "com-twilight": {
+    "alt": "Office and residential towers at twilight under a dark blue sky",
+    "people": false,
+    "kinds": {
+      "bg": {
+        "w": 2000,
+        "h": 1125,
+        "widths": [
+          800,
+          1400,
+          2000
+        ]
+      }
+    },
+    "source": {
+      "url": "https://www.pexels.com/photo/modern-urban-skyline-at-twilight-37113660/",
+      "photographer": "J.D. Books",
+      "site": "Pexels",
+      "license": "Pexels License",
+      "date": "2026-11-28",
+      "file": "com-twilight-37113660.jpeg"
     }
   }
 }

@@ -5,6 +5,8 @@ import { useEffect, useRef, useState, useSyncExternalStore, Fragment } from 'rea
 import { Link, useLocation } from 'react-router-dom';
 import './noir.css';
 import './v6.css';
+import './reset.css';
+import './reset-commercial.css';
 import { Stock, headerKind } from './stock';
 import Stars from './Stars';
 import { OFFICE } from '../config/office';
@@ -170,7 +172,8 @@ const Logo = ({ width = 160, className = '', loading = 'eager' }) => (
 );
 
 // A small uppercase label above a section title. Decorative (the heading says the same thing), so it is hidden from screen readers.
-export const Eyebrow = ({ children }) => <p className="n-eyebrow" aria-hidden="true">{children}</p>;
+// Design reset (2026-11-28): no labels above section titles. Kept as a no-op so call sites stay simple.
+export const Eyebrow = () => null;
 
 // Two brands, one site: every commercial page uses the LeyLine theme, every other page SunnyHill (theme classes on the Page wrapper).
 export const isCommercialPath = (pathname) => pathname.startsWith('/commercial-financing');
@@ -429,14 +432,12 @@ export function CtaActions({ slug, label = 'Get started', startTo = '/get-starte
 }
 
 // Inner page hero: plain text on the page.
-export function PageHero({ crumbs, h1, lead, slug, startTo, photo, video, media, sky }) {
+export function PageHero({ crumbs, h1, lead, slug, startTo, photo, video, media }) {
   const vid = !media && video && videoManifest[video] ? video : '';
   const kind = !media && !vid && photo && headerKind(photo);
   const side = media || vid || kind;
   return (
-    <header className={`n-pagehero${side ? ' n-pagehero--photo' : ''}${sky ? ' n-pagehero--sky' : ''}`}>
-      {/* A city skyline behind the text (state pages), under a cream-to-green wash so the headline stays readable. */}
-      {sky && <Stock slot={sky} kind="bg" className="n-pagehero__sky" eager fetchHigh sizes="100vw" sharp={1} />}
+    <header className={`n-pagehero${side ? ' n-pagehero--photo' : ''}`}>
       <div className={side ? 'n-wrap n-pagehero__grid' : 'n-wrap'}>
         <div className="n-pagehero__text">
           {crumbs && (

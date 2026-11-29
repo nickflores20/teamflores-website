@@ -86,7 +86,6 @@ export default function CommercialForm({ id = 'commercial-form' }) {
 
   return (
     <section id={id} aria-labelledby={`${id}-title`} className="n-form">
-      <p className="n-eyebrow" aria-hidden="true">Submit a deal</p>
       <h2 id={`${id}-title`}>Send a commercial inquiry</h2>
       <p className="n-form__intro">
         A short summary is enough to start. Please do not include Social Security numbers, account numbers or other sensitive details.

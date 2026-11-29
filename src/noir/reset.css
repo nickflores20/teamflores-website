@@ -1,0 +1,191 @@
+/* ───────── Design reset (2026-11-28) ─────────
+   Loaded after noir.css and v6.css, so it wins. One sans (Inter) for everything, bold tight headlines. No eyebrows, gradients, textures,
+   illustrated hills, glows or cards floating over photos. Residential: white and a light warm gray, near-black text, SunnyHill green only on
+   buttons, links and small icons. Commercial (LeyLine): white and navy, gold only for thin lines, small numbers and the primary button.
+   Motion: transform and opacity only, ease-out, 200ms or less on hover and press, nothing under reduced motion. */
+
+@font-face { font-family: 'Inter Fallback'; src: local('Arial'); size-adjust: 107.1%; ascent-override: 90.4%; descent-override: 22.5%; line-gap-override: 0%; }
+:root {
+  --sans: 'Inter', 'Inter Fallback', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --display: var(--sans);
+  --serif: var(--sans);
+  --ink: #141414;
+  --muted: #595959;
+  --paper: #FFFFFF;
+  --warm: #F5F3EF;
+  --line: #E4E1DA;
+  --green: #1E771E;
+  --green-btn: #165E19;
+  --green-btn-hi: #0F4A13;
+  --navy: #0B1A33;
+  --gold: #C9A24B;
+  --gold-text: #8C6A22;
+  --shadow-float: none;
+  --r-card: 20px;
+}
+body { background: #FFFFFF; color: var(--ink); font-family: var(--sans); }
+
+/* Type: one family, bold headlines with tight tracking. (Same selector list as the old serif rule, so this one wins.) */
+h1, h2, h3, .n-qa dt, .n-faq--open h3, .n-qcard strong, .n-nick__n, .n-ll__cname, .n-steps3 h3, .n-ll__card h3 { font-family: var(--sans) !important; font-weight: 700 !important; }
+h1 { letter-spacing: -0.035em !important; line-height: 1.04; }
+h2 { font-size: clamp(1.875rem, 3.4vw, 2.75rem); line-height: 1.1; letter-spacing: -0.03em; }
+h3 { letter-spacing: -0.015em; }
+.theme-residential main h1, .theme-residential main h2, .theme-residential main h3 { color: var(--ink); }
+.n-eyebrow { display: none !important; }
+
+/* Surfaces: white, with a light warm gray for alternate sections. No cream, no yellow bands. */
+.theme-residential main > .n-section,
+.theme-residential main > .n-section.n-bg-white,
+main > .n-section:nth-of-type(odd) { background: #FFFFFF; }
+.theme-residential main > .n-section.n-bg-warm,
+main > .n-section:nth-of-type(even) { background: var(--warm); }
+.theme-residential main > .n-section.r-sec { background: #FFFFFF; }
+.theme-residential main > .n-section.r-sec--gray { background: var(--warm); }
+.r-sec--line { border-top: 1px solid var(--line); }
+.n-strip, .n-hill, .n-pagehero__sky { display: none !important; }
+.n-hills::before, .n-pagehero--sky::after, .n-home--warm::after, .n-ll__sec--2::before { content: none !important; display: none !important; }
+.n-pagehero { background: #FFFFFF; }
+.n-header .n-mainbar, .n-header[data-scrolled='true'] .n-mainbar { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+.theme-residential .n-header .n-mainbar, .theme-residential .n-header[data-scrolled='true'] .n-mainbar, .theme-residential .n-header[data-dark='true'] .n-mainbar { background: #FFFFFF; }
+
+/* Buttons: solid pills. Primary dark green with white text, secondary outlined. */
+.n-btn { border-radius: 999px; font-weight: 600; }
+.n-btn--primary { background: var(--green-btn); color: #FFFFFF; border-color: var(--green-btn); }
+.n-btn--outline, .n-btn--call { background: transparent; color: var(--ink); border: 1.5px solid var(--ink); }
+@media (hover: hover) and (pointer: fine) {
+  .n-btn--primary:hover { background: var(--green-btn-hi); border-color: var(--green-btn-hi); }
+  .n-btn--outline:hover, .n-btn--call:hover { background: var(--ink); color: #FFFFFF; }
+}
+.r-btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 52px; padding: 0 28px; border-radius: 999px;
+  font: 600 1rem/1 var(--sans); text-decoration: none; border: 1.5px solid transparent; transition: transform 160ms var(--ease-out); }
+.r-btn:active { transform: scale(0.97); }
+.r-btn:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+.r-btn--primary { background: var(--green-btn); color: #FFFFFF; }
+.r-btn--outline { border-color: var(--ink); color: var(--ink); }
+.r-btn--onDark { border-color: #FFFFFF; color: #FFFFFF; }
+.r-btn--onDark:focus-visible { outline-color: #FFFFFF; }
+@media (hover: hover) and (pointer: fine) {
+  .r-btn--primary:hover { background: var(--green-btn-hi); }
+  .r-btn--outline:hover { background: var(--ink); color: #FFFFFF; }
+  .r-btn--onDark:hover { background: #FFFFFF; color: var(--ink); }
+}
+.n-link { color: var(--green); }
+
+/* ───────── Residential home ───────── */
+.r-center { text-align: center; margin-inline: auto; }
+.r-hero { background: #FFFFFF; padding: clamp(40px, 6vw, 88px) 0 clamp(40px, 5vw, 72px); }
+.r-hero__grid { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr); gap: 56px; align-items: center; }
+.r-hero h1 { font-size: clamp(2.625rem, 5.6vw, 4.75rem); color: var(--ink); max-width: 11em; }
+.r-hero .n-home__lead { margin-top: 20px; font-size: 1.125rem; line-height: 1.6; color: var(--muted); max-width: 34em; }
+/* The Get started form sits on the page, not in a floating card. */
+.r-hero .n-gs { margin-top: 28px; padding: 0; background: transparent; box-shadow: none; border-radius: 0; max-width: 34rem; animation: none; }
+.n-seg { background: var(--warm); }
+.n-seg input:checked + span { background: var(--ink); color: #FFFFFF; }
+.r-hero .n-gs .n-field { border-radius: 999px; padding-inline: 20px; border-color: #BDB8AE; }
+.r-hero .n-gs .n-btn { min-height: 52px; }
+.r-hero .n-gs__fine { color: var(--muted); }
+
+.r-tiles { position: relative; height: 540px; width: 100%; max-width: 500px; justify-self: end; }
+.r-tile { position: absolute; margin: 0; overflow: hidden; border-radius: 24px; border: 6px solid #FFFFFF; background: var(--warm); }
+.r-tile img { display: block; width: 100%; height: 100%; object-fit: cover; border-radius: 0; max-width: none; }
+.r-tile--a { right: 0; top: 0; width: 300px; aspect-ratio: 4 / 5; z-index: 1; }
+.r-tile--b { left: 0; top: 120px; width: 240px; aspect-ratio: 4 / 5; z-index: 2; }
+.r-tile--c { right: 150px; top: 350px; width: 190px; aspect-ratio: 1; z-index: 3; }
+@media (max-width: 1099px) { .r-tiles { max-width: 430px; height: 480px; } .r-tile--a { width: 260px; } .r-tile--b { width: 205px; } .r-tile--c { width: 165px; right: 130px; top: 310px; } }
+@media (max-width: 899px) {
+  .r-hero__grid { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+  .r-tiles { height: auto; display: grid; grid-template-columns: 1.25fr 1fr 1fr; gap: 10px; align-items: end; }
+  .r-tile { position: static; width: auto !important; border: 0; border-radius: 16px; aspect-ratio: 4 / 5; }
+  .r-tile--c { aspect-ratio: 1; }
+}
+
+/* Trust row: small gray text on white, thin dividers. */
+.r-trustband { background: #FFFFFF; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 22px 0; }
+.r-trustband .n-trust { border-top: 0; padding: 0; gap: 16px 0; }
+.r-trustband .n-trust > li { padding: 0 28px; border-left: 1px solid var(--line); }
+.r-trustband .n-trust > li:first-child { padding-left: 0; border-left: 0; }
+.r-trustband .n-trust strong { font-size: 0.9375rem; font-weight: 600; letter-spacing: -0.01em; color: var(--ink); }
+.r-trustband .n-trust span { font-size: 0.875rem; color: var(--muted); }
+@media (max-width: 899px) {
+  .r-trustband .n-trust { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .r-trustband .n-trust > li:nth-child(odd) { padding-left: 0; border-left: 0; }
+  .r-trustband .n-trust > li:nth-child(even) { padding-right: 0; }
+}
+
+/* Two big solid cards. */
+.r-paths { list-style: none; margin: 40px 0 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+.r-path { max-width: none !important; border-radius: 28px; padding: clamp(28px, 4vw, 48px); color: #FFFFFF; display: grid; align-content: start; gap: 20px; }
+.r-path--green { background: #103714; }
+.r-path--navy { background: var(--navy); }
+.theme-residential main .r-path h3 { color: #FFFFFF; font-size: clamp(1.5rem, 2.6vw, 2rem); letter-spacing: -0.025em; }
+.r-path ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+.r-path li { display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: 12px; color: rgba(255, 255, 255, 0.92); line-height: 1.55; max-width: none; }
+.r-path li .n-i { margin-top: 3px; color: #73C13F; }
+.r-path .r-btn { justify-self: start; margin-top: 8px; }
+.n-also { margin-top: 28px; color: var(--muted); }
+@media (max-width: 899px) { .r-paths { grid-template-columns: minmax(0, 1fr); } }
+
+/* Loan cards: light gray, a small line icon, a title, one line, a round dark arrow. */
+.r-loans { list-style: none; margin: 40px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+.r-loans li { max-width: none; }
+.r-loan { height: 100%; min-height: 230px; display: grid; grid-template-rows: auto auto 1fr auto; gap: 10px; padding: 28px; border-radius: 24px;
+  background: var(--warm); color: var(--ink); text-decoration: none; transition: transform 200ms var(--ease-out); }
+.r-loan__ic { color: var(--green); }
+.r-loan strong { font-size: 1.25rem; letter-spacing: -0.02em; margin-top: 6px; }
+.r-loan > span:not(.r-arrow) { color: var(--muted); line-height: 1.55; }
+.r-arrow { width: 44px; height: 44px; border-radius: 50%; background: var(--ink); color: #FFFFFF; display: grid; place-items: center; margin-top: 12px;
+  transition: transform 200ms var(--ease-out); }
+@media (hover: hover) and (pointer: fine) { .r-loan:hover .r-arrow { transform: translateX(4px); } }
+.r-loan:active { transform: scale(0.98); }
+.r-loan:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+@media (max-width: 1023px) { .r-loans { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 599px) { .r-loans { grid-template-columns: minmax(0, 1fr); } .r-loan { min-height: 0; } }
+
+/* How it works: plain steps, the photo without a shadow. */
+.n-how6__photo img { box-shadow: none; border-radius: 24px; }
+.n-how6__steps li.is-on .n-how6__n { box-shadow: none; }
+
+/* Meet Nick: his photo in a large rounded rectangle on the left, a short bio and one button on the right. */
+.r-meet { display: grid; grid-template-columns: 336px minmax(0, 1fr); gap: clamp(32px, 6vw, 80px); align-items: center; }
+.r-meet picture { display: block; }
+.r-meet .n-meet__photo { display: block; width: 100%; max-width: 336px; height: auto; border-radius: 28px; box-shadow: none; }
+.r-meet__text > * + * { margin-top: 16px; }
+.r-meet__text .n-motto { margin: 20px 0 0; padding: 0 0 0 16px; border-left: 2px solid var(--line); background: none; }
+.r-meet__text .n-motto p { font-size: 1.0625rem; font-weight: 600; color: var(--ink); }
+.r-meet__fine { font-size: 0.9375rem; color: var(--muted); }
+.r-meet__text .r-btn { margin-top: 8px; }
+@media (max-width: 799px) { .r-meet { grid-template-columns: minmax(0, 1fr); } .r-meet .n-meet__photo { max-width: 280px; } }
+
+/* Reviews: white cards in a row, bordered, no decorative quote marks. */
+.n-home-reviews .n-review { background: #FFFFFF; border: 1px solid var(--line); border-radius: 20px; padding: 28px; box-shadow: none; }
+.n-home-reviews .n-review::before { content: none !important; }
+
+/* Where we lend: the map on white, the state cards under it. */
+.r-where .n-usmap, .r-where .n-usmap.is-compact { max-width: none; margin-top: 32px; }
+.n-statecard2 { background: #FFFFFF; color: var(--ink); border: 1px solid var(--line); border-radius: 20px; box-shadow: none; padding: 8px; }
+.n-statecard2__img, .n-statecard2__img img { border-radius: 14px !important; }
+.n-statecard2__body { padding: 12px 8px 8px; }
+.n-statecard2__body strong { font: 700 1.0625rem/1.25 var(--sans); color: var(--ink); letter-spacing: -0.01em; }
+.n-statecard2__body span { color: var(--muted); }
+.n-statecard2:focus-visible { outline: 3px solid var(--ink); }
+
+/* Calculators and the closing form: plain. */
+.r-calc { display: flex; flex-wrap: wrap; gap: 24px 48px; align-items: center; justify-content: space-between; }
+.r-calc p { color: var(--muted); margin-top: 12px; }
+.r-start__in { max-width: 40rem; }
+.r-start__in > p { margin-top: 12px; color: var(--muted); }
+.r-start .n-ctaform { margin-top: 24px; }
+.r-start .n-field { border-radius: 999px; padding-inline: 20px; }
+
+/* The LeyLine band at the foot of the home page stays navy. */
+.theme-residential main > .n-section.n-ll__homeband { background: var(--navy); border-top: 0; }
+.theme-residential main .n-ll__homeband h2 { color: #FFFFFF; }
+
+/* Footer: solid near-black, white text. */
+.theme-residential .n-footer { background: #141414; color: #FFFFFF; border-top: 0; }
+.theme-residential .n-footer h3 { color: #FFFFFF; }
+
+@media (prefers-reduced-motion: reduce) {
+  .r-btn, .r-loan, .r-arrow { transition: none; }
+  .r-btn:active, .r-loan:active, .r-loan:hover .r-arrow { transform: none; }
+}
