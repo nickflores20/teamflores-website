@@ -245,6 +245,24 @@ outcomes; /api/lead intercepted so no lead is sent). The footer now has a visual
 heading order. The phone bar and Text Nick are hidden on /get-started (the intake has its own buttons at the bottom of each step).
 Screenshots: screenshots/intake/.
 
+### Round 7 and the mobile pass (2026-11-29)
+
+Lighthouse mobile, median of 5 runs (accessibility and best practices 100 on all, CLS 0):
+
+| Page | Performance | LCP | TBT |
+|---|---|---|---|
+| `/` | **98** | 1.07 s | 158 ms |
+| `/commercial-financing` | **99** | 0.92 s | 125 ms |
+| `/states/arizona` | **95** | 2.71 s | 139 ms |
+| `/states/california` | **95** | 2.71 s | 156 ms |
+| `/get-started` | **100** | 0.91 s | 43 ms |
+
+The commercial page went from 91 to 99 with the phone hero in deep navy and the grid (the photo loads from 768px up). State pages show
+a square crop of the skyline on phones, asked for at 60 percent of the screen width (a 3x phone still gets the 960px file).
+axe clean on all 73 routes at 390 and 1280; no sideways scroll at 375, 390, 768 or 1280. scripts/check-hero-contrast.mjs: every line of
+text on all ten state heroes and the commercial hero passes AA against the actual pixels at 1440 and 390. MOBILE-BUGS.md lists the
+mobile pass. Screenshots: screenshots/round-7/ and screenshots/mobile/.
+
 ## Notes
 - All page text is in the prerendered HTML. With JavaScript off, every page has the same visible words as with it on, except the calculator widget itself; its explanation and an example are static text.
 - Scores move a few points run to run.

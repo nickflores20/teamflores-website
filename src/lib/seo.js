@@ -228,7 +228,7 @@ function preloadTags(route) {
   const bg = sky && sky.kinds && sky.kinds.bg;
   const sq = sky && sky.kinds && sky.kinds.square;
   const code = route.code && route.code.toLowerCase();
-  if (sq) tags.unshift(`<link rel="preload" as="image" type="image/avif" media="(max-width: 599px)" imagesrcset="${sq.widths.map((w) => `/stock/sky-${code}-square-${w}.avif ${w}w`).join(', ')}" imagesizes="100vw" fetchpriority="high" />`);
+  if (sq) tags.unshift(`<link rel="preload" as="image" type="image/avif" media="(max-width: 599px)" imagesrcset="${sq.widths.map((w) => `/stock/sky-${code}-square-${w}.avif ${w}w`).join(', ')}" imagesizes="60vw" fetchpriority="high" />`);
   if (bg) tags.unshift(`<link rel="preload" as="image" type="image/avif"${sq ? ' media="(min-width: 600px)"' : ''} imagesrcset="${bg.widths.map((w) => `/stock/sky-${code}-bg-${w}.avif ${w}w`).join(', ')}" imagesizes="100vw" fetchpriority="high" />`);
   // Pages whose header is a video: the poster is the largest image, so it is fetched first.
   const poster = route.path === '/where-we-lend' ? 'aerial-sunset' : '';

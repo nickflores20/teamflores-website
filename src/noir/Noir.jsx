@@ -471,8 +471,8 @@ function SkyPicture({ slot }) {
   const bg = m.kinds.bg;
   return (
     <picture className="n-stock n-pagehero__bg">
-      {m.kinds.square && <source media="(max-width: 599px)" type="image/avif" srcSet={set('square', 'avif')} sizes="100vw" />}
-      {m.kinds.square && <source media="(max-width: 599px)" type="image/webp" srcSet={set('square', 'webp')} sizes="100vw" />}
+      {m.kinds.square && <source media="(max-width: 599px)" type="image/avif" srcSet={set('square', 'avif')} sizes="60vw" />}
+      {m.kinds.square && <source media="(max-width: 599px)" type="image/webp" srcSet={set('square', 'webp')} sizes="60vw" />}
       <source type="image/avif" srcSet={set('bg', 'avif')} sizes="100vw" />
       <source type="image/webp" srcSet={set('bg', 'webp')} sizes="100vw" />
       <img src={`/stock/${slot}-bg-${bg.widths[bg.widths.length - 1]}.webp`} alt={m.alt} width={bg.w} height={bg.h} loading="eager" decoding="async" {...{ fetchpriority: 'high' }} />

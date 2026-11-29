@@ -15,7 +15,7 @@ const b = await puppeteer.launch({ args: ['--no-sandbox'] });
 const rows = [];
 for (const r of routes) {
   const row = { route: r, console: 0, overflow: [], small: 0, tap: 0, axe: [] };
-  for (const w of [375, 768, 1280]) {
+  for (const w of [375, 390, 768, 1280]) {
     const p = await b.newPage();
     p.on('console', (m) => { if (m.type() === 'error') row.console++; });
     p.on('pageerror', () => { row.console++; });
@@ -37,10 +37,11 @@ for (const r of routes) {
     });
     if (m.over > 0) row.overflow.push(`${w}:+${m.over}`);
     if (w === 375) { row.small = m.small; row.tap = m.tap; }
-    if (w === 1280) {
+    // axe at a phone width (390) and at desktop (1280).
+    if (w === 390 || w === 1280) {
       await p.addScriptTag({ content: axeSource });
       const res = await p.evaluate(async () => (await window.axe.run(document, { resultTypes: ['violations'] })).violations.map((v) => `${v.id}(${v.impact}) x${v.nodes.length}`));
-      row.axe = res;
+      row.axe.push(...res.map((x) => `${w}:${x}`));
     }
     await p.close();
   }
