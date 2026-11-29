@@ -453,7 +453,7 @@ export function PageHero({ crumbs, h1, lead, slug, startTo, photo, video, media 
         </div>
         {media}
         {vid && <HeaderVideo slot={vid} />}
-        {kind && <Stock slot={photo} kind={kind} eager fetchHigh sizes="(min-width: 1024px) 560px, 100vw" />}
+        {kind && <Stock slot={photo} kind={kind} eager fetchHigh sizes="(min-width: 1024px) 560px, 88vw" />}
       </div>
     </header>
   );

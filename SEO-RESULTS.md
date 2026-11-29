@@ -194,6 +194,25 @@ Lighthouse mobile, median of 6 runs: Home performance 97, accessibility 100, bes
 axe clean on all 52 routes, no sideways scroll at 375, 768 or 1280. Contrast unchanged from the design pass (all text AA); the line over the
 crane photo is large text (about 40px) over navy at 72 to 92 percent on its left side.
 
+### Design reset (2026-11-28)
+
+Lighthouse mobile, median of 5 runs:
+
+| Page | Performance | Accessibility | Best practices | SEO | LCP | TBT | CLS |
+|---|---|---|---|---|---|---|---|
+| `/` | **99** | 100 | 100 | 69 | 0.99 s | 99 ms | 0 |
+| `/commercial-financing` | **97** | 100 | 100 | 69 | 2.42 s | 109 ms | 0 |
+| `/states/arizona` | **95** | 100 | 100 | 69 | 2.79 s | 105 ms | 0 |
+| `/states/nevada/henderson` | **100** | 100 | 100 | 69 | 0.92 s | 56 ms | 0 |
+
+SEO is 69 everywhere because of noindex (on purpose until SunnyHill approves). Arizona runs 92 to 95; its LCP is the skyline photo beside
+the headline, now preloaded. One font file (Inter, 47 KB) replaces three. axe clean on all 52 routes, no sideways scroll.
+
+Contrast (WCAG AA for all text): #141414 on white 18.42:1, on #F5F3EF 16.62:1; gray text #595959 7.00:1 and 6.32:1; green links 5.66:1 and
+5.10:1; white on the green button 7.93:1, on the green card 13.30:1, on navy 17.36:1; commercial body #3D4757 9.39:1, gray labels 5.99:1;
+the gold step numbers use a deeper gold (#8C6A22, 5.00:1); navy on the gold button 7.24:1; the hero note on navy 11.29:1. The small gold icons
+and divider lines (#C9A24B) are decorative. Screenshots: screenshots/design-reset/.
+
 ## Notes
 - All page text is in the prerendered HTML. With JavaScript off, every page has the same visible words as with it on, except the calculator widget itself; its explanation and an example are static text.
 - Scores move a few points run to run.
