@@ -5,6 +5,7 @@ The build refuses to go live (SITE_LIVE=true) while any tag is left, and while m
 
 ## First: before launch
 
+- **SUNNYHILL / COMPLIANCE: $250M wording approved by Nick, pending SunnyHill compliance sign-off.** The commercial page (and only that page) says institutional projects typically start at $250M with no predetermined maximum, with the full disclaimer sentence wherever $250M appears.
 - **SUNNYHILL / COMPLIANCE: VERIFY BEFORE LAUNCH: confirm Henderson is a registered SunnyHill branch on NMLS.** The site shows the Henderson office of Nick Flores (871 Coronado Center Drive, Suite 200, Henderson, NV 89052) as his local office and uses it in the LocalBusiness schema. It is one value, `OFFICE_ADDRESS` in `src/config/office.js`: change it there, or set it to `null` to remove it everywhere.
 
 ## Draft pages, noindex and unlinked (15)
@@ -194,7 +195,7 @@ The build refuses to go live (SITE_LIVE=true) while any tag is left, and while m
   Pages: /states/washington
 - confirm LeyLine Lending is SunnyHill Financial&#x27;s commercial finance division, its legal name, how it is licensed, and approve this page before launch  
   Pages: /commercial-financing
-- dollar minimums (and maximums) for each program. They stay off the page until confirmed. Also confirm that equity, JV capital and structured debt are offered, and how they are licensed  
+- confirm that equity, JV capital and structured debt are offered, and how they are licensed  
   Pages: /commercial-financing
 - confirm the capital sources LeyLine Lending works with  
   Pages: /commercial-financing

@@ -1197,3 +1197,15 @@ main > .n-section { padding-top: clamp(48px, 6.2vw, 88px); padding-bottom: clamp
 .n-ll__band::after { background: linear-gradient(90deg, rgba(11, 26, 51, 0.92) 0%, rgba(11, 26, 51, 0.72) 30%, rgba(11, 26, 51, 0.12) 46%, rgba(11, 26, 51, 0) 100%); }
 @media (max-width: 899px) { .n-ll__band::after { background: linear-gradient(90deg, rgba(11, 26, 51, 0.86), rgba(11, 26, 51, 0.6)); } }
 .n-llmark--foot .n-llmark__img.n-llmark__img--mark, .n-header .n-llmark__img.n-llmark__img--mark { width: auto !important; height: 44px !important; }
+
+/* ───────── LeyLine $250M positioning (commercial page only) ───────── */
+.n-ll__size { margin-top: 18px; font: 600 1.125rem/1.4 var(--sans); color: #C9A24B; letter-spacing: 0.01em; }
+.n-ll__sizenote, .n-ll__statnote { margin-top: 6px; font-size: 0.875rem; line-height: 1.55; color: #C9D1DE; max-width: 60ch; }
+.n-ll__stats { background: #0B1A33; border-top: 1px solid rgba(201, 162, 75, 0.35); border-bottom: 1px solid rgba(201, 162, 75, 0.35); padding: clamp(28px, 4vw, 44px) 0; }
+.n-ll__statlist { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; }
+.n-ll__statlist li { display: grid; gap: 6px; align-content: start; padding-left: 18px; border-left: 2px solid #C9A24B; max-width: none; }
+.n-ll__statlist strong { font: 600 clamp(1.75rem, 3vw, 2.5rem)/1.05 var(--serif); color: #C9A24B; letter-spacing: -0.01em; }
+.n-ll__statlist span { color: #FFFFFF; font-size: 1rem; line-height: 1.45; }
+.n-ll__statnote { margin-top: 20px; }
+@media (max-width: 899px) { .n-ll__statlist { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 479px) { .n-ll__statlist { grid-template-columns: minmax(0, 1fr); } }

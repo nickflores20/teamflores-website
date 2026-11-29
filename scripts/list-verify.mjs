@@ -32,6 +32,7 @@ out.push('');
 // Pinned first, always (owner's instruction, 11/28/2026).
 out.push('## First: before launch');
 out.push('');
+out.push('- **SUNNYHILL / COMPLIANCE: $250M wording approved by Nick, pending SunnyHill compliance sign-off.** The commercial page (and only that page) says institutional projects typically start at $250M with no predetermined maximum, with the full disclaimer sentence wherever $250M appears.');
 out.push('- **SUNNYHILL / COMPLIANCE: VERIFY BEFORE LAUNCH: confirm Henderson is a registered SunnyHill branch on NMLS.** The site shows the Henderson office of Nick Flores (871 Coronado Center Drive, Suite 200, Henderson, NV 89052) as his local office and uses it in the LocalBusiness schema. It is one value, `OFFICE_ADDRESS` in `src/config/office.js`: change it there, or set it to `null` to remove it everywhere.');
 out.push('');
 if (drafts.length) {

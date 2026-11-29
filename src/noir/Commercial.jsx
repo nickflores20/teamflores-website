@@ -8,7 +8,7 @@ import { Icon } from './icons';
 import { Stock } from './stock';
 import CommercialForm from '../components/CommercialForm';
 import { FAQS } from '../content/faqs';
-import { LEYLINE } from './LeyLine';
+import { LEYLINE, LEYLINE_SIZE, LEYLINE_SIZE_DISCLAIMER } from './LeyLine';
 import { OFFICER, COMPANY, FOOTER_DISCLOSURE } from '../config/site';
 
 
@@ -55,6 +55,8 @@ export default function Commercial() {
               <span className="n-ll__h1sub">Commercial Finance Division of SunnyHill Financial</span>
             </h1>
             <p className="n-ll__tagline">{LEYLINE.tagline}</p>
+            <p className="n-ll__size">Institutional projects from $250M. No predetermined maximum.</p>
+            <p className="n-ll__sizenote">{LEYLINE_SIZE_DISCLAIMER}</p>
             <p className="n-ll__line" aria-label={LEYLINE.line.join(', ')}>
               {LEYLINE.line.map((w, i) => <span key={w}>{i > 0 && <span className="n-ll__sep" aria-hidden="true">|</span>}{w}</span>)}
             </p>
@@ -64,6 +66,18 @@ export default function Commercial() {
             </p>
           </div>
         </header>
+
+        <section className="n-ll__stats" aria-label="LeyLine Lending at a glance">
+          <div className="n-wrap">
+            <ul className="n-ll__statlist">
+              <li><strong>$250M+</strong><span>typical institutional starting point</span></li>
+              <li><strong>No</strong><span>predetermined maximum</span></li>
+              <li><strong>Nationwide</strong></li>
+              <li><strong>Debt, equity</strong><span>and structured capital</span></li>
+            </ul>
+            <p className="n-ll__statnote">{LEYLINE_SIZE_DISCLAIMER}</p>
+          </div>
+        </section>
 
         <section className="n-section n-ll__sec n-ll__sec--2 n-ll__intro">
           <div className="n-wrap" style={{ maxWidth: 760 }}>
@@ -91,8 +105,8 @@ export default function Commercial() {
             {/* A thin image band under the grid: servers in a data center, under a navy wash. Decorative. */}
             <div className="n-ll__thin" aria-hidden="true"><Stock slot="com-datacenter" kind="wide" sizes="(min-width: 1200px) 1104px, 100vw" /></div>
             <p className="n-ll__note">
-              Each program sets its own minimum and maximum deal size and its own rules for the property and the borrower. This page does not list
-              amounts, because they change. <Pending>SUNNYHILL: dollar minimums (and maximums) for each program. They stay off the page until confirmed. Also confirm that equity, JV capital and structured debt are offered, and how they are licensed</Pending>
+              {LEYLINE_SIZE}{' '}
+              <Pending>SUNNYHILL: confirm that equity, JV capital and structured debt are offered, and how they are licensed</Pending>
             </p>
           </div>
         </section>

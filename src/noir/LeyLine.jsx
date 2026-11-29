@@ -4,6 +4,10 @@ import { Link } from 'react-router-dom';
 import LOGO from '../content/leyline-logo.json';
 
 export const LEYLINE = { name: 'LeyLine Lending', tagline: 'Capital for Complex Transactions.', line: ['Debt', 'Equity', 'Structured Capital'] };
+// Nick approved this wording (2026-11-28); use it exactly. SunnyHill compliance sign-off is pending (VERIFY-LIST.md). Commercial pages only:
+// $250M never appears on a residential page (scripts/check-seo.mjs checks it), and the disclaimer sentence goes wherever $250M appears.
+export const LEYLINE_SIZE = 'For institutional projects, our typical starting point is $250M, with no predetermined maximum transaction size. Other commercial real estate opportunities may also be considered through different financing channels. All financing is subject to project-specific review, capital partner requirements, underwriting, and availability.';
+export const LEYLINE_SIZE_DISCLAIMER = 'All financing is subject to project-specific review, capital partner requirements, underwriting, and availability.';
 
 export function LeyLineLogo({ className = '' }) {
   if (!LOGO.src) return null;

@@ -36,6 +36,9 @@ for (const r of routes) {
   const s = JSON.stringify(ld);
   ok(`${r.path}: LocalBusiness at the Henderson office with SunnyHill as parent, Person (Division Director), no review or rating`, !/AggregateRating|"Review"/.test(s) && /"LocalBusiness"/.test(s) && /"jobTitle":"Division Director"/.test(s) && /"addressLocality":"Henderson"/.test(s) && /"parentOrganization":\{[^}]*"name":"SunnyHill Financial, Inc."/.test(s));
   const faqNode = graph.find((g) => g['@type'] === 'FAQPage');
+  // $250M (LeyLine's institutional starting point) is commercial-only, and wherever it appears the disclaimer sentence appears too.
+  if (r.path !== '/commercial-financing') ok(`${r.path}: no $250M on a non-commercial page`, !/\$250M/.test(text(main)));
+  else ok(`${r.path}: $250M carries the full disclaimer`, /\$250M/.test(text(main)) && text(main).includes('All financing is subject to project-specific review, capital partner requirements, underwriting, and availability.'));
   const shown = (main.match(/<div class="n-qa__item">/g) || []).length;
   if (FAQ_PAGES.test(r.path)) {
     ok(`${r.path}: 4 to 6 common questions shown (${shown})`, shown >= 4 && shown <= 6);
