@@ -65,6 +65,8 @@ for (const [slot, src] of Object.entries(sources)) {
     const maxW = Math.min(cropBox.width, Math.floor(cropBox.height * spec.ratio));
     const widths = spec.widths.filter((w) => w <= maxW);
     if (!widths.length) widths.push(maxW);
+    // A photo between two standard widths also gets its own full width, so a wide slot is not stuck at the next size down.
+    else if (maxW > widths[widths.length - 1] && maxW < spec.widths[spec.widths.length - 1] && maxW - widths[widths.length - 1] > 200) widths.push(maxW);
     for (const w of widths) {
       const h = Math.round(w / spec.ratio);
       const base = grade(sharp(input).rotate().extract(cropBox).resize(w, h, { fit: 'cover', position: src.position || 'centre' }), src.saturation || 1, src.brightness || 1, src.sharpen || 0, src.lightness || 0, src.warm || 1);

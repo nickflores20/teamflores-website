@@ -46,7 +46,7 @@ export default function Commercial() {
     <Page>
       <div className="n-ll">
         <header className="n-ll__hero">
-          <Stock slot="com-skyline" kind="bg" className="n-ll__bg" eager fetchHigh sizes="(min-width: 900px) 83vw, 100vw" sharp={1} />
+          <Stock slot="ai-commercial-lines" kind="bg" className="n-ll__bg n-ll__bg--full" eager fetchHigh sizes="100vw" sharp={1} />
           <div className="n-wrap n-ll__herotext">
             <nav className="n-crumbs n-ll__crumbs" aria-label="Breadcrumb"><span><Link to="/">Home</Link></span><span> / Commercial financing</span></nav>
             {/* The H1 text stays "LeyLine Lending: Commercial Finance Division of SunnyHill Financial"; it is shown as a big name and a smaller line. */}

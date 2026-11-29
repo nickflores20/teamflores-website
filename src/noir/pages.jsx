@@ -332,7 +332,7 @@ export function Home() {
     <Page>
       <Hero />
 
-      <section className="n-section n-bg-white" aria-labelledby="h-paths">
+      <section className="n-section n-bg-white n-hills" aria-labelledby="h-paths">
         <div className="n-wrap">
           <Eyebrow>Get started</Eyebrow>
           <h2 id="h-paths">What do you want to do?</h2>
@@ -395,7 +395,7 @@ export function Home() {
         </div>
       </section>
 
-      <section className="n-section n-deep n-dark n-revband" aria-labelledby="h-rev">
+      <section className="n-section n-bg-white n-hills" aria-labelledby="h-rev">
         <div className="n-wrap">
           <Eyebrow>Reviews</Eyebrow>
           <h2 id="h-rev">What do clients say?</h2>

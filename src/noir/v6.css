@@ -1209,3 +1209,20 @@ main > .n-section { padding-top: clamp(48px, 6.2vw, 88px); padding-bottom: clamp
 .n-ll__statnote { margin-top: 20px; }
 @media (max-width: 899px) { .n-ll__statlist { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 479px) { .n-ll__statlist { grid-template-columns: minmax(0, 1fr); } }
+
+/* ───────── Gemini backgrounds (illustrations, ASSETS.md) ───────── */
+/* Commercial hero: the flowing gold lines across the full width; the text sits on the empty left side. */
+.n-ll__hero .n-ll__bg--full { inset: 0; width: 100%; }
+.n-ll__hero:has(.n-ll__bg--full)::after { background: linear-gradient(90deg, rgba(11, 26, 51, 0.55) 0%, rgba(11, 26, 51, 0.25) 45%, rgba(11, 26, 51, 0) 70%); }
+@media (max-width: 899px) { .n-ll__hero:has(.n-ll__bg--full)::after { background: rgba(11, 26, 51, 0.55); } }
+/* The lighter navy sections carry the faint gold contours. */
+.n-ll__sec--2 { position: relative; isolation: isolate; }
+.n-ll__sec--2::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; opacity: 0.35;
+  background: url('/stock/ai-commercial-topo-bg-1365.webp') center / cover no-repeat; background-image: image-set(url('/stock/ai-commercial-topo-bg-1365.avif') type('image/avif'), url('/stock/ai-commercial-topo-bg-1365.webp') type('image/webp')); }
+/* Residential: the soft sun and green hills behind What do you want to do? and the reviews. */
+.theme-residential main > .n-section.n-hills { position: relative; isolation: isolate; background: #FBF7EE; }
+.n-hills::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: url('/stock/ai-residential-hills-bg-1365.webp') center bottom / cover no-repeat; background-image: image-set(url('/stock/ai-residential-hills-bg-1365.avif') type('image/avif'), url('/stock/ai-residential-hills-bg-1365.webp') type('image/webp')); }
+.n-hills .n-review, .n-hills .n-qcard a { background: #FFFFFF; }
+/* The home hero photo: the house shows clearly, text on the left. */
+.n-home__bg img { object-position: 70% 45%; }

@@ -179,9 +179,9 @@ function preloadTags(route) {
   const tags = FONT_PRELOADS.map((h) => '<link rel="preload" href="' + h + '" as="font" type="font/woff2" crossorigin />');
   // The home page's largest image is the hero photo. Preload the same file the browser will choose (matches the srcset and sizes in stock.jsx),
   // first in the head, ahead of the fonts, so it is requested first.
-  if (route.path === '/') tags.unshift('<link rel="preload" as="image" type="image/avif" media="(min-width: 900px)" imagesrcset="/stock/home-dusk-bg-800.avif 800w, /stock/home-dusk-bg-1400.avif 1400w, /stock/home-dusk-bg-2000.avif 2000w" imagesizes="' + HERO_SIZES + '" fetchpriority="high" />');
+  if (route.path === '/') tags.unshift('<link rel="preload" as="image" type="image/avif" media="(min-width: 900px)" imagesrcset="/stock/ai-residential-home-bg-800.avif 800w, /stock/ai-residential-home-bg-1365.avif 1365w" imagesizes="' + HERO_SIZES + '" fetchpriority="high" />');
   // The commercial hero photo is that page's largest image: fetched first, the same file the image tag will pick.
-  if (route.path === '/commercial-financing') tags.unshift('<link rel="preload" as="image" type="image/avif" imagesrcset="/stock/com-skyline-bg-800.avif 800w, /stock/com-skyline-bg-1400.avif 1400w, /stock/com-skyline-bg-2000.avif 2000w" imagesizes="(min-width: 900px) 83vw, 100vw" fetchpriority="high" />');
+  if (route.path === '/commercial-financing') tags.unshift('<link rel="preload" as="image" type="image/avif" imagesrcset="/stock/ai-commercial-lines-bg-800.avif 800w, /stock/ai-commercial-lines-bg-1365.avif 1365w" imagesizes="100vw" fetchpriority="high" />');
   // Pages whose header is a video: the poster is the largest image, so it is fetched first.
   const poster = route.path === '/where-we-lend' ? 'aerial-sunset' : '';
   if (poster) tags.push(`<link rel="preload" as="image" type="image/avif" imagesrcset="/video/${poster}-poster-640.avif 640w, /video/${poster}-poster-960.avif 960w, /video/${poster}-poster-1280.avif 1280w" imagesizes="(min-width: 1024px) 560px, 100vw" fetchpriority="high" />`);
