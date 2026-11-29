@@ -1196,3 +1196,4 @@ main > .n-section { padding-top: clamp(48px, 6.2vw, 88px); padding-bottom: clamp
 .n-ll__bandtext { width: 100%; box-sizing: border-box; }
 .n-ll__band::after { background: linear-gradient(90deg, rgba(11, 26, 51, 0.92) 0%, rgba(11, 26, 51, 0.72) 30%, rgba(11, 26, 51, 0.12) 46%, rgba(11, 26, 51, 0) 100%); }
 @media (max-width: 899px) { .n-ll__band::after { background: linear-gradient(90deg, rgba(11, 26, 51, 0.86), rgba(11, 26, 51, 0.6)); } }
+.n-llmark--foot .n-llmark__img.n-llmark__img--mark, .n-header .n-llmark__img.n-llmark__img--mark { width: auto !important; height: 44px !important; }
