@@ -12,6 +12,7 @@ import { useGeoState } from '../lib/useGeoState';
 import { OFFICER, COMPANY, CONSENT_TEXT, CONSENT_VERSION, CALENDLY_URL } from '../config/site';
 import { nickStateCodes, companyOnlyStateCodes } from '../content/states';
 import { US_STATES as MAP_STATES } from '../content/us-state-names.generated';
+import { postLead, LEAD_FALLBACK } from '../lib/lead';
 
 const GOALS = [
   { v: 'Buy a home', icon: 'house', label: 'Buying a home', text: 'You want to buy, or you are looking.' },
@@ -87,21 +88,15 @@ export default function GetStarted() {
     const utm = {};
     ['utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content'].forEach((k) => { if (params.get(k)) utm[k] = params.get(k); });
     const note = notLicensed ? 'Nick is not licensed in this state. Point the visitor to the right person.' : '';
-    try {
-      const res = await fetch('/api/lead', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ name: a.name, email: a.email, phone: a.phone, state: stateName, goal: a.goal, timeline: a.timing, preferredContactTime: a.best, note, consent: true, consentVersion: CONSENT_VERSION, consentText: CONSENT_TEXT, page: 'get-started', pageUrl: window.location.href.split('#')[0], utm }),
-      });
-      const json = await res.json().catch(() => ({}));
-      if (!res.ok) throw new Error(json.error || 'Something went wrong.');
-      setMock(Boolean(json.mock));
-      setStatus('done');
-      setStep(5);
-    } catch (err) {
+    const r = await postLead({ name: a.name, email: a.email, phone: a.phone, state: stateName, goal: a.goal, timeline: a.timing, preferredContactTime: a.best, note, consent: true, consentVersion: CONSENT_VERSION, consentText: CONSENT_TEXT, page: 'get-started', pageUrl: window.location.href.split('#')[0], utm });
+    if (r.kind === 'error') {
       setStatus('error');
-      setMessage(`${err.message || 'Something went wrong.'} You can also call ${OFFICER.name} directly at ${OFFICER.phoneDisplay}.`);
+      setMessage(`${r.message} You can also call ${OFFICER.name} directly at ${OFFICER.phoneDisplay}.`);
+      return;
     }
+    setMock(r.kind === 'fallback');
+    setStatus('done');
+    setStep(5);
   };
 
   const err = (k) => (errors[k] ? <p id={`gs-${k}-err`} role="alert" className="n-err n-err--light">{errors[k]}</p> : null);
@@ -227,13 +222,12 @@ export default function GetStarted() {
 
           {done && (
             <div>
-              {q(<>Thanks{a.name ? `, ${a.name.trim().split(' ')[0]}` : ''}. Nick will be in touch.</>)}
-              <p>
+              {mock ? q(LEAD_FALLBACK) : q(<>Thanks{a.name ? `, ${a.name.trim().split(' ')[0]}` : ''}. Nick will be in touch.</>)}
+              {!mock && <p>
                 Nick, or someone on his team at {COMPANY.name}, will call you at the number you gave. You said {a.best.toLowerCase()} is best. If you would rather talk now,
                 call <a className="n-link" href={OFFICER.phoneHref}>{OFFICER.phoneDisplay}</a>.{' '}
                 <Pending>NICK: say who will contact the visitor and how soon, in your own words. No time is promised here until you give a real one</Pending>
-              </p>
-              {mock && <p className="n-note" role="status">Mockup mode: nothing was sent.</p>}
+              </p>}
               {CALENDLY_URL ? <p><a className="n-link" href={CALENDLY_URL} target="_blank" rel="noopener noreferrer">Book a time to talk</a></p> : null}
               <p><Pending>NICK: Calendly link: set VITE_CALENDLY_URL to your real booking link and it shows here and on the contact page</Pending></p>
               {notLicensed && <p className="n-notice" role="status">Nick is not licensed in {stateName}. Call us and we will point you to the right person.</p>}

@@ -3,6 +3,7 @@
 // the message ("note"), which is what the notification email to Nick carries. See LEADS.md before changing the endpoint.
 import { useState } from 'react';
 import { OFFICER, CONSENT_TEXT, CONSENT_VERSION } from '../config/site';
+import { postLead, LEAD_FALLBACK } from '../lib/lead';
 
 export const PROJECT_TYPES = ['Acquisition', 'Construction', 'Bridge', 'Refinance', 'Data center', 'Infrastructure or power', 'Hospitality', 'Other'];
 const SSN_LIKE = /\b\d{3}[- ]?\d{2}[- ]?\d{4}\b/;
@@ -47,31 +48,25 @@ export default function CommercialForm({ id = 'commercial-form' }) {
     const utm = {};
     ['utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content'].forEach((k) => { if (params.get(k)) utm[k] = params.get(k); });
 
-    try {
-      const res = await fetch('/api/lead', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          lead_type: 'commercial',
-          name: d.name.trim(), email: d.email.trim(), phone: d.phone.trim(),
-          location: d.location.trim(),
-          // The endpoint only accepts its home loan goals; "Not sure yet" is the neutral one. The message says it is commercial.
-          goal: 'Not sure yet',
-          timeline: (d.timeline || '').trim(),
-          company: d.company.trim(), projectType: d.projectType, dealSize: (d.dealSize || '').trim(), description: (d.description || '').trim(),
-          note, consent: true, website: d.website || '',
-          page: 'commercial-financing', pageUrl: window.location.href.split('#')[0], utm, consentVersion: CONSENT_VERSION, consentText: CONSENT_TEXT,
-        }),
-      });
-      const json = await res.json().catch(() => ({}));
-      if (!res.ok) throw new Error(json.error || 'Something went wrong.');
-      setDemo(Boolean(json.mock || json.demo));
-      setStatus('done');
-      form.reset();
-    } catch (err) {
+    const r = await postLead({
+      lead_type: 'commercial',
+      name: d.name.trim(), email: d.email.trim(), phone: d.phone.trim(),
+      location: d.location.trim(),
+      // The endpoint only accepts its home loan goals; "Not sure yet" is the neutral one. The message says it is commercial.
+      goal: 'Not sure yet',
+      timeline: (d.timeline || '').trim(),
+      company: d.company.trim(), projectType: d.projectType, dealSize: (d.dealSize || '').trim(), description: (d.description || '').trim(),
+      note, consent: true, website: d.website || '',
+      page: 'commercial-financing', pageUrl: window.location.href.split('#')[0], utm, consentVersion: CONSENT_VERSION, consentText: CONSENT_TEXT,
+    });
+    if (r.kind === 'error') {
       setStatus('error');
-      setMessage(`${err.message || 'Something went wrong.'} You can also call ${OFFICER.name} directly at ${OFFICER.phoneDisplay}.`);
+      setMessage(`${r.message} You can also call ${OFFICER.name} directly at ${OFFICER.phoneDisplay}.`);
+      return;
     }
+    setDemo(r.kind === 'fallback');
+    setStatus('done');
+    form.reset();
   };
 
   const err = (k) => (errors[k] ? <p id={`${id}-${k}-err`} role="alert" className="n-err">{errors[k]}</p> : null);
@@ -93,7 +88,7 @@ export default function CommercialForm({ id = 'commercial-form' }) {
       </p>
       {status === 'done' ? (
         <div role="status" className="n-done">
-          {demo ? <p><strong>Mockup mode. Nothing was sent.</strong></p> : (
+          {demo ? <p><strong>{LEAD_FALLBACK}</strong></p> : (
             <>
               <p><strong>Thanks, your inquiry was sent.</strong></p>
               <p>The team will follow up. This inquiry is not a loan application or a commitment to lend.</p>

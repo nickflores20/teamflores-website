@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { OFFICER, CONSENT_TEXT, CONSENT_VERSION } from '../config/site';
+import { postLead, LEAD_FALLBACK } from '../lib/lead';
 
 const GOALS = ['Buy a home', 'Refinance my home', 'Buy an investment property', 'Not sure yet'];
 
@@ -36,21 +37,15 @@ export default function LeadForm({ page = 'home', heading = 'Talk with Nick', id
       if (params.get(k)) utm[k] = params.get(k);
     });
 
-    try {
-      const res = await fetch('/api/lead', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ ...data, page, pageUrl: window.location.href.split('#')[0], utm, consentVersion: CONSENT_VERSION, consentText: CONSENT_TEXT }),
-      });
-      const json = await res.json().catch(() => ({}));
-      if (!res.ok) throw new Error(json.error || 'Something went wrong.');
-      setDemo(Boolean(json.mock || json.demo));
-      setStatus('done');
-      form.reset();
-    } catch (err) {
+    const r = await postLead({ ...data, page, pageUrl: window.location.href.split('#')[0], utm, consentVersion: CONSENT_VERSION, consentText: CONSENT_TEXT });
+    if (r.kind === 'error') {
       setStatus('error');
-      setMessage(`${err.message || 'Something went wrong.'} You can also call ${OFFICER.name} directly at ${OFFICER.phoneDisplay}.`);
+      setMessage(`${r.message} You can also call ${OFFICER.name} directly at ${OFFICER.phoneDisplay}.`);
+      return;
     }
+    setDemo(r.kind === 'fallback');
+    setStatus('done');
+    form.reset();
   };
 
   const err = (k) => (errors[k] ? <p id={`${id}-${k}-err`} role="alert" className="n-err">{errors[k]}</p> : null);
@@ -67,7 +62,7 @@ export default function LeadForm({ page = 'home', heading = 'Talk with Nick', id
       {status === 'done' ? (
         <div role="status" className="n-done">
           {demo ? (
-            <p><strong>Mockup mode. Nothing was sent.</strong></p>
+            <p><strong>{LEAD_FALLBACK}</strong></p>
           ) : (
             <>
               <p><strong>Thanks, your message was sent.</strong></p>
