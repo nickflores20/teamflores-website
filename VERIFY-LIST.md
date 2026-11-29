@@ -6,6 +6,7 @@ The build refuses to go live (SITE_LIVE=true) while any tag is left, and while m
 ## First: before launch
 
 - **SUNNYHILL / COMPLIANCE: $250M wording approved by Nick, pending SunnyHill compliance sign-off.** The commercial page (and only that page) says institutional projects typically start at $250M with no predetermined maximum, with the full disclaimer sentence wherever $250M appears.
+- **SUNNYHILL / COMPLIANCE: the intake keeps the old quote form's answer options, including self-estimated credit score ranges (Excellent 740+, Good 700-739, Average 660-699, Fair 600-659, Below 600) and down payment shares (0%, 3%, 3.5%, 5%, 10%, 15%, 20%, more than 20% down).** They are the visitor's own estimates, not stated requirements, on /get-started only (src/content/intake.js, INTAKE.md). Confirm they can stay.
 - **SUNNYHILL / COMPLIANCE: VERIFY BEFORE LAUNCH: confirm Henderson is a registered SunnyHill branch on NMLS.** The site shows the Henderson office of Nick Flores (871 Coronado Center Drive, Suite 200, Henderson, NV 89052) as his local office and uses it in the LocalBusiness schema. It is one value, `OFFICE_ADDRESS` in `src/config/office.js`: change it there, or set it to `null` to remove it everywhere.
 
 ## Draft pages, noindex and unlinked (15)
@@ -26,14 +27,12 @@ The build refuses to go live (SITE_LIVE=true) while any tag is left, and while m
 - /reno-mortgage-loan-officer: kept as a file, out of menus, lists and the sitemap until its content is written and confirmed.
 - /sparks-mortgage-loan-officer: kept as a file, out of menus, lists and the sitemap until its content is written and confirmed.
 
-## Nick Flores must answer (39)
+## Nick Flores must answer (38)
 
-- confirm the years (from your LinkedIn: more than 25 years). FACTS.md asks you to confirm any years  
-  Pages: /
 - confirm you want this line on the site. It is widely credited to Joyce Meyer, so it is shown as a line Nick lives by, not as his own words  
   Pages: /
 - reviewed by (name and role) and the date this page was last reviewed. Leave both off until a person has reviewed it  
-  Pages: /buy-a-home, /first-time-buyer, /down-payment-help and 22 more
+  Pages: /buy-a-home, /first-time-buyer, /down-payment-help and 26 more
 - confirm this describes how you work  
   Pages: /fha-loans
 - local notes from Nick, in his own words (the section stays hidden until this is filled in)  
@@ -107,7 +106,7 @@ The build refuses to go live (SITE_LIVE=true) while any tag is left, and while m
 - do you want a Sparks page? FACTS.md says to keep Reno and Sparks out of the site.  
   Pages: /sparks-mortgage-loan-officer
 
-## SunnyHill Financial must answer (50)
+## SunnyHill Financial must answer (53)
 
 - confirm Fannie Mae and Freddie Mac wording and add their official links  
   Pages: /, /conventional-loans
@@ -116,7 +115,7 @@ The build refuses to go live (SITE_LIVE=true) while any tag is left, and while m
 - confirm this plain-words description of keeping your current loan  
   Pages: /
 - brand approval for the SunnyHill logo and the green palette taken from sunnyhillfinancial.com  
-  Pages: /, /buy-a-home, /first-time-buyer and 49 more
+  Pages: /, /buy-a-home, /first-time-buyer and 70 more
 - standard document checklist  
   Pages: /first-time-buyer, /fha-loans, /conventional-loans
 - current list of loan products  
@@ -153,7 +152,7 @@ The build refuses to go live (SITE_LIVE=true) while any tag is left, and while m
   Pages: /conventional-loans
 - which occupancy types you offer for conventional loans  
   Pages: /conventional-loans
-- current Clark County limit and the official source  
+- current county limits and the official source  
   Pages: /conventional-loans, /jumbo-loans
 - confirm this description  
   Pages: /jumbo-loans
@@ -193,13 +192,19 @@ The build refuses to go live (SITE_LIVE=true) while any tag is left, and while m
   Pages: /states/utah
 - confirm which of these loan types are offered in Washington  
   Pages: /states/washington
+- confirm Fannie Mae and Freddie Mac wording  
+  Pages: /learn/fha-vs-va-vs-conventional
+- which home equity products are offered  
+  Pages: /learn/how-home-equity-works
 - confirm LeyLine Lending is SunnyHill Financial&#x27;s commercial finance division, its legal name, how it is licensed, and approve this page before launch  
+  Pages: /commercial-financing
+- confirm the four focus areas and their wording  
   Pages: /commercial-financing
 - confirm that equity, JV capital and structured debt are offered, and how they are licensed  
   Pages: /commercial-financing
 - confirm the capital sources LeyLine Lending works with  
   Pages: /commercial-financing
-- confirm these three steps describe how LeyLine Lending works  
+- confirm these four steps describe how LeyLine Lending works  
   Pages: /commercial-financing
 - confirm the borrowers and partners LeyLine Lending works with  
   Pages: /commercial-financing
@@ -210,18 +215,20 @@ The build refuses to go live (SITE_LIVE=true) while any tag is left, and while m
 - do you offer DSCR or investor loans? Keep this page as a draft until the answer is yes.  
   Pages: /dscr-investor-loans
 
-## Compliance must answer (44)
+## Compliance must answer (46)
 
 - VERIFY COMPLIANCE: approve the selected-reviews wording  
-  Pages: /, /buy-a-home, /first-time-buyer and 13 more
+  Pages: /, /buy-a-home, /first-time-buyer and 14 more
 - LOGO: confirm the size and placement of the HUD Equal Housing Opportunity logo (source in ASSETS.md)  
-  Pages: /, /buy-a-home, /first-time-buyer and 49 more
+  Pages: /, /buy-a-home, /first-time-buyer and 70 more
 - the Apply page this site links to was flagged for showing rate content, confirm it is approved to link  
-  Pages: /, /buy-a-home, /first-time-buyer and 49 more
+  Pages: /, /buy-a-home, /first-time-buyer and 70 more
 - Utah is Temporary Authority only, not a full license. Confirm this wording  
-  Pages: /, /buy-a-home, /first-time-buyer and 49 more
+  Pages: /, /buy-a-home, /first-time-buyer and 70 more
 - rate and APR disclaimer area  
-  Pages: /, /buy-a-home, /first-time-buyer and 49 more
+  Pages: /, /buy-a-home, /first-time-buyer and 70 more
+- the intake keeps the old form&#x27;s self-estimate options, including credit score ranges and down payment shares (INTAKE.md). Confirm they can stay  
+  Pages: /get-started
 - approve showing third-party reviews, and check the Zillow and Bankrate terms for displaying them  
   Pages: /reviews
 - ZILLOW REPLY: the public Zillow reply to the 2026-07-23 review needs a compliance review and likely an edit. It shares client file details and makes rate and superlative claims. It is not published here  
@@ -268,6 +275,8 @@ The build refuses to go live (SITE_LIVE=true) while any tag is left, and while m
   Pages: /states/washington
 - required Washington disclosures, copied from the regulator  
   Pages: /states/washington
+- confirm the rescission wording for refinances  
+  Pages: /refinance/debt-consolidation
 - a worked example with figures (a sample price, rate and payment) can be added here only with approved wording and the required disclosures  
   Pages: /mortgage-calculator
 - approve this disclaimer and add any commercial lending license or disclosure lines that apply  
@@ -305,14 +314,14 @@ The build refuses to go live (SITE_LIVE=true) while any tag is left, and while m
 
 - current rules for how long it lasts and when it can end  
   Pages: /fha-loans
-- FHA loan limits for Clark County  
+- FHA loan limits for each county in the states Nick serves  
   Pages: /fha-loans
 - minimum down payment and credit score guidelines  
   Pages: /fha-loans
 - mortgage insurance amounts and how long they last  
   Pages: /fha-loans
 
-## Check against VA (5)
+## Check against VA (6)
 
 - which documents VA asks for  
   Pages: /va-loans
@@ -320,10 +329,12 @@ The build refuses to go live (SITE_LIVE=true) while any tag is left, and while m
   Pages: /va-loans
 - current funding fee rules and exemptions  
   Pages: /va-loans
-- loan limits and entitlement rules for Clark County  
+- loan limits and entitlement rules by county  
   Pages: /va-loans
 - funding fee amounts and exemptions  
   Pages: /va-loans
+- occupancy rules when buying ahead of a PCS move  
+  Pages: /buy/va-military
 
 ## Check against the Nevada Housing Division (4)
 

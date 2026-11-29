@@ -33,6 +33,7 @@ out.push('');
 out.push('## First: before launch');
 out.push('');
 out.push('- **SUNNYHILL / COMPLIANCE: $250M wording approved by Nick, pending SunnyHill compliance sign-off.** The commercial page (and only that page) says institutional projects typically start at $250M with no predetermined maximum, with the full disclaimer sentence wherever $250M appears.');
+out.push("- **SUNNYHILL / COMPLIANCE: the intake keeps the old quote form's answer options, including self-estimated credit score ranges (Excellent 740+, Good 700-739, Average 660-699, Fair 600-659, Below 600) and down payment shares (0%, 3%, 3.5%, 5%, 10%, 15%, 20%, more than 20% down).** They are the visitor's own estimates, not stated requirements, on /get-started only (src/content/intake.js, INTAKE.md). Confirm they can stay.");
 out.push('- **SUNNYHILL / COMPLIANCE: VERIFY BEFORE LAUNCH: confirm Henderson is a registered SunnyHill branch on NMLS.** The site shows the Henderson office of Nick Flores (871 Coronado Center Drive, Suite 200, Henderson, NV 89052) as his local office and uses it in the LocalBusiness schema. It is one value, `OFFICE_ADDRESS` in `src/config/office.js`: change it there, or set it to `null` to remove it everywhere.');
 out.push('');
 if (drafts.length) {
