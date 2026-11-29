@@ -38,8 +38,11 @@ const problems = [];
 
 // The shared grade: slightly softer color, a touch warmer. The same numbers for every image.
 // brightness and sharpen are optional per photo (a light lift for a hero that reads dull); nothing is painted, cloned or removed.
-const grade = (img, extraSat = 1, bright = 1, sharpen = 0) => {
-  const g = img.modulate({ saturation: 0.92 * extraSat, brightness: bright }).recomb([[1.02, 0, 0], [0, 1, 0], [0, 0, 0.96]]);
+// lightness lifts the shadows (added to L*), warm pushes the color toward gold (1 = the shared grade). Both optional, per photo.
+const grade = (img, extraSat = 1, bright = 1, sharpen = 0, lightness = 0, warm = 1) => {
+  const w = warm;
+  const g = img.modulate({ saturation: 0.92 * extraSat, brightness: bright, ...(lightness ? { lightness } : {}) })
+    .recomb([[1.02 * (1 + (w - 1) * 0.8), 0, 0], [0, 1 + (w - 1) * 0.2, 0], [0, 0, 0.96 / w]]);
   return sharpen ? g.sharpen({ sigma: sharpen }) : g;
 };
 
@@ -64,7 +67,7 @@ for (const [slot, src] of Object.entries(sources)) {
     if (!widths.length) widths.push(maxW);
     for (const w of widths) {
       const h = Math.round(w / spec.ratio);
-      const base = grade(sharp(input).rotate().extract(cropBox).resize(w, h, { fit: 'cover', position: src.position || 'centre' }), src.saturation || 1, src.brightness || 1, src.sharpen || 0);
+      const base = grade(sharp(input).rotate().extract(cropBox).resize(w, h, { fit: 'cover', position: src.position || 'centre' }), src.saturation || 1, src.brightness || 1, src.sharpen || 0, src.lightness || 0, src.warm || 1);
       await base.clone().avif({ quality: 52 }).toFile(`${out}/${slot}-${kind}-${w}.avif`);
       await base.clone().webp({ quality: 76 }).toFile(`${out}/${slot}-${kind}-${w}.webp`);
     }

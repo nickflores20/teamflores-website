@@ -370,7 +370,12 @@
     "kinds": [
       "bg"
     ],
-    "position": "centre"
+    "position": "centre",
+    "brightness": 1.35,
+    "lightness": 14,
+    "saturation": 1.25,
+    "warm": 1.12,
+    "sharpen": 0.5
   },
   "how-couple": {
     "file": "pexels-8292853.jpeg",

@@ -1143,3 +1143,20 @@ main > .n-section { padding-top: clamp(48px, 6.2vw, 88px); padding-bottom: clamp
   .n-header .n-mainbar__in { gap: 12px; }
 }
 .n-cta .n-eyebrow { color: #FFF4D6; }
+
+/* ───────── Design round 2, Part 1: residential hero ───────── */
+@media (min-width: 900px) {
+  /* A clean cream-to-clear gradient: solid behind the headline and form, gone before the middle of the photo. */
+  .n-home--warm::after { background: linear-gradient(90deg, rgba(251, 247, 238, 0.97) 0%, rgba(251, 247, 238, 0.94) 38%, rgba(251, 247, 238, 0.55) 44%, rgba(251, 247, 238, 0) 50%); }
+  /* Nick on the far right, lined up with the right edge of the nav; the photo shows in the middle. */
+  .n-home--warm .n-home__grid { grid-template-columns: minmax(0, 620px) minmax(0, 1fr); justify-content: stretch; column-gap: 40px; }
+  .n-nick { justify-self: end; margin-top: 56px; padding: 20px 24px 18px; }
+  .n-nick__ring { width: 248px; height: 248px; padding: 6px; }
+  .n-nick__ring img { width: 236px; height: 236px; }
+}
+/* Phones: Nick's card under the form, centered. */
+@media (max-width: 899px) {
+  .n-nick { order: 0; grid-template-columns: minmax(0, 1fr); justify-items: center; text-align: center; margin: 8px auto 0; background: rgba(255, 255, 255, 0.92); border-radius: 24px; padding: 20px; box-shadow: 0 10px 30px rgba(16, 55, 20, 0.12); }
+  .n-nick__p { justify-self: center; }
+  .n-nick figcaption { background: transparent; box-shadow: none; padding: 0; }
+}
