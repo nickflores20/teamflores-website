@@ -187,6 +187,13 @@ Contrast on both themes passes WCAG AA for all text: heading deep green on cream
 5.16:1, gold on deep green 8.02:1, cream on green 5.16:1; white on the green icon circles 5.66:1; gold on the lighter navy 6.29:1; body text
 on navy 11.26:1 to 12.95:1; navy on gold step numbers 7.24:1. The large gold quote marks on the review cards are decorative (2.24:1).
 
+### Design round 2 (2026-11-28)
+
+Lighthouse mobile, median of 6 runs: Home performance 97, accessibility 100, best practices 100, LCP 1.00 s, CLS 0;
+/commercial-financing performance 96, accessibility 100, best practices 100 (after fixing the footer logo aspect ratio), LCP 2.68 s, CLS 0.
+axe clean on all 52 routes, no sideways scroll at 375, 768 or 1280. Contrast unchanged from the design pass (all text AA); the line over the
+crane photo is large text (about 40px) over navy at 72 to 92 percent on its left side.
+
 ## Notes
 - All page text is in the prerendered HTML. With JavaScript off, every page has the same visible words as with it on, except the calculator widget itself; its explanation and an example are static text.
 - Scores move a few points run to run.
