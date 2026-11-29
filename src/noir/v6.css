@@ -1226,3 +1226,32 @@ main > .n-section { padding-top: clamp(48px, 6.2vw, 88px); padding-bottom: clamp
 .n-hills .n-review, .n-hills .n-qcard a { background: #FFFFFF; }
 /* The home hero photo: the house shows clearly, text on the left. */
 .n-home__bg img { object-position: 70% 45%; }
+
+/* ───────── Skylines ───────── */
+/* State page hero: the city skyline behind the text, under a cream-to-green wash (headline on the cream side). */
+.n-pagehero--sky { position: relative; overflow: hidden; isolation: isolate; }
+.n-pagehero__sky { position: absolute; inset: 0; z-index: -2; margin: 0; }
+.n-pagehero__sky img { width: 100%; height: 100%; object-fit: cover; border-radius: 0; }
+.n-pagehero--sky::after { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: linear-gradient(90deg, rgba(251, 247, 238, 0.97) 0%, rgba(251, 247, 238, 0.9) 42%, rgba(251, 247, 238, 0.45) 62%, rgba(16, 55, 20, 0.25) 100%); }
+@media (max-width: 899px) { .n-pagehero--sky::after { background: rgba(251, 247, 238, 0.9); } }
+/* Home: the state cards under the map. */
+.n-statecards { list-style: none; margin: 32px 0 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 16px; }
+.n-statecards li { max-width: none; }
+.n-statecard2 { display: grid; height: 100%; border-radius: 18px; overflow: hidden; background: #FBF7EE; color: #103714; text-decoration: none;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12), 0 14px 32px rgba(0, 0, 0, 0.2); transition: transform 200ms var(--ease-out); }
+.n-statecard2__img, .n-statecard2__img img { display: block; width: 100% !important; max-width: none; height: 120px !important; object-fit: cover; border-radius: 0; }
+.n-statecard2__body { display: grid; gap: 4px; padding: 14px 16px 16px; }
+.n-statecard2__body strong { font: 600 1.25rem/1.2 var(--serif); color: #103714; }
+.n-statecard2__body span { font-size: 0.875rem; line-height: 1.4; color: #2E2E2E; }
+@media (hover: hover) and (pointer: fine) { .n-statecard2:hover { transform: translateY(-3px); } }
+.n-statecard2:active { transform: scale(0.98); }
+.n-statecard2:focus-visible { outline: 3px solid #FAC03B; outline-offset: 3px; }
+@media (max-width: 1199px) { .n-statecards { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 599px) { .n-statecards { grid-template-columns: repeat(2, minmax(0, 1fr)); } .n-statecard2__img, .n-statecard2__img img { height: 90px !important; } }
+@media (prefers-reduced-motion: reduce) { .n-statecard2 { transition: none; } .n-statecard2:hover, .n-statecard2:active { transform: none; } }
+/* Skylines sit low in these photos: anchor the crop near the bottom so the buildings show, not the sky. */
+.n-pagehero__sky img { object-position: 50% 82%; }
+.n-statecard2__img img { object-position: 50% 78%; }
+/* Nashville: the towers sit at the very bottom of the frame. */
+.n-pagehero__sky img[src*="sky-tn"], .n-statecard2__img img[src*="sky-tn"] { object-position: 50% 100%; }

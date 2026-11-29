@@ -327,6 +327,26 @@ const MeetPhoto = () => (
   </picture>
 );
 
+// Under the map: one card per state Nick holds a license or Temporary Authority in. Skyline, state, license, link. Nothing moves.
+function StateCards() {
+  const cards = NICK_LICENSES.filter((l) => STATE_INFO[l.code]).slice().sort((a, b) => a.state.localeCompare(b.state));
+  return (
+    <ul className="n-statecards" aria-label="States and licenses">
+      {cards.map((l) => (
+        <li key={l.code}>
+          <Link to={`/states/${STATE_INFO[l.code].slug}`} className="n-statecard2">
+            <Stock slot={STATE_SKY[l.code]} kind="tile" className="n-statecard2__img" sizes="(min-width: 1200px) 260px, (min-width: 600px) 45vw, 100vw" />
+            <span className="n-statecard2__body">
+              <strong>{l.state}</strong>
+              <span>{l.temporary ? 'Temporary Authority' : `Licensed: ${l.label.split(': ').slice(1).join(': ')}`}</span>
+            </span>
+          </Link>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
 export function Home() {
   return (
     <Page>
@@ -380,6 +400,7 @@ export function Home() {
           <Eyebrow>Licensed states</Eyebrow>
           <h2 id="h-where">Where we lend</h2>
           <UsMap compact />
+          <StateCards />
         </div>
       </section>
 
@@ -842,6 +863,9 @@ export function WhereWeLend() {
 // Short on purpose (noindex until Nick adds local detail). No rates, payments or limits. Links to the state housing agency and regulator.
 const STATE_LOANS = [['/fha-loans', 'FHA loans'], ['/va-loans', 'VA loans'], ['/conventional-loans', 'Conventional loans'], ['/jumbo-loans', 'Jumbo loans'], ['/refinance', 'Refinance'], ['/cash-out-refinance', 'Cash-out refinance']];
 
+// Each state's city skyline (Pexels, ASSETS.md), for the state page hero and the home page state cards.
+export const STATE_SKY = { NV: 'sky-nv', AZ: 'sky-az', CA: 'sky-ca', FL: 'sky-fl', OR: 'sky-or', TN: 'sky-tn', TX: 'sky-tx', VA: 'sky-va', WA: 'sky-wa', UT: 'sky-ut' };
+
 const GOALS_OK = ['buy', 'refinance', 'equity'];
 export function StatePage({ code }) {
   // A goal chosen on the home page (?goal=) rides along into Get started. Read after hydration, so the static page is the same for everyone.
@@ -864,7 +888,7 @@ export function StatePage({ code }) {
         lead={nickLit ? `Nick Flores is licensed in ${name}. Here is what he offers and where to check.` : `Nick's license in ${name} is still being checked. Call to confirm.`}
         slug={`state-${code.toLowerCase()}`}
         startTo={startHref}
-        media={<StateArt code={code} />}
+        sky={STATE_SKY[code]}
       />
       <section className="n-section n-section--rule">
         <div className="n-wrap n-statelayout">
