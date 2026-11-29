@@ -8,6 +8,8 @@ const FAMILIES = [
   'family=Public+Sans:wght@400..600',
   'family=Fraunces:wght@600',
 ];
+// Fraunces (the heading serif) is written with font-display: optional in src/fonts.css by hand after running this: it is preloaded,
+// and if it is not ready at first paint the fallback stays, so headings never reflow (no layout shift).
 const UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/146.0.0.0 Safari/537.36';
 const css = await (await fetch(`https://fonts.googleapis.com/css2?${FAMILIES.join('&')}&display=swap`, { headers: { 'User-Agent': UA } })).text();
 

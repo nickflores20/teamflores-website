@@ -124,7 +124,7 @@ const newPage = async (opts = {}) => {
   ok('motion: the hero photo does not move (nothing moves by itself)', await page.evaluate(() => getComputedStyle(document.querySelector('.n-home__bg img')).animationName === 'none'));
   await page.evaluate(async () => { for (let y = 0; y < document.body.scrollHeight; y += 400) { window.scrollTo(0, y); await new Promise((r) => setTimeout(r, 60)); } });
   await page.waitForTimeout(500);
-  ok('motion: a section heading reveals through a mask, once', await page.evaluate(() => document.querySelectorAll('main h2.n-mask.is-in').length > 0));
+  ok('motion: no heading waits on a scroll reveal (all visible from the first paint)', await page.evaluate(() => document.querySelectorAll('main h2.is-armed, main [data-reveal]:not(.n-in)').length === 0 && [...document.querySelectorAll('main h2')].every((h) => getComputedStyle(h).clipPath === 'none' && getComputedStyle(h).opacity === '1')));
   await page.locator('.n-qcards').scrollIntoViewIfNeeded();
   const before = await page.locator('.n-qcard a').nth(1).evaluate((e) => getComputedStyle(e).transform);
   await page.locator('.n-qcard a').nth(1).hover();

@@ -1135,3 +1135,11 @@ main > .n-section { padding-top: clamp(48px, 6.2vw, 88px); padding-bottom: clamp
 .n-ll__herotext > .n-ll__h1 { max-width: none; }
 .n-ll__card .n-ll__cardimg { display: block; width: calc(100% + 48px); max-width: none; margin: 0 -24px 16px; border-radius: 0; }
 .n-ll__card .n-ll__cardimg img { display: block; width: 100% !important; object-fit: cover; object-position: 70% 50%; border-radius: 0 !important; }
+/* Phones: the LeyLine mark fits beside the Menu button (the parent line may wrap). */
+@media (max-width: 479px) {
+  .n-header .n-llmark { min-width: 0; flex: 1 1 auto; }
+  .n-header .n-llmark__name { font-size: 1rem !important; letter-spacing: 0.08em !important; }
+  .n-header .n-llmark__sub { white-space: normal; max-width: 200px; line-height: 1.25; }
+  .n-header .n-mainbar__in { gap: 12px; }
+}
+.n-cta .n-eyebrow { color: #FFF4D6; }

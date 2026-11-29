@@ -59,7 +59,7 @@ const newPage = async (opts = {}) => {
   const res = await page.goto(base + '/this-page-does-not-exist', { waitUntil: 'networkidle' });
   ok('404: the status is 404', res.status() === 404, String(res.status()));
   ok('404: it has the site header, footer and a plain heading', (await page.locator('header').count()) >= 1 && (await page.locator('footer').count()) >= 1 && /could not find/i.test(await page.locator('h1').innerText()));
-  ok('404: the heading uses the display font, not a browser default', /Schibsted/.test(await page.locator('h1').evaluate((e) => getComputedStyle(e).fontFamily)));
+  ok('404: the heading uses the serif heading font, not a browser default', /Fraunces/.test(await page.locator('h1').evaluate((e) => getComputedStyle(e).fontFamily)));
   ok('404: it offers ways forward', (await page.locator('main a').count()) >= 3);
   await ctx.close();
 }

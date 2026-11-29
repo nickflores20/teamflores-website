@@ -169,6 +169,24 @@ Lighthouse mobile, median of 6 runs, production build with the www domain, the L
 New contrast pairs: Submit a Deal gold on navy 7.24:1 (hover navy on gold 7.24:1); hero headline over the left cream gradient, worst case
 over the photo's darkest roofs, 11.21:1; the green "Nevada" 4.67:1 to 5.14:1 (large text, needs 3:1); intro links gold on navy 7.24:1.
 
+### Design pass (2026-11-28): serif headings, warm residential palette, all-navy commercial page, new photos
+
+Lighthouse mobile, median of 6 runs, production build.
+
+| Page | Performance | Accessibility | Best practices | SEO | LCP | TBT | CLS |
+|---|---|---|---|---|---|---|---|
+| Home `/` | **99** | 100 | 100 | 69 | 0.99 s | 163 ms | 0 |
+| `/commercial-financing` | **96** | 100 | 100 | 69 | 2.72 s | 44 ms | 0 |
+| `/states/nevada/henderson` | **100** | 100 | 100 | 69 | 0.91 s | 57 ms | 0 |
+
+Fixes made while measuring: the serif (Fraunces, 18 KB) is preloaded with font-display: optional, so headings never reflow (the first
+measurement showed a 0.025 layout shift from the font swap); the "Start here" eyebrow on the green band is cream (5.16:1; the yellow was
+3.41:1); the commercial hero photo is preloaded and phones fetch the 800px file (it sits under an 84 percent navy wash).
+
+Contrast on both themes passes WCAG AA for all text: heading deep green on cream 12.44:1; eyebrows green on cream 5.29:1, on pale yellow
+5.16:1, gold on deep green 8.02:1, cream on green 5.16:1; white on the green icon circles 5.66:1; gold on the lighter navy 6.29:1; body text
+on navy 11.26:1 to 12.95:1; navy on gold step numbers 7.24:1. The large gold quote marks on the review cards are decorative (2.24:1).
+
 ## Notes
 - All page text is in the prerendered HTML. With JavaScript off, every page has the same visible words as with it on, except the calculator widget itself; its explanation and an example are static text.
 - Scores move a few points run to run.
