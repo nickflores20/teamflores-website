@@ -72,3 +72,6 @@ The Wave 1 pages were checked again on the live site after deploy (`screenshots/
 The same sweep on the Florida and Texas state pages ("Cities we serve") and the eleven new Florida and Texas city pages, at 360x780,
 390x844 and 430x932 (touch, device pixel ratio 3). Screens in `screenshots/mobile/cities-wave-2/`. 0 issues on all 13 pages at all three
 widths. Nothing new was found by eye: the Texas city pages carry the Texas complaint notice under the license line, and it wraps cleanly.
+
+The Wave 2 pages were checked again on the live site after deploy (`screenshots/mobile/live-cities-wave-2/`): 0 issues on all 13 pages at
+360, 390 and 430.
