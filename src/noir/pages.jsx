@@ -8,7 +8,7 @@ import Page, {
   visibleReviews, ZILLOW, READ_ON, formatDate, nickStateLinks, Eyebrow,
 } from './Noir';
 import LeadForm from '../components/LeadForm';
-import { OFFICER, COMPANY, LEGAL_NAME, NMLS_PERSON_URL, NICK_LICENSES, TEXAS_NOTICE, TEXAS_NOTICE_URL, NMLS_CONSUMER_ACCESS, ZILLOW_PROFILE, FOOTER_DISCLOSURE, EHO_STATEMENT, SHOW_HEADSHOT, CALENDLY_URL, CTAS } from '../config/site';
+import { APPROACH, OFFICER, COMPANY, LEGAL_NAME, NMLS_PERSON_URL, NICK_LICENSES, TEXAS_NOTICE, TEXAS_NOTICE_URL, NMLS_CONSUMER_ACCESS, ZILLOW_PROFILE, FOOTER_DISCLOSURE, EHO_STATEMENT, SHOW_HEADSHOT, CALENDLY_URL, CTAS } from '../config/site';
 import { ctaUrl } from '../lib/cta';
 import { StepList } from './visuals';
 import UsMap from './UsMap';
@@ -20,6 +20,8 @@ import OfficeCard from './OfficeCard';
 import StateOptions from './StateOptions';
 import { GuessLine, NickNotice } from './GuessNote';
 import { useGeoState } from '../lib/useGeoState';
+import { useGeo } from '../lib/useGeo';
+import { nearPage } from '../content/geo-near';
 import { Stock, PAGE_STOCK } from './stock';
 import { Icon, PAGE_ICON } from './icons';
 import { ARTICLES, DRAFT_PAGES } from '../content/articles';
@@ -286,8 +288,10 @@ const MeetPhoto = () => (
 
 // Under the map: one card per state Nick holds a license or Temporary Authority in: the skyline photo with the state name over a dark band at
 // the bottom. The whole card is the link. License numbers stay on each state page and in the footer. Nothing moves.
-function StateCards() {
-  const cards = NICK_LICENSES.filter((l) => STATE_INFO[l.code]).slice().sort((a, b) => a.state.localeCompare(b.state));
+function StateCards({ geo }) {
+  const sorted = NICK_LICENSES.filter((l) => STATE_INFO[l.code]).slice().sort((a, b) => a.state.localeCompare(b.state));
+  // After load only: the visitor's state first (the static page is A to Z for everyone).
+  const cards = geo ? [...sorted.filter((l) => l.code === geo.state), ...sorted.filter((l) => l.code !== geo.state)] : sorted;
   return (
     <ul className="n-statecards" aria-label="States and licenses">
       {cards.map((l) => (
@@ -325,7 +329,39 @@ const LOAN_CARDS = [
   ['/cash-out-refinance', 'Cash-out refinance', 'A bigger new mortgage that pays you the difference in cash.'],
 ];
 
+// "Popular near you": only when the visitor's city is near one of the city pages. After load, below the fold.
+function NearYou({ geo }) {
+  const near = geo && nearPage(geo.state, geo.city);
+  if (!near || !STATE_INFO[geo.state]) return null;
+  return (
+    <p className="r-near">
+      <strong>Popular near you:</strong>
+      <Link className="n-link" to={near[0]}>{near[1]} home loans</Link>
+      <Link className="n-link" to={`/states/${STATE_INFO[geo.state].slug}`}>{stateName(geo.state)} home loans</Link>
+    </p>
+  );
+}
+
+// "Get a rate quote": no rates on the site. One line, Get my quote (the intake) and Check Pricing (SunnyHill's pricing tool).
+export function RateQuote({ slug = 'home' }) {
+  return (
+    <section className="n-section r-sec r-sec--line r-rq" aria-labelledby={`h-rq-${slug}`}>
+      <div className="n-wrap r-rq__in">
+        <div>
+          <h2 id={`h-rq-${slug}`}>Get a rate quote</h2>
+          <p>Rates change daily and depend on your scenario. Nick will send you real numbers.</p>
+        </div>
+        <p className="r-rq__actions">
+          <Link className="r-btn r-btn--primary" to="/get-started" data-from={`rate-quote-${slug}`}>Get my quote</Link>
+          <a className="r-btn r-btn--outline" href={ctaUrl('checkPricing', `rate-quote-${slug}`)} rel="noopener">Check Pricing</a>
+        </p>
+      </div>
+    </section>
+  );
+}
+
 export function Home() {
+  const geo = useGeo();
   return (
     <Page>
       <Hero />
@@ -333,6 +369,7 @@ export function Home() {
       <section className="n-section r-sec r-sec--gray" aria-labelledby="h-paths">
         <div className="n-wrap">
           <h2 id="h-paths" className="r-center">What do you want to do?</h2>
+          <p className="r-approach r-center">{APPROACH} <Pending>SUNNYHILL: confirm the rate wording</Pending></p>
           <ul className="r-paths">
             {PATHS.map((c) => (
               <li key={c.id} className={`r-path r-path--${c.tone}`}>
@@ -365,6 +402,8 @@ export function Home() {
           </ul>
         </div>
       </section>
+
+      <RateQuote slug="home" />
 
       <section className="n-section r-sec r-sec--gray" aria-labelledby="h-fit">
         <div className="n-wrap">
@@ -423,8 +462,9 @@ export function Home() {
       <section className="n-section r-sec r-sec--line r-where" aria-labelledby="h-where">
         <div className="n-wrap">
           <h2 id="h-where">Where we lend</h2>
+          <NearYou geo={geo} />
           <UsMap compact />
-          <StateCards />
+          <StateCards geo={geo} />
         </div>
       </section>
 
@@ -492,6 +532,8 @@ function useReadBar() {
 }
 
 // The residential loan pages that carry the small LeyLine strip near the bottom.
+// The loan pages (each loan option, refinancing and the Nevada loan pages) get the "Get a rate quote" section.
+const RATE_QUOTE_PAGES = ['fha-loans', 'va-loans', 'conventional-loans', 'jumbo-loans', 'refinance', 'rate-and-term-refinance', 'va-refinance', 'cash-out-refinance', 'nevada-fha-loans', 'nevada-va-loans'];
 const LOAN_PAGES = ['fha-loans', 'va-loans', 'conventional-loans', 'jumbo-loans', 'refinance', 'rate-and-term-refinance', 'va-refinance', 'cash-out-refinance',
   'first-time-buyer', 'buy-a-home', 'down-payment-help', 'nevada-fha-loans', 'nevada-va-loans', 'nevada-down-payment-help'];
 
@@ -603,6 +645,7 @@ export function ArticlePage({ slug, draft = false }) {
           </div>
         </section>
       )}
+      {RATE_QUOTE_PAGES.includes(slug) && <RateQuote slug={slug} />}
       <RelatedArticles slugs={LOAN_ARTICLES[slug]} />
       {LOAN_PAGES.includes(slug) && <LeyLineBanner />}
       <Band slug={slug} />
@@ -627,6 +670,7 @@ export function About() {
               Nick&apos;s goal is to create lasting relationships with each of his clients so that he may continue providing excellent
               service for many years to come.
             </p>
+            <p>{APPROACH} <Pending>SUNNYHILL: confirm the rate wording</Pending></p>
             <p>
               Nick also handles commercial financing through <Link className="n-link" to="/commercial-financing">LeyLine Lending</Link>, the
               commercial finance division of {COMPANY.name}: commercial real estate, construction and data center projects.
@@ -634,15 +678,19 @@ export function About() {
             <p><Pending>NICK: his background in his own words. No years of experience until he confirms them.</Pending></p>
 
             <h2>What does Nick help with?</h2>
-            <p>His bio lists these specialties:</p>
+            <p>The loan programs Nick works with, as his LinkedIn profile lists them:</p>
             <ul className="n-list">
-              <li>VA loans</li>
-              <li>Cash-out refinance</li>
-              <li>Buying a home</li>
-              <li>First-time buyers</li>
-              <li>New builds and credit rebuilds</li>
+              <li><Link className="n-link" to="/conventional-loans">Conventional loans</Link></li>
+              <li><Link className="n-link" to="/fha-loans">FHA loans</Link></li>
+              <li><Link className="n-link" to="/va-loans">VA loans</Link></li>
+              <li><Link className="n-link" to="/jumbo-loans">Jumbo loans</Link></li>
+              <li>Non-QM loans</li>
+              <li><Link className="n-link" to="/buy-a-home">Purchase loans</Link></li>
+              <li><Link className="n-link" to="/refinance">Refinance</Link></li>
+              <li><Link className="n-link" to="/cash-out-refinance">Cash-out refinance</Link></li>
+              <li>Investment property loans</li>
             </ul>
-            <p><Pending>NICK: confirm this list, and say whether vacation homes and reverse mortgages should be added</Pending></p>
+            <p><Pending>SUNNYHILL: confirm Non-QM and investment property loans are offered (their pages stay unpublished drafts until then)</Pending></p>
 
             <h2>Which loans does SunnyHill Financial offer?</h2>
             <p>SunnyHill Financial&apos;s own loan list names these, and each one has a plain guide on this site:</p>
@@ -989,7 +1037,7 @@ export function Legal() {
             condition of any purchase or loan, and you can ask to stop at any time. Message and data rates may apply.
           </p>
           <p>
-            We may use your approximate location to suggest a state. We do not store it.{' '}
+            We use your approximate location from your internet connection to show your state&apos;s information. We do not store it.{' '}
             <Pending>COMPLIANCE: confirm this wording for the approximate-location suggestion (the host reports a region from the visitor&apos;s network address and this site only reads it, nothing is saved)</Pending>
           </p>
           <p>This website does not currently use advertising cookies. <Pending>COMPLIANCE: update this if analytics or tracking tools are added</Pending></p>

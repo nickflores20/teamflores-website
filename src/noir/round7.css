@@ -70,3 +70,21 @@
 .n-usmap__ta { margin-top: 8px; }
 .n-statecard2__ta { display: block; margin-top: 2px; font: 500 0.8125rem/1.3 var(--sans); letter-spacing: 0; }
 @media (max-width: 599px) { .n-usmap__legend { row-gap: 10px; } }
+
+
+/* ── Location line under the home headline: the space is kept in the static page, so the text swaps in without moving anything ── */
+.r-geo { min-height: 1.6em; margin: 12px 0 0; font-size: 1rem; line-height: 1.6; color: var(--muted); max-width: 34rem; }
+.r-geo.is-on { color: var(--ink); }
+@media (max-width: 599px) { .r-geo { min-height: 3.2em; font-size: 0.9375rem; margin-top: 8px; } }
+.r-near { display: flex; flex-wrap: wrap; align-items: center; gap: 0 20px; margin: 12px 0 0; }
+.r-near .n-link { display: inline-flex; align-items: center; min-height: 44px; }
+
+/* ── The approach line and Get a rate quote ── */
+.r-approach { max-width: 46rem; margin: 12px auto 0; color: var(--ink); line-height: 1.7; }
+.r-rq__in { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px 40px; }
+.r-rq h2 { margin: 0; }
+.r-rq__in p:not(.r-rq__actions) { margin-top: 8px; max-width: 36rem; line-height: 1.7; }
+.r-rq__actions { display: flex; flex-wrap: wrap; gap: 12px; margin: 0; }
+.r-rq__actions .r-btn:active { transform: scale(0.97); }
+.r-rq__actions .r-btn:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+@media (max-width: 599px) { .r-rq__actions { width: 100%; } .r-rq__actions .r-btn { flex: 1 1 100%; } }

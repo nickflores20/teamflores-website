@@ -59,6 +59,10 @@ export const NICK_LICENSES = [
 
 // Texas consumer complaint notice, 7 TAC §80.200(b) (the regulation's wording). SunnyHill publishes its approved copy at TEXAS_NOTICE_URL.
 export const TEXAS_NOTICE_URL = 'https://www.sunnyhillfinancial.com/texas-notice';
+// SunnyHill Financial's main site: where a visitor outside Nick's states can find another SunnyHill loan officer.
+export const SUNNYHILL_SITE = 'https://www.sunnyhillfinancial.com/';
+// Nick's approved wording (2026-11-29). [[VERIFY: SUNNYHILL: confirm the rate wording]]
+export const APPROACH = 'Our approach is simple: pursue the most competitive rates and fees available for each qualified scenario, provide transparent options, and execute reliably from application to closing.';
 export const TEXAS_NOTICE = 'Consumers wishing to file a complaint against a company or a residential mortgage loan originator should complete and send a complaint form to the Texas Department of Savings and Mortgage Lending, 2601 North Lamar, Suite 201, Austin, Texas 78705. Complaint forms and instructions may be obtained from the department\'s website at www.sml.texas.gov. A toll-free consumer hotline is available at 1-877-276-5550. The department maintains a recovery fund to make payments of certain actual out of pocket damages sustained by borrowers caused by acts of licensed residential mortgage loan originators. A written application for reimbursement from the recovery fund must be filed with and investigated by the department prior to the payment of a claim. For more information about the recovery fund, please consult the department\'s website at www.sml.texas.gov.';
 export const BRAND_NAME = 'SunnyHill Financial - Nick Flores';
 

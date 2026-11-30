@@ -6,6 +6,7 @@ The build refuses to go live (SITE_LIVE=true) while any tag is left, and while m
 ## First: before launch
 
 - **SUNNYHILL / COMPLIANCE: $250M wording approved by Nick, pending SunnyHill compliance sign-off.** The commercial page (and only that page) says institutional projects typically start at $250M with no predetermined maximum, with the full disclaimer sentence wherever $250M appears.
+- **SUNNYHILL: confirm rate wording and whether a compliant daily rate table from SunnyHill's pricing engine can be added later.** The site shows no rates, APRs or rate claims. The home page and About carry Nick's approach line (APPROACH in src/config/site.js), and the home page and each loan page have a Get a rate quote section: Rates change daily and depend on your scenario. Nick will send you real numbers, with Get my quote (/get-started) and Check Pricing (SunnyHill's pricing tool).
 - **COMPLIANCE: Confirm Utah Temporary Authority is still active on NMLS before launch.** Nick Flores (NMLS #422150) operates in Utah under Temporary Authority (Utah Division of Real Estate) while his license application is reviewed. The site says Temporary Authority for Utah everywhere (the map's dotted outline and legend, the Utah card and page, Where we lend, the footer, Disclosures) and never says licensed. If the license is granted, remove `temporary: true` from Utah in NICK_LICENSES (src/config/site.js) and give it the license label; if the authority lapses, remove the Utah row.
 - **SUNNYHILL / COMPLIANCE: the intake keeps the old quote form's answer options, including self-estimated credit score ranges (Excellent 740+, Good 700-739, Average 660-699, Fair 600-659, Below 600) and down payment shares (0%, 3%, 3.5%, 5%, 10%, 15%, 20%, more than 20% down).** They are the visitor's own estimates, not stated requirements, on /get-started only (src/content/intake.js, INTAKE.md). Confirm they can stay.
 - **SUNNYHILL / COMPLIANCE: VERIFY BEFORE LAUNCH: confirm Henderson is a registered SunnyHill branch on NMLS.** The site shows the Henderson office of Nick Flores (871 Coronado Center Drive, Suite 200, Henderson, NV 89052) as his local office and uses it in the LocalBusiness schema. It is one value, `OFFICE_ADDRESS` in `src/config/office.js`: change it there, or set it to `null` to remove it everywhere.
@@ -28,7 +29,7 @@ The build refuses to go live (SITE_LIVE=true) while any tag is left, and while m
 - /reno-mortgage-loan-officer: kept as a file, out of menus, lists and the sitemap until its content is written and confirmed.
 - /sparks-mortgage-loan-officer: kept as a file, out of menus, lists and the sitemap until its content is written and confirmed.
 
-## Nick Flores must answer (38)
+## Nick Flores must answer (37)
 
 - confirm you want this line on the site. It is widely credited to Joyce Meyer, so it is shown as a line Nick lives by, not as his own words  
   Pages: /
@@ -94,8 +95,6 @@ The build refuses to go live (SITE_LIVE=true) while any tag is left, and while m
   Pages: /about
 - his background in his own words. No years of experience until he confirms them.  
   Pages: /about
-- confirm this list, and say whether vacation homes and reverse mortgages should be added  
-  Pages: /about
 - describe how you work with agents, in your own words  
   Pages: /about
 - say who will contact the visitor and how soon, in your own words. No time is promised on this page until you give a real one  
@@ -107,8 +106,10 @@ The build refuses to go live (SITE_LIVE=true) while any tag is left, and while m
 - do you want a Sparks page? FACTS.md says to keep Reno and Sparks out of the site.  
   Pages: /sparks-mortgage-loan-officer
 
-## SunnyHill Financial must answer (53)
+## SunnyHill Financial must answer (55)
 
+- confirm the rate wording  
+  Pages: /, /about
 - confirm Fannie Mae and Freddie Mac wording and add their official links  
   Pages: /, /conventional-loans
 - current PMI rules and when it can be removed  
@@ -209,6 +210,8 @@ The build refuses to go live (SITE_LIVE=true) while any tag is left, and while m
   Pages: /commercial-financing
 - confirm the borrowers and partners LeyLine Lending works with  
   Pages: /commercial-financing
+- confirm Non-QM and investment property loans are offered (their pages stay unpublished drafts until then)  
+  Pages: /about
 - confirm this product list is current (from sunnyhillfinancial.com/loan-types)  
   Pages: /about
 - do you offer non-QM loans? Keep this page as a draft until the answer is yes.  
