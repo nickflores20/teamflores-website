@@ -25,7 +25,7 @@ const CASES = [
   { id: 'none', geo: {}, line: '', first: 'Arizona', near: null },
 ];
 const browser = await chromium.launch();
-for (const w of [1440, 390]) {
+for (const w of (process.env.GEO_WIDTHS || '1440,390').split(',').map(Number)) {
   for (const c of CASES) {
     const m = w < 900;
     const ctx = await browser.newContext({ viewport: { width: w, height: m ? 844 : 900 }, deviceScaleFactor: m ? 3 : 1, isMobile: m, hasTouch: m });

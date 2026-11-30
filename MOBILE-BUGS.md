@@ -37,3 +37,16 @@ No horizontal scroll, no low-contrast or invisible text, no clipped or overlappi
 | 15 | Utah's dotted outline hidden on the Nevada and Arizona edges (the neighbors' white borders drew over it) | Home and Where we lend map | The outline is its own top layer, 3px dashes, above every border | Fixed |
 | 16 | Legend items 28px apart when they stack on phones (three items now) | Map legend, phones | 10px between rows under 600px | Fixed |
 | 17 | Small states on the map under 44px to tap (Alabama flagged at 360 and 390) | Map, phones | Not changed, same as item 14: the state cards and the Where we lend lists carry every state | By design |
+
+## Location and rates pass (2026-11-29)
+
+`scripts/mobile-sweep.mjs` at 360x780, 390x844 and 430x932 (touch, device pixel ratio 3) on `/`, `/about`, `/privacy`, the loan pages
+(`/fha-loans`, `/va-loans`, `/conventional-loans`, `/jumbo-loans`, `/refinance`, `/cash-out-refinance`, `/states/nevada/fha-loans`).
+Screens in `screenshots/mobile/geo-rates/`. `scripts/check-geo.mjs` covers the hero with a mocked location (Arizona, Nevada, Ohio, none)
+at 1440, 430, 390 and 360: no layout shift, and Get started stays above the bottom bar.
+
+| # | Bug | Where | Fix | Status |
+|---|---|---|---|---|
+| 18 | With a detected state, the "We guessed Arizona. Change." note by the label wrapped and pushed the field and button down 56px (CLS 0.002) | Home hero | The note is gone from the hero; the line under the headline says the state, in space kept for it in the static page | Fixed |
+| 19 | "Popular near you" links stacked with the separator dot alone on a line | Home, phones | A wrapping row with a 20px gap, no dot; each link 44px tall | Fixed |
+| 20 | Small states on the map under 44px to tap | Map, phones | Same as items 14 and 17 | By design |
