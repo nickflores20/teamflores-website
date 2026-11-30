@@ -4,12 +4,14 @@
 // No state is chosen until the visitor picks one.
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { OFFICER, COMPANY, ZILLOW_PROFILE } from '../config/site';
+import { OFFICER, COMPANY, ZILLOW_PROFILE, SUNNYHILL_SITE } from '../config/site';
 import { ZILLOW } from '../content/reviews';
 import StateOptions from './StateOptions';
 import Stars from './Stars';
-import { GuessLine, NickNotice } from './GuessNote';
+import { NickNotice } from './GuessNote';
 import { useGeoState } from '../lib/useGeoState';
+import { useGeo } from '../lib/useGeo';
+import { nickWorkStateCodes, stateName } from '../content/states';
 
 export const HERO_GOALS = [
   { v: 'buy', label: 'Buying' },
@@ -20,6 +22,7 @@ export const HERO_GOALS = [
 function GetStartedCard({ goal, setGoal }) {
   const nav = useNavigate();
   const [state, setState] = useState('');
+  // The state the visitor's connection suggests is preselected; the line under the headline says so (no extra note by the label, so nothing moves).
   const { guess, pick } = useGeoState(state, setState);
   const go = (e) => {
     e.preventDefault();
@@ -43,7 +46,6 @@ function GetStartedCard({ goal, setGoal }) {
         <div>
           <div className="n-gs__lab">
             <label className="n-label" htmlFor="gs-card-state">Which state is the home in?</label>
-            <GuessLine guess={guess} selectId="gs-card-state" />
           </div>
           <select id="gs-card-state" name="state" className="n-field" value={state} onChange={(e) => { pick(); setState(e.target.value); }}>
             <StateOptions />
@@ -51,7 +53,8 @@ function GetStartedCard({ goal, setGoal }) {
         </div>
         <button type="submit" className="n-btn n-btn--primary">Get started</button>
       </div>
-      <NickNotice value={state} />
+      {/* A state the host guessed is covered by the line under the headline; the notice is for a state the visitor picks. */}
+      <NickNotice value={guess ? '' : state} />
       <p className="n-gs__fine">A few short questions. No Social Security number. Not a commitment to lend.</p>
     </form>
   );
@@ -76,6 +79,20 @@ const NickHero = () => (
   </figure>
 );
 
+// One line under the headline, in space kept for it in the static page (so nothing moves): the visitor's state, from their connection.
+// Empty for everyone until then, and for good when there is no US state. Never on commercial pages (LeyLine is nationwide).
+function GeoLine() {
+  const geo = useGeo();
+  let body = null;
+  if (geo) {
+    const name = stateName(geo.state);
+    body = nickWorkStateCodes().includes(geo.state)
+      ? <>Helping homebuyers in {name}</>
+      : <>Nick isn&apos;t licensed in {name} yet. <a className="n-link" href={SUNNYHILL_SITE} target="_blank" rel="noopener noreferrer">Here&apos;s what you can do</a>.</>;
+  }
+  return <p className={`r-geo${geo ? ' is-on' : ''}`} data-geo={geo ? geo.state : ''}>{body}</p>;
+}
+
 export default function Hero({ children }) {
   const [goal, setGoal] = useState('buy');
   return (
@@ -83,6 +100,7 @@ export default function Hero({ children }) {
       <div className="n-wrap r-hero__grid">
         <div className="r-hero__text">
           <h1>Home loans, explained plainly.</h1>
+          <GeoLine />
           <GetStartedCard goal={goal} setGoal={setGoal} />
         </div>
         <NickHero />
