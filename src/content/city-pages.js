@@ -521,6 +521,206 @@ export const CITY_PAGES = {
     near: ['tx-dallas', 'tx-fort-worth'],
     learn: 'how-much-house-can-i-afford',
   },
+
+  // ───────────── Washington ─────────────
+  'wa-seattle': {
+    code: 'WA', slug: 'seattle', name: 'Seattle', county: 'King County', photo: 'city-wa-seattle',
+    description: 'Home loans in Seattle, WA: jumbo, conventional, FHA and VA loans, condo and townhome reviews, and Washington programs. From Nick Flores.',
+    lead: 'Serving Seattle. Nick Flores helps buyers in the city compare loans for condos, townhomes and houses, and explains jumbo rules when they apply.',
+    intro: [
+      'Seattle has rows of new townhomes and condo towers next to older craftsman houses. A lender reviews each kind of home a little differently.',
+      'Many buyers here are paid partly in company stock. Nick explains how a lender treats that pay and which records to gather before you apply.',
+    ],
+    areasLead: 'Seattle is the seat of King County. Neighborhoods buyers ask about:',
+    areas: ['Ballard, north of the Ship Canal.', 'Capitol Hill, east of downtown.', 'West Seattle, across the Duwamish Waterway.', 'Beacon Hill, on the ridge south of downtown.', 'Wallingford, between Green Lake and Lake Union.'],
+    programsNote: 'The commission also lists help for veterans and for buyers in some local areas; its site has the details.',
+    loansLead: 'Seattle buyers often set a jumbo loan beside a conventional one. Each option has a plain guide:',
+    faqs: [
+      { q: 'Does a Seattle townhome count as a condo for the loan?', a: 'It depends on how the property was set up. Some townhomes are sold as condo units that share the land, and those need a condo review. Your title report shows which kind you are buying.' },
+      { q: 'How does a lender count stock pay from my job?', a: 'Vested stock can count as income when it has a track record and is likely to continue. Expect to share past statements and your vesting schedule. Nick tells you what your file needs.' },
+      { q: 'Can rent from a backyard cottage help me qualify?', a: 'Sometimes, but the rules are strict and depend on the loan. Ask Nick before you count on income from an accessory dwelling unit.' },
+      { q: 'Will my Seattle purchase need a jumbo loan?', a: 'That depends on the loan amount. A loan above the conforming limit for King County is a jumbo loan, and Nick checks which side of the line yours falls on.' },
+    ],
+    near: ['wa-bellevue', 'wa-tacoma'],
+    learn: 'how-much-house-can-i-afford',
+  },
+
+  'wa-bellevue': {
+    code: 'WA', slug: 'bellevue', name: 'Bellevue', county: 'King County', photo: 'city-wa-bellevue',
+    description: 'Buying or refinancing in Bellevue, WA? Nick Flores explains jumbo and conventional loans, income from stock, and Washington homebuyer programs.',
+    lead: 'Serving Bellevue. Nick Flores helps Eastside buyers sort through jumbo loans, relocation timelines and income from stock or bonuses.',
+    intro: [
+      'Bellevue sits across Lake Washington from Seattle and has its own downtown of high-rise condos. Neighborhoods of single-family homes spread out to the east and south.',
+      'Buyers moving here for a new role often need a firm closing date. Nick lists the steps and documents up front so that date can hold.',
+    ],
+    areasLead: 'Bellevue is in King County, on the Eastside. Areas buyers ask about:',
+    areas: ['Downtown Bellevue, with high-rise condos near Bellevue Square.', 'West Bellevue, between downtown and Lake Washington.', 'Crossroads, in the east-central part of the city.', 'Factoria, near Interstate 90.', 'Somerset, on the hill above Factoria.'],
+    programsNote: 'East King County cities have also worked with ARCH, A Regional Coalition for Housing, on homebuyer help. [[VERIFY: NICK: whether ARCH homebuyer help is open now]]',
+    loansLead: 'Bellevue purchases often begin with a jumbo comparison. Every loan Nick offers has its own guide:',
+    faqs: [
+      { q: 'Can bonus pay count toward a Bellevue loan?', a: 'It can when you have received it steadily. A lender looks at what you were paid in past years and whether it is likely to continue.' },
+      { q: 'Do downtown Bellevue condos need extra review?', a: 'Yes. The lender reviews the building as well as you, including its budget, its insurance and how many units owners live in. Ask the listing agent for the condo documents early.' },
+      { q: 'Can I buy in Bellevue before I sell my current home?', a: 'Sometimes. A lender counts both housing payments unless the old home is sold or under contract. Nick shows you how each path looks with your numbers.' },
+      { q: 'Is Bellevue in the same county as Seattle?', a: 'Yes, both are in King County, so the same county loan limit applies. Each city provides its own services, and the tax bill depends on the exact taxing districts.' },
+    ],
+    near: ['wa-seattle', 'wa-tacoma'],
+    learn: 'how-home-equity-works',
+  },
+
+  'wa-tacoma': {
+    code: 'WA', slug: 'tacoma', name: 'Tacoma', county: 'Pierce County', photo: 'city-wa-tacoma',
+    description: 'Buying in Tacoma, WA? Nick Flores explains VA loans near Joint Base Lewis-McChord, FHA and conventional loans, and Washington programs.',
+    lead: 'Serving Tacoma. Nick Flores helps Pierce County buyers, including service members at Joint Base Lewis-McChord, compare their loan choices.',
+    intro: [
+      'Tacoma is a port city on Commencement Bay, with Mount Rainier rising to the southeast. Many homes here are older, from early craftsman houses to postwar ranches.',
+      'Military families moving to the base often buy on a tight schedule. Nick starts the VA eligibility paperwork early so it does not hold up the closing.',
+    ],
+    areasLead: 'Tacoma is the seat of Pierce County. Areas buyers ask about:',
+    areas: ['The Stadium District, near Stadium High School and the bay.', 'The Proctor District, in the North End.', 'Hilltop, on the rise above downtown.', 'Old Town, along the waterfront north of downtown.', 'University Place and Lakewood, separate cities to the southwest.'],
+    programsNote: "Veterans buying near Tacoma can also ask about the commission's down payment help for veterans.",
+    loansLead: 'VA, FHA and conventional loans all come up with Tacoma buyers. Read each guide:',
+    faqs: [
+      { q: 'Do I need to be stationed at JBLM to use a VA loan here?', a: 'No. VA eligibility comes from your service, not from your current base. Eligible veterans, service members and some surviving spouses can use it for a home anywhere.' },
+      { q: 'Can I keep my Tacoma home as a rental after new orders?', a: 'Often, yes. A VA or FHA loan is for a home you live in when you buy it, and what happens after a move depends on the loan. Ask Nick about your plans before you buy.' },
+      { q: 'Are older Tacoma homes harder to finance?', a: 'Not usually, but the appraisal and the inspection carry more weight. Old wiring, roofs or foundations can lead to repairs the lender wants finished before closing.' },
+      { q: 'Is Ruston part of Tacoma?', a: 'No. Ruston is a small separate town beside Point Defiance, surrounded by Tacoma. Your title company confirms which city an address is in.' },
+    ],
+    near: ['wa-seattle', 'wa-bellevue'],
+    learn: 'va-loan-basics',
+  },
+
+  'wa-spokane': {
+    code: 'WA', slug: 'spokane', name: 'Spokane', county: 'Spokane County', photo: 'city-wa-spokane',
+    description: 'Home loans in Spokane, WA: FHA, VA and conventional loans, refinancing and Washington homebuyer programs. Explained by Nick Flores, NMLS 422150.',
+    lead: 'Serving Spokane. Nick Flores helps buyers and owners in eastern Washington compare loans by phone and email.',
+    intro: [
+      'Spokane is the largest city in eastern Washington, built around the falls of the Spokane River. Its neighborhoods run from historic mansions to postwar houses and newer subdivisions.',
+      'Some buyers here look at homes on a well and septic just outside the city. Nick explains what a lender asks for when a home is not on city water.',
+    ],
+    areasLead: 'Spokane is the seat of Spokane County. Areas buyers ask about:',
+    areas: ['The South Hill, with older homes above downtown.', "Browne's Addition, a historic district west of downtown.", 'Kendall Yards, a newer neighborhood on the north bank of the river.', 'Hillyard, in the northeast.', 'Spokane Valley, a separate city to the east.'],
+    programsNote: 'Home Advantage is not limited to first-time buyers, so repeat buyers in Spokane can ask about it too.',
+    loansLead: 'These are the loans Nick offers for a Spokane home:',
+    faqs: [
+      { q: 'Does Fairchild Air Force Base change anything for a VA loan?', a: 'No. A VA loan works the same for a home near Fairchild as anywhere else. Your first step is the Certificate of Eligibility.' },
+      { q: 'Can I buy a Spokane home with a well and septic system?', a: 'Yes, with a few extra steps. A lender may want a water test and a septic inspection, and the appraiser notes both on the report.' },
+      { q: 'Can winter weather delay a Spokane closing?', a: 'It can slow some inspections or repairs, like a roof check under snow. If the appraiser asks for a repair, the lender may need it finished before closing.' },
+      { q: 'Is Spokane Valley part of Spokane?', a: 'No. Spokane Valley is its own city in Spokane County. City services and taxes differ, so confirm the address with your title company.' },
+    ],
+    near: ['wa-tacoma', 'wa-seattle'],
+    learn: 'first-time-homebuyer-steps',
+  },
+
+  'wa-vancouver': {
+    code: 'WA', slug: 'vancouver', name: 'Vancouver', county: 'Clark County', photo: 'city-wa-vancouver',
+    description: 'Home loans in Vancouver, Washington and Clark County: FHA, VA and conventional loans and refinancing. Plain answers from Nick Flores, NMLS 422150.',
+    lead: 'Serving Vancouver, Washington. Nick Flores helps Clark County buyers compare loans, including buyers who work across the river in Oregon.',
+    intro: [
+      'Vancouver sits on the north bank of the Columbia River, across from Portland. Its new waterfront has condos, and its east side has many planned subdivisions.',
+      'Plenty of residents commute into Oregon. A lender reviews pay from an Oregon employer the same way as pay from one in Washington.',
+    ],
+    areasLead: 'Vancouver is the seat of Clark County, Washington. Areas buyers ask about:',
+    areas: ['Downtown and the Columbia River waterfront.', 'Uptown Village, just north of downtown.', "Fisher's Landing, on the city's east side.", 'Salmon Creek, an unincorporated area to the north.', 'Camas, a separate city to the east.'],
+    programsNote: 'A home on this side of the river is in Washington, so the Washington programs are the ones that apply.',
+    loansLead: 'Every loan Nick offers for a Vancouver home has a plain guide:',
+    faqs: [
+      { q: 'Is this page about Vancouver, Washington or Vancouver, Canada?', a: 'Vancouver, Washington, in Clark County. Nick is licensed in Washington, not in Canada.' },
+      { q: 'I work in Portland. Can I buy a home in Vancouver?', a: 'Yes. Where you work does not change the loan rules for a Washington home. The lender needs your usual pay records and job history.' },
+      { q: 'Should I look at Oregon or Washington homebuyer programs?', a: 'Programs follow the home, not your job. A Vancouver home is in Washington, so ask about the Washington State Housing Finance Commission programs.' },
+      { q: 'Are new subdivisions in east Vancouver different to finance?', a: 'The loan works the same way, but a builder may offer its own lender and incentives. Compare the full monthly cost, including any HOA dues, before you choose.' },
+    ],
+    near: ['or-portland', 'wa-tacoma'],
+    learn: 'should-i-refinance',
+  },
+
+  // ───────────── Oregon ─────────────
+  'or-portland': {
+    code: 'OR', slug: 'portland', name: 'Portland', county: 'Multnomah County', photo: 'city-or-portland',
+    description: 'Home loans in Portland, OR: FHA, VA, conventional and jumbo loans, older-home questions and Oregon programs. From Nick Flores, NMLS 422150.',
+    lead: 'Serving Portland. Nick Flores helps buyers and owners across the city compare loans, from east side bungalows to condos in the Pearl.',
+    intro: [
+      'Portland has many older homes, and an inspection here can turn up an old heating oil tank, dated wiring or a worn sewer line. Each one can affect the loan.',
+      'For owners, a refinance can change the term or the type of rate. Nick sets the costs beside the monthly change so you can decide.',
+    ],
+    areasLead: 'Most of Portland is in Multnomah County, and small parts reach into Washington and Clackamas counties. Areas buyers ask about:',
+    areas: ['The Alberta Arts District, in Northeast Portland.', 'Sellwood-Moreland, along the Willamette in Southeast.', 'Laurelhurst, around Laurelhurst Park.', 'St. Johns, in North Portland near the St. Johns Bridge.', 'The Pearl District, with condos north of downtown.'],
+    programsNote: 'The City of Portland has also offered homebuyer help through local partners. [[VERIFY: NICK: which Portland programs are open now]]',
+    loansLead: 'These are the loans Nick offers for a Portland home:',
+    faqs: [
+      { q: 'What is a Home Energy Score in Portland?', a: 'Portland asks sellers of most houses to get a Home Energy Score before they list. It describes how much energy the home uses. It does not change the loan, but it can help you plan.' },
+      { q: 'What if the inspection finds an old oil tank?', a: 'Many older Portland houses once heated with oil. A buried tank may need testing or decommissioning, and the lender may want it settled before closing.' },
+      { q: 'Can I buy a Pearl District condo with an FHA loan?', a: 'Only if the building is approved for FHA or can be. Nick checks the building early so you know which loans fit.' },
+      { q: 'Is all of Portland in Multnomah County?', a: 'Almost all. A few edges of the city reach into Washington and Clackamas counties, which can change the tax bill. Your title company confirms it.' },
+    ],
+    near: ['wa-vancouver', 'or-salem'],
+    learn: 'how-home-equity-works',
+  },
+
+  'or-bend': {
+    code: 'OR', slug: 'bend', name: 'Bend', county: 'Deschutes County', photo: 'city-or-bend',
+    description: 'Home loans in Bend, OR and Deschutes County: conventional, jumbo, FHA and VA loans, second homes and Oregon programs. From Nick Flores.',
+    lead: 'Serving Bend. Nick Flores helps Central Oregon buyers compare loans for a first home, a move-up home or a second home.',
+    intro: [
+      'Bend sits on the Deschutes River at the edge of the Cascades. Some buyers live here all year, and others want a second home for weekends.',
+      'How you plan to use the home decides which loan rules apply. Nick asks about that first, then compares the options that fit.',
+    ],
+    areasLead: 'Bend is the seat of Deschutes County. Areas buyers ask about:',
+    areas: ['Old Bend, the historic neighborhood near Drake Park.', 'NorthWest Crossing, a newer neighborhood on the west side.', 'Awbrey Butte, on the hill northwest of downtown.', 'The Old Mill District, along the river south of downtown.', 'Tumalo, an unincorporated area to the northwest.'],
+    programsNote: 'Programs like these are usually for a home you will live in, so ask before planning one for a second home.',
+    loansLead: 'Bend buyers can read about each loan Nick offers:',
+    faqs: [
+      { q: 'Can I buy a second home in Bend?', a: 'Often, yes. A second home has its own rules, and it has to be a place you use yourself, not a full-time rental. Tell Nick how you plan to use it.' },
+      { q: 'Does wildfire risk affect a Bend loan?', a: 'It can affect your home insurance, and a lender needs proof of coverage before closing. Get a quote early, because insurance is part of your monthly cost.' },
+      { q: 'What if a home outside town has a well or septic system?', a: 'Rural homes around Bend often have both. Expect the lender to want proof that the water is safe and the septic system works.' },
+      { q: 'Is Sunriver part of Bend?', a: 'No. Sunriver is a resort community south of Bend in Deschutes County. It has an owners association with rules of its own.' },
+    ],
+    near: ['or-salem', 'or-eugene'],
+    learn: 'how-much-house-can-i-afford',
+  },
+
+  'or-salem': {
+    code: 'OR', slug: 'salem', name: 'Salem', county: 'Marion County', photo: 'city-or-salem',
+    description: 'Home loans in Salem, OR: FHA, VA and conventional loans, refinancing and Oregon homebuyer programs. Explained by Nick Flores, NMLS 422150.',
+    lead: 'Serving Salem. Nick Flores helps buyers in the state capital, including state employees, compare purchase and refinance options.',
+    intro: [
+      'Salem is the capital of Oregon, set in the middle of the Willamette Valley. Many buyers here work for the state, and steady public-sector pay is simple to document.',
+      'First-time buyers in Salem often weigh FHA against a conventional loan. Nick lays out both with your numbers so you can compare them side by side.',
+    ],
+    areasLead: 'Salem is the seat of Marion County, and West Salem is in Polk County. Areas buyers ask about:',
+    areas: ['West Salem, across the Willamette River.', 'South Salem, in the hills south of downtown.', 'The Grant neighborhood, with older homes north of the Capitol.', 'Sunnyslope, in the south of the city.', 'Keizer, a separate city to the north.'],
+    programsNote: 'Flex Lending has a FirstHome option for first-time buyers and a NextStep option for any buyer.',
+    loansLead: 'Every loan Nick offers in Salem is listed here:',
+    faqs: [
+      { q: 'Does a state job make a Salem loan easier?', a: 'A steady job with clear pay stubs and tax forms is easy for a lender to review. The loan rules are the same as for any other employer.' },
+      { q: 'Is West Salem in a different county?', a: 'Yes. West Salem is in Polk County, while most of Salem is in Marion County. That can change the property tax bill, so check the address.' },
+      { q: 'Can I use a VA loan in Salem?', a: 'Yes, if you are eligible. VA loans are not tied to a base, so they work for a home anywhere in Oregon.' },
+      { q: 'Is Keizer part of Salem?', a: 'No. Keizer is its own city just north of Salem in Marion County, with its own city services.' },
+    ],
+    near: ['or-portland', 'or-eugene'],
+    learn: 'fha-vs-va-vs-conventional',
+  },
+
+  'or-eugene': {
+    code: 'OR', slug: 'eugene', name: 'Eugene', county: 'Lane County', photo: 'city-or-eugene',
+    description: 'Home loans in Eugene, OR and Lane County: FHA, VA and conventional loans, buying near campus and Oregon programs. From Nick Flores.',
+    lead: 'Serving Eugene. Nick Flores helps Lane County buyers, including university staff and parents of students, compare their loan choices.',
+    intro: [
+      'Eugene is home to the University of Oregon and sits where the Willamette and McKenzie rivers meet. Its neighborhoods range from older homes near campus to newer ones at the edges of town.',
+      'Some parents buy a home near campus for a student to live in. Nick explains how lenders treat that kind of purchase before you make an offer.',
+    ],
+    areasLead: 'Eugene is the seat of Lane County. Areas buyers ask about:',
+    areas: ['South Eugene, in the hills south of campus.', 'The Friendly Area, around Friendly Street.', 'Whiteaker, north of downtown.', 'Santa Clara and River Road, in the north of the city.', 'Springfield, a separate city to the east.'],
+    programsNote: 'First-time buyers in Eugene can ask about the down payment help Oregon funds through local organizations.',
+    loansLead: 'These are the loans Nick offers for a Eugene home:',
+    faqs: [
+      { q: 'Can I buy a home for my child who is a student?', a: 'Often, yes. Some loans let a parent buy a home for a child to live in, and the rules differ from those for a home you live in yourself. Ask Nick which ones apply to your plan.' },
+      { q: 'Can university staff use their pay to qualify?', a: 'Yes. Salaried staff show their pay with pay stubs and tax forms. A grant-funded or contract role may need an extra letter, so ask Nick early.' },
+      { q: 'Is Springfield part of Eugene?', a: 'No. Springfield is its own city just east of Eugene, also in Lane County. Services and taxes differ, so check the address.' },
+      { q: 'Do older homes near campus need a closer inspection?', a: 'A careful look at the roof, wiring and sewer line is worth it. If the appraiser asks for repairs, the lender may want them done first.' },
+    ],
+    near: ['or-salem', 'or-bend'],
+    learn: 'first-time-homebuyer-steps',
+  },
 };
 
 // The Nevada city pages (cities.js) carry a photo too, and appear in the Nevada "Cities we serve" grid.
@@ -537,7 +737,7 @@ const NV_GRID = [
   ['north-las-vegas', 'North Las Vegas'], ['reno', 'Reno'], ['boulder-city', 'Boulder City'],
 ].map(([s, n]) => ({ to: `/states/nevada/${s}`, name: n, photo: `city-nv-${s}` }));
 
-export const STATE_SLUG = { AZ: 'arizona', CA: 'california', FL: 'florida', NV: 'nevada', TX: 'texas' };
+export const STATE_SLUG = { AZ: 'arizona', CA: 'california', FL: 'florida', NV: 'nevada', OR: 'oregon', TN: 'tennessee', TX: 'texas', VA: 'virginia', WA: 'washington' };
 export const cityPath = (key) => `/states/${STATE_SLUG[CITY_PAGES[key].code]}/${CITY_PAGES[key].slug}`;
 
 // "Cities we serve" on each state page that has city pages: photo cards, in the order written above.

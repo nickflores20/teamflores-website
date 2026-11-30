@@ -1187,5 +1187,140 @@
       "square"
     ],
     "position": "centre"
+  },
+  "city-wa-seattle": {
+    "file": "city-wa-seattle-38026089.jpeg",
+    "alt": "The Seattle skyline and the Space Needle under a blue sky with white clouds",
+    "url": "https://www.pexels.com/photo/seattle-skyline-featuring-the-space-needle-38026089/",
+    "photographer": "Yura Forrat",
+    "site": "Pexels",
+    "license": "Pexels License",
+    "date": "2026-11-30",
+    "kinds": [
+      "bg",
+      "tile",
+      "square"
+    ],
+    "position": "centre"
+  },
+  "city-wa-bellevue": {
+    "file": "city-wa-bellevue-38784395.jpeg",
+    "alt": "Downtown Bellevue towers above green trees in the evening",
+    "url": "https://www.pexels.com/photo/bellevue-high-rise-buildings-at-dusk-38784395/",
+    "photographer": "Miloud Bn",
+    "site": "Pexels",
+    "license": "Pexels License",
+    "date": "2026-11-30",
+    "kinds": [
+      "bg",
+      "tile",
+      "square"
+    ],
+    "position": "centre"
+  },
+  "city-wa-tacoma": {
+    "file": "city-wa-tacoma-24288944.jpeg",
+    "alt": "Mount Rainier at sunset above Tacoma and its waterfront",
+    "url": "https://www.pexels.com/photo/snowcapped-mount-rainier-over-town-in-usa-24288944/",
+    "photographer": "William Jacobs",
+    "site": "Pexels",
+    "license": "Pexels License",
+    "date": "2026-11-30",
+    "kinds": [
+      "bg",
+      "tile",
+      "square"
+    ],
+    "position": "centre"
+  },
+  "city-wa-spokane": {
+    "file": "city-wa-spokane-27998516.jpeg",
+    "alt": "The Spokane clocktower and Riverfront Park reflected in the river",
+    "url": "https://www.pexels.com/photo/spokane-riverfront-27998516/",
+    "photographer": "William Jacobs",
+    "site": "Pexels",
+    "license": "Pexels License",
+    "date": "2026-11-30",
+    "kinds": [
+      "bg",
+      "tile",
+      "square"
+    ],
+    "position": "centre"
+  },
+  "city-wa-vancouver": {
+    "file": "city-wa-vancouver-2406454.jpeg",
+    "alt": "Mount Hood under a pink sky at sunset, seen from Vancouver, Washington",
+    "url": "https://www.pexels.com/photo/photo-of-body-of-water-in-between-grass-field-during-golden-hour-2406454/",
+    "photographer": "Avery Nielsen-Webb",
+    "site": "Pexels",
+    "license": "Pexels License",
+    "date": "2026-11-30",
+    "kinds": [
+      "bg",
+      "tile",
+      "square"
+    ],
+    "position": "centre"
+  },
+  "city-or-portland": {
+    "file": "city-or-portland-38661693.jpeg",
+    "alt": "The Portland skyline across the Willamette River on a sunny day, seen from under a bridge",
+    "url": "https://www.pexels.com/photo/portland-skyline-under-bridge-on-sunny-day-38661693/",
+    "photographer": "William Jacobs",
+    "site": "Pexels",
+    "license": "Pexels License",
+    "date": "2026-11-30",
+    "kinds": [
+      "bg",
+      "tile",
+      "square"
+    ],
+    "position": "centre"
+  },
+  "city-or-bend": {
+    "file": "city-or-bend-5833984.jpeg",
+    "alt": "Tumalo Falls between rocky cliffs and pine forest, west of Bend",
+    "url": "https://www.pexels.com/photo/scenic-view-of-a-waterfall-in-oregon-5833984/",
+    "photographer": "Nick Wehrli",
+    "site": "Pexels",
+    "license": "Pexels License",
+    "date": "2026-11-30",
+    "kinds": [
+      "bg",
+      "tile",
+      "square"
+    ],
+    "position": "centre"
+  },
+  "city-or-salem": {
+    "file": "city-or-salem-2406392.jpeg",
+    "alt": "Cherry blossoms in front of the gold statue on top of the Oregon State Capitol in Salem",
+    "url": "https://www.pexels.com/photo/photo-of-gold-statue-on-top-of-concrete-building-2406392/",
+    "photographer": "Avery Nielsen-Webb",
+    "site": "Pexels",
+    "license": "Pexels License",
+    "date": "2026-11-30",
+    "kinds": [
+      "bg",
+      "tile",
+      "square"
+    ],
+    "position": "centre"
+  },
+  "city-or-eugene": {
+    "file": "city-or-eugene-18939618.jpeg",
+    "alt": "A sunlit path with wooden railings under green trees in Eugene",
+    "url": "https://www.pexels.com/photo/wooden-railings-and-green-trees-around-road-18939618/",
+    "photographer": "Tim Mossholder",
+    "site": "Pexels",
+    "license": "Pexels License",
+    "date": "2026-11-30",
+    "kinds": [
+      "bg",
+      "tile",
+      "square"
+    ],
+    "position": "centre"
   }
 }

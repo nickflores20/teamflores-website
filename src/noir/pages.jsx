@@ -960,7 +960,7 @@ export function CityPage({ cityKey }) {
             <h2>Buying or refinancing in {c.name}</h2>
             {c.intro.map((t) => <p key={t}>{rich(t)}</p>)}
 
-            <h2>Which county is {c.name} in?</h2>
+            <h2>{c.independent ? `Is ${c.name} in a county?` : `Which county is ${c.name} in?`}</h2>
             <p>{c.areasLead}</p>
             <ul className="n-list">{c.areas.map((a) => <li key={a}>{a}</li>)}</ul>
             <p><Pending>NICK: confirm the {c.name} areas you work in</Pending></p>

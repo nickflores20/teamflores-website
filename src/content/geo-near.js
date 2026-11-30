@@ -52,6 +52,19 @@ const NEAR = {
     'fort worth': 'tx-fort-worth', arlington: 'tx-fort-worth', 'north richland hills': 'tx-fort-worth', keller: 'tx-fort-worth', benbrook: 'tx-fort-worth', 'haltom city': 'tx-fort-worth',
     plano: 'tx-plano', frisco: 'tx-plano', allen: 'tx-plano', richardson: 'tx-plano', mckinney: 'tx-plano', 'the colony': 'tx-plano', carrollton: 'tx-plano',
   },
+  WA: {
+    seattle: 'wa-seattle', shoreline: 'wa-seattle', burien: 'wa-seattle', 'white center': 'wa-seattle', tukwila: 'wa-seattle', 'lake forest park': 'wa-seattle',
+    bellevue: 'wa-bellevue', redmond: 'wa-bellevue', kirkland: 'wa-bellevue', 'mercer island': 'wa-bellevue', issaquah: 'wa-bellevue', sammamish: 'wa-bellevue', newcastle: 'wa-bellevue',
+    tacoma: 'wa-tacoma', lakewood: 'wa-tacoma', 'university place': 'wa-tacoma', ruston: 'wa-tacoma', fife: 'wa-tacoma', puyallup: 'wa-tacoma', 'gig harbor': 'wa-tacoma',
+    spokane: 'wa-spokane', 'spokane valley': 'wa-spokane', 'liberty lake': 'wa-spokane', 'airway heights': 'wa-spokane', cheney: 'wa-spokane', mead: 'wa-spokane',
+    vancouver: 'wa-vancouver', camas: 'wa-vancouver', washougal: 'wa-vancouver', 'battle ground': 'wa-vancouver', 'salmon creek': 'wa-vancouver', 'hazel dell': 'wa-vancouver', orchards: 'wa-vancouver', ridgefield: 'wa-vancouver',
+  },
+  OR: {
+    portland: 'or-portland', gresham: 'or-portland', beaverton: 'or-portland', 'lake oswego': 'or-portland', milwaukie: 'or-portland', tigard: 'or-portland', 'happy valley': 'or-portland', hillsboro: 'or-portland',
+    bend: 'or-bend', redmond: 'or-bend', sisters: 'or-bend', sunriver: 'or-bend', tumalo: 'or-bend', 'la pine': 'or-bend',
+    salem: 'or-salem', keizer: 'or-salem', 'west salem': 'or-salem', monmouth: 'or-salem', independence: 'or-salem', turner: 'or-salem',
+    eugene: 'or-eugene', springfield: 'or-eugene', 'junction city': 'or-eugene', creswell: 'or-eugene',
+  },
 };
 export function nearPage(state, city) {
   const key = NEAR[state] && NEAR[state][String(city || '').trim().toLowerCase()];

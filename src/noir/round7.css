@@ -97,10 +97,10 @@
 .r-citylic { margin-top: 32px; }
 .r-cityart .n-qa { margin-top: 48px; }
 
-/* City heroes with a bright sky behind the breadcrumb (Los Angeles): a stronger left shade on desktop, so every line stays AA
+/* City heroes with a bright sky behind the breadcrumb (Los Angeles, Bellevue, Salem, Eugene): a stronger left shade on desktop, so every line stays AA
    (scripts/check-hero-contrast.mjs). Phones show the photo above the text, so they need nothing. */
 @media (min-width: 600px) {
-  .n-pagehero--skyfull:has(img[src*="city-ca-los-angeles"])::after { background:
+  .n-pagehero--skyfull:has(img[src*="city-ca-los-angeles"], img[src*="city-wa-bellevue"], img[src*="city-or-salem"], img[src*="city-or-eugene"])::after { background:
     linear-gradient(to top, rgba(0, 0, 0, 0.62) 0%, rgba(0, 0, 0, 0.36) 34%, rgba(0, 0, 0, 0) 64%),
     linear-gradient(to right, rgba(0, 0, 0, 0.74) 0%, rgba(0, 0, 0, 0.56) 32%, rgba(0, 0, 0, 0.2) 50%, rgba(0, 0, 0, 0) 64%); }
 }

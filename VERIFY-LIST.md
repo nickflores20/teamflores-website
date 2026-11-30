@@ -11,21 +11,19 @@ The build refuses to go live (SITE_LIVE=true) while any tag is left, and while m
 - **SUNNYHILL / COMPLIANCE: the intake keeps the old quote form's answer options, including self-estimated credit score ranges (Excellent 740+, Good 700-739, Average 660-699, Fair 600-659, Below 600) and down payment shares (0%, 3%, 3.5%, 5%, 10%, 15%, 20%, more than 20% down).** They are the visitor's own estimates, not stated requirements, on /get-started only (src/content/intake.js, INTAKE.md). Confirm they can stay.
 - **SUNNYHILL / COMPLIANCE: VERIFY BEFORE LAUNCH: confirm Henderson is a registered SunnyHill branch on NMLS.** The site shows the Henderson office of Nick Flores (871 Coronado Center Drive, Suite 200, Henderson, NV 89052) as his local office and uses it in the LocalBusiness schema. It is one value, `OFFICE_ADDRESS` in `src/config/office.js`: change it there, or set it to `null` to remove it everywhere.
 
-## Draft pages, noindex and unlinked (11)
+## Draft pages, noindex and unlinked (9)
 
 - /states/nevada/southern-highlands: kept as a file, out of menus, lists and the sitemap until its content is written and confirmed.
 - /get-started: kept as a file, out of menus, lists and the sitemap until its content is written and confirmed.
 - /states/tennessee: kept as a file, out of menus, lists and the sitemap until its content is written and confirmed.
 - /states/virginia: kept as a file, out of menus, lists and the sitemap until its content is written and confirmed.
-- /states/oregon: kept as a file, out of menus, lists and the sitemap until its content is written and confirmed.
 - /states/utah: kept as a file, out of menus, lists and the sitemap until its content is written and confirmed.
-- /states/washington: kept as a file, out of menus, lists and the sitemap until its content is written and confirmed.
 - /non-qm-loans: kept as a file, out of menus, lists and the sitemap until its content is written and confirmed.
 - /dscr-investor-loans: kept as a file, out of menus, lists and the sitemap until its content is written and confirmed.
 - /reno-mortgage-loan-officer: kept as a file, out of menus, lists and the sitemap until its content is written and confirmed.
 - /sparks-mortgage-loan-officer: kept as a file, out of menus, lists and the sitemap until its content is written and confirmed.
 
-## Nick Flores must answer (61)
+## Nick Flores must answer (72)
 
 - confirm you want this line on the site. It is widely credited to Joyce Meyer, so it is shown as a line Nick lives by, not as his own words  
   Pages: /
@@ -79,13 +77,13 @@ The build refuses to go live (SITE_LIVE=true) while any tag is left, and while m
   Pages: /states/virginia
 - add what you know about California, in your words  
   Pages: /states/california
-- add what you know about Oregon, in your words, so this page can be indexed. It is short on purpose until then  
+- add what you know about Oregon, in your words  
   Pages: /states/oregon
 - add what you know about Texas, in your words  
   Pages: /states/texas
 - add what you know about Utah, in your words, so this page can be indexed. It is short on purpose until then  
   Pages: /states/utah
-- add what you know about Washington, in your words, so this page can be indexed. It is short on purpose until then  
+- add what you know about Washington, in your words  
   Pages: /states/washington
 - confirm the Phoenix areas you work in  
   Pages: /states/arizona/phoenix
@@ -135,6 +133,28 @@ The build refuses to go live (SITE_LIVE=true) while any tag is left, and while m
   Pages: /states/texas/fort-worth
 - confirm the Plano areas you work in  
   Pages: /states/texas/plano
+- confirm the Seattle areas you work in  
+  Pages: /states/washington/seattle
+- confirm the Bellevue areas you work in  
+  Pages: /states/washington/bellevue
+- whether ARCH homebuyer help is open now  
+  Pages: /states/washington/bellevue
+- confirm the Tacoma areas you work in  
+  Pages: /states/washington/tacoma
+- confirm the Spokane areas you work in  
+  Pages: /states/washington/spokane
+- confirm the Vancouver areas you work in  
+  Pages: /states/washington/vancouver
+- confirm the Portland areas you work in  
+  Pages: /states/oregon/portland
+- which Portland programs are open now  
+  Pages: /states/oregon/portland
+- confirm the Bend areas you work in  
+  Pages: /states/oregon/bend
+- confirm the Salem areas you work in  
+  Pages: /states/oregon/salem
+- confirm the Eugene areas you work in  
+  Pages: /states/oregon/eugene
 - confirm the office and his exact title wording with SunnyHill compliance  
   Pages: /about
 - his background in his own words. No years of experience until he confirms them.  
@@ -161,7 +181,7 @@ The build refuses to go live (SITE_LIVE=true) while any tag is left, and while m
 - confirm this plain-words description of keeping your current loan  
   Pages: /
 - brand approval for the SunnyHill logo and the green palette taken from sunnyhillfinancial.com  
-  Pages: /, /buy-a-home, /first-time-buyer and 93 more
+  Pages: /, /buy-a-home, /first-time-buyer and 102 more
 - standard document checklist  
   Pages: /first-time-buyer, /fha-loans, /conventional-loans
 - current list of loan products  
@@ -245,7 +265,7 @@ The build refuses to go live (SITE_LIVE=true) while any tag is left, and while m
 - confirm which of these loan types are offered in Oregon  
   Pages: /states/oregon
 - confirm which Oregon programs SunnyHill takes part in  
-  Pages: /states/oregon
+  Pages: /states/oregon, /states/oregon/portland, /states/oregon/bend and 2 more
 - confirm which of these loan types are offered in Texas  
   Pages: /states/texas
 - confirm which Texas programs SunnyHill takes part in  
@@ -255,7 +275,7 @@ The build refuses to go live (SITE_LIVE=true) while any tag is left, and while m
 - confirm which of these loan types are offered in Washington  
   Pages: /states/washington
 - confirm which Washington programs SunnyHill takes part in  
-  Pages: /states/washington
+  Pages: /states/washington, /states/washington/seattle, /states/washington/bellevue and 3 more
 - confirm Fannie Mae and Freddie Mac wording  
   Pages: /learn/fha-vs-va-vs-conventional
 - which home equity products are offered  
@@ -286,13 +306,13 @@ The build refuses to go live (SITE_LIVE=true) while any tag is left, and while m
 - VERIFY COMPLIANCE: approve the selected-reviews wording  
   Pages: /, /buy-a-home, /first-time-buyer and 14 more
 - LOGO: confirm the size and placement of the HUD Equal Housing Opportunity logo (source in ASSETS.md)  
-  Pages: /, /buy-a-home, /first-time-buyer and 93 more
+  Pages: /, /buy-a-home, /first-time-buyer and 102 more
 - the Apply page this site links to was flagged for showing rate content, confirm it is approved to link  
-  Pages: /, /buy-a-home, /first-time-buyer and 93 more
+  Pages: /, /buy-a-home, /first-time-buyer and 102 more
 - confirm Utah Temporary Authority is still active on NMLS before launch  
-  Pages: /, /buy-a-home, /first-time-buyer and 93 more
+  Pages: /, /buy-a-home, /first-time-buyer and 102 more
 - rate and APR disclaimer area  
-  Pages: /, /buy-a-home, /first-time-buyer and 93 more
+  Pages: /, /buy-a-home, /first-time-buyer and 102 more
 - the intake keeps the old form&#x27;s self-estimate options, including credit score ranges and down payment shares (INTAKE.md). Confirm they can stay  
   Pages: /get-started
 - approve showing third-party reviews, and check the Zillow and Bankrate terms for displaying them  

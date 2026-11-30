@@ -160,7 +160,7 @@ export function buildSchema(route) {
         description:
           `Mortgage broker services from ${OFFICER.name}, ${OFFICER.title} at ${COMPANY.legalName}, for home buyers and homeowners in the states where he is licensed.`,
         // A city page adds its own city to the area served.
-        areaServed: [...areaServed(), ...(route.city ? [{ '@type': 'City', name: `${route.city.name}, ${route.city.code}`, containedInPlace: { '@type': 'AdministrativeArea', name: `${route.city.county}, ${stateName(route.city.code)}` } }] : [])],
+        areaServed: [...areaServed(), ...(route.city ? [{ '@type': 'City', name: `${route.city.name}, ${route.city.code}`, containedInPlace: { '@type': 'AdministrativeArea', name: route.city.independent ? stateName(route.city.code) : `${route.city.county}, ${stateName(route.city.code)}` } }] : [])],
         employee: { '@id': personId },
         // Nick's Henderson office, from the one OFFICE_ADDRESS value in src/config/office.js (the owner's decision, 11/28/2026).
         // VERIFY BEFORE LAUNCH: confirm Henderson is a registered SunnyHill branch on NMLS. Hours stay out until confirmed.

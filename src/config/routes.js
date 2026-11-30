@@ -61,7 +61,7 @@ export const ROUTES = [
     return { path: `/states/${STATE_INFO[code].slug}`, kind: 'state', code, sky: `sky-${code.toLowerCase()}`, title: placeT(`${name} Home Loans`), description: `Home loans in ${name} with Nick Flores of SunnyHill Financial: loan options, the state housing agency and regulator, and how to start.`, noindexAlways: !STATE_INFO[code].indexable };
   }),
   // City pages for the other licensed states, written one by one (src/content/city-pages.js). In the sitemap.
-  ...Object.entries(CITY_PAGES).map(([key, c]) => ({ path: cityPath(key), kind: 'city', key, title: homeT(c.name, c.code), description: c.description, sky: c.photo, city: { name: c.name, county: c.county, code: c.code } })),
+  ...Object.entries(CITY_PAGES).map(([key, c]) => ({ path: cityPath(key), kind: 'city', key, title: homeT(c.name, c.code), description: c.description, sky: c.photo, city: { name: c.name, county: c.county, code: c.code, independent: Boolean(c.independent) } })),
   // Round 6: the calculators hub and ten calculators, each on its own page.
   { path: '/calculators', kind: 'calculators', title: T('Mortgage Calculators'), description: 'Ten free mortgage calculators: affordability, payment, refinance, rent vs. buy, payoff, equity and more. Your numbers only, no rates filled in.' },
   ...CALC_ORDER.map((slug) => ({ path: calcPath(slug), kind: 'calc', calc: slug, title: fit(`${CALCS[slug].name.replace(/^./, (x) => x.toUpperCase())} | Nick Flores`, `${CALCS[slug].short} Calculator | Nick Flores`), description: `${CALCS[slug].line} An estimate from your own numbers, not a rate quote.` })),

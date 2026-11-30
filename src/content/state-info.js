@@ -100,6 +100,7 @@ export const STATE_INFO = {
   },
   OR: {
     slug: 'oregon',
+    indexable: true, // hub for its city pages (2026-11-30)
     programList: [
       { name: "Flex Lending", by: "Oregon Housing and Community Services", url: 'https://www.oregon.gov/ohcs/homeownership/homebuyers/Pages/flex-lending.aspx' },
       { name: "Oregon's Down Payment Assistance program", by: "Oregon Housing and Community Services", url: 'https://www.oregon.gov/ohcs/homeownership/homebuyers/Pages/down-payment-assistance.aspx' },
@@ -128,6 +129,7 @@ export const STATE_INFO = {
   },
   WA: {
     slug: 'washington',
+    indexable: true, // hub for its city pages (2026-11-30)
     programList: [
       { name: "Home Advantage", by: "the Washington State Housing Finance Commission", url: 'https://heretohome.org/loans/first-mortgage-programs/' },
       { name: "House Key Opportunity", by: "the Washington State Housing Finance Commission", url: 'https://heretohome.org/loans/first-mortgage-programs/' },
