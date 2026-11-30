@@ -11,17 +11,13 @@ The build refuses to go live (SITE_LIVE=true) while any tag is left, and while m
 - **SUNNYHILL / COMPLIANCE: the intake keeps the old quote form's answer options, including self-estimated credit score ranges (Excellent 740+, Good 700-739, Average 660-699, Fair 600-659, Below 600) and down payment shares (0%, 3%, 3.5%, 5%, 10%, 15%, 20%, more than 20% down).** They are the visitor's own estimates, not stated requirements, on /get-started only (src/content/intake.js, INTAKE.md). Confirm they can stay.
 - **SUNNYHILL / COMPLIANCE: VERIFY BEFORE LAUNCH: confirm Henderson is a registered SunnyHill branch on NMLS.** The site shows the Henderson office of Nick Flores (871 Coronado Center Drive, Suite 200, Henderson, NV 89052) as his local office and uses it in the LocalBusiness schema. It is one value, `OFFICE_ADDRESS` in `src/config/office.js`: change it there, or set it to `null` to remove it everywhere.
 
-## Draft pages, noindex and unlinked (15)
+## Draft pages, noindex and unlinked (11)
 
 - /states/nevada/southern-highlands: kept as a file, out of menus, lists and the sitemap until its content is written and confirmed.
 - /get-started: kept as a file, out of menus, lists and the sitemap until its content is written and confirmed.
-- /states/arizona: kept as a file, out of menus, lists and the sitemap until its content is written and confirmed.
-- /states/florida: kept as a file, out of menus, lists and the sitemap until its content is written and confirmed.
 - /states/tennessee: kept as a file, out of menus, lists and the sitemap until its content is written and confirmed.
 - /states/virginia: kept as a file, out of menus, lists and the sitemap until its content is written and confirmed.
-- /states/california: kept as a file, out of menus, lists and the sitemap until its content is written and confirmed.
 - /states/oregon: kept as a file, out of menus, lists and the sitemap until its content is written and confirmed.
-- /states/texas: kept as a file, out of menus, lists and the sitemap until its content is written and confirmed.
 - /states/utah: kept as a file, out of menus, lists and the sitemap until its content is written and confirmed.
 - /states/washington: kept as a file, out of menus, lists and the sitemap until its content is written and confirmed.
 - /non-qm-loans: kept as a file, out of menus, lists and the sitemap until its content is written and confirmed.
@@ -73,19 +69,19 @@ The build refuses to go live (SITE_LIVE=true) while any tag is left, and while m
   Pages: /reviews, /where-we-lend, /about, /disclosures-and-licenses
 - add what you know about Nevada, in your words  
   Pages: /states/nevada
-- add what you know about Arizona, in your words, so this page can be indexed. It is short on purpose until then  
+- add what you know about Arizona, in your words  
   Pages: /states/arizona
-- add what you know about Florida, in your words, so this page can be indexed. It is short on purpose until then  
+- add what you know about Florida, in your words  
   Pages: /states/florida
 - add what you know about Tennessee, in your words, so this page can be indexed. It is short on purpose until then  
   Pages: /states/tennessee
 - add what you know about Virginia, in your words, so this page can be indexed. It is short on purpose until then  
   Pages: /states/virginia
-- add what you know about California, in your words, so this page can be indexed. It is short on purpose until then  
+- add what you know about California, in your words  
   Pages: /states/california
 - add what you know about Oregon, in your words, so this page can be indexed. It is short on purpose until then  
   Pages: /states/oregon
-- add what you know about Texas, in your words, so this page can be indexed. It is short on purpose until then  
+- add what you know about Texas, in your words  
   Pages: /states/texas
 - add what you know about Utah, in your words, so this page can be indexed. It is short on purpose until then  
   Pages: /states/utah
@@ -154,7 +150,7 @@ The build refuses to go live (SITE_LIVE=true) while any tag is left, and while m
 - do you want a Sparks page? FACTS.md says to keep Reno and Sparks out of the site.  
   Pages: /sparks-mortgage-loan-officer
 
-## SunnyHill Financial must answer (59)
+## SunnyHill Financial must answer (64)
 
 - confirm the rate wording  
   Pages: /, /about
@@ -222,34 +218,44 @@ The build refuses to go live (SITE_LIVE=true) while any tag is left, and while m
   Pages: /states/nevada/southern-highlands
 - confirm which of these loan types are offered in Nevada  
   Pages: /states/nevada
+- confirm which Nevada programs SunnyHill takes part in  
+  Pages: /states/nevada
 - confirm whether SunnyHill is an approved lender for Nevada Housing Division programs  
   Pages: /states/nevada
 - confirm which of these loan types are offered in Arizona  
   Pages: /states/arizona
+- confirm which Arizona programs SunnyHill takes part in  
+  Pages: /states/arizona, /states/arizona/phoenix, /states/arizona/scottsdale and 4 more
 - confirm which of these loan types are offered in Florida  
   Pages: /states/florida
+- confirm which Florida programs SunnyHill takes part in  
+  Pages: /states/florida, /states/florida/miami, /states/florida/orlando and 3 more
 - confirm which of these loan types are offered in Tennessee  
+  Pages: /states/tennessee
+- confirm which Tennessee programs SunnyHill takes part in  
   Pages: /states/tennessee
 - confirm which of these loan types are offered in Virginia  
   Pages: /states/virginia
+- confirm which Virginia programs SunnyHill takes part in  
+  Pages: /states/virginia
 - confirm which of these loan types are offered in California  
   Pages: /states/california
+- confirm which California programs SunnyHill takes part in  
+  Pages: /states/california, /states/california/los-angeles, /states/california/san-diego and 4 more
 - confirm which of these loan types are offered in Oregon  
+  Pages: /states/oregon
+- confirm which Oregon programs SunnyHill takes part in  
   Pages: /states/oregon
 - confirm which of these loan types are offered in Texas  
   Pages: /states/texas
+- confirm which Texas programs SunnyHill takes part in  
+  Pages: /states/texas, /states/texas/houston, /states/texas/dallas and 4 more
 - confirm which of these loan types are offered in Utah  
   Pages: /states/utah
 - confirm which of these loan types are offered in Washington  
   Pages: /states/washington
-- confirm which Arizona programs SunnyHill takes part in  
-  Pages: /states/arizona/phoenix, /states/arizona/scottsdale, /states/arizona/mesa and 3 more
-- confirm which California programs SunnyHill takes part in  
-  Pages: /states/california/los-angeles, /states/california/san-diego, /states/california/san-francisco and 3 more
-- confirm which Florida programs SunnyHill takes part in  
-  Pages: /states/florida/miami, /states/florida/orlando, /states/florida/tampa and 2 more
-- confirm which Texas programs SunnyHill takes part in  
-  Pages: /states/texas/houston, /states/texas/dallas, /states/texas/austin and 3 more
+- confirm which Washington programs SunnyHill takes part in  
+  Pages: /states/washington
 - confirm Fannie Mae and Freddie Mac wording  
   Pages: /learn/fha-vs-va-vs-conventional
 - which home equity products are offered  

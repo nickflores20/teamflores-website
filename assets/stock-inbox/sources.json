@@ -750,10 +750,10 @@
     }
   },
   "city-nv-las-vegas": {
-    "file": "city-nv-las-vegas-17157385.jpeg",
-    "alt": "Las Vegas and The Strat tower below the Spring Mountains",
-    "url": "https://www.pexels.com/photo/las-vegas-cityscape-with-the-strat-17157385/",
-    "photographer": "Roberto Lee Cortes",
+    "file": "city-nv-las-vegas-18041018.jpeg",
+    "alt": "The Las Vegas Strip at dusk, with the Bellagio fountains and the lights of the Strip below the mountains",
+    "url": "https://www.pexels.com/photo/las-vegas-illuminated-at-dusk-18041018/",
+    "photographer": "Stephen Leonardi",
     "site": "Pexels",
     "license": "Pexels License",
     "date": "2026-11-30",
@@ -762,8 +762,7 @@
       "tile",
       "square"
     ],
-    "position": "centre",
-    "brightness": 1.08
+    "position": "centre"
   },
   "city-nv-henderson": {
     "file": "city-nv-henderson-23495784.jpeg",
@@ -901,10 +900,10 @@
     "position": "centre"
   },
   "city-az-chandler": {
-    "file": "city-az-chandler-15693249.jpeg",
-    "alt": "A footbridge over a canal beside homes in Chandler",
-    "url": "https://www.pexels.com/photo/bridge-above-canal-and-residential-buildings-in-tropical-landscape-15693249/",
-    "photographer": "Jonathan Meyer",
+    "file": "city-az-chandler-11471652.jpeg",
+    "alt": "Chandler from above on a clear day, with a freeway, neighborhoods and the mountains of the East Valley",
+    "url": "https://www.pexels.com/photo/aerial-photography-of-highway-between-towns-11471652/",
+    "photographer": "Anthony Simuel",
     "site": "Pexels",
     "license": "Pexels License",
     "date": "2026-11-30",
@@ -916,10 +915,10 @@
     "position": "centre"
   },
   "city-az-gilbert": {
-    "file": "city-az-gilbert-34356412.jpeg",
-    "alt": "Tall saguaros under a blue sky in Gilbert",
-    "url": "https://www.pexels.com/photo/majestic-saguaro-cacti-in-gilbert-arizona-landscape-34356412/",
-    "photographer": "Chuck Shields",
+    "file": "city-az-gilbert-11678127.jpeg",
+    "alt": "A citrus tree full of oranges in Gilbert, Arizona",
+    "url": "https://www.pexels.com/photo/tangerine-fruit-on-green-tree-11678127/",
+    "photographer": "Mark Stebnicki",
     "site": "Pexels",
     "license": "Pexels License",
     "date": "2026-11-30",
@@ -976,10 +975,10 @@
     "position": "centre"
   },
   "city-ca-san-jose": {
-    "file": "city-ca-san-jose-6654862.jpeg",
-    "alt": "San Jose and the Santa Clara Valley at sunset, with the hills behind",
-    "url": "https://www.pexels.com/photo/aerial-photography-of-city-buildings-under-a-bright-sun-6654862/",
-    "photographer": "KEHN HERMANO",
+    "file": "city-ca-san-jose-31019716.jpeg",
+    "alt": "A historic tower in San Jose against a clear blue sky",
+    "url": "https://www.pexels.com/photo/historic-tower-in-san-jose-against-blue-sky-31019716/",
+    "photographer": "Hassan Pasha",
     "site": "Pexels",
     "license": "Pexels License",
     "date": "2026-11-30",
@@ -988,7 +987,11 @@
       "tile",
       "square"
     ],
-    "position": "centre"
+    "position": "centre",
+    "crop": {
+      "top": 0.1,
+      "bottom": 0.52
+    }
   },
   "city-ca-sacramento": {
     "file": "city-ca-sacramento-29565376.jpeg",

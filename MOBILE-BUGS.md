@@ -75,3 +75,16 @@ widths. Nothing new was found by eye: the Texas city pages carry the Texas compl
 
 The Wave 2 pages were checked again on the live site after deploy (`screenshots/mobile/live-cities-wave-2/`): 0 issues on all 13 pages at
 360, 390 and 430.
+
+## City page fixes (2026-11-30)
+
+New hero photos for Las Vegas, San Jose, Chandler and Gilbert; the program wording on every state and city page; the rate quote section on
+the six Nevada city pages; and the Arizona, California, Florida and Texas state pages no longer noindex on their own. The sweep at 360x780,
+390x844 and 430x932 (touch, device pixel ratio 3) ran on all 38 changed pages (9 state pages, the 6 Nevada city pages and the 23 other city
+pages). Screens in `screenshots/mobile/fixes/`. 0 issues on every page at all three widths.
+
+`scripts/check-hero-contrast.mjs` now measures every city hero as well as the state heroes. It found one problem, fixed before deploy:
+
+| # | Bug | Where | Fix | Status |
+|---|---|---|---|---|
+| 23 | The breadcrumb over a bright sky was below AA on desktop (Los Angeles 3.9:1, the first new San Jose photo 3.6:1) | City heroes, 1440 | Los Angeles gets a stronger left shade (6.5:1). San Jose's photo was replaced with a deeper-sky one and cropped to the tower (10.9:1) | Fixed |

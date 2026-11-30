@@ -6,6 +6,12 @@ import sharp from 'sharp';
 
 const base = process.argv[2] || 'http://localhost:3200';
 const PAGES = ['arizona', 'california', 'florida', 'nevada', 'oregon', 'tennessee', 'texas', 'utah', 'virginia', 'washington'].map((s) => [`/states/${s}`, '.n-pagehero--skyfull']).concat([['/commercial-financing', '.c-hero']]);
+// Every city hero too (the photo city pages and the Nevada city pages). CITIES=0 skips them.
+if (process.env.CITIES !== '0') {
+  const { CITY_PAGES, cityPath } = await import('../src/content/city-pages.js');
+  for (const s of ['henderson', 'las-vegas', 'summerlin', 'north-las-vegas', 'reno', 'boulder-city']) PAGES.push([`/states/nevada/${s}`, '.n-pagehero--skyfull']);
+  for (const k of Object.keys(CITY_PAGES)) PAGES.push([cityPath(k), '.n-pagehero--skyfull']);
+}
 const lum = (r, g, b) => { const f = (v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; }; return 0.2126 * f(r) + 0.7152 * f(g) + 0.0722 * f(b); };
 let fails = 0;
 const browser = await chromium.launch();

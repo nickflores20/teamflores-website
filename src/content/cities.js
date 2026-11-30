@@ -43,7 +43,7 @@ export const CITY_ARTICLES = {
         { list: LOAN_LINKS },
       ] },
       { h: 'What homebuyer programs does Nevada run?', blocks: [
-        'The Nevada Housing Division runs Home Is Possible, with programs for first-time buyers, for buyers who are not first-time, for teachers and for veterans. Henderson buyers apply through a participating lender. The [Nevada down payment help page](/states/nevada/down-payment-help) explains how it works; the program sets the rules.',
+        'Home Is Possible is run by the Nevada Housing Division. Ask Nick whether it\'s available through SunnyHill for your situation. It has programs for first-time buyers, for buyers who are not first-time, for teachers and for veterans. The [Nevada down payment help page](/states/nevada/down-payment-help) explains how it works; the program sets the rules.',
       ] },
       { h: 'Can I meet Nick at the Henderson office?', blocks: [
         'Yes. Call (702) 497-6370 first so he is there when you arrive. The office card below has directions and a map that loads only when you ask for it. [[VERIFY: NICK: confirm whether visits are by appointment]]',
@@ -77,7 +77,7 @@ export const CITY_ARTICLES = {
         { list: LOAN_LINKS },
       ] },
       { h: 'Is there help with the down payment in Las Vegas?', blocks: [
-        'Nevada\'s statewide program is Home Is Possible, from the Nevada Housing Division. Its site lists Home Is Possible for first-time buyers, a version with no first-time requirement, Home Is Possible for Teachers, and a page for veterans. Read [down payment help in Nevada](/states/nevada/down-payment-help) before you talk with a participating lender.',
+        'Home Is Possible is run by the Nevada Housing Division. Ask Nick whether it\'s available through SunnyHill for your situation. Its site lists Home Is Possible for first-time buyers, a version with no first-time requirement, Home Is Possible for Teachers, and a page for veterans. Read [down payment help in Nevada](/states/nevada/down-payment-help) first.',
       ] },
     ],
   },
@@ -111,7 +111,7 @@ export const CITY_ARTICLES = {
         'They do. Summerlin homes belong to a community association, and many villages add their own association too. A lender counts those dues as part of your monthly housing cost, so ask your agent for the dues and the rules early. [[VERIFY: SUNNYHILL: how HOA dues are treated]]',
       ] },
       { h: 'What state programs can a Summerlin buyer look at?', blocks: [
-        'Home Is Possible, run by the Nevada Housing Division, applies across the state, including Summerlin: there are programs for first-time buyers, repeat buyers, teachers and veterans. The program decides who qualifies; [read how it works](/states/nevada/down-payment-help).',
+        'Home Is Possible is run by the Nevada Housing Division. Ask Nick whether it\'s available through SunnyHill for your situation. It applies across the state, including Summerlin: there are programs for first-time buyers, repeat buyers, teachers and veterans. The program decides who qualifies; [read how it works](/states/nevada/down-payment-help).',
       ] },
     ],
   },
@@ -145,7 +145,7 @@ export const CITY_ARTICLES = {
         { list: LOAN_LINKS },
       ] },
       { h: 'Which Nevada programs should I know by name?', blocks: [
-        'Home Is Possible, from the Nevada Housing Division, has a veterans page alongside its programs for first-time buyers, repeat buyers and teachers. Ask a participating lender whether one fits your loan; [this page explains the program](/states/nevada/down-payment-help).',
+        'Home Is Possible is run by the Nevada Housing Division. Ask Nick whether it\'s available through SunnyHill for your situation. It has a veterans page alongside its programs for first-time buyers, repeat buyers and teachers; [this page explains the program](/states/nevada/down-payment-help).',
       ] },
     ],
   },
@@ -176,7 +176,7 @@ export const CITY_ARTICLES = {
         { list: LOAN_LINKS },
       ] },
       { h: 'Does Home Is Possible cover Washoe County?', blocks: [
-        'Home Is Possible is the Nevada Housing Division\'s statewide homebuyer program. Its site names programs for first-time buyers, repeat buyers, teachers and veterans. Check the program\'s own pages for Washoe County details, and see [how the program works](/states/nevada/down-payment-help).',
+        'Home Is Possible is run by the Nevada Housing Division. Ask Nick whether it\'s available through SunnyHill for your situation. Its site names programs for first-time buyers, repeat buyers, teachers and veterans. Check the program\'s own pages for Washoe County details, and see [how the program works](/states/nevada/down-payment-help).',
       ] },
     ],
   },
@@ -210,7 +210,7 @@ export const CITY_ARTICLES = {
         { list: LOAN_LINKS },
       ] },
       { h: 'What Nevada homebuyer programs are there?', blocks: [
-        'The Nevada Housing Division names four Home Is Possible programs: first-time buyers, buyers who are not first-time, teachers, and veterans. A Boulder City buyer applies through a participating lender; [see how it works](/states/nevada/down-payment-help).',
+        'Home Is Possible is run by the Nevada Housing Division. Ask Nick whether it\'s available through SunnyHill for your situation. The division names four programs: first-time buyers, buyers who are not first-time, teachers, and veterans; [see how it works](/states/nevada/down-payment-help).',
       ] },
     ],
   },

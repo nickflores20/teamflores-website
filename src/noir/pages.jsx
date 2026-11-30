@@ -647,7 +647,7 @@ export function ArticlePage({ slug, draft = false }) {
           </div>
         </section>
       )}
-      {RATE_QUOTE_PAGES.includes(slug) && <RateQuote slug={slug} />}
+      {(RATE_QUOTE_PAGES.includes(slug) || NV_CITY_PHOTO[slug]) && <RateQuote slug={slug} />}
       <RelatedArticles slugs={LOAN_ARTICLES[slug]} />
       {LOAN_PAGES.includes(slug) && <LeyLineBanner />}
       <Band slug={slug} />
@@ -900,6 +900,20 @@ const STATE_LOANS = [['/fha-loans', 'FHA loans'], ['/va-loans', 'VA loans'], ['/
 export const STATE_SKY = { NV: 'sky-nv', AZ: 'sky-az', CA: 'sky-ca', FL: 'sky-fl', OR: 'sky-or', TN: 'sky-tn', TX: 'sky-tx', VA: 'sky-va', WA: 'sky-wa', UT: 'sky-ut' };
 
 // "Cities we serve": one photo card per city page, the city name over a soft dark fade at the bottom. The whole card is the link.
+// State homebuyer programs (state-info.js programList), each in the approved wording. Nothing may say or imply that Nick or SunnyHill offers
+// a program until SunnyHill confirms it (VERIFY-LIST.md).
+function ProgramList({ items }) {
+  return (
+    <ul className="n-list r-progs">
+      {items.map((p) => (
+        <li key={p.name}>
+          {p.name} is run by <a className="n-link" href={p.url} target="_blank" rel="noopener noreferrer">{p.by}</a>. Ask Nick whether it&apos;s available through SunnyHill for your situation.
+        </li>
+      ))}
+    </ul>
+  );
+}
+
 function CityCards({ items, label }) {
   return (
     <ul className="n-statecards r-citycards" aria-label={label}>
@@ -952,7 +966,8 @@ export function CityPage({ cityKey }) {
             <p><Pending>NICK: confirm the {c.name} areas you work in</Pending></p>
 
             <h2>Homebuyer programs in {state}</h2>
-            <p>{rich(c.programs)}</p>
+            <ProgramList items={[...(STATE_INFO[c.code].programList || []), ...(c.extraPrograms || [])]} />
+            {c.programsNote && <p>{rich(c.programsNote)}</p>}
             <p><Pending>SUNNYHILL: confirm which {state} programs SunnyHill takes part in</Pending></p>
 
             <h2>Loans Nick offers in {c.name}</h2>
@@ -1052,14 +1067,20 @@ export function StatePage({ code }) {
 
           <h2>Where can I find help from {name}?</h2>
           <p>
-            The state&apos;s housing finance agency is the <a className="n-link" href={info.agency.url} target="_blank" rel="noopener noreferrer">{info.agency.name}</a>.{' '}
-            {info.agency.programs && <>{info.agency.programs} <a className="n-link" href={info.agency.programsUrl} target="_blank" rel="noopener noreferrer">Read the programs</a>.</>}
+            The state&apos;s housing finance agency is the <a className="n-link" href={info.agency.url} target="_blank" rel="noopener noreferrer">{info.agency.name}</a>.
           </p>
           <p>
             Mortgage loan originators in {name} are licensed through the <a className="n-link" href={info.regulator.url} target="_blank" rel="noopener noreferrer">{info.regulator.name}</a>.
             You can check a license there and on <Ext href={NMLS_CONSUMER_ACCESS}>NMLS Consumer Access</Ext>.
           </p>
           <p><Pending>COMPLIANCE: confirm the {name} agency and regulator links are the right offices</Pending></p>
+          {info.programList && (
+            <>
+              <h2>Homebuyer programs in {name}</h2>
+              <ProgramList items={info.programList} />
+              <p><Pending>SUNNYHILL: confirm which {name} programs SunnyHill takes part in</Pending></p>
+            </>
+          )}
           {info.programs && info.programs.map((sec) => (
             <Fragment key={sec.h}>
               <h2>{sec.h}</h2>

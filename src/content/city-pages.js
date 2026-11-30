@@ -6,11 +6,10 @@
 // "Serving <City>" and shows no local street address.
 // Markup is the same as articles.js: [text](/path), [text](https://...), [[VERIFY: WHO: what]].
 
-// The state homebuyer programs, by their real names, each linked to the agency that runs it.
-const AZ_PROGRAMS = '[HOME+PLUS](https://homeplusaz.com/) is Arizona\'s statewide homebuyer program. The Arizona Industrial Development Authority runs it. The [Arizona Department of Housing](https://housing.az.gov/) lists more help.';
-const FL_PROGRAMS = 'The [Florida Housing Finance Corporation](https://www.floridahousing.org/programs/homebuyer-overview-page) runs the state\'s homebuyer programs. They include Florida Assist, HFA Preferred and the Florida Hometown Heroes program.';
-const TX_PROGRAMS = '[TDHCA](https://welcomehome.tdhca.texas.gov/programs) runs My First Texas Home and My Choice Texas Home. TDHCA is the Texas Department of Housing and Community Affairs. [TSAHC](https://www.tsahc.org/) runs Homes for Texas Heroes and Home Sweet Texas. TSAHC is the Texas State Affordable Housing Corporation.';
-const CA_PROGRAMS = '[CalHFA](https://www.calhfa.ca.gov/homebuyer/programs/) is the California Housing Finance Agency. Its programs include the [MyHome Assistance Program](https://www.calhfa.ca.gov/homebuyer/programs/myhome.htm) and Dream For All.';
+// Program names come from state-info.js (programList), shown with the wording: '<Program> is run by <agency>. Ask Nick whether it's
+// available through SunnyHill for your situation.' Nothing here may say or imply that Nick or SunnyHill offers a program.
+// Maricopa County pages add Home in Five Advantage.
+const HOME_IN_FIVE = { name: 'Home in Five Advantage', by: 'the Industrial Development Authority of Maricopa County', url: 'https://homein5advantage.com/' };
 
 export const CITY_PAGES = {
   // ───────────── Arizona ─────────────
@@ -24,7 +23,7 @@ export const CITY_PAGES = {
     ],
     areasLead: 'Phoenix is the seat of Maricopa County. Buyers often ask about these parts of the city:',
     areas: ['Arcadia, below Camelback Mountain on the east side.', 'Ahwatukee Foothills, south of South Mountain Park.', 'Desert Ridge, in the far north near Loop 101.', 'Laveen, the southwest village with newer subdivisions.', 'The Willo Historic District, with older homes near downtown.'],
-    programs: `${AZ_PROGRAMS} Maricopa County buyers can also ask about Home in Five Advantage, a program from the county's industrial development authorities.`,
+    extraPrograms: [HOME_IN_FIVE],
     loansLead: 'FHA and conventional loans come up most with Phoenix buyers, and veterans should add VA to the list. Each loan has its own guide:',
     faqs: [
       { q: 'Does it matter if a Phoenix home has a pool?', a: 'It can. An appraiser looks at the pool\'s condition, and an FHA or VA appraisal also checks it for safety. Tell Nick early if the home you want has one, so nothing surprises you during the appraisal.' },
@@ -46,7 +45,7 @@ export const CITY_PAGES = {
     ],
     areasLead: 'Scottsdale is in Maricopa County, east of Phoenix. Areas buyers ask about:',
     areas: ['Old Town Scottsdale, the walkable center with the arts district.', 'McCormick Ranch, a planned community with lakes and paths.', 'Gainey Ranch, a gated community built around a golf club.', 'DC Ranch, in the north near the McDowell Mountains.', 'The McDowell Sonoran Preserve, the desert open space along the city\'s north and east.'],
-    programs: `${AZ_PROGRAMS} Some programs set limits on price or income, so ask whether one fits a Scottsdale purchase before you count on it.`,
+    extraPrograms: [HOME_IN_FIVE], programsNote: 'Some programs set limits on price or income, so ask whether one fits a Scottsdale purchase before you count on it.',
     loansLead: 'Many Scottsdale purchases start with a jumbo or conventional comparison. Every loan Nick offers is listed here:',
     faqs: [
       { q: 'When does a Scottsdale home need a jumbo loan?', a: 'When the loan amount is above the conforming limit for Maricopa County. Nick checks the current limit for your county and tells you which side of it your loan falls on.' },
@@ -68,7 +67,7 @@ export const CITY_PAGES = {
     ],
     areasLead: 'Mesa is in Maricopa County, in the East Valley. Areas buyers ask about include:',
     areas: ['Downtown Mesa, along Main Street and the light rail.', 'Dobson Ranch, a planned community in west Mesa.', 'Las Sendas, in the foothills of the Usery Mountains.', 'Eastmark, a newer community in southeast Mesa.', 'The Salt River and Red Mountain, at the city\'s northeast edge.'],
-    programs: `${AZ_PROGRAMS} Home in Five Advantage, from the Maricopa County industrial development authorities, is another name to ask about.`,
+    extraPrograms: [HOME_IN_FIVE],
     loansLead: 'These are the loans Nick offers to Mesa buyers and owners, each with a plain guide:',
     faqs: [
       { q: 'Is Mesa a good place for a first home?', a: 'Nick cannot tell you where to buy, but he can show you what each loan needs. Mesa has older homes and new builds, and the loan you choose can affect which ones fit.' },
@@ -90,7 +89,7 @@ export const CITY_PAGES = {
     ],
     areasLead: 'Tucson is the seat of Pima County. Nearby areas buyers ask about:',
     areas: ['Sam Hughes, the historic neighborhood next to the University of Arizona.', 'Armory Park, one of the older districts south of downtown.', 'The Catalina Foothills, in unincorporated Pima County to the north.', 'Rita Ranch, on the southeast side near Davis-Monthan.', 'Oro Valley and Marana, separate towns northwest of the city.'],
-    programs: `${AZ_PROGRAMS} Pima County and the City of Tucson have also run local programs through their industrial development authorities. [[VERIFY: NICK: which Tucson programs are open now]]`,
+    programsNote: 'Pima County and the City of Tucson have also run local programs through their industrial development authorities. [[VERIFY: NICK: which Tucson programs are open now]]',
     loansLead: 'VA, FHA and conventional loans are all available to Tucson buyers. Read each guide here:',
     faqs: [
       { q: 'How does a VA loan work near Davis-Monthan?', a: 'The same way it works anywhere: VA backs the loan and a lender makes it, for eligible veterans, service members and some surviving spouses. Your first step is the Certificate of Eligibility.' },
@@ -112,7 +111,7 @@ export const CITY_PAGES = {
     ],
     areasLead: 'Chandler is in Maricopa County, south of Tempe. Buyers ask about these areas:',
     areas: ['Downtown Chandler, around the historic square.', 'Ocotillo, a lake community in the south.', 'Fulton Ranch, in the southeast of the city.', 'Sun Groves, with homes near Loop 202.', 'Sun Lakes, an age-restricted community just to the south.'],
-    programs: `${AZ_PROGRAMS} Home in Five Advantage, run by the Maricopa County industrial development authorities, may also apply to a Chandler home.`,
+    extraPrograms: [HOME_IN_FIVE],
     loansLead: 'Chandler buyers and owners can read about every loan Nick offers:',
     faqs: [
       { q: 'I am relocating to Chandler for a job. Can I start before I move?', a: 'Yes. You can start the application from anywhere. An offer letter for the new job helps, so have it ready when you call.' },
@@ -134,7 +133,7 @@ export const CITY_PAGES = {
     ],
     areasLead: 'Gilbert is in Maricopa County, between Mesa and Chandler. Areas buyers ask about:',
     areas: ['The Heritage District, the town\'s original downtown.', 'Agritopia, a neighborhood built around an urban farm.', 'Val Vista Lakes, with homes around man-made lakes.', 'Power Ranch, in the southeast of town.', 'Seville, a golf community in the far south.'],
-    programs: `${AZ_PROGRAMS} Gilbert buyers can also ask about Home in Five Advantage from the Maricopa County industrial development authorities.`,
+    extraPrograms: [HOME_IN_FIVE],
     loansLead: 'Every loan Nick offers in Gilbert has a plain guide:',
     faqs: [
       { q: 'How does selling my old home help me buy in Gilbert?', a: 'The equity you take from the sale can go toward the new down payment. If the sale closes after the purchase, ask Nick how lenders treat that timing.' },
@@ -157,7 +156,7 @@ export const CITY_PAGES = {
     ],
     areasLead: 'The City of Los Angeles is in Los Angeles County, alongside many separate cities. Neighborhoods buyers ask about:',
     areas: ['Silver Lake, in the hills northwest of downtown.', 'Highland Park, in Northeast Los Angeles.', 'Eagle Rock, next to Highland Park and Glendale.', 'Westchester, near the coast by LAX.', 'Sherman Oaks, in the San Fernando Valley.'],
-    programs: `${CA_PROGRAMS} Each program sets who qualifies, and some require a homebuyer education class first.`,
+    programsNote: 'Each program sets who qualifies, and some require a homebuyer education class first.',
     loansLead: 'Jumbo and conventional loans are common here, and FHA and VA are options too. Read about each:',
     faqs: [
       { q: 'Is my home in the City of Los Angeles or another city?', a: 'Check the property records. Places like Santa Monica, Culver City and Glendale are separate cities inside Los Angeles County, even though they share the area.' },
@@ -179,7 +178,7 @@ export const CITY_PAGES = {
     ],
     areasLead: 'San Diego is the seat of San Diego County. Areas buyers ask about include:',
     areas: ['North Park, east of Balboa Park.', 'Clairemont, a mid-century neighborhood north of Mission Bay.', 'Point Loma, on the peninsula west of the bay.', 'Mira Mesa, in the north near the Miramar air station.', 'La Jolla, the coastal community in the northwest of the city.'],
-    programs: `${CA_PROGRAMS} San Diego buyers who served can combine some state programs with a VA loan; the program decides.`,
+    programsNote: 'San Diego buyers who served can combine some state programs with a VA loan; the program decides.',
     loansLead: 'Every loan Nick offers in San Diego, starting with VA, has its own guide:',
     faqs: [
       { q: 'I just got orders to San Diego. When should I call?', a: 'As early as you can. Tell Nick your report date, and he will plan the Certificate of Eligibility, the appraisal and closing around it.' },
@@ -201,7 +200,7 @@ export const CITY_PAGES = {
     ],
     areasLead: 'San Francisco is a consolidated city and county: the City and County of San Francisco. Neighborhoods buyers ask about:',
     areas: ['The Sunset District, west of Golden Gate Park.', 'The Richmond District, north of the park.', 'Noe Valley, south of the Castro.', 'Bernal Heights, on the hill south of the Mission.', 'The Excelsior, in the southern part of the city.'],
-    programs: `${CA_PROGRAMS} The city runs its own programs too; check the program's rules before you plan on one.`,
+    programsNote: "The city runs its own programs too; check the program's rules before you plan on one.",
     loansLead: 'Here is every loan Nick offers for a San Francisco home:',
     faqs: [
       { q: 'Can I get a loan for a tenancy-in-common unit?', a: 'A tenancy in common is owned differently from a condo, and fewer lenders offer loans for it. Ask Nick early whether one is available for the unit you like.' },
@@ -223,7 +222,7 @@ export const CITY_PAGES = {
     ],
     areasLead: 'San Jose is the seat of Santa Clara County. Areas buyers ask about include:',
     areas: ['Willow Glen, with tree-lined streets southwest of downtown.', 'The Rose Garden, near the Municipal Rose Garden.', 'Almaden Valley, in the south of the city.', 'Evergreen, in the eastern foothills.', 'Berryessa, in the northeast.'],
-    programs: `${CA_PROGRAMS} Santa Clara County buyers should check each program's price and income rules first.`,
+    programsNote: "Santa Clara County buyers should check each program's price and income rules first.",
     loansLead: 'San Jose buyers and owners can compare every loan Nick offers:',
     faqs: [
       { q: 'Can stock income from my job help me qualify?', a: 'It can, when it has a history and is likely to continue. Lenders usually want to see past vesting and statements. Ask Nick what yours would need.' },
@@ -245,7 +244,7 @@ export const CITY_PAGES = {
     ],
     areasLead: 'Sacramento is the state capital and the seat of Sacramento County. Neighborhoods buyers ask about:',
     areas: ['Land Park, around William Land Park.', 'East Sacramento, near McKinley Park.', 'Midtown, the walkable grid east of downtown.', 'Natomas, in the north of the city.', 'The Pocket and Greenhaven, along the river in the south.'],
-    programs: `${CA_PROGRAMS} Those programs can be a good fit for a first home in Sacramento; the agency sets the rules.`,
+    programsNote: 'Those programs can be a good fit for a first home in Sacramento; the agency sets the rules.',
     loansLead: 'All of the loans Nick offers in Sacramento are below, each with a guide:',
     faqs: [
       { q: 'Can I use CalHFA help with an FHA loan in Sacramento?', a: 'Some CalHFA programs pair with FHA first mortgages. The agency decides which combinations are allowed, and a participating lender has to offer them.' },
@@ -267,7 +266,7 @@ export const CITY_PAGES = {
     ],
     areasLead: 'Irvine is in Orange County, south of Tustin. Villages buyers ask about include:',
     areas: ['Woodbridge, around its two lakes.', 'Northwood, in the north of the city.', 'Turtle Rock, in the hills near the university.', 'Quail Hill, along the I-405.', 'The Great Park Neighborhoods, around the Orange County Great Park.'],
-    programs: `${CA_PROGRAMS} Orange County homes can be above some program limits; ask before you plan on one.`,
+    programsNote: 'Orange County homes can be above some program limits; ask before you plan on one.',
     loansLead: 'Here are the loans Nick offers for an Irvine home, each explained:',
     faqs: [
       { q: 'What is Mello-Roos, and does it affect my Irvine loan?', a: 'Mello-Roos is a special tax that some communities use to pay for roads, schools and parks. A lender counts it in your monthly cost. Your agent can find out whether a home has one.' },
@@ -290,7 +289,7 @@ export const CITY_PAGES = {
     ],
     areasLead: 'Miami is the seat of Miami-Dade County. Neighborhoods buyers ask about:',
     areas: ['Brickell, the high-rise district south of the Miami River.', 'Coconut Grove, along Biscayne Bay.', 'Little Havana, west of downtown.', 'Edgewater, on the bay north of downtown.', 'Kendall, in unincorporated Miami-Dade to the southwest.'],
-    programs: `${FL_PROGRAMS} Miami buyers can ask about these by name and check each one's rules with the agency.`,
+    programsNote: "Miami buyers can ask about these by name and check each one's rules with the agency.",
     loansLead: 'Every loan Nick offers for a Miami home, with a guide for each:',
     faqs: [
       { q: 'Why does the condo building matter for my Miami loan?', a: 'Lenders review the building, not just the unit: its budget, its reserves and any open repairs. Some loans are not available in buildings that fall short. Ask for the association documents early.' },
@@ -312,7 +311,7 @@ export const CITY_PAGES = {
     ],
     areasLead: 'Orlando is the seat of Orange County, in Central Florida. Areas buyers ask about include:',
     areas: ['College Park, with older homes around its lakes.', 'Baldwin Park, built on the site of a former naval training center.', 'Lake Nona, a planned community in the southeast.', 'Thornton Park, east of downtown near Lake Eola.', 'Winter Park, the separate city just to the north.'],
-    programs: `${FL_PROGRAMS} Orlando first-time buyers in particular should ask which of these fit their loan.`,
+    programsNote: 'Orlando first-time buyers in particular should ask which of these fit their loan.',
     loansLead: 'Here is each loan Nick offers in Orlando:',
     faqs: [
       { q: 'Should I use the builder\'s lender for a new Orlando home?', a: 'You can compare. A builder may offer incentives tied to its own lender, so line the offers up side by side, including the costs, before you decide.' },
@@ -334,7 +333,7 @@ export const CITY_PAGES = {
     ],
     areasLead: 'Tampa is the seat of Hillsborough County, on Tampa Bay. Areas buyers ask about:',
     areas: ['Hyde Park, near Bayshore Boulevard.', 'Seminole Heights, with older bungalows north of downtown.', 'Ybor City, the historic district east of downtown.', 'New Tampa, the newer area in the north of the city.', 'Westchase, in unincorporated Hillsborough County to the northwest.'],
-    programs: `${FL_PROGRAMS} Tampa buyers who served may also want to compare these with a VA loan.`,
+    programsNote: 'Tampa buyers who served may also want to compare these with a VA loan.',
     loansLead: 'Tampa buyers can compare every loan Nick offers:',
     faqs: [
       { q: 'How do I use a VA loan near MacDill?', a: 'Start with your Certificate of Eligibility, then tell Nick your report date. VA backs the loan; a lender makes it, and the home must meet VA property standards.' },
@@ -356,7 +355,7 @@ export const CITY_PAGES = {
     ],
     areasLead: 'Jacksonville and Duval County share one consolidated government. Areas buyers ask about:',
     areas: ['Riverside and Avondale, historic neighborhoods along the river.', 'San Marco, across the river from downtown.', 'Mandarin, in the south along the St. Johns.', 'The Southside, with newer communities near the Town Center.', 'Jacksonville Beach, a separate city on the coast.'],
-    programs: `${FL_PROGRAMS} Ask whether any of them work alongside the loan you plan to use in Duval County.`,
+    programsNote: 'Ask whether any of them work alongside the loan you plan to use in Duval County.',
     loansLead: 'All of Nick\'s loan options for a Jacksonville home are here:',
     faqs: [
       { q: 'Can I use VA again if I used it at my last duty station?', a: 'Often, yes. It depends on whether your entitlement was restored or how much remains. Nick can review your Certificate of Eligibility with you.' },
@@ -378,7 +377,7 @@ export const CITY_PAGES = {
     ],
     areasLead: 'Fort Lauderdale is the seat of Broward County. Neighborhoods buyers ask about include:',
     areas: ['Las Olas Isles, along the canals off Las Olas Boulevard.', 'Victoria Park, east of downtown.', 'Rio Vista, south of the New River.', 'Coral Ridge, in the northeast near the beach.', 'Flagler Village, north of downtown.'],
-    programs: `${FL_PROGRAMS} Broward buyers should check each program's price and income limits before counting on one.`,
+    programsNote: "Broward buyers should check each program's price and income limits before counting on one.",
     loansLead: 'Every loan Nick offers in Fort Lauderdale has its own guide:',
     faqs: [
       { q: 'Does a seawall affect my Fort Lauderdale loan?', a: 'It can come up in the inspection and appraisal. Ask the seller about the seawall\'s condition and any repair plans early.' },
@@ -401,7 +400,7 @@ export const CITY_PAGES = {
     ],
     areasLead: 'Houston is the seat of Harris County, and parts of the city reach into neighboring counties. Areas buyers ask about:',
     areas: ['The Heights, with bungalows north of downtown.', 'Montrose, west of downtown.', 'Meyerland, in the southwest along Brays Bayou.', 'Kingwood, in the far northeast.', 'Clear Lake, near NASA\'s Johnson Space Center.'],
-    programs: `${TX_PROGRAMS} Houston buyers can ask Nick which programs a participating lender offers for their loan.`,
+    programsNote: 'Houston buyers can ask Nick which programs a participating lender offers for their loan.',
     loansLead: 'These are Nick\'s loan options for a Houston home:',
     faqs: [
       { q: 'What is a MUD tax on a Houston home?', a: 'A municipal utility district builds water and sewer service for a neighborhood and charges a tax for it. It shows up on the tax bill, and a lender counts it.' },
@@ -423,7 +422,7 @@ export const CITY_PAGES = {
     ],
     areasLead: 'Dallas is the seat of Dallas County, and it reaches into Collin, Denton, Kaufman and Rockwall counties. Areas buyers ask about:',
     areas: ['Lakewood, near White Rock Lake.', 'Lake Highlands, northeast of the lake.', 'The Bishop Arts District, in North Oak Cliff.', 'Preston Hollow, in north Dallas.', 'Uptown, just north of downtown.'],
-    programs: `${TX_PROGRAMS} Dallas buyers should confirm which of these a participating lender can offer.`,
+    programsNote: 'Dallas buyers should confirm which of these a participating lender can offer.',
     loansLead: 'Each loan Nick offers for a Dallas home is listed here:',
     faqs: [
       { q: 'What is a Texas homestead exemption?', a: 'It lowers the taxable value of the home you live in. You apply with the county appraisal district after you buy.' },
@@ -445,7 +444,7 @@ export const CITY_PAGES = {
     ],
     areasLead: 'Austin is the seat of Travis County, and the city also reaches into Williamson and Hays counties. Areas buyers ask about:',
     areas: ['Hyde Park, near the University of Texas.', 'Travis Heights, south of Lady Bird Lake.', 'Mueller, built on the site of the old airport.', 'East Austin, east of I-35.', 'Circle C Ranch, in the southwest.'],
-    programs: `${TX_PROGRAMS} Ask which ones fit an Austin purchase; the programs set their own limits.`,
+    programsNote: 'Ask which ones fit an Austin purchase; the programs set their own limits.',
     loansLead: 'Austin buyers can read about every loan Nick offers:',
     faqs: [
       { q: 'Can my bonus or stock count as income in Austin?', a: 'It can, with a history and documents showing it is likely to continue. Nick tells you exactly what a lender will ask for.' },
@@ -467,7 +466,7 @@ export const CITY_PAGES = {
     ],
     areasLead: 'San Antonio is the seat of Bexar County. Areas buyers ask about include:',
     areas: ['King William, the historic district south of downtown.', 'Monte Vista, with older homes north of downtown.', 'Stone Oak, in the far north of the city.', 'Alamo Heights, a separate city surrounded by San Antonio.', 'The River Walk area downtown.'],
-    programs: `${TX_PROGRAMS} San Antonio veterans can ask how these work alongside a VA loan.`,
+    programsNote: 'San Antonio veterans can ask how these work alongside a VA loan.',
     loansLead: 'San Antonio buyers and owners can compare these loans:',
     faqs: [
       { q: 'How does a VA loan work near Joint Base San Antonio?', a: 'The same way as anywhere: VA backs the loan for eligible veterans and service members, and a lender makes it. Start with your Certificate of Eligibility.' },
@@ -489,7 +488,7 @@ export const CITY_PAGES = {
     ],
     areasLead: 'Fort Worth is the seat of Tarrant County. Areas buyers ask about:',
     areas: ['Fairmount, a historic district south of downtown.', 'Arlington Heights, west of the Cultural District.', 'Tanglewood, in the southwest.', 'The Near Southside, around Magnolia Avenue.', 'Alliance, the growing area in the far north.'],
-    programs: `${TX_PROGRAMS} Fort Worth buyers should ask a participating lender which ones fit.`,
+    programsNote: 'Fort Worth buyers should ask a participating lender which ones fit.',
     loansLead: 'Every loan Nick offers for a Fort Worth home is below:',
     faqs: [
       { q: 'Are new homes in north Fort Worth in special tax districts?', a: 'Many are in districts that charge their own tax for roads and utilities. Ask for the total tax rate for the address before you compare loans.' },
@@ -511,7 +510,7 @@ export const CITY_PAGES = {
     ],
     areasLead: 'Plano is mostly in Collin County, with a small part in Denton County. Areas buyers ask about:',
     areas: ['Legacy West, the mixed-use district in west Plano.', 'Willow Bend, near the Shops at Willow Bend.', 'Downtown Plano, the historic center by the rail station.', 'Deerfield, a planned neighborhood in west Plano.', 'Arbor Hills Nature Preserve, the open space in the west.'],
-    programs: `${TX_PROGRAMS} Plano buyers can ask whether any of these fit their price range.`,
+    programsNote: 'Plano buyers can ask whether any of these fit their price range.',
     loansLead: 'Here are the loans Nick offers for a Plano home:',
     faqs: [
       { q: 'Can a relocation package help with my Plano purchase?', a: 'Some employers cover closing costs or help sell your old home. Bring the package details so Nick can account for them.' },

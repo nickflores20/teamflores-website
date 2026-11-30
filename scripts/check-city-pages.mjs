@@ -13,7 +13,10 @@ const NV = ['henderson', 'las-vegas', 'summerlin', 'north-las-vegas', 'reno', 'b
 const sitemap = fs.readFileSync('dist/sitemap.xml', 'utf8');
 const { CITY_PAGES, cityPath } = await import('../src/content/city-pages.js');
 const { NICK_LICENSES } = await import('../src/config/site.js');
-const STATE = { AZ: 'Arizona', CA: 'California', FL: 'Florida', NV: 'Nevada', TX: 'Texas' };
+const STATE = { AZ: 'Arizona', CA: 'California', FL: 'Florida', NV: 'Nevada', OR: 'Oregon', TN: 'Tennessee', TX: 'Texas', VA: 'Virginia', WA: 'Washington' };
+const flat = (t) => t.replace(/\s+([.,;:])/g, '$1');
+const ASK = "Ask Nick whether it's available through SunnyHill for your situation.";
+const { STATE_INFO } = await import('../src/content/state-info.js');
 const LOANS = ['/fha-loans', '/va-loans', '/conventional-loans', '/jumbo-loans', '/refinance', '/rate-and-term-refinance', '/va-refinance', '/cash-out-refinance'];
 
 let fail = 0;
@@ -24,7 +27,9 @@ const own = (html) => {
   const main = (html.match(/<main[\s\S]*<\/main>/) || [''])[0];
   const article = ((main.match(/<article[^>]*>[\s\S]*?<\/article>/) || [''])[0]).replace(/<ol class="n-steplist[\s\S]*?<\/ol>/g, '').replace(/<span class="n-pending[\s\S]*?<\/span>/g, '')
     // the Texas complaint notice is required wording, the same on every Texas page
-    .replace(/<p class="n-txnotice">[\s\S]*?<\/p>/g, '');
+    .replace(/<p class="n-txnotice">[\s\S]*?<\/p>/g, '')
+    // the state program list is required wording too ("<Program> is run by <agency>. Ask Nick whether ..."), the same on every page in a state
+    .replace(/<ul class="n-list r-progs">[\s\S]*?<\/ul>/g, '');
   const lead = (main.match(/<p class="n-pagehero__lead">([\s\S]*?)<\/p>/) || ['', ''])[1];
   return text(`${lead} . ${article.replace(/<\/(p|li|dt|dd|h2|h3)>/g, ' . ')}`);
 };
@@ -58,7 +63,8 @@ for (const [key, c] of Object.entries(CITY_PAGES)) {
   ok(`${p}: BreadcrumbList`, /"@type":"BreadcrumbList"/.test(html) && html.includes(`"name":"${c.name}"`));
   ok(`${p}: areaServed names ${c.name}, ${c.code}`, html.includes(`"@type":"City","name":"${c.name}, ${c.code}"`));
   ok(`${p}: names ${c.county}`, t.includes(c.county));
-  ok(`${p}: links 2 nearby city pages and the state page`, c.near.every((k) => main.includes(`href="${cityPath(k)}"`)) && main.includes(`href="/states/${STATE[c.code].toLowerCase()}"`));
+  ok(`${p}: links 2 nearby city pages and the state page`, c.near.every((k) => main.includes(`href="${cityPath(k)}"`)) && main.includes(`href="/states/${STATE_INFO[c.code].slug}"`));
+  ok(`${p}: every state program in the approved wording`, STATE_INFO[c.code].programList.every((g) => flat(t).includes(`${g.name} is run by ${g.by}. ${ASK}`)));
   ok(`${p}: links every loan page`, LOANS.every((l) => main.includes(`href="${l}"`)));
   ok(`${p}: both calculators and a Learn article`, main.includes('href="/calculators/mortgage-payment"') && main.includes('href="/calculators/home-affordability"') && /href="\/learn\/[a-z-]+"/.test(main));
   ok(`${p}: 4 local questions`, (main.match(/<div class="n-qa__item">/g) || []).length === 4);
@@ -69,6 +75,26 @@ for (const [key, c] of Object.entries(CITY_PAGES)) {
   ok(`${p}: hero photo`, html.includes(`/stock/${c.photo}-bg-`) && html.includes(`<link rel="preload" as="image" type="image/avif"`));
   ok(`${p}: no dollar figure, percentage or rate`, !/\$\s?\d|\d\s?%|\bpercent\b|\bAPR\b|interest rate of/i.test(own(html)));
   ok(`${p}: noindex while mock mode is on`, /<meta name="robots" content="noindex/.test(html));
+}
+
+// Nevada city pages: the rate quote section and the program wording
+for (const p of NV) {
+  const t = text((fs.readFileSync(file(p), 'utf8').match(/<main[\s\S]*<\/main>/) || [''])[0]);
+  ok(`${p}: Get a rate quote`, t.includes('Get a rate quote'));
+  ok(`${p}: program wording`, flat(t).includes(`Home Is Possible is run by the Nevada Housing Division. ${ASK}`));
+}
+// State pages: the program list in the approved wording, and no page-level noindex on a state with city pages
+for (const [code, info] of Object.entries(STATE_INFO)) {
+  const p = `/states/${info.slug}`;
+  const t = text((fs.readFileSync(file(p), 'utf8').match(/<main[\s\S]*<\/main>/) || [''])[0]);
+  if (info.programList) ok(`${p}: every state program in the approved wording`, info.programList.every((g) => flat(t).includes(`${g.name} is run by ${g.by}. ${ASK}`)));
+  const hasCities = Object.values(CITY_PAGES).some((c) => c.code === code);
+  if (hasCities) ok(`${p}: no page-level noindex (hub for its city pages)`, info.indexable === true);
+}
+// Never say or imply that Nick or SunnyHill offers a state program
+for (const p of [...pages, ...Object.values(STATE_INFO).map((i) => `/states/${i.slug}`)]) {
+  const t = text((fs.readFileSync(file(p), 'utf8').match(/<main[\s\S]*<\/main>/) || [''])[0]);
+  ok(`${p}: no claim that Nick or SunnyHill offers a state program`, !/(SunnyHill|Nick) (offers|participates in|is a participating lender for|is approved for) (HOME\+PLUS|Home in Five|CalHFA|MyHome|Dream For All|Florida Assist|HFA Preferred|Hometown Heroes|My First Texas|My Choice Texas|Homes for Texas|Home Sweet Texas|Home Advantage|House Key|Flex Lending|Great Choice|Homeownership for Heroes|Home Is Possible|the Down Payment|the Closing Cost|the Plus Second)/i.test(t));
 }
 
 // 3. links
