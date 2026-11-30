@@ -50,3 +50,16 @@ at 1440, 430, 390 and 360: no layout shift, and Get started stays above the bott
 | 18 | With a detected state, the "We guessed Arizona. Change." note by the label wrapped and pushed the field and button down 56px (CLS 0.002) | Home hero | The note is gone from the hero; the line under the headline says the state, in space kept for it in the static page | Fixed |
 | 19 | "Popular near you" links stacked with the separator dot alone on a line | Home, phones | A wrapping row with a 20px gap, no dot; each link 44px tall | Fixed |
 | 20 | Small states on the map under 44px to tap | Map, phones | Same as items 14 and 17 | By design |
+
+## City pages, Wave 1 (2026-11-30)
+
+`scripts/mobile-sweep.mjs` at 360x780, 390x844 and 430x932 (touch, device pixel ratio 3) on the Nevada, Arizona and California state pages
+(new "Cities we serve" grid), the six Nevada city pages (new hero photo) and the twelve new Arizona and California city pages.
+Screens in `screenshots/mobile/cities-wave-1/`. The sweep found 0 issues on all 21 pages at all three widths (no sideways scroll, no
+low-contrast or clipped text, no bar over a button or field, every tap target 44px or more, every input 16px or more).
+Two layout problems were found by eye in the page screenshots and fixed before the sweep was rerun:
+
+| # | Bug | Where | Fix | Status |
+|---|---|---|---|---|
+| 21 | The county heading read "San Francisco and City and County of San Francisco" | City pages | The heading is now "Which county is <City> in?" | Fixed |
+| 22 | "Common questions" sat right under the last loan link, with no space | City pages | 48px above the questions block | Fixed |

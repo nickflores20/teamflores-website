@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react';
 import { Routes, Route, Navigate, useLocation } from 'react-router-dom';
-import { Home, ArticlePage, About, Contact, Reviews, WhereWeLend, StatePage, Legal, Disclosures, Terms, Accessibility, CalculatorPage, NotFound } from './noir/pages';
+import { Home, ArticlePage, CityPage, About, Contact, Reviews, WhereWeLend, StatePage, Legal, Disclosures, Terms, Accessibility, CalculatorPage, NotFound } from './noir/pages';
 import { DocumentChecklistPage, WhichLoanPage, ToolsIndex } from './noir/Tools';
 import { LoansIndex } from './noir/pages';
 import { SplitPage } from './lazyPages';
@@ -39,6 +39,7 @@ const elementFor = (r) => {
     case 'reviews': return <Reviews />;
     case 'where': return <WhereWeLend />;
     case 'state': return <StatePage code={r.code} />;
+    case 'city': return <CityPage cityKey={r.key} />;
     case 'calculator': return <CalculatorPage />;
     case 'about': return <About />;
     case 'contact': return <Contact />;

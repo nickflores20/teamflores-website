@@ -2,6 +2,7 @@ import { STATE_ORDER, STATE_INFO } from '../content/state-info';
 import { stateName } from '../content/states';
 import { CALC_META as CALCS, CALC_ORDER, calcPath } from '../content/calc-meta';
 import { LEARN, LEARN_ORDER, learnPath } from '../content/learn';
+import { CITY_PAGES, cityPath, NV_CITY_PHOTO } from '../content/city-pages';
 
 // Route table: single source for the router, prerender, sitemap and SEO tags.
 // Titles stay under 60 characters and descriptions under 155 (the build checks this).
@@ -18,7 +19,9 @@ const loan = (slug, name, description) => ({ path: `/${slug}`, kind: 'article', 
 
 // The Nevada places live under /states/nevada/. Henderson and Las Vegas are linked from the Nevada page. Summerlin and Southern Highlands are kept
 // as noindex drafts, linked from nowhere and out of the sitemap, until Nick writes local notes (they are listed in VERIFY-LIST.md).
-const place = (slug, loc, title, description, extra = {}) => ({ path: `/states/nevada/${loc}`, kind: 'article', slug, title, description, ...extra });
+const place = (slug, loc, title, description, extra = {}) => ({ path: `/states/nevada/${loc}`, kind: 'article', slug, title, description, ...(NV_CITY_PHOTO[slug] ? { sky: NV_CITY_PHOTO[slug] } : {}), ...extra });
+// City pages outside Nevada (src/content/city-pages.js): "Home Loans in Phoenix, AZ | Nick Flores | SunnyHill Financial", shortened to fit.
+const homeT = (name, code) => fit(`Home Loans in ${name}, ${code} | Nick Flores | SunnyHill Financial`, `Home Loans in ${name}, ${code} | Nick Flores | SunnyHill`, `Home Loans in ${name}, ${code} | Nick Flores`);
 
 export const ROUTES = [
   { path: '/', kind: 'home', title: 'Home Loans in Your State | Nick Flores, SunnyHill Financial', description: 'FHA, VA, conventional and jumbo loans in Arizona, California, Florida, Nevada, Oregon, Tennessee, Texas, Virginia and Washington. Nick Flores, NMLS 422150.' },
@@ -36,12 +39,12 @@ export const ROUTES = [
   loan('jumbo-loans', 'Jumbo Loans', 'Do you need a jumbo loan? Learn how jumbo loans differ and how to prepare. Talk with Nick Flores of SunnyHill Financial.'),
 
   // Nevada city pages (src/content/cities.js). `city` feeds the areaServed schema.
-  place('henderson-mortgage-loan-officer', 'henderson', cityT('Henderson'), 'Mortgage loan officer in Henderson, NV, with a local office: Nick Flores compares FHA, VA, conventional and jumbo loans for Henderson homes.', { city: { name: 'Henderson', county: 'Clark County' } }),
-  place('las-vegas-mortgage-loan-officer', 'las-vegas', cityT('Las Vegas'), 'Home loans in Las Vegas, NV, from Downtown to Centennial Hills: Nick Flores of SunnyHill Financial explains your FHA, VA and conventional choices.', { city: { name: 'Las Vegas', county: 'Clark County' } }),
-  place('summerlin-mortgage-loan-officer', 'summerlin', cityT('Summerlin'), 'Buying in Summerlin, NV? Nick Flores explains HOAs, jumbo and conventional loans and Nevada programs for the west side of the valley.', { city: { name: 'Summerlin', county: 'Clark County' } }),
-  place('north-las-vegas-mortgage-loan-officer', 'north-las-vegas', cityT('North Las Vegas'), 'Home loans in North Las Vegas, NV, including VA loans for families near Nellis Air Force Base. Plain answers from Nick Flores, NMLS 422150.', { city: { name: 'North Las Vegas', county: 'Clark County' } }),
-  place('reno-nv-mortgage-loan-officer', 'reno', cityT('Reno'), 'Serving Reno, NV and Washoe County: Nick Flores, a Nevada-licensed loan officer at SunnyHill Financial, helps by phone, email and video.', { city: { name: 'Reno', county: 'Washoe County' } }),
-  place('boulder-city-mortgage-loan-officer', 'boulder-city', cityT('Boulder City'), 'Home loans in Boulder City, NV, near Lake Mead: what older homes mean for FHA and VA appraisals, and the loans to compare. From Nick Flores.', { city: { name: 'Boulder City', county: 'Clark County' } }),
+  place('henderson-mortgage-loan-officer', 'henderson', cityT('Henderson'), 'Mortgage loan officer in Henderson, NV, with a local office: Nick Flores compares FHA, VA, conventional and jumbo loans for Henderson homes.', { city: { name: 'Henderson', county: 'Clark County', code: 'NV' } }),
+  place('las-vegas-mortgage-loan-officer', 'las-vegas', cityT('Las Vegas'), 'Home loans in Las Vegas, NV, from Downtown to Centennial Hills: Nick Flores of SunnyHill Financial explains your FHA, VA and conventional choices.', { city: { name: 'Las Vegas', county: 'Clark County', code: 'NV' } }),
+  place('summerlin-mortgage-loan-officer', 'summerlin', cityT('Summerlin'), 'Buying in Summerlin, NV? Nick Flores explains HOAs, jumbo and conventional loans and Nevada programs for the west side of the valley.', { city: { name: 'Summerlin', county: 'Clark County', code: 'NV' } }),
+  place('north-las-vegas-mortgage-loan-officer', 'north-las-vegas', cityT('North Las Vegas'), 'Home loans in North Las Vegas, NV, including VA loans for families near Nellis Air Force Base. Plain answers from Nick Flores, NMLS 422150.', { city: { name: 'North Las Vegas', county: 'Clark County', code: 'NV' } }),
+  place('reno-nv-mortgage-loan-officer', 'reno', cityT('Reno'), 'Serving Reno, NV and Washoe County: Nick Flores, a Nevada-licensed loan officer at SunnyHill Financial, helps by phone, email and video.', { city: { name: 'Reno', county: 'Washoe County', code: 'NV' } }),
+  place('boulder-city-mortgage-loan-officer', 'boulder-city', cityT('Boulder City'), 'Home loans in Boulder City, NV, near Lake Mead: what older homes mean for FHA and VA appraisals, and the loans to compare. From Nick Flores.', { city: { name: 'Boulder City', county: 'Clark County', code: 'NV' } }),
   // Nevada loan pages, from HUD, VA and Nevada Housing Division sources (linked from the Nevada page and the national loan pages).
   place('nevada-fha-loans', 'fha-loans', loanT('Nevada FHA Loans'), 'FHA loans in Nevada: how HUD county limits work, Home Is Possible, and who licenses loan officers. From Nick Flores, NMLS 422150, SunnyHill Financial.'),
   place('nevada-va-loans', 'va-loans', loanT('Nevada VA Loans'), 'VA loans in Nevada: who is eligible, the COE, the funding fee, and Nevada help for veterans. From Nick Flores, NMLS 422150, SunnyHill Financial.'),
@@ -55,8 +58,10 @@ export const ROUTES = [
   // One page per state Nick is licensed in. Short on purpose: noindex until Nick adds local detail (about 300 honest words).
   ...STATE_ORDER.map((code) => {
     const name = stateName(code);
-    return { path: `/states/${STATE_INFO[code].slug}`, kind: 'state', code, title: placeT(`${name} Home Loans`), description: `Home loans in ${name} with Nick Flores of SunnyHill Financial: loan options, the state housing agency and regulator, and how to start.`, noindexAlways: !STATE_INFO[code].indexable };
+    return { path: `/states/${STATE_INFO[code].slug}`, kind: 'state', code, sky: `sky-${code.toLowerCase()}`, title: placeT(`${name} Home Loans`), description: `Home loans in ${name} with Nick Flores of SunnyHill Financial: loan options, the state housing agency and regulator, and how to start.`, noindexAlways: !STATE_INFO[code].indexable };
   }),
+  // City pages for the other licensed states, written one by one (src/content/city-pages.js). In the sitemap.
+  ...Object.entries(CITY_PAGES).map(([key, c]) => ({ path: cityPath(key), kind: 'city', key, title: homeT(c.name, c.code), description: c.description, sky: c.photo, city: { name: c.name, county: c.county, code: c.code } })),
   // Round 6: the calculators hub and ten calculators, each on its own page.
   { path: '/calculators', kind: 'calculators', title: T('Mortgage Calculators'), description: 'Ten free mortgage calculators: affordability, payment, refinance, rent vs. buy, payoff, equity and more. Your numbers only, no rates filled in.' },
   ...CALC_ORDER.map((slug) => ({ path: calcPath(slug), kind: 'calc', calc: slug, title: fit(`${CALCS[slug].name.replace(/^./, (x) => x.toUpperCase())} | Nick Flores`, `${CALCS[slug].short} Calculator | Nick Flores`), description: `${CALCS[slug].line} An estimate from your own numbers, not a rate quote.` })),

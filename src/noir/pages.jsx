@@ -22,6 +22,7 @@ import { GuessLine, NickNotice } from './GuessNote';
 import { useGeoState } from '../lib/useGeoState';
 import { useGeo } from '../lib/useGeo';
 import { nearPage } from '../content/geo-near';
+import { CITY_PAGES, NV_CITY_PHOTO, cityPath, cityGrid } from '../content/city-pages';
 import { Stock, PAGE_STOCK } from './stock';
 import { Icon, PAGE_ICON } from './icons';
 import { ARTICLES, DRAFT_PAGES } from '../content/articles';
@@ -31,7 +32,7 @@ import { STATE_INFO } from '../content/state-info';
 import { FAQS, stateFaqs } from '../content/faqs';
 import { LeyLineBanner } from './LeyLine';
 import { RelatedArticles } from './Related';
-import { LOAN_ARTICLES } from '../content/learn';
+import { LOAN_ARTICLES, LEARN, learnPath } from '../content/learn';
 
 // Short sourced answers (src/content/faqs.js), always open. The FAQPage schema is built from the same list, so it only holds what is shown here.
 export function QuickAnswers({ items }) {
@@ -561,6 +562,7 @@ export function ArticlePage({ slug, draft = false }) {
         startTo={a.start}
         photo={PAGE_STOCK[slug]}
         media={slug.startsWith('nevada-') ? <StateArt code="NV" /> : undefined}
+        sky={NV_CITY_PHOTO[slug]}
       />
       <section className="n-section n-section--rule">
         <div className="n-wrap n-article">
@@ -897,6 +899,101 @@ const STATE_LOANS = [['/fha-loans', 'FHA loans'], ['/va-loans', 'VA loans'], ['/
 // Each state's city skyline (Pexels, ASSETS.md), for the state page hero and the home page state cards.
 export const STATE_SKY = { NV: 'sky-nv', AZ: 'sky-az', CA: 'sky-ca', FL: 'sky-fl', OR: 'sky-or', TN: 'sky-tn', TX: 'sky-tx', VA: 'sky-va', WA: 'sky-wa', UT: 'sky-ut' };
 
+// "Cities we serve": one photo card per city page, the city name over a soft dark fade at the bottom. The whole card is the link.
+function CityCards({ items, label }) {
+  return (
+    <ul className="n-statecards r-citycards" aria-label={label}>
+      {items.map((c) => (
+        <li key={c.to}>
+          <Link to={c.to} className="n-statecard2">
+            <Stock slot={c.photo} kind="tile" className="n-statecard2__img" sizes="(min-width: 1200px) 260px, (min-width: 600px) 33vw, 50vw" />
+            <span className="n-statecard2__name">{c.name}<span className="n-sr"> home loans</span></span>
+          </Link>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+// Loan pages linked from every city page (labels only: the copy around them is written per city).
+const CITY_LOANS = [
+  ['/fha-loans', 'FHA loans'], ['/va-loans', 'VA loans'], ['/conventional-loans', 'Conventional loans, fixed or adjustable'], ['/jumbo-loans', 'Jumbo loans'],
+  ['/first-time-buyer', 'Buying your first home'], ['/refinance', 'Refinancing'], ['/rate-and-term-refinance', 'Rate-and-term refinance'],
+  ['/va-refinance', 'VA refinance'], ['/cash-out-refinance', 'Cash-out refinance'],
+];
+
+// A city page outside Nevada (src/content/city-pages.js): the photo hero, the city's own copy, the loans, local questions, nearby pages,
+// calculators and one Learn article, the rate quote section and the state license line.
+export function CityPage({ cityKey }) {
+  const c = CITY_PAGES[cityKey];
+  const state = stateName(c.code);
+  const statePath = `/states/${STATE_INFO[c.code].slug}`;
+  const lic = NICK_LICENSES.find((l) => l.code === c.code);
+  const start = `/get-started?state=${c.code}`;
+  return (
+    <Page>
+      <PageHero
+        crumbs={[{ label: 'Home', to: '/' }, { label: 'Where we lend', to: '/where-we-lend' }, { label: state, to: statePath }, { label: c.name }]}
+        h1={`Home loans in ${c.name}, ${state}`}
+        lead={c.lead}
+        slug={`city-${cityKey}`}
+        startTo={start}
+        sky={c.photo}
+      />
+      <section className="n-section n-section--rule">
+        <div className="n-wrap n-article">
+          <article className="r-cityart">
+            <h2>Buying or refinancing in {c.name}</h2>
+            {c.intro.map((t) => <p key={t}>{rich(t)}</p>)}
+
+            <h2>Which county is {c.name} in?</h2>
+            <p>{c.areasLead}</p>
+            <ul className="n-list">{c.areas.map((a) => <li key={a}>{a}</li>)}</ul>
+            <p><Pending>NICK: confirm the {c.name} areas you work in</Pending></p>
+
+            <h2>Homebuyer programs in {state}</h2>
+            <p>{rich(c.programs)}</p>
+            <p><Pending>SUNNYHILL: confirm which {state} programs SunnyHill takes part in</Pending></p>
+
+            <h2>Loans Nick offers in {c.name}</h2>
+            <p>{c.loansLead}</p>
+            <ul className="n-list">{CITY_LOANS.map(([to, label]) => <li key={to}><Link className="n-link" to={to}>{label}</Link></li>)}</ul>
+
+            <QuickAnswers items={c.faqs} />
+
+            <h2>Nearby</h2>
+            <ul className="n-list">
+              {c.near.map((k) => <li key={k}><Link className="n-link" to={cityPath(k)}>{CITY_PAGES[k].name} home loans</Link></li>)}
+              <li><Link className="n-link" to={statePath}>{state} home loans</Link></li>
+            </ul>
+
+            <h2>Plan your numbers</h2>
+            <ul className="n-list">
+              <li><Link className="n-link" to="/calculators/mortgage-payment">Mortgage payment calculator</Link></li>
+              <li><Link className="n-link" to="/calculators/home-affordability">Home affordability calculator</Link></li>
+              <li><Link className="n-link" to={learnPath(c.learn)}>{LEARN[c.learn].title}</Link></li>
+            </ul>
+
+            <p className="n-note r-citylic">
+              {OFFICER.name}, NMLS #{OFFICER.nmls}. {lic ? `${lic.label}.` : ''} {COMPANY.legalName}, NMLS #{COMPANY.nmls}.
+            </p>
+          </article>
+          <aside className="n-aside" aria-label="Talk with Nick">
+            <h3>Talk with Nick</h3>
+            <p>Call directly at <a className="n-link" href={OFFICER.phoneHref}>{OFFICER.phoneDisplay}</a>, or start online.</p>
+            <div className="n-stack">
+              <Link className="n-btn n-btn--primary" to={start} data-from={`city-side-${cityKey}`}>Get started</Link>
+            </div>
+            <p className="n-note">Not a commitment to lend.</p>
+          </aside>
+        </div>
+      </section>
+      <RateQuote slug={`city-${cityKey}`} />
+      <Band slug={`city-${cityKey}`} />
+    </Page>
+  );
+}
+
 const GOALS_OK = ['buy', 'refinance', 'equity'];
 export function StatePage({ code }) {
   // A goal chosen on the home page (?goal=) rides along into Get started. Read after hydration, so the static page is the same for everyone.
@@ -945,10 +1042,10 @@ export function StatePage({ code }) {
             </>
           )}
 
-          {info.places && (
+          {cityGrid(code).length > 0 && (
             <>
-              <h2>Which places in {name} does Nick work in?</h2>
-              <Links items={info.places} />
+              <h2 id="h-cities">Cities we serve</h2>
+              <CityCards items={cityGrid(code)} label={`Cities in ${name}`} />
             </>
           )}
 

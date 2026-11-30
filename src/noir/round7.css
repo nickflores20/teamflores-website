@@ -88,3 +88,11 @@
 .r-rq__actions .r-btn:active { transform: scale(0.97); }
 .r-rq__actions .r-btn:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
 @media (max-width: 599px) { .r-rq__actions { width: 100%; } .r-rq__actions .r-btn { flex: 1 1 100%; } }
+
+/* City pages (2026-11-30). "Cities we serve" on the state pages: the home state cards, three across in the article column, two on phones. */
+.r-citycards { grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 16px 0 8px; }
+.r-citycards li { margin: 0; }
+@media (max-width: 599px) { .r-citycards { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; } .r-citycards .n-statecard2__img, .r-citycards .n-statecard2__img img { height: 120px !important; } }
+/* The license line at the end of a city page. */
+.r-citylic { margin-top: 32px; }
+.r-cityart .n-qa { margin-top: 48px; }

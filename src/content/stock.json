@@ -1721,5 +1721,761 @@
       "date": "2026-11-28",
       "file": "sky-tx-houston-15353653.jpeg"
     }
+  },
+  "city-nv-las-vegas": {
+    "alt": "Las Vegas and The Strat tower below the Spring Mountains",
+    "people": false,
+    "kinds": {
+      "bg": {
+        "w": 2000,
+        "h": 1125,
+        "widths": [
+          800,
+          1400,
+          2000
+        ]
+      },
+      "tile": {
+        "w": 1200,
+        "h": 900,
+        "widths": [
+          480,
+          800,
+          1200
+        ]
+      },
+      "square": {
+        "w": 960,
+        "h": 960,
+        "widths": [
+          320,
+          480,
+          640,
+          960
+        ]
+      }
+    },
+    "source": {
+      "url": "https://www.pexels.com/photo/las-vegas-cityscape-with-the-strat-17157385/",
+      "photographer": "Roberto Lee Cortes",
+      "site": "Pexels",
+      "license": "Pexels License",
+      "date": "2026-11-30",
+      "file": "city-nv-las-vegas-17157385.jpeg"
+    }
+  },
+  "city-nv-henderson": {
+    "alt": "Lake Las Vegas in Henderson, with its stone bridge and lakeside buildings reflected in the water",
+    "people": false,
+    "kinds": {
+      "bg": {
+        "w": 2000,
+        "h": 1125,
+        "widths": [
+          800,
+          1400,
+          2000
+        ]
+      },
+      "tile": {
+        "w": 1200,
+        "h": 900,
+        "widths": [
+          480,
+          800,
+          1200
+        ]
+      },
+      "square": {
+        "w": 960,
+        "h": 960,
+        "widths": [
+          320,
+          480,
+          640,
+          960
+        ]
+      }
+    },
+    "source": {
+      "url": "https://www.pexels.com/photo/hilton-lake-las-vegas-resort-spa-23495784/",
+      "photographer": "Lorena Rojas",
+      "site": "Pexels",
+      "license": "Pexels License",
+      "date": "2026-11-30",
+      "file": "city-nv-henderson-23495784.jpeg"
+    }
+  },
+  "city-nv-summerlin": {
+    "alt": "Red sandstone at Red Rock Canyon, just west of Summerlin, under a blue sky with white clouds",
+    "people": false,
+    "kinds": {
+      "bg": {
+        "w": 2000,
+        "h": 1125,
+        "widths": [
+          800,
+          1400,
+          2000
+        ]
+      },
+      "tile": {
+        "w": 1200,
+        "h": 900,
+        "widths": [
+          480,
+          800,
+          1200
+        ]
+      },
+      "square": {
+        "w": 960,
+        "h": 960,
+        "widths": [
+          320,
+          480,
+          640,
+          960
+        ]
+      }
+    },
+    "source": {
+      "url": "https://www.pexels.com/photo/mountains-in-the-red-rock-canyon-las-vegas-nevada-united-states-16610041/",
+      "photographer": "Dimitri Baret",
+      "site": "Pexels",
+      "license": "Pexels License",
+      "date": "2026-11-30",
+      "file": "city-nv-summerlin-16610041.jpeg"
+    }
+  },
+  "city-nv-north-las-vegas": {
+    "alt": "Homes across the Las Vegas Valley with the mountains behind",
+    "people": false,
+    "kinds": {
+      "bg": {
+        "w": 2000,
+        "h": 1125,
+        "widths": [
+          800,
+          1400,
+          2000
+        ]
+      },
+      "tile": {
+        "w": 1200,
+        "h": 900,
+        "widths": [
+          480,
+          800,
+          1200
+        ]
+      },
+      "square": {
+        "w": 960,
+        "h": 960,
+        "widths": [
+          320,
+          480,
+          640,
+          960
+        ]
+      }
+    },
+    "source": {
+      "url": "https://www.pexels.com/photo/aerial-view-of-las-vegas-suburbs-and-mountains-39120404/",
+      "photographer": "Aliaksei Lepik",
+      "site": "Pexels",
+      "license": "Pexels License",
+      "date": "2026-11-30",
+      "file": "city-nv-north-las-vegas-39120404.jpeg"
+    }
+  },
+  "city-nv-reno": {
+    "alt": "Reno across a calm lake, with the snowy Sierra Nevada behind",
+    "people": false,
+    "kinds": {
+      "bg": {
+        "w": 2000,
+        "h": 1125,
+        "widths": [
+          800,
+          1400,
+          2000
+        ]
+      },
+      "tile": {
+        "w": 1200,
+        "h": 900,
+        "widths": [
+          480,
+          800,
+          1200
+        ]
+      },
+      "square": {
+        "w": 960,
+        "h": 960,
+        "widths": [
+          320,
+          480,
+          640,
+          960
+        ]
+      }
+    },
+    "source": {
+      "url": "https://www.pexels.com/photo/scenic-view-of-reno-with-sierra-mountains-36773728/",
+      "photographer": "Luiz Souza",
+      "site": "Pexels",
+      "license": "Pexels License",
+      "date": "2026-11-30",
+      "file": "city-nv-reno-36773728.jpeg"
+    }
+  },
+  "city-nv-boulder-city": {
+    "alt": "Hoover Dam and Lake Mead from above, a short drive from Boulder City",
+    "people": false,
+    "kinds": {
+      "bg": {
+        "w": 2000,
+        "h": 1125,
+        "widths": [
+          800,
+          1400,
+          2000
+        ]
+      },
+      "tile": {
+        "w": 1200,
+        "h": 900,
+        "widths": [
+          480,
+          800,
+          1200
+        ]
+      },
+      "square": {
+        "w": 960,
+        "h": 960,
+        "widths": [
+          320,
+          480,
+          640,
+          960
+        ]
+      }
+    },
+    "source": {
+      "url": "https://www.pexels.com/photo/drone-shot-of-hoover-dam-in-nevada-7995146/",
+      "photographer": "Andy Chen",
+      "site": "Pexels",
+      "license": "Pexels License",
+      "date": "2026-11-30",
+      "file": "city-nv-boulder-city-7995146.jpeg"
+    }
+  },
+  "city-az-phoenix": {
+    "alt": "Phoenix seen through Hole-in-the-Rock at Papago Park",
+    "people": false,
+    "kinds": {
+      "bg": {
+        "w": 2000,
+        "h": 1125,
+        "widths": [
+          800,
+          1400,
+          2000
+        ]
+      },
+      "tile": {
+        "w": 1200,
+        "h": 900,
+        "widths": [
+          480,
+          800,
+          1200
+        ]
+      },
+      "square": {
+        "w": 960,
+        "h": 960,
+        "widths": [
+          320,
+          480,
+          640,
+          960
+        ]
+      }
+    },
+    "source": {
+      "url": "https://www.pexels.com/photo/rock-formation-and-landscape-18194032/",
+      "photographer": "Bob Clark",
+      "site": "Pexels",
+      "license": "Pexels License",
+      "date": "2026-11-30",
+      "file": "city-az-phoenix-18194032.jpeg"
+    }
+  },
+  "city-az-scottsdale": {
+    "alt": "Scottsdale from above, with tree-lined streets and the desert beyond",
+    "people": false,
+    "kinds": {
+      "bg": {
+        "w": 2000,
+        "h": 1125,
+        "widths": [
+          800,
+          1400,
+          2000
+        ]
+      },
+      "tile": {
+        "w": 1200,
+        "h": 900,
+        "widths": [
+          480,
+          800,
+          1200
+        ]
+      },
+      "square": {
+        "w": 960,
+        "h": 960,
+        "widths": [
+          320,
+          480,
+          640,
+          960
+        ]
+      }
+    },
+    "source": {
+      "url": "https://www.pexels.com/photo/aerial-view-of-scottsdale-cityscape-at-sunset-32663640/",
+      "photographer": "Chris The Island",
+      "site": "Pexels",
+      "license": "Pexels License",
+      "date": "2026-11-30",
+      "file": "city-az-scottsdale-32663640.jpeg"
+    }
+  },
+  "city-az-mesa": {
+    "alt": "Red Mountain above the Salt River at Granite Reef, near Mesa",
+    "people": false,
+    "kinds": {
+      "bg": {
+        "w": 2000,
+        "h": 1125,
+        "widths": [
+          800,
+          1400,
+          2000
+        ]
+      },
+      "tile": {
+        "w": 1200,
+        "h": 900,
+        "widths": [
+          480,
+          800,
+          1200
+        ]
+      },
+      "square": {
+        "w": 960,
+        "h": 960,
+        "widths": [
+          320,
+          480,
+          640,
+          960
+        ]
+      }
+    },
+    "source": {
+      "url": "https://www.pexels.com/photo/rugged-mountain-above-the-river-in-granite-reef-recreational-area-26990604/",
+      "photographer": "Chuck Shields",
+      "site": "Pexels",
+      "license": "Pexels License",
+      "date": "2026-11-30",
+      "file": "city-az-mesa-26990604.jpeg"
+    }
+  },
+  "city-az-tucson": {
+    "alt": "Saguaros below the mountains outside Tucson",
+    "people": false,
+    "kinds": {
+      "bg": {
+        "w": 2000,
+        "h": 1125,
+        "widths": [
+          800,
+          1400,
+          2000
+        ]
+      },
+      "tile": {
+        "w": 1200,
+        "h": 900,
+        "widths": [
+          480,
+          800,
+          1200
+        ]
+      },
+      "square": {
+        "w": 960,
+        "h": 960,
+        "widths": [
+          320,
+          480,
+          640,
+          960
+        ]
+      }
+    },
+    "source": {
+      "url": "https://www.pexels.com/photo/serene-desert-landscape-with-saguaros-in-tucson-29920787/",
+      "photographer": "Andreas Staver",
+      "site": "Pexels",
+      "license": "Pexels License",
+      "date": "2026-11-30",
+      "file": "city-az-tucson-29920787.jpeg"
+    }
+  },
+  "city-az-chandler": {
+    "alt": "A footbridge over a canal beside homes in Chandler",
+    "people": false,
+    "kinds": {
+      "bg": {
+        "w": 2000,
+        "h": 1125,
+        "widths": [
+          800,
+          1400,
+          2000
+        ]
+      },
+      "tile": {
+        "w": 1200,
+        "h": 900,
+        "widths": [
+          480,
+          800,
+          1200
+        ]
+      },
+      "square": {
+        "w": 960,
+        "h": 960,
+        "widths": [
+          320,
+          480,
+          640,
+          960
+        ]
+      }
+    },
+    "source": {
+      "url": "https://www.pexels.com/photo/bridge-above-canal-and-residential-buildings-in-tropical-landscape-15693249/",
+      "photographer": "Jonathan Meyer",
+      "site": "Pexels",
+      "license": "Pexels License",
+      "date": "2026-11-30",
+      "file": "city-az-chandler-15693249.jpeg"
+    }
+  },
+  "city-az-gilbert": {
+    "alt": "Tall saguaros under a blue sky in Gilbert",
+    "people": false,
+    "kinds": {
+      "bg": {
+        "w": 2000,
+        "h": 1125,
+        "widths": [
+          800,
+          1400,
+          2000
+        ]
+      },
+      "tile": {
+        "w": 1200,
+        "h": 900,
+        "widths": [
+          480,
+          800,
+          1200
+        ]
+      },
+      "square": {
+        "w": 960,
+        "h": 960,
+        "widths": [
+          320,
+          480,
+          640,
+          960
+        ]
+      }
+    },
+    "source": {
+      "url": "https://www.pexels.com/photo/majestic-saguaro-cacti-in-gilbert-arizona-landscape-34356412/",
+      "photographer": "Chuck Shields",
+      "site": "Pexels",
+      "license": "Pexels License",
+      "date": "2026-11-30",
+      "file": "city-az-gilbert-34356412.jpeg"
+    }
+  },
+  "city-ca-los-angeles": {
+    "alt": "Downtown Los Angeles towers in warm evening light",
+    "people": false,
+    "kinds": {
+      "bg": {
+        "w": 2000,
+        "h": 1125,
+        "widths": [
+          800,
+          1400,
+          2000
+        ]
+      },
+      "tile": {
+        "w": 1200,
+        "h": 900,
+        "widths": [
+          480,
+          800,
+          1200
+        ]
+      },
+      "square": {
+        "w": 960,
+        "h": 960,
+        "widths": [
+          320,
+          480,
+          640,
+          960
+        ]
+      }
+    },
+    "source": {
+      "url": "https://www.pexels.com/photo/stunning-los-angeles-skyline-at-sunset-28738232/",
+      "photographer": "Simon Steiner",
+      "site": "Pexels",
+      "license": "Pexels License",
+      "date": "2026-11-30",
+      "file": "city-ca-los-angeles-28738232.jpeg"
+    }
+  },
+  "city-ca-san-diego": {
+    "alt": "San Diego towers and the marina at dusk",
+    "people": false,
+    "kinds": {
+      "bg": {
+        "w": 2000,
+        "h": 1125,
+        "widths": [
+          800,
+          1400,
+          2000
+        ]
+      },
+      "tile": {
+        "w": 1200,
+        "h": 900,
+        "widths": [
+          480,
+          800,
+          1200
+        ]
+      },
+      "square": {
+        "w": 960,
+        "h": 960,
+        "widths": [
+          320,
+          480,
+          640,
+          960
+        ]
+      }
+    },
+    "source": {
+      "url": "https://www.pexels.com/photo/panoramic-view-of-san-diego-california-usa-18558647/",
+      "photographer": "Stephen Leonardi",
+      "site": "Pexels",
+      "license": "Pexels License",
+      "date": "2026-11-30",
+      "file": "city-ca-san-diego-18558647.jpeg"
+    }
+  },
+  "city-ca-san-francisco": {
+    "alt": "The Golden Gate Bridge on a clear day, with San Francisco across the water",
+    "people": false,
+    "kinds": {
+      "bg": {
+        "w": 2000,
+        "h": 1125,
+        "widths": [
+          800,
+          1400,
+          2000
+        ]
+      },
+      "tile": {
+        "w": 1200,
+        "h": 900,
+        "widths": [
+          480,
+          800,
+          1200
+        ]
+      },
+      "square": {
+        "w": 960,
+        "h": 960,
+        "widths": [
+          320,
+          480,
+          640,
+          960
+        ]
+      }
+    },
+    "source": {
+      "url": "https://www.pexels.com/photo/golden-gate-bridge-on-a-clear-day-in-san-francisco-29770849/",
+      "photographer": "Renato Athayde",
+      "site": "Pexels",
+      "license": "Pexels License",
+      "date": "2026-11-30",
+      "file": "city-ca-san-francisco-29770849.jpeg"
+    }
+  },
+  "city-ca-san-jose": {
+    "alt": "San Jose and the Santa Clara Valley at sunset, with the hills behind",
+    "people": false,
+    "kinds": {
+      "bg": {
+        "w": 2000,
+        "h": 1125,
+        "widths": [
+          800,
+          1400,
+          2000
+        ]
+      },
+      "tile": {
+        "w": 1200,
+        "h": 900,
+        "widths": [
+          480,
+          800,
+          1200
+        ]
+      },
+      "square": {
+        "w": 960,
+        "h": 960,
+        "widths": [
+          320,
+          480,
+          640,
+          960
+        ]
+      }
+    },
+    "source": {
+      "url": "https://www.pexels.com/photo/aerial-photography-of-city-buildings-under-a-bright-sun-6654862/",
+      "photographer": "KEHN HERMANO",
+      "site": "Pexels",
+      "license": "Pexels License",
+      "date": "2026-11-30",
+      "file": "city-ca-san-jose-6654862.jpeg"
+    }
+  },
+  "city-ca-sacramento": {
+    "alt": "The gold Tower Bridge over the Sacramento River and downtown Sacramento",
+    "people": false,
+    "kinds": {
+      "bg": {
+        "w": 2000,
+        "h": 1125,
+        "widths": [
+          800,
+          1400,
+          2000
+        ]
+      },
+      "tile": {
+        "w": 1200,
+        "h": 900,
+        "widths": [
+          480,
+          800,
+          1200
+        ]
+      },
+      "square": {
+        "w": 960,
+        "h": 960,
+        "widths": [
+          320,
+          480,
+          640,
+          960
+        ]
+      }
+    },
+    "source": {
+      "url": "https://www.pexels.com/photo/sacramento-tower-bridge-and-downtown-skyline-29565376/",
+      "photographer": "Stephen Leonardi",
+      "site": "Pexels",
+      "license": "Pexels License",
+      "date": "2026-11-30",
+      "file": "city-ca-sacramento-29565376.jpeg"
+    }
+  },
+  "city-ca-irvine": {
+    "alt": "The lake at Bill Barber Park in Irvine on a sunny day",
+    "people": false,
+    "kinds": {
+      "bg": {
+        "w": 2000,
+        "h": 1125,
+        "widths": [
+          800,
+          1400,
+          2000
+        ]
+      },
+      "tile": {
+        "w": 1200,
+        "h": 900,
+        "widths": [
+          480,
+          800,
+          1200
+        ]
+      },
+      "square": {
+        "w": 960,
+        "h": 960,
+        "widths": [
+          320,
+          480,
+          640,
+          960
+        ]
+      }
+    },
+    "source": {
+      "url": "https://www.pexels.com/photo/serene-lake-view-at-bill-barber-park-irvine-39023876/",
+      "photographer": "Zachary Crespin",
+      "site": "Pexels",
+      "license": "Pexels License",
+      "date": "2026-11-30",
+      "file": "city-ca-irvine-39023876.jpeg"
+    }
   }
 }

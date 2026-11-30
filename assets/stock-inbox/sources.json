@@ -748,5 +748,441 @@
     "crop": {
       "bottom": 0.46
     }
+  },
+  "city-nv-las-vegas": {
+    "file": "city-nv-las-vegas-17157385.jpeg",
+    "alt": "Las Vegas and The Strat tower below the Spring Mountains",
+    "url": "https://www.pexels.com/photo/las-vegas-cityscape-with-the-strat-17157385/",
+    "photographer": "Roberto Lee Cortes",
+    "site": "Pexels",
+    "license": "Pexels License",
+    "date": "2026-11-30",
+    "kinds": [
+      "bg",
+      "tile",
+      "square"
+    ],
+    "position": "centre",
+    "brightness": 1.08
+  },
+  "city-nv-henderson": {
+    "file": "city-nv-henderson-23495784.jpeg",
+    "alt": "Lake Las Vegas in Henderson, with its stone bridge and lakeside buildings reflected in the water",
+    "url": "https://www.pexels.com/photo/hilton-lake-las-vegas-resort-spa-23495784/",
+    "photographer": "Lorena Rojas",
+    "site": "Pexels",
+    "license": "Pexels License",
+    "date": "2026-11-30",
+    "kinds": [
+      "bg",
+      "tile",
+      "square"
+    ],
+    "position": "centre"
+  },
+  "city-nv-summerlin": {
+    "file": "city-nv-summerlin-16610041.jpeg",
+    "alt": "Red sandstone at Red Rock Canyon, just west of Summerlin, under a blue sky with white clouds",
+    "url": "https://www.pexels.com/photo/mountains-in-the-red-rock-canyon-las-vegas-nevada-united-states-16610041/",
+    "photographer": "Dimitri Baret",
+    "site": "Pexels",
+    "license": "Pexels License",
+    "date": "2026-11-30",
+    "kinds": [
+      "bg",
+      "tile",
+      "square"
+    ],
+    "position": "centre"
+  },
+  "city-nv-north-las-vegas": {
+    "file": "city-nv-north-las-vegas-39120404.jpeg",
+    "alt": "Homes across the Las Vegas Valley with the mountains behind",
+    "url": "https://www.pexels.com/photo/aerial-view-of-las-vegas-suburbs-and-mountains-39120404/",
+    "photographer": "Aliaksei Lepik",
+    "site": "Pexels",
+    "license": "Pexels License",
+    "date": "2026-11-30",
+    "kinds": [
+      "bg",
+      "tile",
+      "square"
+    ],
+    "position": "centre"
+  },
+  "city-nv-reno": {
+    "file": "city-nv-reno-36773728.jpeg",
+    "alt": "Reno across a calm lake, with the snowy Sierra Nevada behind",
+    "url": "https://www.pexels.com/photo/scenic-view-of-reno-with-sierra-mountains-36773728/",
+    "photographer": "Luiz Souza",
+    "site": "Pexels",
+    "license": "Pexels License",
+    "date": "2026-11-30",
+    "kinds": [
+      "bg",
+      "tile",
+      "square"
+    ],
+    "position": "centre"
+  },
+  "city-nv-boulder-city": {
+    "file": "city-nv-boulder-city-7995146.jpeg",
+    "alt": "Hoover Dam and Lake Mead from above, a short drive from Boulder City",
+    "url": "https://www.pexels.com/photo/drone-shot-of-hoover-dam-in-nevada-7995146/",
+    "photographer": "Andy Chen",
+    "site": "Pexels",
+    "license": "Pexels License",
+    "date": "2026-11-30",
+    "kinds": [
+      "bg",
+      "tile",
+      "square"
+    ],
+    "position": "centre"
+  },
+  "city-az-phoenix": {
+    "file": "city-az-phoenix-18194032.jpeg",
+    "alt": "Phoenix seen through Hole-in-the-Rock at Papago Park",
+    "url": "https://www.pexels.com/photo/rock-formation-and-landscape-18194032/",
+    "photographer": "Bob Clark",
+    "site": "Pexels",
+    "license": "Pexels License",
+    "date": "2026-11-30",
+    "kinds": [
+      "bg",
+      "tile",
+      "square"
+    ],
+    "position": "centre"
+  },
+  "city-az-scottsdale": {
+    "file": "city-az-scottsdale-32663640.jpeg",
+    "alt": "Scottsdale from above, with tree-lined streets and the desert beyond",
+    "url": "https://www.pexels.com/photo/aerial-view-of-scottsdale-cityscape-at-sunset-32663640/",
+    "photographer": "Chris The Island",
+    "site": "Pexels",
+    "license": "Pexels License",
+    "date": "2026-11-30",
+    "kinds": [
+      "bg",
+      "tile",
+      "square"
+    ],
+    "position": "centre"
+  },
+  "city-az-mesa": {
+    "file": "city-az-mesa-26990604.jpeg",
+    "alt": "Red Mountain above the Salt River at Granite Reef, near Mesa",
+    "url": "https://www.pexels.com/photo/rugged-mountain-above-the-river-in-granite-reef-recreational-area-26990604/",
+    "photographer": "Chuck Shields",
+    "site": "Pexels",
+    "license": "Pexels License",
+    "date": "2026-11-30",
+    "kinds": [
+      "bg",
+      "tile",
+      "square"
+    ],
+    "position": "centre"
+  },
+  "city-az-tucson": {
+    "file": "city-az-tucson-29920787.jpeg",
+    "alt": "Saguaros below the mountains outside Tucson",
+    "url": "https://www.pexels.com/photo/serene-desert-landscape-with-saguaros-in-tucson-29920787/",
+    "photographer": "Andreas Staver",
+    "site": "Pexels",
+    "license": "Pexels License",
+    "date": "2026-11-30",
+    "kinds": [
+      "bg",
+      "tile",
+      "square"
+    ],
+    "position": "centre"
+  },
+  "city-az-chandler": {
+    "file": "city-az-chandler-15693249.jpeg",
+    "alt": "A footbridge over a canal beside homes in Chandler",
+    "url": "https://www.pexels.com/photo/bridge-above-canal-and-residential-buildings-in-tropical-landscape-15693249/",
+    "photographer": "Jonathan Meyer",
+    "site": "Pexels",
+    "license": "Pexels License",
+    "date": "2026-11-30",
+    "kinds": [
+      "bg",
+      "tile",
+      "square"
+    ],
+    "position": "centre"
+  },
+  "city-az-gilbert": {
+    "file": "city-az-gilbert-34356412.jpeg",
+    "alt": "Tall saguaros under a blue sky in Gilbert",
+    "url": "https://www.pexels.com/photo/majestic-saguaro-cacti-in-gilbert-arizona-landscape-34356412/",
+    "photographer": "Chuck Shields",
+    "site": "Pexels",
+    "license": "Pexels License",
+    "date": "2026-11-30",
+    "kinds": [
+      "bg",
+      "tile",
+      "square"
+    ],
+    "position": "centre"
+  },
+  "city-ca-los-angeles": {
+    "file": "city-ca-los-angeles-28738232.jpeg",
+    "alt": "Downtown Los Angeles towers in warm evening light",
+    "url": "https://www.pexels.com/photo/stunning-los-angeles-skyline-at-sunset-28738232/",
+    "photographer": "Simon Steiner",
+    "site": "Pexels",
+    "license": "Pexels License",
+    "date": "2026-11-30",
+    "kinds": [
+      "bg",
+      "tile",
+      "square"
+    ],
+    "position": "centre"
+  },
+  "city-ca-san-diego": {
+    "file": "city-ca-san-diego-18558647.jpeg",
+    "alt": "San Diego towers and the marina at dusk",
+    "url": "https://www.pexels.com/photo/panoramic-view-of-san-diego-california-usa-18558647/",
+    "photographer": "Stephen Leonardi",
+    "site": "Pexels",
+    "license": "Pexels License",
+    "date": "2026-11-30",
+    "kinds": [
+      "bg",
+      "tile",
+      "square"
+    ],
+    "position": "centre"
+  },
+  "city-ca-san-francisco": {
+    "file": "city-ca-san-francisco-29770849.jpeg",
+    "alt": "The Golden Gate Bridge on a clear day, with San Francisco across the water",
+    "url": "https://www.pexels.com/photo/golden-gate-bridge-on-a-clear-day-in-san-francisco-29770849/",
+    "photographer": "Renato Athayde",
+    "site": "Pexels",
+    "license": "Pexels License",
+    "date": "2026-11-30",
+    "kinds": [
+      "bg",
+      "tile",
+      "square"
+    ],
+    "position": "centre"
+  },
+  "city-ca-san-jose": {
+    "file": "city-ca-san-jose-6654862.jpeg",
+    "alt": "San Jose and the Santa Clara Valley at sunset, with the hills behind",
+    "url": "https://www.pexels.com/photo/aerial-photography-of-city-buildings-under-a-bright-sun-6654862/",
+    "photographer": "KEHN HERMANO",
+    "site": "Pexels",
+    "license": "Pexels License",
+    "date": "2026-11-30",
+    "kinds": [
+      "bg",
+      "tile",
+      "square"
+    ],
+    "position": "centre"
+  },
+  "city-ca-sacramento": {
+    "file": "city-ca-sacramento-29565376.jpeg",
+    "alt": "The gold Tower Bridge over the Sacramento River and downtown Sacramento",
+    "url": "https://www.pexels.com/photo/sacramento-tower-bridge-and-downtown-skyline-29565376/",
+    "photographer": "Stephen Leonardi",
+    "site": "Pexels",
+    "license": "Pexels License",
+    "date": "2026-11-30",
+    "kinds": [
+      "bg",
+      "tile",
+      "square"
+    ],
+    "position": "centre"
+  },
+  "city-ca-irvine": {
+    "file": "city-ca-irvine-39023876.jpeg",
+    "alt": "The lake at Bill Barber Park in Irvine on a sunny day",
+    "url": "https://www.pexels.com/photo/serene-lake-view-at-bill-barber-park-irvine-39023876/",
+    "photographer": "Zachary Crespin",
+    "site": "Pexels",
+    "license": "Pexels License",
+    "date": "2026-11-30",
+    "kinds": [
+      "bg",
+      "tile",
+      "square"
+    ],
+    "position": "centre"
+  },
+  "city-fl-miami": {
+    "file": "city-fl-miami-4366058.jpeg",
+    "alt": "Miami Beach hotels along the sand and turquoise water, across the bay from Miami",
+    "url": "https://www.pexels.com/photo/buildings-near-beach-4366058/",
+    "photographer": "Antonio Cuellar",
+    "site": "Pexels",
+    "license": "Pexels License",
+    "date": "2026-11-30",
+    "kinds": [
+      "bg",
+      "tile",
+      "square"
+    ],
+    "position": "centre"
+  },
+  "city-fl-orlando": {
+    "file": "city-fl-orlando-34936498.jpeg",
+    "alt": "Downtown Orlando and the Lake Eola fountain, framed by trees",
+    "url": "https://www.pexels.com/photo/scenic-view-of-orlando-skyline-from-lake-eola-34936498/",
+    "photographer": "Simon Steiner",
+    "site": "Pexels",
+    "license": "Pexels License",
+    "date": "2026-11-30",
+    "kinds": [
+      "bg",
+      "tile",
+      "square"
+    ],
+    "position": "centre"
+  },
+  "city-fl-tampa": {
+    "file": "city-fl-tampa-29330882.jpeg",
+    "alt": "The Tampa skyline in late afternoon light",
+    "url": "https://www.pexels.com/photo/tampa-skyline-at-sunset-with-modern-architecture-29330882/",
+    "photographer": "Frank Rojas",
+    "site": "Pexels",
+    "license": "Pexels License",
+    "date": "2026-11-30",
+    "kinds": [
+      "bg",
+      "tile",
+      "square"
+    ],
+    "position": "centre"
+  },
+  "city-fl-jacksonville": {
+    "file": "city-fl-jacksonville-7995883.jpeg",
+    "alt": "The blue Main Street Bridge over the St. Johns River in Jacksonville",
+    "url": "https://www.pexels.com/photo/main-street-bridge-in-jacksonville-florida-7995883/",
+    "photographer": "Susn Dybvik",
+    "site": "Pexels",
+    "license": "Pexels License",
+    "date": "2026-11-30",
+    "kinds": [
+      "bg",
+      "tile",
+      "square"
+    ],
+    "position": "centre"
+  },
+  "city-fl-fort-lauderdale": {
+    "file": "city-fl-fort-lauderdale-9867744.jpeg",
+    "alt": "Fort Lauderdale at sunrise, with boats on the Intracoastal Waterway",
+    "url": "https://www.pexels.com/photo/city-of-fort-lauderdale-in-florida-9867744/",
+    "photographer": "Blue Arauz",
+    "site": "Pexels",
+    "license": "Pexels License",
+    "date": "2026-11-30",
+    "kinds": [
+      "bg",
+      "tile",
+      "square"
+    ],
+    "position": "centre"
+  },
+  "city-tx-houston": {
+    "file": "city-tx-houston-34261544.jpeg",
+    "alt": "The Houston skyline under a clear blue sky, seen across a green field",
+    "url": "https://www.pexels.com/photo/houston-skyline-with-clear-blue-sky-34261544/",
+    "photographer": "Eddie O.",
+    "site": "Pexels",
+    "license": "Pexels License",
+    "date": "2026-11-30",
+    "kinds": [
+      "bg",
+      "tile",
+      "square"
+    ],
+    "position": "centre"
+  },
+  "city-tx-dallas": {
+    "file": "city-tx-dallas-13250722.jpeg",
+    "alt": "Downtown Dallas towers under a blue sky with white clouds",
+    "url": "https://www.pexels.com/photo/city-view-under-blue-sky-13250722/",
+    "photographer": "Anat Morad",
+    "site": "Pexels",
+    "license": "Pexels License",
+    "date": "2026-11-30",
+    "kinds": [
+      "bg",
+      "tile",
+      "square"
+    ],
+    "position": "centre"
+  },
+  "city-tx-austin": {
+    "file": "city-tx-austin-34492427.jpeg",
+    "alt": "Austin's newer towers on a clear day",
+    "url": "https://www.pexels.com/photo/austin-skyline-with-modern-skyscrapers-in-daylight-34492427/",
+    "photographer": "Anat Morad",
+    "site": "Pexels",
+    "license": "Pexels License",
+    "date": "2026-11-30",
+    "kinds": [
+      "bg",
+      "tile",
+      "square"
+    ],
+    "position": "centre"
+  },
+  "city-tx-san-antonio": {
+    "file": "city-tx-san-antonio-19421896.jpeg",
+    "alt": "The San Antonio River Walk, with stone stairs and cafe umbrellas",
+    "url": "https://www.pexels.com/photo/the-san-antonio-river-walk-19421896/",
+    "photographer": "Mariya Eskina",
+    "site": "Pexels",
+    "license": "Pexels License",
+    "date": "2026-11-30",
+    "kinds": [
+      "bg",
+      "tile",
+      "square"
+    ],
+    "position": "centre"
+  },
+  "city-tx-fort-worth": {
+    "file": "city-tx-fort-worth-37255315.jpeg",
+    "alt": "Downtown Fort Worth with Frost Tower above the trees",
+    "url": "https://www.pexels.com/photo/modern-fort-worth-skyline-featuring-frost-tower-37255315/",
+    "photographer": "Talena Reese",
+    "site": "Pexels",
+    "license": "Pexels License",
+    "date": "2026-11-30",
+    "kinds": [
+      "bg",
+      "tile",
+      "square"
+    ],
+    "position": "centre"
+  },
+  "city-tx-plano": {
+    "file": "city-tx-plano-31402766.jpeg",
+    "alt": "Bluebonnets and Indian paintbrush in a Texas meadow in spring",
+    "url": "https://www.pexels.com/photo/vibrant-texas-wildflowers-in-bloom-31402766/",
+    "photographer": "Timberly Hawkins",
+    "site": "Pexels",
+    "license": "Pexels License",
+    "date": "2026-11-30",
+    "kinds": [
+      "bg",
+      "tile",
+      "square"
+    ],
+    "position": "centre"
   }
 }

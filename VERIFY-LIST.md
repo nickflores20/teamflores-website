@@ -29,7 +29,7 @@ The build refuses to go live (SITE_LIVE=true) while any tag is left, and while m
 - /reno-mortgage-loan-officer: kept as a file, out of menus, lists and the sitemap until its content is written and confirmed.
 - /sparks-mortgage-loan-officer: kept as a file, out of menus, lists and the sitemap until its content is written and confirmed.
 
-## Nick Flores must answer (37)
+## Nick Flores must answer (50)
 
 - confirm you want this line on the site. It is widely credited to Joyce Meyer, so it is shown as a line Nick lives by, not as his own words  
   Pages: /
@@ -91,6 +91,32 @@ The build refuses to go live (SITE_LIVE=true) while any tag is left, and while m
   Pages: /states/utah
 - add what you know about Washington, in your words, so this page can be indexed. It is short on purpose until then  
   Pages: /states/washington
+- confirm the Phoenix areas you work in  
+  Pages: /states/arizona/phoenix
+- confirm the Scottsdale areas you work in  
+  Pages: /states/arizona/scottsdale
+- confirm the Mesa areas you work in  
+  Pages: /states/arizona/mesa
+- confirm the Tucson areas you work in  
+  Pages: /states/arizona/tucson
+- which Tucson programs are open now  
+  Pages: /states/arizona/tucson
+- confirm the Chandler areas you work in  
+  Pages: /states/arizona/chandler
+- confirm the Gilbert areas you work in  
+  Pages: /states/arizona/gilbert
+- confirm the Los Angeles areas you work in  
+  Pages: /states/california/los-angeles
+- confirm the San Diego areas you work in  
+  Pages: /states/california/san-diego
+- confirm the San Francisco areas you work in  
+  Pages: /states/california/san-francisco
+- confirm the San Jose areas you work in  
+  Pages: /states/california/san-jose
+- confirm the Sacramento areas you work in  
+  Pages: /states/california/sacramento
+- confirm the Irvine areas you work in  
+  Pages: /states/california/irvine
 - confirm the office and his exact title wording with SunnyHill compliance  
   Pages: /about
 - his background in his own words. No years of experience until he confirms them.  
@@ -106,7 +132,7 @@ The build refuses to go live (SITE_LIVE=true) while any tag is left, and while m
 - do you want a Sparks page? FACTS.md says to keep Reno and Sparks out of the site.  
   Pages: /sparks-mortgage-loan-officer
 
-## SunnyHill Financial must answer (55)
+## SunnyHill Financial must answer (57)
 
 - confirm the rate wording  
   Pages: /, /about
@@ -117,7 +143,7 @@ The build refuses to go live (SITE_LIVE=true) while any tag is left, and while m
 - confirm this plain-words description of keeping your current loan  
   Pages: /
 - brand approval for the SunnyHill logo and the green palette taken from sunnyhillfinancial.com  
-  Pages: /, /buy-a-home, /first-time-buyer and 70 more
+  Pages: /, /buy-a-home, /first-time-buyer and 82 more
 - standard document checklist  
   Pages: /first-time-buyer, /fha-loans, /conventional-loans
 - current list of loan products  
@@ -194,6 +220,10 @@ The build refuses to go live (SITE_LIVE=true) while any tag is left, and while m
   Pages: /states/utah
 - confirm which of these loan types are offered in Washington  
   Pages: /states/washington
+- confirm which Arizona programs SunnyHill takes part in  
+  Pages: /states/arizona/phoenix, /states/arizona/scottsdale, /states/arizona/mesa and 3 more
+- confirm which California programs SunnyHill takes part in  
+  Pages: /states/california/los-angeles, /states/california/san-diego, /states/california/san-francisco and 3 more
 - confirm Fannie Mae and Freddie Mac wording  
   Pages: /learn/fha-vs-va-vs-conventional
 - which home equity products are offered  
@@ -224,13 +254,13 @@ The build refuses to go live (SITE_LIVE=true) while any tag is left, and while m
 - VERIFY COMPLIANCE: approve the selected-reviews wording  
   Pages: /, /buy-a-home, /first-time-buyer and 14 more
 - LOGO: confirm the size and placement of the HUD Equal Housing Opportunity logo (source in ASSETS.md)  
-  Pages: /, /buy-a-home, /first-time-buyer and 70 more
+  Pages: /, /buy-a-home, /first-time-buyer and 82 more
 - the Apply page this site links to was flagged for showing rate content, confirm it is approved to link  
-  Pages: /, /buy-a-home, /first-time-buyer and 70 more
+  Pages: /, /buy-a-home, /first-time-buyer and 82 more
 - confirm Utah Temporary Authority is still active on NMLS before launch  
-  Pages: /, /buy-a-home, /first-time-buyer and 70 more
+  Pages: /, /buy-a-home, /first-time-buyer and 82 more
 - rate and APR disclaimer area  
-  Pages: /, /buy-a-home, /first-time-buyer and 70 more
+  Pages: /, /buy-a-home, /first-time-buyer and 82 more
 - the intake keeps the old form&#x27;s self-estimate options, including credit score ranges and down payment shares (INTAKE.md). Confirm they can stay  
   Pages: /get-started
 - approve showing third-party reviews, and check the Zillow and Bankrate terms for displaying them  

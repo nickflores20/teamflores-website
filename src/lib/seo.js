@@ -7,10 +7,13 @@ import { OFFICE } from '../config/office';
 import { nickWorkStateCodes, stateName } from '../content/states';
 import { FAQS, stateFaqs, faqPlain } from '../content/faqs';
 import LEYLINE_LOGO from '../content/leyline-logo.json';
+import { CITY_PAGES } from '../content/city-pages';
+import { STATE_INFO } from '../content/state-info';
 
 // Which questions a page's FAQPage schema uses: exactly the list the page shows.
 const faqsFor = (route) => {
   if (route.kind === 'calc') return (CALCS[route.calc] && CALCS[route.calc].faqs) || [];
+  if (route.kind === 'city') return CITY_PAGES[route.key].faqs;
   return route.kind === 'state' ? stateFaqs(route.code) : (['article', 'commercial'].includes(route.kind) && FAQS[route.slug]) || [];
 };
 
@@ -33,6 +36,7 @@ function extraNodes(route, orgId, personId) {
     // A middle crumb with no page of its own (such as "Buy") is left out of the schema.
     const crumbs = ((art && art.crumbs)
       || (route.kind === 'state' && [{ label: 'Home', to: '/' }, { label: 'Where we lend', to: '/where-we-lend' }, { label: stateName(route.code) }])
+      || (route.kind === 'city' && [{ label: 'Home', to: '/' }, { label: 'Where we lend', to: '/where-we-lend' }, { label: stateName(route.city.code), to: `/states/${STATE_INFO[route.city.code].slug}` }, { label: route.city.name }])
       || (route.kind === 'calc' && [{ label: 'Home', to: '/' }, { label: 'Calculators', to: '/calculators' }, { label: CALCS[route.calc].short }])
       || (route.kind === 'learn-article' && [{ label: 'Home', to: '/' }, { label: 'Learn', to: '/learn' }, { label: LEARN[route.learn].title }])
       || [{ label: 'Home', to: '/' }, { label: route.title.split(' | ')[0] }]).filter((c, i, all) => c.to || i === all.length - 1);
@@ -156,7 +160,7 @@ export function buildSchema(route) {
         description:
           `Mortgage broker services from ${OFFICER.name}, ${OFFICER.title} at ${COMPANY.legalName}, for home buyers and homeowners in the states where he is licensed.`,
         // A city page adds its own city to the area served.
-        areaServed: [...areaServed(), ...(route.city ? [{ '@type': 'City', name: `${route.city.name}, NV`, containedInPlace: { '@type': 'AdministrativeArea', name: `${route.city.county}, Nevada` } }] : [])],
+        areaServed: [...areaServed(), ...(route.city ? [{ '@type': 'City', name: `${route.city.name}, ${route.city.code}`, containedInPlace: { '@type': 'AdministrativeArea', name: `${route.city.county}, ${stateName(route.city.code)}` } }] : [])],
         employee: { '@id': personId },
         // Nick's Henderson office, from the one OFFICE_ADDRESS value in src/config/office.js (the owner's decision, 11/28/2026).
         // VERIFY BEFORE LAUNCH: confirm Henderson is a registered SunnyHill branch on NMLS. Hours stay out until confirmed.
@@ -223,13 +227,13 @@ function preloadTags(route) {
     const hero = stockManifest['com-houston'].kinds.bg;
     tags.unshift(`<link rel="preload" as="image" type="image/avif" media="(min-width: 768px)" imagesrcset="${hero.widths.map((w) => `/stock/com-houston-bg-${w}.avif ${w}w`).join(', ')}" imagesizes="100vw" fetchpriority="high" />`);
   }
-  // A state page's largest image is its skyline behind the hero (slot sky-<code>, the same srcset and sizes the Stock tag uses).
-  const sky = route.kind === 'state' && route.code && stockManifest[`sky-${route.code.toLowerCase()}`];
+  // A state or city page's largest image is its photo behind the hero (route.sky: the same srcset and sizes SkyPicture uses).
+  const slot = route.sky;
+  const sky = slot && stockManifest[slot];
   const bg = sky && sky.kinds && sky.kinds.bg;
   const sq = sky && sky.kinds && sky.kinds.square;
-  const code = route.code && route.code.toLowerCase();
-  if (sq) tags.unshift(`<link rel="preload" as="image" type="image/avif" media="(max-width: 599px)" imagesrcset="${sq.widths.map((w) => `/stock/sky-${code}-square-${w}.avif ${w}w`).join(', ')}" imagesizes="60vw" fetchpriority="high" />`);
-  if (bg) tags.unshift(`<link rel="preload" as="image" type="image/avif"${sq ? ' media="(min-width: 600px)"' : ''} imagesrcset="${bg.widths.map((w) => `/stock/sky-${code}-bg-${w}.avif ${w}w`).join(', ')}" imagesizes="100vw" fetchpriority="high" />`);
+  if (sq) tags.unshift(`<link rel="preload" as="image" type="image/avif" media="(max-width: 599px)" imagesrcset="${sq.widths.map((w) => `/stock/${slot}-square-${w}.avif ${w}w`).join(', ')}" imagesizes="60vw" fetchpriority="high" />`);
+  if (bg) tags.unshift(`<link rel="preload" as="image" type="image/avif"${sq ? ' media="(min-width: 600px)"' : ''} imagesrcset="${bg.widths.map((w) => `/stock/${slot}-bg-${w}.avif ${w}w`).join(', ')}" imagesizes="100vw" fetchpriority="high" />`);
   // Pages whose header is a video: the poster is the largest image, so it is fetched first.
   const poster = route.path === '/where-we-lend' ? 'aerial-sunset' : '';
   if (poster) tags.push(`<link rel="preload" as="image" type="image/avif" imagesrcset="/video/${poster}-poster-640.avif 640w, /video/${poster}-poster-960.avif 960w, /video/${poster}-poster-1280.avif 1280w" imagesizes="(min-width: 1024px) 560px, 100vw" fetchpriority="high" />`);
