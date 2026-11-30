@@ -63,3 +63,12 @@ Two layout problems were found by eye in the page screenshots and fixed before t
 |---|---|---|---|---|
 | 21 | The county heading read "San Francisco and City and County of San Francisco" | City pages | The heading is now "Which county is <City> in?" | Fixed |
 | 22 | "Common questions" sat right under the last loan link, with no space | City pages | 48px above the questions block | Fixed |
+
+The Wave 1 pages were checked again on the live site after deploy (`screenshots/mobile/live-cities-wave-1/`): 0 issues on all 21 pages at
+360, 390 and 430.
+
+## City pages, Wave 2 (2026-11-30)
+
+The same sweep on the Florida and Texas state pages ("Cities we serve") and the eleven new Florida and Texas city pages, at 360x780,
+390x844 and 430x932 (touch, device pixel ratio 3). Screens in `screenshots/mobile/cities-wave-2/`. 0 issues on all 13 pages at all three
+widths. Nothing new was found by eye: the Texas city pages carry the Texas complaint notice under the license line, and it wraps cleanly.

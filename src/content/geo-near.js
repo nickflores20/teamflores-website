@@ -37,6 +37,21 @@ const NEAR = {
     sacramento: 'ca-sacramento', 'west sacramento': 'ca-sacramento', 'elk grove': 'ca-sacramento', 'rancho cordova': 'ca-sacramento', 'citrus heights': 'ca-sacramento', carmichael: 'ca-sacramento',
     irvine: 'ca-irvine', tustin: 'ca-irvine', 'costa mesa': 'ca-irvine', 'newport beach': 'ca-irvine', 'lake forest': 'ca-irvine', 'santa ana': 'ca-irvine', 'laguna hills': 'ca-irvine',
   },
+  FL: {
+    miami: 'fl-miami', 'miami beach': 'fl-miami', 'coral gables': 'fl-miami', hialeah: 'fl-miami', kendall: 'fl-miami', doral: 'fl-miami', 'north miami': 'fl-miami',
+    orlando: 'fl-orlando', 'winter park': 'fl-orlando', kissimmee: 'fl-orlando', 'winter garden': 'fl-orlando', apopka: 'fl-orlando', sanford: 'fl-orlando',
+    tampa: 'fl-tampa', brandon: 'fl-tampa', 'st. petersburg': 'fl-tampa', 'saint petersburg': 'fl-tampa', clearwater: 'fl-tampa', riverview: 'fl-tampa', westchase: 'fl-tampa',
+    jacksonville: 'fl-jacksonville', 'jacksonville beach': 'fl-jacksonville', 'orange park': 'fl-jacksonville', 'ponte vedra beach': 'fl-jacksonville', 'atlantic beach': 'fl-jacksonville',
+    'fort lauderdale': 'fl-fort-lauderdale', hollywood: 'fl-fort-lauderdale', 'pompano beach': 'fl-fort-lauderdale', plantation: 'fl-fort-lauderdale', 'wilton manors': 'fl-fort-lauderdale', sunrise: 'fl-fort-lauderdale', davie: 'fl-fort-lauderdale',
+  },
+  TX: {
+    houston: 'tx-houston', pasadena: 'tx-houston', 'sugar land': 'tx-houston', katy: 'tx-houston', pearland: 'tx-houston', 'the woodlands': 'tx-houston', humble: 'tx-houston', spring: 'tx-houston',
+    dallas: 'tx-dallas', irving: 'tx-dallas', garland: 'tx-dallas', mesquite: 'tx-dallas', 'university park': 'tx-dallas', 'highland park': 'tx-dallas', 'grand prairie': 'tx-dallas',
+    austin: 'tx-austin', 'round rock': 'tx-austin', 'cedar park': 'tx-austin', pflugerville: 'tx-austin', georgetown: 'tx-austin', 'west lake hills': 'tx-austin',
+    'san antonio': 'tx-san-antonio', 'alamo heights': 'tx-san-antonio', 'new braunfels': 'tx-san-antonio', converse: 'tx-san-antonio', 'live oak': 'tx-san-antonio', helotes: 'tx-san-antonio',
+    'fort worth': 'tx-fort-worth', arlington: 'tx-fort-worth', 'north richland hills': 'tx-fort-worth', keller: 'tx-fort-worth', benbrook: 'tx-fort-worth', 'haltom city': 'tx-fort-worth',
+    plano: 'tx-plano', frisco: 'tx-plano', allen: 'tx-plano', richardson: 'tx-plano', mckinney: 'tx-plano', 'the colony': 'tx-plano', carrollton: 'tx-plano',
+  },
 };
 export function nearPage(state, city) {
   const key = NEAR[state] && NEAR[state][String(city || '').trim().toLowerCase()];

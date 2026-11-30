@@ -2477,5 +2477,467 @@
       "date": "2026-11-30",
       "file": "city-ca-irvine-39023876.jpeg"
     }
+  },
+  "city-fl-miami": {
+    "alt": "Miami Beach hotels along the sand and turquoise water, across the bay from Miami",
+    "people": false,
+    "kinds": {
+      "bg": {
+        "w": 2000,
+        "h": 1125,
+        "widths": [
+          800,
+          1400,
+          2000
+        ]
+      },
+      "tile": {
+        "w": 1200,
+        "h": 900,
+        "widths": [
+          480,
+          800,
+          1200
+        ]
+      },
+      "square": {
+        "w": 960,
+        "h": 960,
+        "widths": [
+          320,
+          480,
+          640,
+          960
+        ]
+      }
+    },
+    "source": {
+      "url": "https://www.pexels.com/photo/buildings-near-beach-4366058/",
+      "photographer": "Antonio Cuellar",
+      "site": "Pexels",
+      "license": "Pexels License",
+      "date": "2026-11-30",
+      "file": "city-fl-miami-4366058.jpeg"
+    }
+  },
+  "city-fl-orlando": {
+    "alt": "Downtown Orlando and the Lake Eola fountain, framed by trees",
+    "people": false,
+    "kinds": {
+      "bg": {
+        "w": 2000,
+        "h": 1125,
+        "widths": [
+          800,
+          1400,
+          2000
+        ]
+      },
+      "tile": {
+        "w": 1200,
+        "h": 900,
+        "widths": [
+          480,
+          800,
+          1200
+        ]
+      },
+      "square": {
+        "w": 960,
+        "h": 960,
+        "widths": [
+          320,
+          480,
+          640,
+          960
+        ]
+      }
+    },
+    "source": {
+      "url": "https://www.pexels.com/photo/scenic-view-of-orlando-skyline-from-lake-eola-34936498/",
+      "photographer": "Simon Steiner",
+      "site": "Pexels",
+      "license": "Pexels License",
+      "date": "2026-11-30",
+      "file": "city-fl-orlando-34936498.jpeg"
+    }
+  },
+  "city-fl-tampa": {
+    "alt": "The Tampa skyline in late afternoon light",
+    "people": false,
+    "kinds": {
+      "bg": {
+        "w": 2000,
+        "h": 1125,
+        "widths": [
+          800,
+          1400,
+          2000
+        ]
+      },
+      "tile": {
+        "w": 1200,
+        "h": 900,
+        "widths": [
+          480,
+          800,
+          1200
+        ]
+      },
+      "square": {
+        "w": 960,
+        "h": 960,
+        "widths": [
+          320,
+          480,
+          640,
+          960
+        ]
+      }
+    },
+    "source": {
+      "url": "https://www.pexels.com/photo/tampa-skyline-at-sunset-with-modern-architecture-29330882/",
+      "photographer": "Frank Rojas",
+      "site": "Pexels",
+      "license": "Pexels License",
+      "date": "2026-11-30",
+      "file": "city-fl-tampa-29330882.jpeg"
+    }
+  },
+  "city-fl-jacksonville": {
+    "alt": "The blue Main Street Bridge over the St. Johns River in Jacksonville",
+    "people": false,
+    "kinds": {
+      "bg": {
+        "w": 2000,
+        "h": 1125,
+        "widths": [
+          800,
+          1400,
+          2000
+        ]
+      },
+      "tile": {
+        "w": 1200,
+        "h": 900,
+        "widths": [
+          480,
+          800,
+          1200
+        ]
+      },
+      "square": {
+        "w": 960,
+        "h": 960,
+        "widths": [
+          320,
+          480,
+          640,
+          960
+        ]
+      }
+    },
+    "source": {
+      "url": "https://www.pexels.com/photo/main-street-bridge-in-jacksonville-florida-7995883/",
+      "photographer": "Susn Dybvik",
+      "site": "Pexels",
+      "license": "Pexels License",
+      "date": "2026-11-30",
+      "file": "city-fl-jacksonville-7995883.jpeg"
+    }
+  },
+  "city-fl-fort-lauderdale": {
+    "alt": "Fort Lauderdale at sunrise, with boats on the Intracoastal Waterway",
+    "people": false,
+    "kinds": {
+      "bg": {
+        "w": 2000,
+        "h": 1125,
+        "widths": [
+          800,
+          1400,
+          2000
+        ]
+      },
+      "tile": {
+        "w": 1200,
+        "h": 900,
+        "widths": [
+          480,
+          800,
+          1200
+        ]
+      },
+      "square": {
+        "w": 960,
+        "h": 960,
+        "widths": [
+          320,
+          480,
+          640,
+          960
+        ]
+      }
+    },
+    "source": {
+      "url": "https://www.pexels.com/photo/city-of-fort-lauderdale-in-florida-9867744/",
+      "photographer": "Blue Arauz",
+      "site": "Pexels",
+      "license": "Pexels License",
+      "date": "2026-11-30",
+      "file": "city-fl-fort-lauderdale-9867744.jpeg"
+    }
+  },
+  "city-tx-houston": {
+    "alt": "The Houston skyline under a clear blue sky, seen across a green field",
+    "people": false,
+    "kinds": {
+      "bg": {
+        "w": 2000,
+        "h": 1125,
+        "widths": [
+          800,
+          1400,
+          2000
+        ]
+      },
+      "tile": {
+        "w": 1200,
+        "h": 900,
+        "widths": [
+          480,
+          800,
+          1200
+        ]
+      },
+      "square": {
+        "w": 960,
+        "h": 960,
+        "widths": [
+          320,
+          480,
+          640,
+          960
+        ]
+      }
+    },
+    "source": {
+      "url": "https://www.pexels.com/photo/houston-skyline-with-clear-blue-sky-34261544/",
+      "photographer": "Eddie O.",
+      "site": "Pexels",
+      "license": "Pexels License",
+      "date": "2026-11-30",
+      "file": "city-tx-houston-34261544.jpeg"
+    }
+  },
+  "city-tx-dallas": {
+    "alt": "Downtown Dallas towers under a blue sky with white clouds",
+    "people": false,
+    "kinds": {
+      "bg": {
+        "w": 2000,
+        "h": 1125,
+        "widths": [
+          800,
+          1400,
+          2000
+        ]
+      },
+      "tile": {
+        "w": 1200,
+        "h": 900,
+        "widths": [
+          480,
+          800,
+          1200
+        ]
+      },
+      "square": {
+        "w": 960,
+        "h": 960,
+        "widths": [
+          320,
+          480,
+          640,
+          960
+        ]
+      }
+    },
+    "source": {
+      "url": "https://www.pexels.com/photo/city-view-under-blue-sky-13250722/",
+      "photographer": "Anat Morad",
+      "site": "Pexels",
+      "license": "Pexels License",
+      "date": "2026-11-30",
+      "file": "city-tx-dallas-13250722.jpeg"
+    }
+  },
+  "city-tx-austin": {
+    "alt": "Austin's newer towers on a clear day",
+    "people": false,
+    "kinds": {
+      "bg": {
+        "w": 2000,
+        "h": 1125,
+        "widths": [
+          800,
+          1400,
+          2000
+        ]
+      },
+      "tile": {
+        "w": 1200,
+        "h": 900,
+        "widths": [
+          480,
+          800,
+          1200
+        ]
+      },
+      "square": {
+        "w": 960,
+        "h": 960,
+        "widths": [
+          320,
+          480,
+          640,
+          960
+        ]
+      }
+    },
+    "source": {
+      "url": "https://www.pexels.com/photo/austin-skyline-with-modern-skyscrapers-in-daylight-34492427/",
+      "photographer": "Anat Morad",
+      "site": "Pexels",
+      "license": "Pexels License",
+      "date": "2026-11-30",
+      "file": "city-tx-austin-34492427.jpeg"
+    }
+  },
+  "city-tx-san-antonio": {
+    "alt": "The San Antonio River Walk, with stone stairs and cafe umbrellas",
+    "people": false,
+    "kinds": {
+      "bg": {
+        "w": 2000,
+        "h": 1125,
+        "widths": [
+          800,
+          1400,
+          2000
+        ]
+      },
+      "tile": {
+        "w": 1200,
+        "h": 900,
+        "widths": [
+          480,
+          800,
+          1200
+        ]
+      },
+      "square": {
+        "w": 960,
+        "h": 960,
+        "widths": [
+          320,
+          480,
+          640,
+          960
+        ]
+      }
+    },
+    "source": {
+      "url": "https://www.pexels.com/photo/the-san-antonio-river-walk-19421896/",
+      "photographer": "Mariya Eskina",
+      "site": "Pexels",
+      "license": "Pexels License",
+      "date": "2026-11-30",
+      "file": "city-tx-san-antonio-19421896.jpeg"
+    }
+  },
+  "city-tx-fort-worth": {
+    "alt": "Downtown Fort Worth with Frost Tower above the trees",
+    "people": false,
+    "kinds": {
+      "bg": {
+        "w": 2000,
+        "h": 1125,
+        "widths": [
+          800,
+          1400,
+          2000
+        ]
+      },
+      "tile": {
+        "w": 1200,
+        "h": 900,
+        "widths": [
+          480,
+          800,
+          1200
+        ]
+      },
+      "square": {
+        "w": 960,
+        "h": 960,
+        "widths": [
+          320,
+          480,
+          640,
+          960
+        ]
+      }
+    },
+    "source": {
+      "url": "https://www.pexels.com/photo/modern-fort-worth-skyline-featuring-frost-tower-37255315/",
+      "photographer": "Talena Reese",
+      "site": "Pexels",
+      "license": "Pexels License",
+      "date": "2026-11-30",
+      "file": "city-tx-fort-worth-37255315.jpeg"
+    }
+  },
+  "city-tx-plano": {
+    "alt": "Bluebonnets and Indian paintbrush in a Texas meadow in spring",
+    "people": false,
+    "kinds": {
+      "bg": {
+        "w": 2000,
+        "h": 1125,
+        "widths": [
+          800,
+          1400,
+          2000
+        ]
+      },
+      "tile": {
+        "w": 1200,
+        "h": 900,
+        "widths": [
+          480,
+          800,
+          1200
+        ]
+      },
+      "square": {
+        "w": 960,
+        "h": 960,
+        "widths": [
+          320,
+          480,
+          640,
+          960
+        ]
+      }
+    },
+    "source": {
+      "url": "https://www.pexels.com/photo/vibrant-texas-wildflowers-in-bloom-31402766/",
+      "photographer": "Timberly Hawkins",
+      "site": "Pexels",
+      "license": "Pexels License",
+      "date": "2026-11-30",
+      "file": "city-tx-plano-31402766.jpeg"
+    }
   }
 }

@@ -22,7 +22,9 @@ const text = (h) => h.replace(/<[^>]+>/g, ' ').replace(/&#x27;|&#39;/g, "'").rep
 const file = (p) => `dist${p === '/' ? '' : p}/index.html`;
 const own = (html) => {
   const main = (html.match(/<main[\s\S]*<\/main>/) || [''])[0];
-  const article = ((main.match(/<article[^>]*>[\s\S]*?<\/article>/) || [''])[0]).replace(/<ol class="n-steplist[\s\S]*?<\/ol>/g, '').replace(/<span class="n-pending[\s\S]*?<\/span>/g, '');
+  const article = ((main.match(/<article[^>]*>[\s\S]*?<\/article>/) || [''])[0]).replace(/<ol class="n-steplist[\s\S]*?<\/ol>/g, '').replace(/<span class="n-pending[\s\S]*?<\/span>/g, '')
+    // the Texas complaint notice is required wording, the same on every Texas page
+    .replace(/<p class="n-txnotice">[\s\S]*?<\/p>/g, '');
   const lead = (main.match(/<p class="n-pagehero__lead">([\s\S]*?)<\/p>/) || ['', ''])[1];
   return text(`${lead} . ${article.replace(/<\/(p|li|dt|dd|h2|h3)>/g, ' . ')}`);
 };

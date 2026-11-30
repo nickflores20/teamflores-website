@@ -8,6 +8,8 @@
 
 // The state homebuyer programs, by their real names, each linked to the agency that runs it.
 const AZ_PROGRAMS = '[HOME+PLUS](https://homeplusaz.com/) is Arizona\'s statewide homebuyer program. The Arizona Industrial Development Authority runs it. The [Arizona Department of Housing](https://housing.az.gov/) lists more help.';
+const FL_PROGRAMS = 'The [Florida Housing Finance Corporation](https://www.floridahousing.org/programs/homebuyer-overview-page) runs the state\'s homebuyer programs. They include Florida Assist, HFA Preferred and the Florida Hometown Heroes program.';
+const TX_PROGRAMS = '[TDHCA](https://welcomehome.tdhca.texas.gov/programs) runs My First Texas Home and My Choice Texas Home. TDHCA is the Texas Department of Housing and Community Affairs. [TSAHC](https://www.tsahc.org/) runs Homes for Texas Heroes and Home Sweet Texas. TSAHC is the Texas State Affordable Housing Corporation.';
 const CA_PROGRAMS = '[CalHFA](https://www.calhfa.ca.gov/homebuyer/programs/) is the California Housing Finance Agency. Its programs include the [MyHome Assistance Program](https://www.calhfa.ca.gov/homebuyer/programs/myhome.htm) and Dream For All.';
 
 export const CITY_PAGES = {
@@ -274,6 +276,250 @@ export const CITY_PAGES = {
       { q: 'Is there a loan for university staff in Irvine?', a: 'Some employers have their own housing programs. Nick can tell you which loans he offers, and you can ask your employer about theirs.' },
     ],
     near: ['ca-los-angeles', 'ca-san-diego'],
+    learn: 'how-much-house-can-i-afford',
+  },
+
+  // ───────────── Florida ─────────────
+  'fl-miami': {
+    code: 'FL', slug: 'miami', name: 'Miami', county: 'Miami-Dade County', photo: 'city-fl-miami',
+    description: 'Home loans in Miami, FL: condos, flood and wind insurance, FHA, VA, conventional and jumbo loans, and Florida Housing programs. From Nick Flores.',
+    lead: 'Serving Miami. Nick Flores helps buyers in Miami-Dade compare loans for condos, townhomes and houses, with insurance costs counted from the start.',
+    intro: [
+      'A large share of Miami homes are condos, and a condo loan depends on the building as much as on the buyer. The association\'s finances and inspections can decide which loans are open to you.',
+      'Insurance matters here too. Windstorm and flood coverage are part of the monthly cost a lender looks at, so Nick asks for quotes early.',
+    ],
+    areasLead: 'Miami is the seat of Miami-Dade County. Neighborhoods buyers ask about:',
+    areas: ['Brickell, the high-rise district south of the Miami River.', 'Coconut Grove, along Biscayne Bay.', 'Little Havana, west of downtown.', 'Edgewater, on the bay north of downtown.', 'Kendall, in unincorporated Miami-Dade to the southwest.'],
+    programs: `${FL_PROGRAMS} Miami buyers can ask about these by name and check each one's rules with the agency.`,
+    loansLead: 'Every loan Nick offers for a Miami home, with a guide for each:',
+    faqs: [
+      { q: 'Why does the condo building matter for my Miami loan?', a: 'Lenders review the building, not just the unit: its budget, its reserves and any open repairs. Some loans are not available in buildings that fall short. Ask for the association documents early.' },
+      { q: 'What are milestone inspections for Florida condos?', a: 'Florida law requires structural inspections for many older condo buildings, and the association may need to fund repairs. A big repair can affect dues and the loan review.' },
+      { q: 'Do I need flood insurance in Miami?', a: 'If the home is in a high-risk flood zone and the loan is federally backed or regulated, the lender will require it. Even outside those zones, many owners buy it.' },
+      { q: 'Is Miami Beach part of Miami?', a: 'No. Miami Beach is a separate city on the barrier islands across Biscayne Bay, also in Miami-Dade County.' },
+    ],
+    near: ['fl-fort-lauderdale', 'fl-orlando'],
+    learn: 'how-much-house-can-i-afford',
+  },
+
+  'fl-orlando': {
+    code: 'FL', slug: 'orlando', name: 'Orlando', county: 'Orange County', photo: 'city-fl-orlando',
+    description: 'Home loans in Orlando, FL: FHA, VA and conventional loans, Florida Housing programs and new-build questions, explained by Nick Flores.',
+    lead: 'Serving Orlando. Nick Flores helps first-time buyers and families in Central Florida compare loans for new and older homes.',
+    intro: [
+      'Orlando has grown outward in rings of new subdivisions, so many buyers choose between a builder\'s new home and an older one closer in. Each choice raises its own loan questions.',
+      'First-time buyers here often compare FHA with a conventional loan and ask about state help. Nick explains what each one asks of you.',
+    ],
+    areasLead: 'Orlando is the seat of Orange County, in Central Florida. Areas buyers ask about include:',
+    areas: ['College Park, with older homes around its lakes.', 'Baldwin Park, built on the site of a former naval training center.', 'Lake Nona, a planned community in the southeast.', 'Thornton Park, east of downtown near Lake Eola.', 'Winter Park, the separate city just to the north.'],
+    programs: `${FL_PROGRAMS} Orlando first-time buyers in particular should ask which of these fit their loan.`,
+    loansLead: 'Here is each loan Nick offers in Orlando:',
+    faqs: [
+      { q: 'Should I use the builder\'s lender for a new Orlando home?', a: 'You can compare. A builder may offer incentives tied to its own lender, so line the offers up side by side, including the costs, before you decide.' },
+      { q: 'What is a CDD fee on an Orlando home?', a: 'Many newer Florida communities sit in a community development district, which charges a yearly assessment on the tax bill. A lender counts it in your housing cost.' },
+      { q: 'Is Winter Park part of Orlando?', a: 'No. Winter Park is its own city in Orange County, north of downtown Orlando.' },
+      { q: 'Can I buy a home to rent out near the parks?', a: 'An investment property has different loan rules from a home you live in. Tell Nick how you plan to use it so he compares the right options.' },
+    ],
+    near: ['fl-tampa', 'fl-jacksonville'],
+    learn: 'first-time-homebuyer-steps',
+  },
+
+  'fl-tampa': {
+    code: 'FL', slug: 'tampa', name: 'Tampa', county: 'Hillsborough County', photo: 'city-fl-tampa',
+    description: 'Home loans in Tampa, FL, including VA loans near MacDill Air Force Base, Florida Housing programs and refinancing. From Nick Flores.',
+    lead: 'Serving Tampa. Nick Flores helps buyers around the bay, including military families at MacDill Air Force Base, weigh their loan choices.',
+    intro: [
+      'Tampa mixes bungalows in its older neighborhoods with newer homes in the suburbs north of the city. Being on Tampa Bay means flood zones are part of nearly every search.',
+      'MacDill brings many service members here, and a VA loan is often where they start. Nick plans the timeline around your orders.',
+    ],
+    areasLead: 'Tampa is the seat of Hillsborough County, on Tampa Bay. Areas buyers ask about:',
+    areas: ['Hyde Park, near Bayshore Boulevard.', 'Seminole Heights, with older bungalows north of downtown.', 'Ybor City, the historic district east of downtown.', 'New Tampa, the newer area in the north of the city.', 'Westchase, in unincorporated Hillsborough County to the northwest.'],
+    programs: `${FL_PROGRAMS} Tampa buyers who served may also want to compare these with a VA loan.`,
+    loansLead: 'Tampa buyers can compare every loan Nick offers:',
+    faqs: [
+      { q: 'How do I use a VA loan near MacDill?', a: 'Start with your Certificate of Eligibility, then tell Nick your report date. VA backs the loan; a lender makes it, and the home must meet VA property standards.' },
+      { q: 'Does a flood zone change a Tampa purchase?', a: 'It can add flood insurance to your monthly cost, which a lender counts. Check the flood map for the address before you make an offer.' },
+      { q: 'Are older Tampa bungalows harder to finance?', a: 'Not usually, but the appraisal and inspection may find items to fix, such as an old roof. Insurers also look closely at roof age in Florida.' },
+      { q: 'Is Westchase in the City of Tampa?', a: 'No. Westchase is in unincorporated Hillsborough County, so county services apply there.' },
+    ],
+    near: ['fl-orlando', 'fl-miami'],
+    learn: 'va-loan-basics',
+  },
+
+  'fl-jacksonville': {
+    code: 'FL', slug: 'jacksonville', name: 'Jacksonville', county: 'Duval County', photo: 'city-fl-jacksonville',
+    description: 'Home loans in Jacksonville, FL and Duval County, including VA loans for Navy families. Florida Housing programs explained by Nick Flores.',
+    lead: 'Serving Jacksonville. Nick Flores helps Navy families and civilian buyers along the St. Johns River compare VA, FHA and conventional loans.',
+    intro: [
+      'Jacksonville covers more land than any other city in the lower 48 states, so a search can range from river neighborhoods to the beaches. The Navy bases bring a steady stream of buyers on orders.',
+      'Nick helps veterans see whether a VA loan or another option fits better, and he explains how entitlement works if you have used VA before.',
+    ],
+    areasLead: 'Jacksonville and Duval County share one consolidated government. Areas buyers ask about:',
+    areas: ['Riverside and Avondale, historic neighborhoods along the river.', 'San Marco, across the river from downtown.', 'Mandarin, in the south along the St. Johns.', 'The Southside, with newer communities near the Town Center.', 'Jacksonville Beach, a separate city on the coast.'],
+    programs: `${FL_PROGRAMS} Ask whether any of them work alongside the loan you plan to use in Duval County.`,
+    loansLead: 'All of Nick\'s loan options for a Jacksonville home are here:',
+    faqs: [
+      { q: 'Can I use VA again if I used it at my last duty station?', a: 'Often, yes. It depends on whether your entitlement was restored or how much remains. Nick can review your Certificate of Eligibility with you.' },
+      { q: 'Is Jacksonville Beach part of Jacksonville?', a: 'No. Jacksonville Beach, Neptune Beach and Atlantic Beach are separate cities in Duval County, outside the consolidated government.' },
+      { q: 'What does a consolidated city-county mean for me?', a: 'Most of Duval County is governed by the City of Jacksonville, so the city provides services across most of the county.' },
+      { q: 'Do I need wind coverage in Jacksonville?', a: 'Lenders require homeowners insurance that covers wind. Ask your insurance agent how a hurricane deductible works on the policy.' },
+    ],
+    near: ['fl-orlando', 'fl-tampa'],
+    learn: 'fha-vs-va-vs-conventional',
+  },
+
+  'fl-fort-lauderdale': {
+    code: 'FL', slug: 'fort-lauderdale', name: 'Fort Lauderdale', county: 'Broward County', photo: 'city-fl-fort-lauderdale',
+    description: 'Home loans in Fort Lauderdale, FL: waterfront homes, condos, jumbo and conventional loans and Florida Housing programs. From Nick Flores.',
+    lead: 'Serving Fort Lauderdale. Nick Flores helps buyers in Broward County with condos, canal homes and second homes compare their loans.',
+    intro: [
+      'Fort Lauderdale is laced with canals, and many homes sit on the water. Waterfront homes bring questions about flood zones, seawalls and insurance that affect the loan.',
+      'Second-home buyers are common here as well. Nick explains how a second-home loan differs from one for the home you live in.',
+    ],
+    areasLead: 'Fort Lauderdale is the seat of Broward County. Neighborhoods buyers ask about include:',
+    areas: ['Las Olas Isles, along the canals off Las Olas Boulevard.', 'Victoria Park, east of downtown.', 'Rio Vista, south of the New River.', 'Coral Ridge, in the northeast near the beach.', 'Flagler Village, north of downtown.'],
+    programs: `${FL_PROGRAMS} Broward buyers should check each program's price and income limits before counting on one.`,
+    loansLead: 'Every loan Nick offers in Fort Lauderdale has its own guide:',
+    faqs: [
+      { q: 'Does a seawall affect my Fort Lauderdale loan?', a: 'It can come up in the inspection and appraisal. Ask the seller about the seawall\'s condition and any repair plans early.' },
+      { q: 'Can I buy a Fort Lauderdale condo as a second home?', a: 'Often, yes, if the building qualifies and you meet the second-home rules. The building review matters as much as your own file.' },
+      { q: 'Is a jumbo loan common for waterfront homes?', a: 'Many waterfront purchases need one when the loan is above the conforming limit for Broward County. Nick checks your amount against the current limit.' },
+      { q: 'What is the difference between Fort Lauderdale and Broward County?', a: 'Fort Lauderdale is the largest city in Broward County. The county has many other cities, so check which one the address is in.' },
+    ],
+    near: ['fl-miami', 'fl-orlando'],
+    learn: 'how-home-equity-works',
+  },
+
+  // ───────────── Texas ─────────────
+  'tx-houston': {
+    code: 'TX', slug: 'houston', name: 'Houston', county: 'Harris County', photo: 'city-tx-houston',
+    description: 'Home loans in Houston, TX: FHA, VA and conventional loans, MUD taxes, flood insurance and Texas programs. Plain answers from Nick Flores.',
+    lead: 'Serving Houston. Nick Flores helps buyers in Harris County compare loans, with property taxes, MUD fees and flood insurance counted early.',
+    intro: [
+      'Houston has no zoning code, so homes, shops and townhouses often sit side by side. Many suburbs are served by utility districts that add their own tax.',
+      'Flooding is part of every Houston search. Nick asks for an insurance quote early, because it changes the monthly payment a lender looks at.',
+    ],
+    areasLead: 'Houston is the seat of Harris County, and parts of the city reach into neighboring counties. Areas buyers ask about:',
+    areas: ['The Heights, with bungalows north of downtown.', 'Montrose, west of downtown.', 'Meyerland, in the southwest along Brays Bayou.', 'Kingwood, in the far northeast.', 'Clear Lake, near NASA\'s Johnson Space Center.'],
+    programs: `${TX_PROGRAMS} Houston buyers can ask Nick which programs a participating lender offers for their loan.`,
+    loansLead: 'These are Nick\'s loan options for a Houston home:',
+    faqs: [
+      { q: 'What is a MUD tax on a Houston home?', a: 'A municipal utility district builds water and sewer service for a neighborhood and charges a tax for it. It shows up on the tax bill, and a lender counts it.' },
+      { q: 'Has the home flooded before?', a: 'Texas sellers must disclose known flooding and flood insurance claims. Read that disclosure closely and check the flood map for the address.' },
+      { q: 'Does Texas have a state income tax?', a: 'No, but property taxes do much of the work instead. Your loan estimate will show the escrow for taxes and insurance.' },
+      { q: 'Can I take cash out of my Houston home?', a: 'Texas has its own rules for cash-out loans on a homestead, including limits and a waiting period. Nick explains them before you apply.' },
+    ],
+    near: ['tx-austin', 'tx-san-antonio'],
+    learn: 'how-much-house-can-i-afford',
+  },
+
+  'tx-dallas': {
+    code: 'TX', slug: 'dallas', name: 'Dallas', county: 'Dallas County', photo: 'city-tx-dallas',
+    description: 'Home loans in Dallas, TX: conventional, FHA, VA and jumbo loans, homestead and cash-out rules, and Texas programs. From Nick Flores.',
+    lead: 'Serving Dallas. Nick Flores helps buyers and owners across the city compare loans, from Oak Cliff bungalows to towers in Uptown.',
+    intro: [
+      'Dallas sprawls across several counties, and the same street name can lead to very different neighborhoods. Older homes near the center and new ones at the edges call for different questions.',
+      'Owners who have built equity often ask about a Texas cash-out loan. Nick walks through the state\'s rules first, because they differ from most states.',
+    ],
+    areasLead: 'Dallas is the seat of Dallas County, and it reaches into Collin, Denton, Kaufman and Rockwall counties. Areas buyers ask about:',
+    areas: ['Lakewood, near White Rock Lake.', 'Lake Highlands, northeast of the lake.', 'The Bishop Arts District, in North Oak Cliff.', 'Preston Hollow, in north Dallas.', 'Uptown, just north of downtown.'],
+    programs: `${TX_PROGRAMS} Dallas buyers should confirm which of these a participating lender can offer.`,
+    loansLead: 'Each loan Nick offers for a Dallas home is listed here:',
+    faqs: [
+      { q: 'What is a Texas homestead exemption?', a: 'It lowers the taxable value of the home you live in. You apply with the county appraisal district after you buy.' },
+      { q: 'How is a Texas cash-out loan different?', a: 'Texas sets special rules for borrowing against a homestead, including how much you can borrow and how often. Nick explains them for your home.' },
+      { q: 'Which county is my Dallas address in?', a: 'Most of Dallas is in Dallas County, but parts are in four other counties. The county affects your property tax bill.' },
+      { q: 'Can I buy a Dallas condo with an FHA loan?', a: 'Only if the project is approved for FHA, or the unit qualifies another way. Ask your agent for the building name early.' },
+    ],
+    near: ['tx-fort-worth', 'tx-plano'],
+    learn: 'how-home-equity-works',
+  },
+
+  'tx-austin': {
+    code: 'TX', slug: 'austin', name: 'Austin', county: 'Travis County', photo: 'city-tx-austin',
+    description: 'Home loans in Austin, TX: jumbo and conventional loans, income from tech jobs, Texas programs and refinancing, explained by Nick Flores.',
+    lead: 'Serving Austin. Nick Flores helps buyers in the state capital, many of them new to Texas, compare conventional, jumbo and FHA loans.',
+    intro: [
+      'Austin draws buyers from across the country, often for tech jobs with stock grants and bonuses. That income can count toward a loan when it is well documented.',
+      'Owners who bought before prices rose may be weighing a refinance. Nick compares it with your current loan before he suggests anything.',
+    ],
+    areasLead: 'Austin is the seat of Travis County, and the city also reaches into Williamson and Hays counties. Areas buyers ask about:',
+    areas: ['Hyde Park, near the University of Texas.', 'Travis Heights, south of Lady Bird Lake.', 'Mueller, built on the site of the old airport.', 'East Austin, east of I-35.', 'Circle C Ranch, in the southwest.'],
+    programs: `${TX_PROGRAMS} Ask which ones fit an Austin purchase; the programs set their own limits.`,
+    loansLead: 'Austin buyers can read about every loan Nick offers:',
+    faqs: [
+      { q: 'Can my bonus or stock count as income in Austin?', a: 'It can, with a history and documents showing it is likely to continue. Nick tells you exactly what a lender will ask for.' },
+      { q: 'I am moving to Austin from another state. What changes?', a: 'The loan works much the same, but Texas has its own title, survey and homestead rules. Nick explains each one as it comes up.' },
+      { q: 'Is a survey required for an Austin home?', a: 'A survey is common on Texas purchases, and the title company may ask for one. Sometimes the seller\'s existing survey can be used.' },
+      { q: 'Do HOAs affect Austin loans?', a: 'Yes. Association dues count as part of your housing cost, so get the amount before you compare loans.' },
+    ],
+    near: ['tx-san-antonio', 'tx-houston'],
+    learn: 'should-i-refinance',
+  },
+
+  'tx-san-antonio': {
+    code: 'TX', slug: 'san-antonio', name: 'San Antonio', county: 'Bexar County', photo: 'city-tx-san-antonio',
+    description: 'Home loans in San Antonio, TX, including VA loans near Joint Base San Antonio. Texas programs and every loan explained by Nick Flores.',
+    lead: 'Serving San Antonio. Nick Flores helps military families at Joint Base San Antonio and civilian buyers compare VA, FHA and conventional loans.',
+    intro: [
+      'San Antonio is known as Military City, USA, and many buyers here are veterans or on active duty. A VA loan is usually the first one they compare.',
+      'Civilian buyers often weigh FHA against a conventional loan. Nick shows both side by side with your own figures.',
+    ],
+    areasLead: 'San Antonio is the seat of Bexar County. Areas buyers ask about include:',
+    areas: ['King William, the historic district south of downtown.', 'Monte Vista, with older homes north of downtown.', 'Stone Oak, in the far north of the city.', 'Alamo Heights, a separate city surrounded by San Antonio.', 'The River Walk area downtown.'],
+    programs: `${TX_PROGRAMS} San Antonio veterans can ask how these work alongside a VA loan.`,
+    loansLead: 'San Antonio buyers and owners can compare these loans:',
+    faqs: [
+      { q: 'How does a VA loan work near Joint Base San Antonio?', a: 'The same way as anywhere: VA backs the loan for eligible veterans and service members, and a lender makes it. Start with your Certificate of Eligibility.' },
+      { q: 'Can my housing allowance count toward the loan?', a: 'BAH can count as income when it is documented on your leave and earnings statement. Nick explains how lenders treat it.' },
+      { q: 'Is Alamo Heights part of San Antonio?', a: 'No. Alamo Heights is a separate city surrounded by San Antonio, with its own city government and school district.' },
+      { q: 'Do older San Antonio homes need repairs before a VA loan?', a: 'Sometimes. A VA appraisal checks the home against VA property standards, and some items may need fixing before closing.' },
+    ],
+    near: ['tx-austin', 'tx-houston'],
+    learn: 'va-loan-basics',
+  },
+
+  'tx-fort-worth': {
+    code: 'TX', slug: 'fort-worth', name: 'Fort Worth', county: 'Tarrant County', photo: 'city-tx-fort-worth',
+    description: 'Home loans in Fort Worth, TX: FHA, VA and conventional loans, new-build questions and Texas programs, explained by Nick Flores.',
+    lead: 'Serving Fort Worth. Nick Flores helps buyers in Tarrant County compare loans for older homes near downtown and new ones in the north.',
+    intro: [
+      'Fort Worth keeps its western roots in the Stockyards while it grows fast to the north. Buyers often pick between a historic home and a new build.',
+      'New-build buyers here ask about builder incentives and special district taxes. Nick helps you compare the full monthly cost.',
+    ],
+    areasLead: 'Fort Worth is the seat of Tarrant County. Areas buyers ask about:',
+    areas: ['Fairmount, a historic district south of downtown.', 'Arlington Heights, west of the Cultural District.', 'Tanglewood, in the southwest.', 'The Near Southside, around Magnolia Avenue.', 'Alliance, the growing area in the far north.'],
+    programs: `${TX_PROGRAMS} Fort Worth buyers should ask a participating lender which ones fit.`,
+    loansLead: 'Every loan Nick offers for a Fort Worth home is below:',
+    faqs: [
+      { q: 'Are new homes in north Fort Worth in special tax districts?', a: 'Many are in districts that charge their own tax for roads and utilities. Ask for the total tax rate for the address before you compare loans.' },
+      { q: 'Can I use a VA loan near the Fort Worth naval air station?', a: 'Yes, if you are eligible. VA loans work across Tarrant County, and Nick can plan around your timeline.' },
+      { q: 'Is Arlington part of Fort Worth?', a: 'No. Arlington is a separate city between Fort Worth and Dallas, also in Tarrant County.' },
+      { q: 'Do historic Fort Worth homes have special rules?', a: 'Homes in a historic district may need approval for exterior changes. That does not change the loan, but it may change your renovation plans.' },
+    ],
+    near: ['tx-dallas', 'tx-plano'],
+    learn: 'first-time-homebuyer-steps',
+  },
+
+  'tx-plano': {
+    code: 'TX', slug: 'plano', name: 'Plano', county: 'Collin County', photo: 'city-tx-plano',
+    description: 'Home loans in Plano, TX: conventional and jumbo loans for relocating buyers, homestead rules and Texas programs, from Nick Flores.',
+    lead: 'Serving Plano. Nick Flores helps families relocating for corporate jobs in Collin County compare loans and plan their timeline.',
+    intro: [
+      'Plano is home to several large company headquarters, so many buyers arrive on a relocation package. The timing of the move often shapes the loan.',
+      'Families here also ask about school-year moves and selling a home in another state. Nick helps line up both sides.',
+    ],
+    areasLead: 'Plano is mostly in Collin County, with a small part in Denton County. Areas buyers ask about:',
+    areas: ['Legacy West, the mixed-use district in west Plano.', 'Willow Bend, near the Shops at Willow Bend.', 'Downtown Plano, the historic center by the rail station.', 'Deerfield, a planned neighborhood in west Plano.', 'Arbor Hills Nature Preserve, the open space in the west.'],
+    programs: `${TX_PROGRAMS} Plano buyers can ask whether any of these fit their price range.`,
+    loansLead: 'Here are the loans Nick offers for a Plano home:',
+    faqs: [
+      { q: 'Can a relocation package help with my Plano purchase?', a: 'Some employers cover closing costs or help sell your old home. Bring the package details so Nick can account for them.' },
+      { q: 'Can I buy in Plano before my old home sells?', a: 'Sometimes. It depends on whether you can carry both payments, or on how the sale is structured. Nick shows how lenders count the old home.' },
+      { q: 'Which county is a Plano address in?', a: 'Most of Plano is in Collin County, and a small western part is in Denton County. The county affects the tax bill.' },
+      { q: 'Do I need a jumbo loan in Plano?', a: 'Only if the loan amount is above the conforming limit for the county. Nick checks the current limit for you.' },
+    ],
+    near: ['tx-dallas', 'tx-fort-worth'],
     learn: 'how-much-house-can-i-afford',
   },
 };

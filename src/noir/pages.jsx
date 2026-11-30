@@ -977,6 +977,7 @@ export function CityPage({ cityKey }) {
             <p className="n-note r-citylic">
               {OFFICER.name}, NMLS #{OFFICER.nmls}. {lic ? `${lic.label}.` : ''} {COMPANY.legalName}, NMLS #{COMPANY.nmls}.
             </p>
+            {c.code === 'TX' && <p className="n-txnotice">{TEXAS_NOTICE} (7 TAC §80.200(b).)</p>}
           </article>
           <aside className="n-aside" aria-label="Talk with Nick">
             <h3>Talk with Nick</h3>
