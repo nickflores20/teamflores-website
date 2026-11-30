@@ -25,3 +25,15 @@ Found with `scripts/mobile-sweep.mjs` on the live site (real mobile emulation: t
 Checked and clean at every size after the fixes: no sideways scroll, no input under 16px (no iPhone zoom), nothing left invisible by a fade-in,
 no stretched images, the fixed bars cover no button or field at the bottom of any page, and axe finds no low-contrast text.
 The header phone number at 768 is a visually hidden label next to the phone icon (by design, not clipped text).
+
+## Utah Temporary Authority pass (2026-11-29)
+
+`scripts/mobile-sweep.mjs` at 360x780, 390x844 and 430x932 (touch, device pixel ratio 3) on every changed page: `/`, `/where-we-lend`,
+`/states/utah`, `/disclosures-and-licenses`, `/about`, `/contact`, `/get-started`, `/calculators`. Screens in `screenshots/mobile/utah/`.
+No horizontal scroll, no low-contrast or invisible text, no clipped or overlapping header text, no bar covering a button or field, no input under 16px.
+
+| # | Bug | Where | Fix | Status |
+|---|---|---|---|---|
+| 15 | Utah's dotted outline hidden on the Nevada and Arizona edges (the neighbors' white borders drew over it) | Home and Where we lend map | The outline is its own top layer, 3px dashes, above every border | Fixed |
+| 16 | Legend items 28px apart when they stack on phones (three items now) | Map legend, phones | 10px between rows under 600px | Fixed |
+| 17 | Small states on the map under 44px to tap (Alabama flagged at 360 and 390) | Map, phones | Not changed, same as item 14: the state cards and the Where we lend lists carry every state | By design |

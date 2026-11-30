@@ -8,7 +8,7 @@ import {
 } from './math';
 import { CALC_DISCLAIMER } from '../content/calculators';
 import { OFFICER, COMPANY } from '../config/site';
-import { nickStateCodes, stateName } from '../content/states';
+import { nickWorkStateCodes, stateName } from '../content/states';
 import { STATE_INFO } from '../content/state-info';
 
 const useFields = (init) => {
@@ -364,7 +364,7 @@ function DownPayment() {
           <label htmlFor={`${id}-st`}>Down payment help in your state</label>
           <select id={`${id}-st`} className="n-field" value={st} onChange={(e) => setSt(e.target.value)}>
             <option value="">Choose a state</option>
-            {nickStateCodes().map((c) => <option key={c} value={c}>{stateName(c)}</option>)}
+            {nickWorkStateCodes().map((c) => <option key={c} value={c}>{stateName(c)}</option>)}
           </select>
           {info && info.agency ? (
             <p>

@@ -6,19 +6,21 @@
 //   - With mock mode off, only rows with `verified: true` count. Follow VERIFY-STATES.md to set that, one state at a time.
 // License numbers are not shown anywhere. Each is a [[VERIFY]] to fill in from the NMLS record, never from the notes below.
 //
-// Nick (individual): AZ, CA, FL, NV, OR, TN, TX, VA, WA from his NMLS record. UT is Temporary Authority only and stays unlit.
+// Nick (individual): AZ, CA, FL, NV, OR, TN, TX, VA, WA from his NMLS record. UT is Temporary Authority only: its own map style and wording, never "licensed".
 // SunnyHill (company), 26 jurisdictions: AL, AZ, CA, CO, DC, FL, GA, ID, IL, IN, IA, LA, MD, MI, MN, NV, NC, OH, OR, PA, TN, TX, UT,
 // VA, WA, WI. Never write a state count in copy: use the helpers below, which count from this data.
 
-import { MOCK_APPROVED, NICK_LICENSES } from '../config/site';
+import { MOCK_APPROVED, NICK_LICENSES, OFFICER } from '../config/site';
 import { US_STATES } from './us-state-names.generated';
 
 const NMLS = 'https://www.nmlsconsumeraccess.org';
+const OFFICER_NAME = OFFICER.name;
+const OFFICER_NMLS = OFFICER.nmls;
 const nameOf = (code) => (US_STATES.find((s) => s.code === code) || { name: code }).name;
 
 const NICK = ['AZ', 'CA', 'FL', 'NV', 'OR', 'TN', 'TX', 'UT', 'VA', 'WA'];
 // Nick's NMLS record (pulled by the owner 11/28/2026, FACTS.md): licensed in every state above except Utah, where he holds Temporary
-// Authority only. Utah stays in the data, unlit (no "licensed in Utah" anywhere), and the license line shows it as Temporary Authority.
+// Authority only. Utah is its own group ('temporary'): a third map style, and "Temporary Authority" wording everywhere, never "licensed".
 const NICK_LICENSED = NICK_LICENSES.filter((l) => !l.temporary).map((l) => l.code);
 const licenseOf = (c) => NICK_LICENSES.find((l) => l.code === c);
 const COMPANY = ['AL', 'AZ', 'CA', 'CO', 'DC', 'FL', 'GA', 'ID', 'IL', 'IN', 'IA', 'LA', 'MD', 'MI', 'MN', 'NV', 'NC', 'OH', 'OR', 'PA', 'TN', 'TX', 'UT', 'VA', 'WA', 'WI'];
@@ -64,17 +66,27 @@ export const litRows = () => STATES.filter(isLit);
 export const verifiedStates = litRows; // older name, same meaning
 export const verifiedStateCodes = () => [...new Set(litRows().map((r) => r.state))];
 
-// Which group each state is in: 'nick' (Nick is licensed there), 'company' (SunnyHill only), or 'none'.
+// Temporary Authority (Utah): Nick may operate there while his license application is reviewed. It comes from his NMLS record, the same
+// source as his licenses, so it shows in mock mode and live. It is never called "licensed". [[VERIFY]] before launch (VERIFY-LIST.md).
+export const temporaryStateCodes = () => STATES.filter((r) => r.scope === 'individual' && r.status === 'temporary-authority').map((r) => r.state);
+export const isTemporary = (code) => temporaryStateCodes().includes(code);
+// The one sentence for a Temporary Authority state, used on the map, the state page, the cards and the lists.
+export const temporaryText = (code) => `${OFFICER_NAME} operates in ${nameOf(code)} under Temporary Authority while his license application is reviewed. NMLS #${OFFICER_NMLS}.`;
+
+// Which group each state is in: 'nick' (Nick is licensed there), 'temporary' (Nick, Temporary Authority), 'company' (SunnyHill only), or 'none'.
 export const groupOf = (code) => {
   const rows = litRows().filter((r) => r.state === code);
   if (rows.some((r) => r.scope === 'individual')) return 'nick';
+  if (isTemporary(code)) return 'temporary';
   if (rows.some((r) => r.scope === 'company')) return 'company';
   return 'none';
 };
 const codes = (scope) => [...new Set(litRows().filter((r) => r.scope === scope).map((r) => r.state))];
 export const nickStateCodes = () => codes('individual');
+// Every state Nick can work in: licensed, then Temporary Authority (for areaServed and the state dropdowns, never for "licensed in").
+export const nickWorkStateCodes = () => [...nickStateCodes(), ...temporaryStateCodes().filter((c) => !nickStateCodes().includes(c))];
 export const companyStateCodes = () => codes('company');
-export const companyOnlyStateCodes = () => companyStateCodes().filter((c) => !nickStateCodes().includes(c));
+export const companyOnlyStateCodes = () => companyStateCodes().filter((c) => !nickWorkStateCodes().includes(c));
 export const stateName = nameOf;
 // Counts always come from the data. Never type a number into copy.
 export const counts = () => ({ nick: nickStateCodes().length, company: companyStateCodes().length });

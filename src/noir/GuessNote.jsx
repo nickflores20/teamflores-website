@@ -1,7 +1,7 @@
 // Under or beside a state dropdown: "We guessed Nevada. Change." (Change moves focus to the dropdown), and the standard note if the state is
 // not one of Nick's. Nothing here ever blocks the form.
 import { OFFICER } from '../config/site';
-import { nickStateCodes } from '../content/states';
+import { nickWorkStateCodes } from '../content/states';
 import { nameOf } from './StateOptions';
 
 export function GuessLine({ guess, selectId }) {
@@ -15,7 +15,7 @@ export function GuessLine({ guess, selectId }) {
 }
 
 export function NickNotice({ value }) {
-  if (!value || nickStateCodes().includes(value)) return null;
+  if (!value || nickWorkStateCodes().includes(value)) return null;
   return (
     <p className="n-notice" role="status">
       Nick is not licensed in that state. <a className="n-link" href={OFFICER.phoneHref}>Call us</a> and we will point you to the right person. You can still continue.

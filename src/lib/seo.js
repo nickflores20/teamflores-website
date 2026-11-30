@@ -4,7 +4,7 @@ import {
 } from '../config/site';
 import { ARTICLES } from '../content/articles';
 import { OFFICE } from '../config/office';
-import { nickStateCodes, stateName } from '../content/states';
+import { nickWorkStateCodes, stateName } from '../content/states';
 import { FAQS, stateFaqs, faqPlain } from '../content/faqs';
 import LEYLINE_LOGO from '../content/leyline-logo.json';
 
@@ -22,7 +22,7 @@ export { canonicalFor, robotsContent };
 
 // Where Nick works comes from the states data (never typed here).
 const areaServed = () =>
-  nickStateCodes().map((c) => ({ '@type': 'State', name: stateName(c) }));
+  nickWorkStateCodes().map((c) => ({ '@type': 'State', name: stateName(c) }));
 
 // BreadcrumbList (Home, then this page) and, on loan and local pages, an Article. No ratings, reviews, address or hours.
 function extraNodes(route, orgId, personId) {

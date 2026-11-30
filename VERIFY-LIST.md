@@ -6,6 +6,7 @@ The build refuses to go live (SITE_LIVE=true) while any tag is left, and while m
 ## First: before launch
 
 - **SUNNYHILL / COMPLIANCE: $250M wording approved by Nick, pending SunnyHill compliance sign-off.** The commercial page (and only that page) says institutional projects typically start at $250M with no predetermined maximum, with the full disclaimer sentence wherever $250M appears.
+- **COMPLIANCE: Confirm Utah Temporary Authority is still active on NMLS before launch.** Nick Flores (NMLS #422150) operates in Utah under Temporary Authority (Utah Division of Real Estate) while his license application is reviewed. The site says Temporary Authority for Utah everywhere (the map's dotted outline and legend, the Utah card and page, Where we lend, the footer, Disclosures) and never says licensed. If the license is granted, remove `temporary: true` from Utah in NICK_LICENSES (src/config/site.js) and give it the license label; if the authority lapses, remove the Utah row.
 - **SUNNYHILL / COMPLIANCE: the intake keeps the old quote form's answer options, including self-estimated credit score ranges (Excellent 740+, Good 700-739, Average 660-699, Fair 600-659, Below 600) and down payment shares (0%, 3%, 3.5%, 5%, 10%, 15%, 20%, more than 20% down).** They are the visitor's own estimates, not stated requirements, on /get-started only (src/content/intake.js, INTAKE.md). Confirm they can stay.
 - **SUNNYHILL / COMPLIANCE: VERIFY BEFORE LAUNCH: confirm Henderson is a registered SunnyHill branch on NMLS.** The site shows the Henderson office of Nick Flores (871 Coronado Center Drive, Suite 200, Henderson, NV 89052) as his local office and uses it in the LocalBusiness schema. It is one value, `OFFICE_ADDRESS` in `src/config/office.js`: change it there, or set it to `null` to remove it everywhere.
 
@@ -223,7 +224,7 @@ The build refuses to go live (SITE_LIVE=true) while any tag is left, and while m
   Pages: /, /buy-a-home, /first-time-buyer and 70 more
 - the Apply page this site links to was flagged for showing rate content, confirm it is approved to link  
   Pages: /, /buy-a-home, /first-time-buyer and 70 more
-- Utah is Temporary Authority only, not a full license. Confirm this wording  
+- confirm Utah Temporary Authority is still active on NMLS before launch  
   Pages: /, /buy-a-home, /first-time-buyer and 70 more
 - rate and APR disclaimer area  
   Pages: /, /buy-a-home, /first-time-buyer and 70 more
@@ -297,7 +298,7 @@ The build refuses to go live (SITE_LIVE=true) while any tag is left, and while m
   Pages: /privacy
 - these states come from Nick&#x27;s NMLS record as the owner read it on 11/28/2026. Re-check before launch  
   Pages: /disclosures-and-licenses
-- confirm the Utah Temporary Authority wording, and add any state disclosures each regulator requires  
+- confirm Utah Temporary Authority is still active on NMLS before launch, and add any state disclosures each regulator requires  
   Pages: /disclosures-and-licenses
 - compare this text word for word with SunnyHill&#x27;s approved Texas notice  
   Pages: /disclosures-and-licenses

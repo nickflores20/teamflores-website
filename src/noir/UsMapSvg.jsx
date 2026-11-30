@@ -56,7 +56,7 @@ export default function UsMapSvg({ groups, onInfo = () => {}, onPick = () => {},
   };
 
   return (
-    <svg ref={svg} className={seen ? 'is-seen' : ''} viewBox={MAP_VIEWBOX} role={decorative ? 'img' : 'group'} aria-label={decorative ? label : 'Map of the United States. Dark green states are where Nick Flores is licensed. Hatched states are where only SunnyHill Financial is licensed. Gray states are neither. Use the arrow keys to move between states.'} onMouseLeave={() => onInfo(null)}>
+    <svg ref={svg} className={seen ? 'is-seen' : ''} viewBox={MAP_VIEWBOX} role={decorative ? 'img' : 'group'} aria-label={decorative ? label : 'Map of the United States. Dark green states are where Nick Flores is licensed. The state with a dotted green outline is where he operates under Temporary Authority. Hatched states are where only SunnyHill Financial is licensed. Gray states are neither. Use the arrow keys to move between states.'} onMouseLeave={() => onInfo(null)}>
       <defs>
         <pattern id="n-hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
           <rect width="7" height="7" fill="#E3F1D9" />
@@ -64,7 +64,7 @@ export default function UsMapSvg({ groups, onInfo = () => {}, onPick = () => {},
         </pattern>
       </defs>
       <g aria-hidden="true">{MAP_STATES.map((s) => <path key={`b-${s.code}`} className={`n-usmap__base${lift === s.code ? ' is-lift' : ''}`} d={s.d} />)}</g>
-      {['company', 'nick'].map((grp) => (
+      {['company', 'nick', 'temporary'].map((grp) => (
         <g key={grp} className={grp === 'nick' ? 'n-usmap__nickg' : undefined}>
           {MAP_STATES.filter((s) => groups[s.code] === grp).map((s) => (
             <path key={`o-${s.code}`} className={`n-usmap__over is-${grp}${lift === s.code ? ' is-lift' : ''}`} d={s.d} style={{ '--d': `${delayOf(s.code, grp)}ms` }} aria-hidden="true" />
@@ -73,7 +73,7 @@ export default function UsMapSvg({ groups, onInfo = () => {}, onPick = () => {},
       ))}
       {!decorative && MAP_STATES.map((s, i) => {
         const g = groups[s.code];
-        const label = `${s.name}, ${g === 'nick' ? 'Nick Flores is licensed' : g === 'company' ? 'only SunnyHill Financial is licensed' : 'not licensed'}. Press Enter for details.`;
+        const label = `${s.name}, ${g === 'nick' ? 'Nick Flores is licensed' : g === 'temporary' ? 'Nick Flores operates under Temporary Authority' : g === 'company' ? 'only SunnyHill Financial is licensed' : 'not licensed'}. Press Enter for details.`;
         const on = () => { onInfo(s); setLift(s.code); };
         const off = () => setLift((v) => (v === s.code ? null : v));
         return (
@@ -95,6 +95,8 @@ export default function UsMapSvg({ groups, onInfo = () => {}, onPick = () => {},
           />
         );
       })}
+      {/* Temporary Authority: the dotted outline on top of every border, so no neighbor's edge hides it. */}
+      <g aria-hidden="true">{MAP_STATES.filter((s) => groups[s.code] === 'temporary').map((s) => <path key={`t-${s.code}`} className="n-usmap__taline" d={s.d} />)}</g>
     </svg>
   );
 }

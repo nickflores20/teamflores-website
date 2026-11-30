@@ -22,7 +22,7 @@ import {
   OFFICER, COMPANY, DRAFT_BANNER, DRAFT_BANNER_TEXT, MOCK_APPROVED, PHOTO_SLOTS, FOOTER_DISCLOSURE, EHO_STATEMENT, NMLS_CONSUMER_ACCESS, ZILLOW_PROFILE, NICK_LICENSES,
 } from '../config/site';
 import { ctaUrl } from '../lib/cta';
-import { nickStateCodes, stateName } from '../content/states';
+import { nickStateCodes, stateName, temporaryStateCodes } from '../content/states';
 import { STATE_ORDER, stateLink } from '../content/state-info';
 import LeadForm from '../components/LeadForm';
 import { postLead, LEAD_FALLBACK } from '../lib/lead';
@@ -774,6 +774,12 @@ export function Footer() {
           <p className="n-footer__states">
             <strong>Nick Flores is licensed in:</strong>{' '}
             {nickStateLinks().map(([to, label], i) => <Fragment key={to}>{i > 0 && ', '}<Link to={to}>{label}</Link></Fragment>)}
+            {temporaryStateCodes().filter((c) => stateLink(c)).length > 0 && (
+              <>
+                {'. '}<strong>Temporary Authority:</strong>{' '}
+                {temporaryStateCodes().filter((c) => stateLink(c)).map((c, i) => <Fragment key={c}>{i > 0 && ', '}<Link to={stateLink(c)}>{stateName(c)}</Link></Fragment>)}
+              </>
+            )}
           </p>
         )}
         <UpdatesSignup />
@@ -792,7 +798,7 @@ export function Footer() {
           <p><Pending>COMPLIANCE: the Apply page this site links to was flagged for showing rate content, confirm it is approved to link</Pending></p>
           <p>
             {OFFICER.name}, NMLS #{OFFICER.nmls}, licenses: {NICK_LICENSES.map((l) => l.label).join('; ')}.{' '}
-            <Pending>COMPLIANCE: Utah is Temporary Authority only, not a full license. Confirm this wording</Pending>
+            <Pending>COMPLIANCE: confirm Utah Temporary Authority is still active on NMLS before launch</Pending>
           </p>
           <p>
             {COMPANY.legalName} is a {COMPANY.kind}, not a direct lender. Corporate office: {COMPANY.address}. <a className="n-link" href={COMPANY.phoneHref}>{COMPANY.phoneDisplay}</a>.

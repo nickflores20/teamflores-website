@@ -24,7 +24,7 @@ import { Stock, PAGE_STOCK } from './stock';
 import { Icon, PAGE_ICON } from './icons';
 import { ARTICLES, DRAFT_PAGES } from '../content/articles';
 import { BANKRATE_PAGE, BANKRATE } from '../content/reviews';
-import { stateName, nickStateCodes, companyOnlyStateCodes } from '../content/states';
+import { stateName, nickStateCodes, companyOnlyStateCodes, temporaryStateCodes, isTemporary, temporaryText } from '../content/states';
 import { STATE_INFO } from '../content/state-info';
 import { FAQS, stateFaqs } from '../content/faqs';
 import { LeyLineBanner } from './LeyLine';
@@ -108,6 +108,7 @@ function AboutLicenses() {
       <p>
         Nick is licensed in {n === 1 ? 'one state' : `${n} states`}:{' '}
         {codes.map(([to, label], i) => <Fragment key={to}>{i > 0 && (i === n - 1 ? ', and ' : ', ')}<Link className="n-link" to={to}>{label}</Link></Fragment>)}.{' '}
+        {temporaryStateCodes().map((c) => <Fragment key={c}>{temporaryText(c)}{' '}</Fragment>)}
         A loan officer can only help with a home in a state where they are licensed. See <Link className="n-link" to="/where-we-lend">where Nick lends</Link> for the map.
       </p>
       <p>You can verify every license yourself on <Ext href={NMLS_CONSUMER_ACCESS}>NMLS Consumer Access</Ext> by searching NMLS ID {OFFICER.nmls}.</p>
@@ -293,7 +294,7 @@ function StateCards() {
         <li key={l.code}>
           <Link to={`/states/${STATE_INFO[l.code].slug}`} className="n-statecard2">
             <Stock slot={STATE_SKY[l.code]} kind="tile" className="n-statecard2__img" sizes="(min-width: 1200px) 260px, (min-width: 600px) 33vw, 50vw" />
-            <span className="n-statecard2__name">{l.state}<span className="n-sr"> home loans</span></span>
+            <span className="n-statecard2__name">{l.state}<span className="n-sr"> home loans</span>{l.temporary && <span className="n-statecard2__ta">Temporary Authority</span>}</span>
           </Link>
         </li>
       ))}
@@ -388,7 +389,7 @@ export function Home() {
           <div className="r-meet__text">
             <h2 id="h-meet">Meet Nick</h2>
             <p>
-              Nick Flores is a {OFFICER.title} at {COMPANY.name}, working from Henderson and licensed in {nickStateCodes().length} states. He is
+              Nick Flores is a {OFFICER.title} at {COMPANY.name}, working from Henderson and licensed in {nickStateCodes().length} states{temporaryStateCodes().length > 0 && <>, with Temporary Authority in {temporaryStateCodes().map(stateName).join(' and ')}</>}. He is
               committed to giving every client the highest level of service on a home loan, and he handles commercial financing too, through
               {' '}<Link className="n-link" to="/commercial-financing">LeyLine Lending</Link>.
             </p>
@@ -733,7 +734,7 @@ export function Contact() {
           {CALENDLY_URL ? <p><a className="n-link" href={CALENDLY_URL} target="_blank" rel="noopener noreferrer">Book a time to talk</a></p> : null}
           <h2 style={{ marginTop: 56, fontSize: '1.5rem' }}>Where does Nick work?</h2>
           <p style={{ marginTop: 12 }}>
-            Nick&apos;s office is in Henderson, Nevada, and he helps buyers and homeowners in the states where he is licensed: {nickStateLinks().map(([, l]) => l).join(', ')}.
+            Nick&apos;s office is in Henderson, Nevada, and he helps buyers and homeowners in the states where he is licensed: {nickStateLinks().map(([, l]) => l).join(', ')}.{temporaryStateCodes().map((c) => <Fragment key={c}>{' '}{temporaryText(c)}</Fragment>)}
             A loan officer can only help with a home in a state where they hold a license. See <Link className="n-link" to="/where-we-lend">where Nick lends</Link>.{' '}
             <Pending>NICK: say whether you meet clients by phone, email and video as well as at the office</Pending>
           </p>
@@ -807,7 +808,9 @@ export function WhereWeLend() {
           <h2>Which states can Nick lend in?</h2>
           {nick.length > 0 ? (
             <p>
-              Nick lends in {nick.length === 1 ? 'one state' : `${nick.length} states`}, the solid green ones on the map. {COMPANY.name} is licensed in more.
+              Nick is licensed in {nick.length === 1 ? 'one state' : `${nick.length} states`}, the solid green ones on the map.
+              {temporaryStateCodes().map((c) => <Fragment key={c}>{' '}{temporaryText(c)} It has the dotted outline on the map.</Fragment>)}{' '}
+              {COMPANY.name} is licensed in more.
               Pick your state on the map, or in the list under it.
             </p>
           ) : (
@@ -859,13 +862,14 @@ export function StatePage({ code }) {
   const info = STATE_INFO[code];
   const name = stateName(code);
   const nickLit = nickStateCodes().includes(code);
+  const ta = !nickLit && isTemporary(code);
   const matching = visibleReviews().filter((r) => r.location && r.location.split(',').pop().trim() === code).slice(0, 3);
   return (
     <Page>
       <PageHero
         crumbs={[{ label: 'Home', to: '/' }, { label: 'Where we lend', to: '/where-we-lend' }, { label: name }]}
         h1={`Home loans in ${name}`}
-        lead={nickLit ? `Nick Flores is licensed in ${name}. Here is what he offers and where to check.` : `Nick's license in ${name} is still being checked. Call to confirm.`}
+        lead={nickLit ? `Nick Flores is licensed in ${name}. Here is what he offers and where to check.` : ta ? temporaryText(code) : `Nick's license in ${name} is still being checked. Call to confirm.`}
         slug={`state-${code.toLowerCase()}`}
         startTo={startHref}
         sky={STATE_SKY[code]}
@@ -875,7 +879,7 @@ export function StatePage({ code }) {
         <div className="n-article" style={{ display: 'block' }}>
           <h2>Who can help me in {name}?</h2>
           <p>
-            {OFFICER.name}, {OFFICER.title} at {COMPANY.name} (NMLS #{OFFICER.nmls}), {nickLit ? `is licensed in ${name}` : `may be able to help in ${name}`}.{' '}
+            {OFFICER.name}, {OFFICER.title} at {COMPANY.name} (NMLS #{OFFICER.nmls}), {nickLit ? `is licensed in ${name}` : ta ? `operates in ${name} under Temporary Authority while his license application is reviewed` : `may be able to help in ${name}`}.{' '}
             {COMPANY.legalName} (NMLS #{COMPANY.nmls}) is licensed there too. {info.local && rich(info.local)}
           </p>
           <p><Pending>{info.indexable ? `NICK: add what you know about ${name}, in your words` : `NICK: add what you know about ${name}, in your words, so this page can be indexed. It is short on purpose until then`}</Pending></p>
@@ -926,7 +930,7 @@ export function StatePage({ code }) {
         </div>
         <aside className="n-statecard" aria-label={`Nick Flores in ${name}`}>
           <MiniMap code={code} />
-          <p className="n-statecard__h">{nickLit ? `Nick is licensed in ${name}` : `Nick's ${name} license is being checked`}</p>
+          <p className="n-statecard__h">{nickLit ? `Nick is licensed in ${name}` : ta ? `Nick operates in ${name} under Temporary Authority` : `Nick's ${name} license is being checked`}</p>
           <div className="n-statecard__who">
             <picture>
               <source type="image/avif" srcSet="/brand_assets/nick-336.avif" />
@@ -1022,6 +1026,7 @@ export function Disclosures() {
               <ul className="n-usmap__names n-list">
                 {nick.map((c) => <li key={c}>{stateName(c)}</li>)}
               </ul>
+              {temporaryStateCodes().map((c) => <p key={c}>Temporary Authority: {temporaryText(c)}</p>)}
               <p>{COMPANY.name} is also licensed in: {coOnly.map(stateName).join(', ')}.</p>
               <p><Pending>COMPLIANCE: these states come from Nick&apos;s NMLS record as the owner read it on 11/28/2026. Re-check before launch</Pending></p>
             </>
@@ -1034,8 +1039,8 @@ export function Disclosures() {
           <h2>What are Nick&apos;s state licenses?</h2>
           <p>From the NMLS Consumer Access record for {LEGAL_NAME} (NMLS #{OFFICER.nmls}), who uses the approved name {OFFICER.name}:</p>
           <ul className="n-list">{NICK_LICENSES.map((l) => <li key={l.code}>{l.label}</li>)}</ul>
-          <p>Utah is Temporary Authority to operate, not a full license. Check every license on <Ext href={NMLS_PERSON_URL}>Nick&apos;s NMLS Consumer Access record</Ext>.</p>
-          <p><Pending>COMPLIANCE: confirm the Utah Temporary Authority wording, and add any state disclosures each regulator requires</Pending></p>
+          <p>Utah is Temporary Authority to operate, not a license. Check every license on <Ext href={NMLS_PERSON_URL}>Nick&apos;s NMLS Consumer Access record</Ext>.</p>
+          <p><Pending>COMPLIANCE: confirm Utah Temporary Authority is still active on NMLS before launch, and add any state disclosures each regulator requires</Pending></p>
           <h2>Who is SunnyHill Financial?</h2>
           <p>{COMPANY.legalName} (NMLS #{COMPANY.nmls}) is a {COMPANY.kind}, not a direct lender. Its corporate office is at {COMPANY.address}. Phone: <a className="n-link" href={COMPANY.phoneHref}>{COMPANY.phoneDisplay}</a>.</p>
           <h2 id="texas">How do Texas consumers file a complaint?</h2>

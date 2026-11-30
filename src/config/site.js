@@ -53,8 +53,8 @@ export const NICK_LICENSES = [
   { code: 'TX', state: 'Texas', label: 'Texas (SML): Mortgage Loan Originator, NMLS 422150' },
   { code: 'VA', state: 'Virginia', label: 'Virginia: Mortgage Loan Originator License MLO-79932VA' },
   { code: 'WA', state: 'Washington', label: 'Washington: Mortgage Loan Originator License MLO-422150' },
-  // [[VERIFY: COMPLIANCE: Utah is Temporary Authority only, not a full license; confirm this wording and whether Utah may be named]]
-  { code: 'UT', state: 'Utah', label: 'Utah: Temporary Authority to operate', temporary: true },
+  // [[VERIFY: COMPLIANCE: confirm Utah Temporary Authority is still active on NMLS before launch]]
+  { code: 'UT', state: 'Utah', label: 'Utah (Division of Real Estate): Temporary Authority to operate, while the license application is reviewed', temporary: true },
 ];
 
 // Texas consumer complaint notice, 7 TAC §80.200(b) (the regulation's wording). SunnyHill publishes its approved copy at TEXAS_NOTICE_URL.
