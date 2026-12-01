@@ -68,6 +68,7 @@ export const STATE_INFO = {
   },
   TN: {
     slug: 'tennessee',
+    indexable: true, // hub for its city pages (2026-11-30)
     programList: [
       { name: "The Great Choice Home Loan", by: "the Tennessee Housing Development Agency (THDA)", url: 'https://thda.org/homebuyers/first-time-homebuyers/' },
       { name: "Great Choice Plus", by: "the Tennessee Housing Development Agency (THDA)", url: 'https://thda.org/homebuyers/first-time-homebuyers/' },
@@ -78,6 +79,7 @@ export const STATE_INFO = {
   },
   VA: {
     slug: 'virginia',
+    indexable: true, // hub for its city pages (2026-11-30)
     programList: [
       { name: "The Down Payment Assistance Grant", by: "Virginia Housing", url: 'https://www.virginiahousing.com/homebuyers/down-payment-assistance-grant' },
       { name: "The Closing Cost Assistance Grant", by: "Virginia Housing", url: 'https://www.virginiahousing.com/homebuyers/closing-cost-assistance-grant' },

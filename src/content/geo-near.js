@@ -65,6 +65,19 @@ const NEAR = {
     salem: 'or-salem', keizer: 'or-salem', 'west salem': 'or-salem', monmouth: 'or-salem', independence: 'or-salem', turner: 'or-salem',
     eugene: 'or-eugene', springfield: 'or-eugene', 'junction city': 'or-eugene', creswell: 'or-eugene',
   },
+  TN: {
+    nashville: 'tn-nashville', antioch: 'tn-nashville', hermitage: 'tn-nashville', madison: 'tn-nashville', goodlettsville: 'tn-nashville', brentwood: 'tn-nashville', franklin: 'tn-nashville', 'mount juliet': 'tn-nashville', 'old hickory': 'tn-nashville',
+    memphis: 'tn-memphis', germantown: 'tn-memphis', collierville: 'tn-memphis', bartlett: 'tn-memphis', cordova: 'tn-memphis', millington: 'tn-memphis', arlington: 'tn-memphis',
+    knoxville: 'tn-knoxville', farragut: 'tn-knoxville', powell: 'tn-knoxville', maryville: 'tn-knoxville', 'oak ridge': 'tn-knoxville', alcoa: 'tn-knoxville',
+    chattanooga: 'tn-chattanooga', 'east ridge': 'tn-chattanooga', 'red bank': 'tn-chattanooga', 'signal mountain': 'tn-chattanooga', hixson: 'tn-chattanooga', ooltewah: 'tn-chattanooga', 'lookout mountain': 'tn-chattanooga',
+  },
+  VA: {
+    richmond: 'va-richmond', henrico: 'va-richmond', 'glen allen': 'va-richmond', midlothian: 'va-richmond', chesterfield: 'va-richmond', mechanicsville: 'va-richmond', 'short pump': 'va-richmond',
+    'virginia beach': 'va-virginia-beach', chesapeake: 'va-virginia-beach',
+    arlington: 'va-arlington', 'falls church': 'va-arlington', mclean: 'va-arlington',
+    alexandria: 'va-alexandria', springfield: 'va-alexandria', annandale: 'va-alexandria', franconia: 'va-alexandria',
+    norfolk: 'va-norfolk', portsmouth: 'va-norfolk',
+  },
 };
 export function nearPage(state, city) {
   const key = NEAR[state] && NEAR[state][String(city || '').trim().toLowerCase()];

@@ -1322,5 +1322,140 @@
       "square"
     ],
     "position": "centre"
+  },
+  "city-tn-nashville": {
+    "file": "city-tn-nashville-17938149.jpeg",
+    "alt": "Downtown Nashville towers, including the AT&T Building, under a blue sky",
+    "url": "https://www.pexels.com/photo/cityscape-of-nashville-17938149/",
+    "photographer": "Isaac Loredo Vargas",
+    "site": "Pexels",
+    "license": "Pexels License",
+    "date": "2026-11-30",
+    "kinds": [
+      "bg",
+      "tile",
+      "square"
+    ],
+    "position": "centre"
+  },
+  "city-tn-memphis": {
+    "file": "city-tn-memphis-38240571.jpeg",
+    "alt": "The Hernando de Soto Bridge over the Mississippi River at Memphis on a summer day",
+    "url": "https://www.pexels.com/photo/aerial-view-of-hernando-de-soto-bridge-in-memphis-38240571/",
+    "photographer": "Gavin Young",
+    "site": "Pexels",
+    "license": "Pexels License",
+    "date": "2026-11-30",
+    "kinds": [
+      "bg",
+      "tile",
+      "square"
+    ],
+    "position": "centre"
+  },
+  "city-tn-knoxville": {
+    "file": "city-tn-knoxville-39645510.jpeg",
+    "alt": "The Sunsphere above World's Fair Park in Knoxville on a sunny day",
+    "url": "https://www.pexels.com/photo/sunsphere-in-knoxville-s-world-s-fair-park-39645510/",
+    "photographer": "Zack Gilbert",
+    "site": "Pexels",
+    "license": "Pexels License",
+    "date": "2026-11-30",
+    "kinds": [
+      "bg",
+      "tile",
+      "square"
+    ],
+    "position": "centre"
+  },
+  "city-tn-chattanooga": {
+    "file": "city-tn-chattanooga-32821662.jpeg",
+    "alt": "The Walnut Street Bridge over the Tennessee River in Chattanooga, with Lookout Mountain behind",
+    "url": "https://www.pexels.com/photo/aerial-view-of-walnut-street-bridge-in-chattanooga-32821662/",
+    "photographer": "K",
+    "site": "Pexels",
+    "license": "Pexels License",
+    "date": "2026-11-30",
+    "kinds": [
+      "bg",
+      "tile",
+      "square"
+    ],
+    "position": "centre"
+  },
+  "city-va-richmond": {
+    "file": "city-va-richmond-34370988.jpeg",
+    "alt": "The Richmond skyline and a bridge over the rocky James River under a clear blue sky",
+    "url": "https://www.pexels.com/photo/richmond-city-skyline-with-historic-bridge-view-34370988/",
+    "photographer": "Rola Al Homsi",
+    "site": "Pexels",
+    "license": "Pexels License",
+    "date": "2026-11-30",
+    "kinds": [
+      "bg",
+      "tile",
+      "square"
+    ],
+    "position": "centre"
+  },
+  "city-va-virginia-beach": {
+    "file": "city-va-virginia-beach-40071252.jpeg",
+    "alt": "Oceanfront hotels along the boardwalk in Virginia Beach on a sunny day",
+    "url": "https://www.pexels.com/photo/modern-beachfront-hotels-at-virginia-beach-40071252/",
+    "photographer": "Cristian Loayza",
+    "site": "Pexels",
+    "license": "Pexels License",
+    "date": "2026-11-30",
+    "kinds": [
+      "bg",
+      "tile",
+      "square"
+    ],
+    "position": "centre"
+  },
+  "city-va-arlington": {
+    "file": "city-va-arlington-37594909.jpeg",
+    "alt": "The Rosslyn skyline in Arlington across the Potomac River on a clear day",
+    "url": "https://www.pexels.com/photo/rosslyn-skyline-with-arlington-memorial-bridge-37594909/",
+    "photographer": "Jason Gooljar",
+    "site": "Pexels",
+    "license": "Pexels License",
+    "date": "2026-11-30",
+    "kinds": [
+      "bg",
+      "tile",
+      "square"
+    ],
+    "position": "centre"
+  },
+  "city-va-alexandria": {
+    "file": "city-va-alexandria-37594918.jpeg",
+    "alt": "A sightseeing boat docked at the Alexandria waterfront under a clear blue sky",
+    "url": "https://www.pexels.com/photo/sightseeing-cruise-boat-docked-at-alexandria-waterfront-37594918/",
+    "photographer": "Jason Gooljar",
+    "site": "Pexels",
+    "license": "Pexels License",
+    "date": "2026-11-30",
+    "kinds": [
+      "bg",
+      "tile",
+      "square"
+    ],
+    "position": "centre"
+  },
+  "city-va-norfolk": {
+    "file": "city-va-norfolk-6197375.jpeg",
+    "alt": "Downtown Norfolk buildings reflected in calm water on a bright day",
+    "url": "https://www.pexels.com/photo/a-city-buildings-near-the-body-of-water-6197375/",
+    "photographer": "SA ALOT",
+    "site": "Pexels",
+    "license": "Pexels License",
+    "date": "2026-11-30",
+    "kinds": [
+      "bg",
+      "tile",
+      "square"
+    ],
+    "position": "centre"
   }
 }

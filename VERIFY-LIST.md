@@ -11,19 +11,17 @@ The build refuses to go live (SITE_LIVE=true) while any tag is left, and while m
 - **SUNNYHILL / COMPLIANCE: the intake keeps the old quote form's answer options, including self-estimated credit score ranges (Excellent 740+, Good 700-739, Average 660-699, Fair 600-659, Below 600) and down payment shares (0%, 3%, 3.5%, 5%, 10%, 15%, 20%, more than 20% down).** They are the visitor's own estimates, not stated requirements, on /get-started only (src/content/intake.js, INTAKE.md). Confirm they can stay.
 - **SUNNYHILL / COMPLIANCE: VERIFY BEFORE LAUNCH: confirm Henderson is a registered SunnyHill branch on NMLS.** The site shows the Henderson office of Nick Flores (871 Coronado Center Drive, Suite 200, Henderson, NV 89052) as his local office and uses it in the LocalBusiness schema. It is one value, `OFFICE_ADDRESS` in `src/config/office.js`: change it there, or set it to `null` to remove it everywhere.
 
-## Draft pages, noindex and unlinked (9)
+## Draft pages, noindex and unlinked (7)
 
 - /states/nevada/southern-highlands: kept as a file, out of menus, lists and the sitemap until its content is written and confirmed.
 - /get-started: kept as a file, out of menus, lists and the sitemap until its content is written and confirmed.
-- /states/tennessee: kept as a file, out of menus, lists and the sitemap until its content is written and confirmed.
-- /states/virginia: kept as a file, out of menus, lists and the sitemap until its content is written and confirmed.
 - /states/utah: kept as a file, out of menus, lists and the sitemap until its content is written and confirmed.
 - /non-qm-loans: kept as a file, out of menus, lists and the sitemap until its content is written and confirmed.
 - /dscr-investor-loans: kept as a file, out of menus, lists and the sitemap until its content is written and confirmed.
 - /reno-mortgage-loan-officer: kept as a file, out of menus, lists and the sitemap until its content is written and confirmed.
 - /sparks-mortgage-loan-officer: kept as a file, out of menus, lists and the sitemap until its content is written and confirmed.
 
-## Nick Flores must answer (72)
+## Nick Flores must answer (84)
 
 - confirm you want this line on the site. It is widely credited to Joyce Meyer, so it is shown as a line Nick lives by, not as his own words  
   Pages: /
@@ -71,9 +69,9 @@ The build refuses to go live (SITE_LIVE=true) while any tag is left, and while m
   Pages: /states/arizona
 - add what you know about Florida, in your words  
   Pages: /states/florida
-- add what you know about Tennessee, in your words, so this page can be indexed. It is short on purpose until then  
+- add what you know about Tennessee, in your words  
   Pages: /states/tennessee
-- add what you know about Virginia, in your words, so this page can be indexed. It is short on purpose until then  
+- add what you know about Virginia, in your words  
   Pages: /states/virginia
 - add what you know about California, in your words  
   Pages: /states/california
@@ -155,6 +153,30 @@ The build refuses to go live (SITE_LIVE=true) while any tag is left, and while m
   Pages: /states/oregon/salem
 - confirm the Eugene areas you work in  
   Pages: /states/oregon/eugene
+- confirm the Nashville areas you work in  
+  Pages: /states/tennessee/nashville
+- confirm the Memphis areas you work in  
+  Pages: /states/tennessee/memphis
+- which Memphis programs are open now  
+  Pages: /states/tennessee/memphis
+- confirm the Knoxville areas you work in  
+  Pages: /states/tennessee/knoxville
+- confirm the Chattanooga areas you work in  
+  Pages: /states/tennessee/chattanooga
+- confirm the Richmond areas you work in  
+  Pages: /states/virginia/richmond
+- confirm the Virginia Beach areas you work in  
+  Pages: /states/virginia/virginia-beach
+- confirm the Arlington areas you work in  
+  Pages: /states/virginia/arlington
+- which Arlington programs are open now  
+  Pages: /states/virginia/arlington
+- confirm the Alexandria areas you work in  
+  Pages: /states/virginia/alexandria
+- which Alexandria programs are open now  
+  Pages: /states/virginia/alexandria
+- confirm the Norfolk areas you work in  
+  Pages: /states/virginia/norfolk
 - confirm the office and his exact title wording with SunnyHill compliance  
   Pages: /about
 - his background in his own words. No years of experience until he confirms them.  
@@ -181,7 +203,7 @@ The build refuses to go live (SITE_LIVE=true) while any tag is left, and while m
 - confirm this plain-words description of keeping your current loan  
   Pages: /
 - brand approval for the SunnyHill logo and the green palette taken from sunnyhillfinancial.com  
-  Pages: /, /buy-a-home, /first-time-buyer and 102 more
+  Pages: /, /buy-a-home, /first-time-buyer and 111 more
 - standard document checklist  
   Pages: /first-time-buyer, /fha-loans, /conventional-loans
 - current list of loan products  
@@ -253,11 +275,11 @@ The build refuses to go live (SITE_LIVE=true) while any tag is left, and while m
 - confirm which of these loan types are offered in Tennessee  
   Pages: /states/tennessee
 - confirm which Tennessee programs SunnyHill takes part in  
-  Pages: /states/tennessee
+  Pages: /states/tennessee, /states/tennessee/nashville, /states/tennessee/memphis and 2 more
 - confirm which of these loan types are offered in Virginia  
   Pages: /states/virginia
 - confirm which Virginia programs SunnyHill takes part in  
-  Pages: /states/virginia
+  Pages: /states/virginia, /states/virginia/richmond, /states/virginia/virginia-beach and 3 more
 - confirm which of these loan types are offered in California  
   Pages: /states/california
 - confirm which California programs SunnyHill takes part in  
@@ -306,13 +328,13 @@ The build refuses to go live (SITE_LIVE=true) while any tag is left, and while m
 - VERIFY COMPLIANCE: approve the selected-reviews wording  
   Pages: /, /buy-a-home, /first-time-buyer and 14 more
 - LOGO: confirm the size and placement of the HUD Equal Housing Opportunity logo (source in ASSETS.md)  
-  Pages: /, /buy-a-home, /first-time-buyer and 102 more
+  Pages: /, /buy-a-home, /first-time-buyer and 111 more
 - the Apply page this site links to was flagged for showing rate content, confirm it is approved to link  
-  Pages: /, /buy-a-home, /first-time-buyer and 102 more
+  Pages: /, /buy-a-home, /first-time-buyer and 111 more
 - confirm Utah Temporary Authority is still active on NMLS before launch  
-  Pages: /, /buy-a-home, /first-time-buyer and 102 more
+  Pages: /, /buy-a-home, /first-time-buyer and 111 more
 - rate and APR disclaimer area  
-  Pages: /, /buy-a-home, /first-time-buyer and 102 more
+  Pages: /, /buy-a-home, /first-time-buyer and 111 more
 - the intake keeps the old form&#x27;s self-estimate options, including credit score ranges and down payment shares (INTAKE.md). Confirm they can stay  
   Pages: /get-started
 - approve showing third-party reviews, and check the Zillow and Bankrate terms for displaying them  

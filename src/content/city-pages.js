@@ -721,6 +721,207 @@ export const CITY_PAGES = {
     near: ['or-salem', 'or-bend'],
     learn: 'first-time-homebuyer-steps',
   },
+
+  // ───────────── Tennessee ─────────────
+  'tn-nashville': {
+    code: 'TN', slug: 'nashville', name: 'Nashville', county: 'Davidson County', photo: 'city-tn-nashville',
+    description: 'Home loans in Nashville, TN: FHA, VA, conventional and jumbo loans, refinancing and THDA programs. Plain answers from Nick Flores, NMLS 422150.',
+    lead: 'Serving Nashville. Nick Flores helps buyers and owners across Davidson County compare loans, from East Nashville cottages to new builds in Antioch.',
+    intro: [
+      'Nashville and Davidson County share one metro government, so most addresses here fall under Metro Nashville. Older cottages, infill townhomes and new subdivisions all sit within it.',
+      'Plenty of buyers are moving here from other states. Nick can start the loan before you arrive, so you shop with a preapproval in hand.',
+    ],
+    areasLead: 'Nashville shares a consolidated government with Davidson County. Areas buyers ask about:',
+    areas: ['East Nashville, across the Cumberland River from downtown.', '12 South, a walkable street south of downtown.', 'Germantown, just north of downtown.', 'Sylvan Park, on the west side.', 'Donelson, near the airport on the east side.'],
+    programsNote: 'Homeownership for Heroes is aimed at veterans, service members and some public servants, such as teachers.',
+    loansLead: 'Nashville buyers can read about every loan Nick offers:',
+    faqs: [
+      { q: 'Can I start a Nashville loan before I move to Tennessee?', a: 'Yes. Nick works by phone and email, and you send documents through a secure upload. If you are moving for a new job, keep the offer letter handy.' },
+      { q: 'What should I know about infill homes in Nashville?', a: 'Many older lots have been split for two new homes. Check whether the home sits on its own lot or is part of a shared regime, because that changes how a lender reviews it.' },
+      { q: 'Is Brentwood part of Nashville?', a: 'No. Brentwood is its own city in Williamson County, just south of Davidson County. The county line changes the property tax bill and the schools.' },
+      { q: 'Does Tennessee tax wages?', a: 'No, Tennessee has no income tax on wages. A lender still reviews your full pay, your debts and the property taxes in the usual way.' },
+    ],
+    near: ['tn-chattanooga', 'tn-knoxville'],
+    learn: 'first-time-homebuyer-steps',
+  },
+
+  'tn-memphis': {
+    code: 'TN', slug: 'memphis', name: 'Memphis', county: 'Shelby County', photo: 'city-tn-memphis',
+    description: 'Home loans in Memphis, TN and Shelby County: FHA, VA and conventional loans, older-home questions and THDA programs. From Nick Flores.',
+    lead: 'Serving Memphis. Nick Flores helps Shelby County buyers compare loans for a first home, a historic house or a refinance.',
+    intro: [
+      'Memphis sits on bluffs above the Mississippi River, in the far southwest corner of Tennessee. Many neighborhoods have older brick homes under mature trees.',
+      'Older houses can need repairs that show up in the appraisal. Nick explains how each loan handles repairs before you write an offer.',
+    ],
+    areasLead: 'Memphis is the seat of Shelby County. Areas buyers ask about:',
+    areas: ['Midtown, between downtown and East Memphis.', 'Cooper-Young, a historic district in Midtown.', 'East Memphis, around Poplar Avenue.', 'Harbor Town, on Mud Island across from downtown.', 'Germantown and Collierville, separate cities to the east.'],
+    programsNote: 'Shelby County and the City of Memphis have also run local down payment help. [[VERIFY: NICK: which Memphis programs are open now]]',
+    loansLead: 'These are the loans Nick offers for a Memphis home:',
+    faqs: [
+      { q: 'Can I use a VA loan near Naval Support Activity Mid-South?', a: 'Yes, if you are eligible. The base is in Millington, north of Memphis, and a VA loan works for a home anywhere in Tennessee.' },
+      { q: 'Do I need flood insurance in Memphis?', a: 'Only if the home sits in a mapped flood zone or the lender asks for it. Ask for a flood zone check early, because insurance is part of your monthly cost.' },
+      { q: 'Is Germantown part of Memphis?', a: 'No. Germantown is a separate city in Shelby County, east of Memphis. Its services and city taxes differ from those in Memphis.' },
+      { q: 'What if the appraisal on an older Memphis home calls for repairs?', a: 'The lender may want them finished before closing. Your agent can ask the seller to make them, or you can renegotiate the price.' },
+    ],
+    near: ['tn-nashville', 'tn-chattanooga'],
+    learn: 'how-much-house-can-i-afford',
+  },
+
+  'tn-knoxville': {
+    code: 'TN', slug: 'knoxville', name: 'Knoxville', county: 'Knox County', photo: 'city-tn-knoxville',
+    description: 'Home loans in Knoxville, TN and Knox County: FHA, VA and conventional loans, refinancing and THDA programs. Explained by Nick Flores.',
+    lead: 'Serving Knoxville. Nick Flores helps East Tennessee buyers, including University of Tennessee staff, compare their loan choices.',
+    intro: [
+      'Knoxville sits on the Tennessee River in East Tennessee, with the Great Smoky Mountains to the southeast. Its neighborhoods range from Victorian homes to newer subdivisions west of the city.',
+      'Some buyers here also look at a cabin in the mountains. A second home has its own loan rules, and Nick explains them before you shop.',
+    ],
+    areasLead: 'Knoxville is the seat of Knox County. Areas buyers ask about:',
+    areas: ['Fourth and Gill, a historic district north of downtown.', 'Sequoyah Hills, along the river west of campus.', 'Bearden, in West Knoxville.', 'South Knoxville, across the river from downtown.', 'Farragut, a separate town to the southwest.'],
+    programsNote: 'Great Choice Plus is down payment help that goes with a Great Choice Home Loan.',
+    loansLead: 'Knoxville buyers can read each loan guide here:',
+    faqs: [
+      { q: 'Can UT staff use their pay to buy in Knoxville?', a: 'Yes. Regular university pay is documented like any other job. A new hire can often use an offer letter, so ask Nick what yours needs.' },
+      { q: 'Can I buy a mountain cabin as a second home?', a: 'Often, yes, if you will use it yourself. A cabin that is rented out most of the year falls under different rules. Tell Nick how you plan to use it.' },
+      { q: 'Is Farragut part of Knoxville?', a: 'No. Farragut is its own town in Knox County, southwest of the city. Services and town taxes differ, so check the address.' },
+      { q: 'Does a hillside lot affect a Knoxville loan?', a: 'Usually not on its own. The appraiser looks at access, drainage and the condition of the home, and a steep driveway can come up in the inspection.' },
+    ],
+    near: ['tn-chattanooga', 'tn-nashville'],
+    learn: 'should-i-refinance',
+  },
+
+  'tn-chattanooga': {
+    code: 'TN', slug: 'chattanooga', name: 'Chattanooga', county: 'Hamilton County', photo: 'city-tn-chattanooga',
+    description: 'Home loans in Chattanooga, TN and Hamilton County: FHA, VA and conventional loans, refinancing and THDA programs. From Nick Flores.',
+    lead: 'Serving Chattanooga. Nick Flores helps Hamilton County buyers compare loans for homes from the North Shore to Signal Mountain.',
+    intro: [
+      'Chattanooga sits in a bend of the Tennessee River, ringed by Lookout Mountain, Signal Mountain and Missionary Ridge. Hillside streets and river views shape many neighborhoods.',
+      'The Georgia line is only a short drive south of downtown. Nick lends on the Tennessee side, so check which state a home is in before you make an offer.',
+    ],
+    areasLead: 'Chattanooga is the seat of Hamilton County. Areas buyers ask about:',
+    areas: ['The North Shore, across the river from downtown.', 'St. Elmo, a historic district at the foot of Lookout Mountain.', 'Highland Park, east of downtown.', 'Riverview, near the river on the north side.', 'Signal Mountain, a separate town on the mountain to the north.'],
+    programsNote: 'Chattanooga buyers who served, or who work in public service, can ask about Homeownership for Heroes.',
+    loansLead: 'Every loan Nick offers for a Chattanooga home has a plain guide:',
+    faqs: [
+      { q: 'Can Nick help with a home across the line in Georgia?', a: 'No. Nick is licensed in Tennessee, not in Georgia, so he can help only with homes on the Tennessee side.' },
+      { q: 'Is Lookout Mountain in Tennessee or Georgia?', a: 'Both. The mountain crosses the state line, and each state has a town named Lookout Mountain. The address and the county tell you which one a home is in.' },
+      { q: 'Can I buy in Chattanooga if I work remotely?', a: 'Yes. A lender looks at a remote job like any other, using your pay stubs, tax forms and a check with your employer.' },
+      { q: 'Is Signal Mountain part of Chattanooga?', a: 'No. Signal Mountain is its own town in Hamilton County, with its own town services, so check the address.' },
+    ],
+    near: ['tn-knoxville', 'tn-nashville'],
+    learn: 'how-home-equity-works',
+  },
+
+  // ───────────── Virginia ─────────────
+  // Richmond, Virginia Beach, Alexandria and Norfolk are independent cities (part of no county); Arlington is a county with no cities in it.
+  'va-richmond': {
+    code: 'VA', slug: 'richmond', name: 'Richmond', county: 'independent city', independent: true, photo: 'city-va-richmond',
+    description: 'Home loans in Richmond, VA: FHA, VA, conventional and jumbo loans, older-home questions and Virginia Housing programs. From Nick Flores.',
+    lead: 'Serving Richmond. Nick Flores helps buyers and owners in the capital compare loans, from row houses in the Fan to homes south of the James.',
+    intro: [
+      'Richmond is the capital of Virginia, built along the falls of the James River. Many neighborhoods have row houses and homes that are a century old or more.',
+      "A historic home can bring a closer appraisal and a local district's rules on exterior changes. Nick explains what to ask before you make an offer.",
+    ],
+    areasLead: 'Richmond is an independent city, so it is not part of any county; Henrico and Chesterfield counties border it. Areas buyers ask about:',
+    areas: ['The Fan District, with row houses west of downtown.', 'Church Hill, east of downtown above the river.', 'The Museum District, next to the Fan.', 'Forest Hill, south of the James River.', 'Henrico County, which wraps around the city to the north and east.'],
+    programsNote: 'Virginia Housing pairs its grants and second mortgages with its own first mortgages, so ask how the pieces fit together.',
+    loansLead: 'These are the loans Nick offers for a Richmond home:',
+    faqs: [
+      { q: 'Is Richmond in Henrico County?', a: 'No. Richmond is an independent city, so it has no county. Many addresses that say Richmond are really in Henrico or Chesterfield County, which changes the tax bill.' },
+      { q: 'Does a historic district limit what I can do to a Richmond home?', a: 'It can. Some districts review exterior changes like windows and porches. That does not change the loan, but it can change your plans.' },
+      { q: 'Are Richmond row houses harder to finance?', a: 'Not usually. A row house on its own lot is reviewed like any house, while a unit in a condo building also needs a condo review.' },
+      { q: 'Do older Richmond homes need a closer inspection?', a: 'A careful look at the roof, the foundation and any old plumbing is worth it. Repairs the appraiser flags may need to be done before closing.' },
+    ],
+    near: ['va-alexandria', 'va-norfolk'],
+    learn: 'first-time-homebuyer-steps',
+  },
+
+  'va-virginia-beach': {
+    code: 'VA', slug: 'virginia-beach', name: 'Virginia Beach', county: 'independent city', independent: true, photo: 'city-va-virginia-beach',
+    description: 'Home loans in Virginia Beach, VA: VA, FHA and conventional loans near the bases, flood zones and Virginia Housing programs. From Nick Flores.',
+    lead: 'Serving Virginia Beach. Nick Flores helps Hampton Roads buyers, including Navy families, compare their loan choices.',
+    intro: [
+      'Virginia Beach runs from the oceanfront to farmland in the south. Naval Air Station Oceana and Joint Expeditionary Base Little Creek-Fort Story are both in the city.',
+      'Military moves often come on short notice. Nick starts the VA eligibility step early so the loan keeps pace with your orders.',
+    ],
+    areasLead: 'Virginia Beach is an independent city, so no county surrounds it. Areas buyers ask about:',
+    areas: ['The Oceanfront, along Atlantic Avenue.', 'The North End, north of the resort strip.', 'Kempsville, in the middle of the city.', 'Great Neck, along Broad Bay and Linkhorn Bay.', 'Sandbridge, a beach community in the southeast.'],
+    programsNote: 'Virginia Housing also lists grants for military buyers; its site has the details.',
+    loansLead: 'VA, FHA and conventional loans all come up with Virginia Beach buyers. Each has a plain guide:',
+    faqs: [
+      { q: 'Do I need flood insurance near the water?', a: 'Only if the home is in a mapped flood zone or the lender asks for it. Many coastal homes are, so check the flood zone before you make an offer.' },
+      { q: 'Can I buy a condo at the Oceanfront?', a: 'Often, yes, if the building qualifies. Some oceanfront buildings run like hotels, and a lender may not treat those as a home.' },
+      { q: 'Is Virginia Beach part of Norfolk?', a: 'No. They are separate independent cities that share a border, and each one sets its own property tax.' },
+      { q: 'How does a VA loan work for a Navy family here?', a: 'VA backs the loan, and a lender makes it, for eligible service members, veterans and some surviving spouses. Your first step is the Certificate of Eligibility.' },
+    ],
+    near: ['va-norfolk', 'va-richmond'],
+    learn: 'va-loan-basics',
+  },
+
+  'va-arlington': {
+    code: 'VA', slug: 'arlington', name: 'Arlington', county: 'Arlington County', photo: 'city-va-arlington',
+    description: 'Home loans in Arlington, VA: conventional, jumbo, FHA and VA loans, condos near the Metro and Virginia Housing programs. From Nick Flores.',
+    lead: 'Serving Arlington. Nick Flores helps buyers in Arlington County compare loans for condos near the Metro, townhomes and single-family homes.',
+    intro: [
+      'Arlington sits across the Potomac River from Washington, D.C. Many buyers here choose a condo or townhome near one of the Metro stations.',
+      'Many buyers work for the federal government or for a contractor. Nick explains how a lender reviews government pay and contract work.',
+    ],
+    areasLead: 'Arlington is Arlington County, a county with no separate cities inside it. Areas buyers ask about:',
+    areas: ['Clarendon, along the Orange Line.', 'Ballston, at the west end of the Orange Line corridor.', 'Rosslyn, across the Key Bridge from Georgetown.', 'Shirlington, in the south of the county.', 'Lyon Park, a neighborhood of older homes near Clarendon.'],
+    programsNote: 'Arlington County has also run homebuyer help for moderate-income buyers. [[VERIFY: NICK: which Arlington programs are open now]]',
+    loansLead: 'Arlington buyers often set a condo loan beside a jumbo loan for a house. Every guide is here:',
+    faqs: [
+      { q: 'Is Arlington a city or a county?', a: 'It is a county. Arlington County has no incorporated cities, so an Arlington address is simply in the county.' },
+      { q: 'How does a lender treat federal contract work?', a: 'A contract job with a steady history can count like other work. If your contract is new or ends soon, the lender may ask for more, so tell Nick early.' },
+      { q: 'Do condos near the Metro need a building review?', a: "Yes. The lender looks at the building's budget, insurance and owner mix, and an FHA or VA loan needs the building to be approved. Ask for the condo documents early." },
+      { q: 'Can I buy in Arlington if I work in the District?', a: 'Yes. A job across the river is reviewed like any other job. The lender needs your usual pay records and work history.' },
+    ],
+    near: ['va-alexandria', 'va-richmond'],
+    learn: 'how-much-house-can-i-afford',
+  },
+
+  'va-alexandria': {
+    code: 'VA', slug: 'alexandria', name: 'Alexandria', county: 'independent city', independent: true, photo: 'city-va-alexandria',
+    description: 'Home loans in Alexandria, VA: conventional, jumbo, FHA and VA loans, historic Old Town homes and Virginia Housing programs. From Nick Flores.',
+    lead: 'Serving Alexandria. Nick Flores helps buyers compare loans for Old Town row houses, condos and homes across the city.',
+    intro: [
+      'Alexandria sits on the Potomac just south of Washington, D.C., and its Old Town dates to colonial times. Many homes there are historic row houses on brick sidewalks.',
+      'Away from Old Town, the city has postwar neighborhoods, garden apartments and newer condos. Nick helps you compare loans for whichever one you choose.',
+    ],
+    areasLead: 'Alexandria is an independent city, so it is not part of a county; Fairfax County borders it. Areas buyers ask about:',
+    areas: ['Old Town, along the Potomac waterfront.', 'Del Ray, north of Old Town.', 'Rosemont, near the King Street Metro.', 'Parkfairfax, with garden condos near Shirlington.', 'The West End, near Interstate 395.'],
+    programsNote: 'The City of Alexandria has also offered its own homebuyer help. [[VERIFY: NICK: which Alexandria programs are open now]]',
+    loansLead: 'These are the loans Nick offers for an Alexandria home:',
+    faqs: [
+      { q: 'Is an Alexandria address always in the city?', a: 'No. Many addresses that say Alexandria are in Fairfax County, outside the city. That changes the tax bill and the services, so check before you buy.' },
+      { q: "Does Old Town's historic district affect a purchase?", a: 'Exterior changes there go through a city review, so plans for windows, doors or additions can take longer. The loan rules stay the same.' },
+      { q: 'Can I use an FHA loan for a Parkfairfax condo?', a: 'Only if the building is approved for FHA. Nick checks its status early so you know which loans fit.' },
+      { q: 'How do lenders treat a federal job?', a: 'Federal pay is steady and easy to document with pay stubs and tax forms. A move between agencies usually causes no trouble when there is no gap.' },
+    ],
+    near: ['va-arlington', 'va-richmond'],
+    learn: 'fha-vs-va-vs-conventional',
+  },
+
+  'va-norfolk': {
+    code: 'VA', slug: 'norfolk', name: 'Norfolk', county: 'independent city', independent: true, photo: 'city-va-norfolk',
+    description: 'Home loans in Norfolk, VA: VA loans near Naval Station Norfolk, FHA and conventional loans, flood zones and Virginia Housing programs.',
+    lead: 'Serving Norfolk. Nick Flores helps Navy families and other buyers in Norfolk compare their loan choices by phone and email.',
+    intro: [
+      'Norfolk is home to Naval Station Norfolk, and water surrounds much of the city. Neighborhoods range from historic Ghent to homes along the Lafayette River.',
+      'Some Norfolk streets flood at high tide, so flood zones and insurance come up early. Nick asks for an insurance quote before you count on a payment.',
+    ],
+    areasLead: 'Norfolk is an independent city with no county around it. Areas buyers ask about:',
+    areas: ['Ghent, with older homes near downtown.', 'Larchmont, along the Lafayette River.', 'Ocean View, on the Chesapeake Bay shore.', 'Colonial Place, on a peninsula in the Lafayette River.', 'East Beach, a newer neighborhood on the bay.'],
+    programsNote: 'Norfolk buyers who served can ask whether a Virginia Housing grant works with a VA loan.',
+    loansLead: 'Every loan Nick offers for a Norfolk home has its own guide:',
+    faqs: [
+      { q: 'Can I use a VA loan near Naval Station Norfolk?', a: 'Yes. Eligible service members, veterans and some surviving spouses can use a VA loan for a Norfolk home. Start with your Certificate of Eligibility.' },
+      { q: 'Why do lenders ask about flood zones in Norfolk?', a: 'If the home is in a mapped flood zone, the lender requires flood insurance. That cost is part of the monthly payment the lender reviews.' },
+      { q: 'Can I rent out my Norfolk home if I get new orders?', a: 'Often, yes, once you have lived in it as your loan requires. Ask Nick how your loan treats a move, so you can plan the rental early.' },
+      { q: 'Is Norfolk in a county?', a: 'No. Norfolk is an independent city with its own government, so there is no county tax bill on top of the city one.' },
+    ],
+    near: ['va-virginia-beach', 'va-richmond'],
+    learn: 'should-i-refinance',
+  },
 };
 
 // The Nevada city pages (cities.js) carry a photo too, and appear in the Nevada "Cities we serve" grid.

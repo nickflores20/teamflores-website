@@ -3317,5 +3317,383 @@
       "date": "2026-11-30",
       "file": "city-or-eugene-18939618.jpeg"
     }
+  },
+  "city-tn-nashville": {
+    "alt": "Downtown Nashville towers, including the AT&T Building, under a blue sky",
+    "people": false,
+    "kinds": {
+      "bg": {
+        "w": 2000,
+        "h": 1125,
+        "widths": [
+          800,
+          1400,
+          2000
+        ]
+      },
+      "tile": {
+        "w": 1200,
+        "h": 900,
+        "widths": [
+          480,
+          800,
+          1200
+        ]
+      },
+      "square": {
+        "w": 960,
+        "h": 960,
+        "widths": [
+          320,
+          480,
+          640,
+          960
+        ]
+      }
+    },
+    "source": {
+      "url": "https://www.pexels.com/photo/cityscape-of-nashville-17938149/",
+      "photographer": "Isaac Loredo Vargas",
+      "site": "Pexels",
+      "license": "Pexels License",
+      "date": "2026-11-30",
+      "file": "city-tn-nashville-17938149.jpeg"
+    }
+  },
+  "city-tn-memphis": {
+    "alt": "The Hernando de Soto Bridge over the Mississippi River at Memphis on a summer day",
+    "people": false,
+    "kinds": {
+      "bg": {
+        "w": 2000,
+        "h": 1125,
+        "widths": [
+          800,
+          1400,
+          2000
+        ]
+      },
+      "tile": {
+        "w": 1200,
+        "h": 900,
+        "widths": [
+          480,
+          800,
+          1200
+        ]
+      },
+      "square": {
+        "w": 960,
+        "h": 960,
+        "widths": [
+          320,
+          480,
+          640,
+          960
+        ]
+      }
+    },
+    "source": {
+      "url": "https://www.pexels.com/photo/aerial-view-of-hernando-de-soto-bridge-in-memphis-38240571/",
+      "photographer": "Gavin Young",
+      "site": "Pexels",
+      "license": "Pexels License",
+      "date": "2026-11-30",
+      "file": "city-tn-memphis-38240571.jpeg"
+    }
+  },
+  "city-tn-knoxville": {
+    "alt": "The Sunsphere above World's Fair Park in Knoxville on a sunny day",
+    "people": false,
+    "kinds": {
+      "bg": {
+        "w": 2000,
+        "h": 1125,
+        "widths": [
+          800,
+          1400,
+          2000
+        ]
+      },
+      "tile": {
+        "w": 1200,
+        "h": 900,
+        "widths": [
+          480,
+          800,
+          1200
+        ]
+      },
+      "square": {
+        "w": 960,
+        "h": 960,
+        "widths": [
+          320,
+          480,
+          640,
+          960
+        ]
+      }
+    },
+    "source": {
+      "url": "https://www.pexels.com/photo/sunsphere-in-knoxville-s-world-s-fair-park-39645510/",
+      "photographer": "Zack Gilbert",
+      "site": "Pexels",
+      "license": "Pexels License",
+      "date": "2026-11-30",
+      "file": "city-tn-knoxville-39645510.jpeg"
+    }
+  },
+  "city-tn-chattanooga": {
+    "alt": "The Walnut Street Bridge over the Tennessee River in Chattanooga, with Lookout Mountain behind",
+    "people": false,
+    "kinds": {
+      "bg": {
+        "w": 2000,
+        "h": 1125,
+        "widths": [
+          800,
+          1400,
+          2000
+        ]
+      },
+      "tile": {
+        "w": 1200,
+        "h": 900,
+        "widths": [
+          480,
+          800,
+          1200
+        ]
+      },
+      "square": {
+        "w": 960,
+        "h": 960,
+        "widths": [
+          320,
+          480,
+          640,
+          960
+        ]
+      }
+    },
+    "source": {
+      "url": "https://www.pexels.com/photo/aerial-view-of-walnut-street-bridge-in-chattanooga-32821662/",
+      "photographer": "K",
+      "site": "Pexels",
+      "license": "Pexels License",
+      "date": "2026-11-30",
+      "file": "city-tn-chattanooga-32821662.jpeg"
+    }
+  },
+  "city-va-richmond": {
+    "alt": "The Richmond skyline and a bridge over the rocky James River under a clear blue sky",
+    "people": false,
+    "kinds": {
+      "bg": {
+        "w": 2000,
+        "h": 1125,
+        "widths": [
+          800,
+          1400,
+          2000
+        ]
+      },
+      "tile": {
+        "w": 1200,
+        "h": 900,
+        "widths": [
+          480,
+          800,
+          1200
+        ]
+      },
+      "square": {
+        "w": 960,
+        "h": 960,
+        "widths": [
+          320,
+          480,
+          640,
+          960
+        ]
+      }
+    },
+    "source": {
+      "url": "https://www.pexels.com/photo/richmond-city-skyline-with-historic-bridge-view-34370988/",
+      "photographer": "Rola Al Homsi",
+      "site": "Pexels",
+      "license": "Pexels License",
+      "date": "2026-11-30",
+      "file": "city-va-richmond-34370988.jpeg"
+    }
+  },
+  "city-va-virginia-beach": {
+    "alt": "Oceanfront hotels along the boardwalk in Virginia Beach on a sunny day",
+    "people": false,
+    "kinds": {
+      "bg": {
+        "w": 2000,
+        "h": 1125,
+        "widths": [
+          800,
+          1400,
+          2000
+        ]
+      },
+      "tile": {
+        "w": 1200,
+        "h": 900,
+        "widths": [
+          480,
+          800,
+          1200
+        ]
+      },
+      "square": {
+        "w": 960,
+        "h": 960,
+        "widths": [
+          320,
+          480,
+          640,
+          960
+        ]
+      }
+    },
+    "source": {
+      "url": "https://www.pexels.com/photo/modern-beachfront-hotels-at-virginia-beach-40071252/",
+      "photographer": "Cristian Loayza",
+      "site": "Pexels",
+      "license": "Pexels License",
+      "date": "2026-11-30",
+      "file": "city-va-virginia-beach-40071252.jpeg"
+    }
+  },
+  "city-va-arlington": {
+    "alt": "The Rosslyn skyline in Arlington across the Potomac River on a clear day",
+    "people": false,
+    "kinds": {
+      "bg": {
+        "w": 2000,
+        "h": 1125,
+        "widths": [
+          800,
+          1400,
+          2000
+        ]
+      },
+      "tile": {
+        "w": 1200,
+        "h": 900,
+        "widths": [
+          480,
+          800,
+          1200
+        ]
+      },
+      "square": {
+        "w": 960,
+        "h": 960,
+        "widths": [
+          320,
+          480,
+          640,
+          960
+        ]
+      }
+    },
+    "source": {
+      "url": "https://www.pexels.com/photo/rosslyn-skyline-with-arlington-memorial-bridge-37594909/",
+      "photographer": "Jason Gooljar",
+      "site": "Pexels",
+      "license": "Pexels License",
+      "date": "2026-11-30",
+      "file": "city-va-arlington-37594909.jpeg"
+    }
+  },
+  "city-va-alexandria": {
+    "alt": "A sightseeing boat docked at the Alexandria waterfront under a clear blue sky",
+    "people": false,
+    "kinds": {
+      "bg": {
+        "w": 2000,
+        "h": 1125,
+        "widths": [
+          800,
+          1400,
+          2000
+        ]
+      },
+      "tile": {
+        "w": 1200,
+        "h": 900,
+        "widths": [
+          480,
+          800,
+          1200
+        ]
+      },
+      "square": {
+        "w": 960,
+        "h": 960,
+        "widths": [
+          320,
+          480,
+          640,
+          960
+        ]
+      }
+    },
+    "source": {
+      "url": "https://www.pexels.com/photo/sightseeing-cruise-boat-docked-at-alexandria-waterfront-37594918/",
+      "photographer": "Jason Gooljar",
+      "site": "Pexels",
+      "license": "Pexels License",
+      "date": "2026-11-30",
+      "file": "city-va-alexandria-37594918.jpeg"
+    }
+  },
+  "city-va-norfolk": {
+    "alt": "Downtown Norfolk buildings reflected in calm water on a bright day",
+    "people": false,
+    "kinds": {
+      "bg": {
+        "w": 2000,
+        "h": 1125,
+        "widths": [
+          800,
+          1400,
+          2000
+        ]
+      },
+      "tile": {
+        "w": 1200,
+        "h": 900,
+        "widths": [
+          480,
+          800,
+          1200
+        ]
+      },
+      "square": {
+        "w": 960,
+        "h": 960,
+        "widths": [
+          320,
+          480,
+          640,
+          960
+        ]
+      }
+    },
+    "source": {
+      "url": "https://www.pexels.com/photo/a-city-buildings-near-the-body-of-water-6197375/",
+      "photographer": "SA ALOT",
+      "site": "Pexels",
+      "license": "Pexels License",
+      "date": "2026-11-30",
+      "file": "city-va-norfolk-6197375.jpeg"
+    }
   }
 }

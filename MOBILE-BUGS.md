@@ -100,3 +100,16 @@ widths. The hero contrast check found one problem, fixed before deploy:
 | # | Bug | Where | Fix | Status |
 |---|---|---|---|---|
 | 24 | The breadcrumb over a pale sky was just below AA on desktop (Bellevue 4.2:1, Salem 4.1:1, Eugene 4.2:1) | City heroes, 1440 | The same stronger left shade as Los Angeles (6.9:1) | Fixed |
+
+The Wave 3 pages were checked again on the live site after deploy (`screenshots/mobile/live-cities-wave-3/`): 0 issues on all 11 pages at
+360, 390 and 430.
+
+## City pages, Wave 4 (2026-11-30)
+
+The sweep on the Tennessee and Virginia state pages ("Cities we serve") and the nine new Tennessee and Virginia city pages, at 360x780,
+390x844 and 430x932 (touch, device pixel ratio 3). Screens in `screenshots/mobile/cities-wave-4/`. 0 issues on all 11 pages at all three
+widths. The hero contrast check found one problem, fixed before deploy:
+
+| # | Bug | Where | Fix | Status |
+|---|---|---|---|---|
+| 25 | The breadcrumb over the pale sky was just below AA on desktop (Arlington 4.1:1) | City hero, 1440 | The stronger left shade (6.8:1) | Fixed |
