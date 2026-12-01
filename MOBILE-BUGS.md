@@ -113,3 +113,6 @@ widths. The hero contrast check found one problem, fixed before deploy:
 | # | Bug | Where | Fix | Status |
 |---|---|---|---|---|
 | 25 | The breadcrumb over the pale sky was just below AA on desktop (Arlington 4.1:1) | City hero, 1440 | The stronger left shade (6.8:1) | Fixed |
+
+The Wave 4 pages were checked again on the live site after deploy (`screenshots/mobile/live-cities-wave-4/`): 0 issues on all 11 pages at
+360, 390 and 430.
